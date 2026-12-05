@@ -17950,7 +17950,7 @@ function resolveAgainst(base, relative) {
 }
 
 // src/engine-version.ts
-var TELO_ENGINE_VERSION = "0.142.0+unreleased";
+var TELO_ENGINE_VERSION = "0.143.1+unreleased";
 
 // src/engine-port.ts
 var import_browser = __toESM(require_main3(), 1);
@@ -20299,7 +20299,7 @@ function optionalCall(name2, args, range) {
 var SAFE_MIN = BigInt(Number.MIN_SAFE_INTEGER);
 var SAFE_MAX = BigInt(Number.MAX_SAFE_INTEGER);
 
-// ../../node_modules/.pnpm/re2js@2.8.3/node_modules/re2js/build/index.js
+// ../../node_modules/.pnpm/re2js@2.8.7/node_modules/re2js/build/index.js
 var RE2Flags = class RE2Flags2 {
   static FOLD_CASE = 1;
   static LITERAL = 2;
@@ -20444,7 +20444,7 @@ var UnicodeRangeTable = class {
     return this.data.length / this.SIZE;
   }
 };
-var B64_MAP = new Uint8Array(256);
+var B64_MAP = /* @__PURE__ */ new Uint8Array(256);
 for (let i = 0, b = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-"; i < 64; i++) B64_MAP[b.charCodeAt(i)] = i;
 var decodeVLQ = (str) => {
   const res = [];
@@ -20771,6 +20771,10 @@ var UnicodeTables = class {
 };
 var Unicode = class Unicode2 {
   static MAX_RUNE = 1114111;
+  static RUNE_ERROR = 65533;
+  static isUnsearchable(r) {
+    return r === Unicode2.RUNE_ERROR || r >= Unicode2.MIN_HIGH_SURROGATE && r <= Unicode2.MAX_LOW_SURROGATE;
+  }
   static MAX_ASCII = 127;
   static MAX_LATIN1 = 255;
   static MAX_BMP = 65535;
@@ -20857,7 +20861,7 @@ var Utils = class Utils2 {
     return [];
   }
   static isByteArray(input) {
-    return Array.isArray(input) || input instanceof Uint8Array;
+    return Array.isArray(input) || Object.prototype.toString.call(input) === "[object Uint8Array]";
   }
   static isalnum(c) {
     return Codepoint.CODES.get("0") <= c && c <= Codepoint.CODES.get("9") || Codepoint.CODES.get("a") <= c && c <= Codepoint.CODES.get("z") || Codepoint.CODES.get("A") <= c && c <= Codepoint.CODES.get("Z");
@@ -20916,7 +20920,7 @@ var Utils = class Utils2 {
       runes.push(cp);
       i += cp > Unicode.MAX_BMP ? 2 : 1;
     }
-    return runes;
+    return new Int32Array(runes);
   }
   static runeToString(r) {
     return String.fromCodePoint(r);
@@ -20963,7 +20967,7 @@ var Utils = class Utils2 {
   static stringToUtf8ByteArray(str) {
     if (globalThis.TextEncoder) {
       if (!cachedNativeEncoder) cachedNativeEncoder = new TextEncoder();
-      return Utils2.toArray(cachedNativeEncoder.encode(str));
+      return cachedNativeEncoder.encode(str);
     } else {
       let out = [], p = 0;
       for (let i = 0; i < str.length; i++) {
@@ -21036,7 +21040,7 @@ var MatcherInputBase = class MatcherInputBase2 {
   asCharSequence() {
     throw Error("not implemented");
   }
-  /** @returns {Uint8Array|number[]} */
+  /** @returns {Uint8Array|number[]|null} */
   asBytes() {
     throw Error("not implemented");
   }
@@ -21161,7 +21165,8 @@ var MachineInputBase = class {
     return 0;
   }
 };
-var MachineUTF8Input = class extends MachineInputBase {
+var MachineUTF8Input = class MachineUTF8Input2 extends MachineInputBase {
+  static RUNE_ERROR_STEP = Unicode.RUNE_ERROR << 3 | 1;
   constructor(bytes3, start = 0, end = bytes3.length) {
     super();
     this.bytes = bytes3;
@@ -21175,33 +21180,46 @@ var MachineUTF8Input = class extends MachineInputBase {
     return idx !== -1 && idx <= this.end - target.length;
   }
   hasAnyString(prefilter, pos) {
-    if (!prefilter.ac8) return false;
-    return prefilter.ac8.searchUTF8(this.bytes, this.start + pos, this.end);
+    return prefilter.automaton8().searchUTF8(this.bytes, this.start + pos, this.end);
   }
   step(pos) {
     pos += this.start;
     if (pos >= this.end) return MachineInputBase.EOF();
     const c = this.bytes[pos] & 255;
     if (c < 128) return c << 3 | 1;
-    else if (c >= 194 && c <= 223 && pos + 1 < this.end) {
-      const c1 = this.bytes[pos + 1] & 255;
-      if ((c1 & 192) !== 128) return c << 3 | 1;
-      return ((c & 31) << 6 | c1 & 63) << 3 | 2;
-    } else if (c >= 224 && c <= 239 && pos + 2 < this.end) {
-      const c1 = this.bytes[pos + 1] & 255;
-      if ((c1 & 192) !== 128) return c << 3 | 1;
+    let size;
+    let rune;
+    let lo = 128;
+    let hi = 191;
+    if (c >= 194 && c <= 223) {
+      size = 2;
+      rune = c & 31;
+    } else if (c >= 224 && c <= 239) {
+      size = 3;
+      rune = c & 15;
+      if (c === 224) lo = 160;
+      else if (c === 237) hi = 159;
+    } else if (c >= 240 && c <= 244) {
+      size = 4;
+      rune = c & 7;
+      if (c === 240) lo = 144;
+      else if (c === 244) hi = 143;
+    } else return MachineUTF8Input2.RUNE_ERROR_STEP;
+    if (pos + size > this.end) return MachineUTF8Input2.RUNE_ERROR_STEP;
+    const c1 = this.bytes[pos + 1] & 255;
+    if (c1 < lo || c1 > hi) return MachineUTF8Input2.RUNE_ERROR_STEP;
+    rune = rune << 6 | c1 & 63;
+    if (size > 2) {
       const c2 = this.bytes[pos + 2] & 255;
-      if ((c2 & 192) !== 128) return c << 3 | 1;
-      return ((c & 15) << 12 | (c1 & 63) << 6 | c2 & 63) << 3 | 3;
-    } else if (c >= 240 && c <= 244 && pos + 3 < this.end) {
-      const c1 = this.bytes[pos + 1] & 255;
-      if ((c1 & 192) !== 128) return c << 3 | 1;
-      const c2 = this.bytes[pos + 2] & 255;
-      if ((c2 & 192) !== 128) return c << 3 | 1;
-      const c3 = this.bytes[pos + 3] & 255;
-      if ((c3 & 192) !== 128) return c << 3 | 1;
-      return ((c & 7) << 18 | (c1 & 63) << 12 | (c2 & 63) << 6 | c3 & 63) << 3 | 4;
-    } else return c << 3 | 1;
+      if ((c2 & 192) !== 128) return MachineUTF8Input2.RUNE_ERROR_STEP;
+      rune = rune << 6 | c2 & 63;
+      if (size > 3) {
+        const c3 = this.bytes[pos + 3] & 255;
+        if ((c3 & 192) !== 128) return MachineUTF8Input2.RUNE_ERROR_STEP;
+        rune = rune << 6 | c3 & 63;
+      }
+    }
+    return rune << 3 | size;
   }
   index(re2, pos) {
     pos += this.start;
@@ -21266,8 +21284,7 @@ var MachineUTF16Input = class extends MachineInputBase {
     return idx !== -1 && idx <= this.end - prefilter.str.length;
   }
   hasAnyString(prefilter, pos) {
-    if (!prefilter.ac16) return false;
-    return prefilter.ac16.searchUTF16(this.charSequence, this.start + pos, this.end);
+    return prefilter.automaton16().searchUTF16(this.charSequence, this.start + pos, this.end);
   }
   step(pos) {
     pos += this.start;
@@ -21409,6 +21426,7 @@ var Matcher = class Matcher2 {
     this.groups = [];
     this.namedGroups = re2.namedGroups;
     this.numberOfInstructions = re2.numberOfInstructions();
+    this.lookbehindState = null;
     if (input instanceof MatcherInputBase) this.resetMatcherInput(input);
     else if (Utils.isByteArray(input)) this.resetMatcherInput(MatcherInput.utf8(input));
     else this.resetMatcherInput(MatcherInput.utf16(input));
@@ -21435,12 +21453,18 @@ var Matcher = class Matcher2 {
   }
   /**
   * Resets the {@code Matcher} and changes the input.
-  * @param {MatcherInputBase} input
+  * @param {string|number[]|Uint8Array|MatcherInputBase} input
   * @returns {Matcher} the {@code Matcher} itself, for chained method calls
   */
   resetMatcherInput(input) {
     if (input === null) throw new Error("input is null");
+    if (!(input instanceof MatcherInputBase)) {
+      if (Utils.isByteArray(input)) input = MatcherInput.utf8(input);
+      else input = MatcherInput.utf16(input);
+    }
     this.matcherInput = input;
+    if (this.lookbehindState !== null) this.lookbehindState.reset();
+    else this.lookbehindState = this.patternInput.re2().createLookbehindState();
     this.reset();
     return this;
   }
@@ -21528,11 +21552,11 @@ var Matcher = class Matcher2 {
   * @private
   */
   loadGroup(group) {
-    if (group < 0 || group > this.patternGroupCount) throw new RE2JSGroupException(`Group index out of bounds: ${group}`);
+    if (!Number.isInteger(group) || group < 0 || group > this.patternGroupCount) throw new RE2JSGroupException(`Group index out of bounds: ${group}`);
     if (!this.hasMatch) throw new RE2JSGroupException("perhaps no match attempted");
     if (group === 0 || this.hasGroups) return;
     const end = this.matcherInputLength;
-    const res = this.patternInput.re2().matchMachineInput(this.matcherInput, this.groups[0], end, this.anchorFlag, 1 + this.patternGroupCount);
+    const res = this.patternInput.re2().matchMachineInput(this.matcherInput, this.groups[0], end, this.anchorFlag, 1 + this.patternGroupCount, this.lookbehindState);
     if (!res[0]) throw new RE2JSGroupException("inconsistency in matching group data");
     this.groups = res[1];
     this.hasGroups = true;
@@ -21565,7 +21589,7 @@ var Matcher = class Matcher2 {
   */
   find(start = null) {
     if (start !== null) {
-      if (start < 0 || start > this.matcherInputLength) throw new RE2JSGroupException(`start index out of bounds: ${start}`);
+      if (!Number.isInteger(start) || start < 0 || start > this.matcherInputLength) throw new RE2JSGroupException(`start index out of bounds: ${start}`);
       this.reset();
       return this.genMatch(start, 0);
     }
@@ -21588,8 +21612,11 @@ var Matcher = class Matcher2 {
   * @private
   */
   genMatch(startByte, anchor) {
-    const res = this.patternInput.re2().matchMachineInput(this.matcherInput, startByte, this.matcherInputLength, anchor, 1);
-    if (!res[0]) return false;
+    const res = this.patternInput.re2().matchMachineInput(this.matcherInput, startByte, this.matcherInputLength, anchor, 1, this.lookbehindState);
+    if (!res[0]) {
+      this.hasMatch = false;
+      return false;
+    }
     this.groups = res[1];
     this.hasMatch = true;
     this.hasGroups = this.patternGroupCount === 0;
@@ -21652,43 +21679,47 @@ var Matcher = class Matcher2 {
     let res = "";
     let last = 0;
     const m = replacement.length;
-    for (let i = 0; i < m - 1; i++) {
-      if (replacement.codePointAt(i) === Codepoint.CODES.get("\\")) {
+    let i = 0;
+    while (i < m) {
+      const cCode = replacement.codePointAt(i);
+      if (cCode === Codepoint.CODES.get("\\")) {
         if (last < i) res += replacement.substring(last, i);
         i++;
+        if (i >= m) throw new RE2JSGroupException("character to be escaped is missing");
         last = i;
+        i++;
         continue;
       }
-      if (replacement.codePointAt(i) === Codepoint.CODES.get("$")) {
-        let c = replacement.codePointAt(i + 1);
-        if (Codepoint.CODES.get("0") <= c && c <= Codepoint.CODES.get("9")) {
-          let n = c - Codepoint.CODES.get("0");
-          if (last < i) res += replacement.substring(last, i);
-          for (i += 2; i < m; i++) {
-            c = replacement.codePointAt(i);
-            if (c < Codepoint.CODES.get("0") || c > Codepoint.CODES.get("9") || n * 10 + c - Codepoint.CODES.get("0") > this.patternGroupCount) break;
-            n = n * 10 + c - Codepoint.CODES.get("0");
+      if (cCode === Codepoint.CODES.get("$")) {
+        if (last < i) res += replacement.substring(last, i);
+        if (i + 1 >= m) throw new RE2JSGroupException("Illegal group reference: group index is missing");
+        const nextCode = replacement.codePointAt(i + 1);
+        if (Codepoint.CODES.get("0") <= nextCode && nextCode <= Codepoint.CODES.get("9")) {
+          let n = nextCode - Codepoint.CODES.get("0");
+          let j = i + 2;
+          for (; j < m; j++) {
+            const digit = replacement.codePointAt(j);
+            if (digit < Codepoint.CODES.get("0") || digit > Codepoint.CODES.get("9") || n * 10 + digit - Codepoint.CODES.get("0") > this.patternGroupCount) break;
+            n = n * 10 + digit - Codepoint.CODES.get("0");
           }
           if (n > this.patternGroupCount) throw new RE2JSGroupException(`n > number of groups: ${n}`);
           const group = this.group(n);
           if (group !== null) res += group;
+          i = j;
           last = i;
-          i--;
-          continue;
-        } else if (c === Codepoint.CODES.get("{")) {
-          if (last < i) res += replacement.substring(last, i);
-          i++;
-          let j = i + 1;
-          while (j < replacement.length && replacement.codePointAt(j) !== Codepoint.CODES.get("}") && replacement.codePointAt(j) !== Codepoint.CODES.get(" ")) j++;
-          if (j === replacement.length || replacement.codePointAt(j) !== Codepoint.CODES.get("}")) throw new RE2JSGroupException("named capture group is missing trailing '}'");
-          const groupName = replacement.substring(i + 1, j);
+        } else if (nextCode === Codepoint.CODES.get("{")) {
+          let j = i + 2;
+          while (j < m && replacement.codePointAt(j) !== Codepoint.CODES.get("}")) j++;
+          if (j >= m) throw new RE2JSGroupException("named capture group is missing trailing '}'");
+          const groupName = replacement.substring(i + 2, j);
           const groupVal = this.group(groupName);
           if (groupVal !== null) res += groupVal;
-          last = j + 1;
-          i = j;
-          continue;
-        }
+          i = j + 1;
+          last = i;
+        } else throw new RE2JSGroupException("Illegal group reference");
+        continue;
       }
+      i++;
     }
     if (last < m) res += replacement.substring(last, m);
     return res;
@@ -21903,7 +21934,7 @@ var Inst = class Inst2 {
     this.op = op;
     this.out = 0;
     this.arg = 0;
-    this.runes = [];
+    this.runes = /* @__PURE__ */ new Int32Array(0);
     this.next = null;
   }
   matchRune(r) {
@@ -22002,18 +22033,26 @@ var Inst = class Inst2 {
     }
   }
 };
-var Thread = class {
-  constructor() {
-    this.inst = null;
-    this.cap = null;
-  }
-};
-var Queue = class {
+var Queue = class Queue2 {
   constructor(numInst) {
     this.sparse = new Int32Array(numInst);
     this.densePcs = new Int32Array(numInst);
-    this.denseThreads = new Array(numInst);
+    this.denseCaps = null;
     this.size = 0;
+    this.ncap = 0;
+    this.mainThreads = 0;
+  }
+  static INITIAL_THREADS = 32;
+  init(ncap) {
+    this.ncap = ncap;
+    const needed = Math.min(this.densePcs.length, Queue2.INITIAL_THREADS) * ncap;
+    if (!this.denseCaps || this.denseCaps.length < needed) this.denseCaps = new Int32Array(needed);
+  }
+  growCaps(needed) {
+    const limit = this.densePcs.length * this.ncap;
+    const grown = new Int32Array(Math.min(limit, Math.max(needed, 2 * this.denseCaps.length)));
+    grown.set(this.denseCaps);
+    this.denseCaps = grown;
   }
   contains(pc) {
     const j = this.sparse[pc];
@@ -22025,13 +22064,12 @@ var Queue = class {
   add(pc) {
     const j = this.size++;
     this.sparse[pc] = j;
-    this.denseThreads[j] = null;
     this.densePcs[j] = pc;
     return j;
   }
   clear() {
-    for (let i = 0; i < this.size; i++) this.denseThreads[i] = null;
     this.size = 0;
+    this.mainThreads = 0;
   }
   toString() {
     let out = "{";
@@ -22043,31 +22081,37 @@ var Queue = class {
     return out;
   }
 };
+var LookbehindState = class {
+  constructor(prog) {
+    this.pos = -1;
+    this.pcs = new Int32Array(prog.numInst());
+    this.size = 0;
+    this.lbTable = new Int32Array(prog.numLb + 1);
+  }
+  reset() {
+    this.pos = -1;
+    this.size = 0;
+  }
+};
 var Machine = class Machine2 {
-  static THREADS_CHUNK_SIZE = 128;
   static fromRE2(re2) {
     const m = new Machine2();
     m.prog = re2.prog;
     m.re2 = re2;
     m.q0 = new Queue(m.prog.numInst());
     m.q1 = new Queue(m.prog.numInst());
-    m.pool = [];
-    m.poolSize = 0;
+    m.addStack = new Int32Array(2 * (m.prog.numInst() + 1));
     m.matched = false;
     m.matchcap = new Int32Array(m.prog.numCap < 2 ? 2 : m.prog.numCap);
     m.ncap = 0;
     return m;
-  }
-  static fromMachine(machine) {
-    return Machine2.fromRE2(machine.re2);
   }
   constructor() {
     this.prog = null;
     this.re2 = null;
     this.q0 = null;
     this.q1 = null;
-    this.pool = [];
-    this.poolSize = 0;
+    this.addStack = null;
     this.matched = false;
     this.matchcap = null;
     this.ncap = 0;
@@ -22075,59 +22119,36 @@ var Machine = class Machine2 {
   }
   init(ncap) {
     this.ncap = ncap;
-    if (ncap > this.matchcap.length) this.initNewCap(ncap);
-    else this.resetCap();
+    if (ncap > this.matchcap.length) this.matchcap = new Int32Array(ncap).fill(-1);
+    else this.matchcap.fill(-1);
+    this.q0.init(ncap);
+    this.q1.init(ncap);
     if (this.prog.numLb > 0) {
       if (!this.lbTable || this.lbTable.length < this.prog.numLb + 1) this.lbTable = new Int32Array(this.prog.numLb + 1);
       this.lbTable.fill(-1);
     }
   }
-  resetCap() {
-    for (let i = 0; i < this.poolSize; i++) this.pool[i].cap.fill(-1);
-  }
-  initNewCap(ncap) {
-    for (let i = 0; i < this.poolSize; i++) {
-      const t = this.pool[i];
-      t.cap = new Int32Array(ncap).fill(-1);
-    }
-    this.matchcap = new Int32Array(ncap).fill(-1);
-  }
   submatches() {
     if (this.ncap === 0) return Utils.emptyInts();
     return Utils.toArray(this.matchcap.subarray(0, this.ncap));
   }
-  alloc(inst) {
-    if (this.poolSize === 0) {
-      const capLen = this.matchcap.length;
-      for (let i = 0; i < Machine2.THREADS_CHUNK_SIZE; i++) {
-        const t2 = new Thread();
-        t2.cap = new Int32Array(capLen);
-        this.pool[this.poolSize++] = t2;
-      }
-    }
-    this.poolSize--;
-    const t = this.pool[this.poolSize];
-    t.inst = inst;
-    return t;
-  }
-  freeQueue(queue, from = 0) {
-    for (let i = from; i < queue.size; i++) {
-      const t = queue.denseThreads[i];
-      if (t !== null) this.pool[this.poolSize++] = t;
-    }
-    queue.clear();
-  }
-  freeThread(t) {
-    this.pool[this.poolSize++] = t;
-  }
-  match(input, pos, anchor) {
+  match(input, pos, anchor, lbState = null) {
     const startCond = this.re2.cond;
     if (startCond === Utils.EMPTY_ALL) return false;
     if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && pos !== 0) return false;
     this.matched = false;
     this.matchcap.fill(-1);
-    let currentPos = this.prog.numLb > 0 ? 0 : pos;
-    let matchStartPos = pos;
+    const hasLookbehinds = this.prog.numLb > 0;
+    const matchStartPos = pos;
+    let currentPos = pos;
+    let resumeLookbehinds = false;
+    if (hasLookbehinds) {
+      if (lbState !== null && lbState.pos >= 0 && lbState.pos <= pos) {
+        currentPos = lbState.pos;
+        resumeLookbehinds = true;
+      } else currentPos = 0;
+    }
+    let saveLookbehinds = hasLookbehinds && lbState !== null;
     let runq = this.q0;
     let nextq = this.q1;
     let r = input.step(currentPos);
@@ -22143,12 +22164,16 @@ var Machine = class Machine2 {
     let flag;
     if (currentPos === 0) flag = Utils.emptyOpContext(-1, rune);
     else flag = input.context(currentPos);
+    if (hasLookbehinds) {
+      if (resumeLookbehinds) this.restoreLookbehinds(lbState, runq, flag);
+      else this.spawnLookbehinds(runq, currentPos, flag);
+    }
     while (true) {
-      if (runq.isEmpty()) {
+      if (runq.mainThreads === 0) {
         if ((startCond & Utils.EMPTY_BEGIN_TEXT) !== 0 && currentPos !== 0) break;
         if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && currentPos !== 0) break;
         if (this.matched) break;
-        if (this.prog.numLb === 0 && !(this.re2.prefix.length === 0) && rune1 !== this.re2.prefixRune && input.canCheckPrefix()) {
+        if (this.prog.numLb === 0 && runq.isEmpty() && !(this.re2.prefix.length === 0) && rune1 !== this.re2.prefixRune && input.canCheckPrefix()) {
           const advance = input.index(this.re2, currentPos);
           if (advance < 0) break;
           currentPos += advance;
@@ -22158,13 +22183,17 @@ var Machine = class Machine2 {
           r = input.step(currentPos + width);
           rune1 = r >> 3;
           width1 = r & 7;
+          flag = input.context(currentPos);
         }
       }
-      if (currentPos === 0 && this.prog.numLb > 0) for (let i = 0; i < this.prog.lbStarts.length; i++) this.add(runq, this.prog.lbStarts[i], currentPos, this.matchcap, flag, null);
-      if (!this.matched && (currentPos === 0 || anchor === RE2Flags.UNANCHORED)) {
-        if (currentPos >= matchStartPos) {
+      if (currentPos >= matchStartPos) {
+        if (saveLookbehinds) {
+          this.saveLookbehinds(lbState, runq, currentPos);
+          saveLookbehinds = false;
+        }
+        if (!this.matched && (currentPos === 0 || anchor === RE2Flags.UNANCHORED)) {
           if (this.ncap > 0) this.matchcap[0] = currentPos;
-          this.add(runq, this.prog.start, currentPos, this.matchcap, flag, null);
+          this.add(runq, this.prog.start, currentPos, this.matchcap, 0, flag);
         }
       }
       const nextPos = currentPos + width;
@@ -22184,7 +22213,8 @@ var Machine = class Machine2 {
       runq = nextq;
       nextq = tmpq;
     }
-    this.freeQueue(nextq);
+    runq.clear();
+    nextq.clear();
     return this.matched;
   }
   matchSet(input, pos, anchor) {
@@ -22207,21 +22237,21 @@ var Machine = class Machine2 {
     }
     let flag = currentPos === 0 ? Utils.emptyOpContext(-1, rune) : input.context(currentPos);
     const matches = /* @__PURE__ */ new Set();
+    if (this.prog.numLb > 0) this.spawnLookbehinds(runq, currentPos, flag);
     while (true) {
-      if (runq.isEmpty()) {
+      if (runq.mainThreads === 0) {
         if ((startCond & Utils.EMPTY_BEGIN_TEXT) !== 0 && currentPos !== 0) break;
         if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && currentPos !== 0) break;
       }
-      if (currentPos === 0 && this.prog.numLb > 0) for (let i = 0; i < this.prog.lbStarts.length; i++) this.add(runq, this.prog.lbStarts[i], currentPos, this.matchcap, flag, null);
       if (currentPos === 0 || anchor === RE2Flags.UNANCHORED) {
-        if (currentPos >= matchStartPos) this.add(runq, this.prog.start, currentPos, this.matchcap, flag, null);
+        if (currentPos >= matchStartPos) this.add(runq, this.prog.start, currentPos, this.matchcap, 0, flag);
       }
       const nextPos = currentPos + width;
       flag = input.context(nextPos);
       for (let j = 0; j < runq.size; j++) {
-        let t = runq.denseThreads[j];
-        if (t === null) continue;
-        const i = t.inst;
+        const pc = runq.densePcs[j];
+        const i = this.prog.inst[pc];
+        const capOffset = j * this.ncap;
         let add = false;
         switch (i.op) {
           case Inst.MATCH:
@@ -22238,16 +22268,12 @@ var Machine = class Machine2 {
             add = true;
             break;
           case Inst.RUNE_ANY_NOT_NL:
-            add = rune !== Codepoint.CODES.get("\n");
+            add = rune !== 10;
             break;
           default:
-            throw new RE2JSInternalException("bad inst");
+            continue;
         }
-        if (add) t = this.add(nextq, i.out, nextPos, t.cap, flag, t);
-        if (t !== null) {
-          this.freeThread(t);
-          runq.denseThreads[j] = null;
-        }
+        if (add) this.add(nextq, i.out, nextPos, runq.denseCaps, capOffset, flag);
       }
       runq.clear();
       if (width === 0) break;
@@ -22263,28 +22289,25 @@ var Machine = class Machine2 {
       runq = nextq;
       nextq = tmpq;
     }
-    this.freeQueue(nextq);
+    nextq.clear();
     return Array.from(matches).sort((a, b) => a - b);
   }
   step(runq, nextq, pos, nextPos, c, nextCond, anchor, atEnd) {
     const longest = this.re2.longest;
     for (let j = 0; j < runq.size; j++) {
-      let t = runq.denseThreads[j];
-      if (t === null) continue;
-      if (longest && this.matched && this.ncap > 0 && this.matchcap[0] < t.cap[0]) {
-        this.freeThread(t);
-        continue;
-      }
-      const i = t.inst;
+      const pc = runq.densePcs[j];
+      const capOffset = j * this.ncap;
+      if (longest && this.matched && this.ncap > 0 && this.matchcap[0] < runq.denseCaps[capOffset]) continue;
+      const i = this.prog.inst[pc];
       let add = false;
       switch (i.op) {
         case Inst.MATCH:
           if (anchor === RE2Flags.ANCHOR_BOTH && !atEnd) break;
           if (this.ncap > 0 && (!longest || !this.matched || this.matchcap[1] < pos)) {
-            t.cap[1] = pos;
-            this.matchcap.set(t.cap.subarray(0, this.ncap));
+            runq.denseCaps[capOffset + 1] = pos;
+            for (let k = 0; k < this.ncap; k++) this.matchcap[k] = runq.denseCaps[capOffset + k];
           }
-          if (!longest) this.freeQueue(runq, j + 1);
+          if (!longest) runq.size = 0;
           this.matched = true;
           break;
         case Inst.RUNE:
@@ -22297,82 +22320,95 @@ var Machine = class Machine2 {
           add = true;
           break;
         case Inst.RUNE_ANY_NOT_NL:
-          add = c !== Codepoint.CODES.get("\n");
+          add = c !== 10;
           break;
         default:
-          throw new RE2JSInternalException("bad inst");
+          continue;
       }
-      if (add) t = this.add(nextq, i.out, nextPos, t.cap, nextCond, t);
-      if (t !== null) {
-        this.freeThread(t);
-        runq.denseThreads[j] = null;
-      }
+      if (add) this.add(nextq, i.out, nextPos, runq.denseCaps, capOffset, nextCond);
     }
     runq.clear();
   }
-  add(q, pc, pos, cap, cond, t) {
-    while (true) {
-      if (pc === 0) return t;
-      if (q.contains(pc)) return t;
-      const d = q.add(pc);
-      const inst = this.prog.inst[pc];
-      switch (inst.op) {
-        case Inst.FAIL:
-          return t;
-        case Inst.ALT:
-        case Inst.ALT_MATCH:
-          t = this.add(q, inst.out, pos, cap, cond, t);
-          pc = inst.arg;
-          continue;
-        case Inst.EMPTY_WIDTH:
-          if ((inst.arg & ~cond) === 0) {
+  spawnLookbehinds(q, pos, flag) {
+    for (let i = 0; i < this.prog.lbStarts.length; i++) this.add(q, this.prog.lbStarts[i], pos, this.matchcap, 0, flag);
+  }
+  restoreLookbehinds(lbState, q, flag) {
+    this.lbTable.set(lbState.lbTable);
+    for (let j = 0; j < lbState.size; j++) this.add(q, lbState.pcs[j], lbState.pos, this.matchcap, 0, flag);
+  }
+  saveLookbehinds(lbState, q, pos) {
+    let size = 0;
+    for (let j = 0; j < q.size; j++) {
+      const pc = q.densePcs[j];
+      if (this.prog.lbInst[pc] === 1 && Inst.isRuneOp(this.prog.inst[pc].op)) lbState.pcs[size++] = pc;
+    }
+    lbState.size = size;
+    lbState.pos = pos;
+    lbState.lbTable.set(this.lbTable);
+  }
+  add(q, pc, pos, capArray, capOffset, cond) {
+    const stk = this.addStack;
+    let nstk = 0;
+    for (; ; ) {
+      while (pc !== 0 && !q.contains(pc)) {
+        const d = q.add(pc);
+        const inst = this.prog.inst[pc];
+        switch (inst.op) {
+          case Inst.FAIL:
+            pc = 0;
+            break;
+          case Inst.ALT:
+          case Inst.ALT_MATCH:
+            stk[nstk++] = inst.arg;
+            stk[nstk++] = 0;
             pc = inst.out;
-            continue;
-          }
-          return t;
-        case Inst.NOP:
-          pc = inst.out;
-          continue;
-        case Inst.CAPTURE:
-          if (inst.arg < this.ncap) {
-            const opos = cap[inst.arg];
-            cap[inst.arg] = pos;
-            this.add(q, inst.out, pos, cap, cond, null);
-            cap[inst.arg] = opos;
-            return t;
-          } else {
+            break;
+          case Inst.EMPTY_WIDTH:
+            pc = (inst.arg & ~cond) === 0 ? inst.out : 0;
+            break;
+          case Inst.NOP:
             pc = inst.out;
-            continue;
-          }
-        case Inst.LB_WRITE:
-          this.lbTable[Math.abs(inst.arg)] = pos;
-          pc = inst.out;
-          continue;
-        case Inst.LB_CHECK:
-          if (inst.arg > 0) {
-            if (this.lbTable[inst.arg] === pos) {
-              pc = inst.out;
-              continue;
+            break;
+          case Inst.CAPTURE:
+            if (inst.arg < this.ncap) {
+              stk[nstk++] = -inst.arg - 1;
+              stk[nstk++] = capArray[capOffset + inst.arg];
+              capArray[capOffset + inst.arg] = pos;
             }
-          } else if (this.lbTable[-inst.arg] !== pos) {
             pc = inst.out;
-            continue;
-          }
-          return t;
-        case Inst.MATCH:
-        case Inst.RUNE:
-        case Inst.RUNE1:
-        case Inst.RUNE_ANY:
-        case Inst.RUNE_ANY_NOT_NL:
-          if (t === null) t = this.alloc(inst);
-          else t.inst = inst;
-          if (this.ncap > 0 && t.cap !== cap) for (let c = 0; c < this.ncap; c++) t.cap[c] = cap[c];
-          q.denseThreads[d] = t;
-          t = null;
-          return t;
-        default:
-          throw new Error("unhandled");
+            break;
+          case Inst.LB_WRITE:
+            this.lbTable[Math.abs(inst.arg)] = pos;
+            pc = inst.out;
+            break;
+          case Inst.LB_CHECK:
+            if (inst.arg > 0) pc = this.lbTable[inst.arg] === pos ? inst.out : 0;
+            else pc = this.lbTable[-inst.arg] !== pos ? inst.out : 0;
+            break;
+          case Inst.MATCH:
+          case Inst.RUNE:
+          case Inst.RUNE1:
+          case Inst.RUNE_ANY:
+          case Inst.RUNE_ANY_NOT_NL:
+            if (this.prog.lbInst[pc] === 0) q.mainThreads++;
+            if (this.ncap > 0) {
+              const destOffset = d * this.ncap;
+              if (destOffset + this.ncap > q.denseCaps.length) q.growCaps(destOffset + this.ncap);
+              for (let c = 0; c < this.ncap; c++) q.denseCaps[destOffset + c] = capArray[capOffset + c];
+            }
+            pc = 0;
+            break;
+          default:
+            throw new RE2JSInternalException("unhandled");
+        }
       }
+      if (nstk === 0) return;
+      nstk -= 2;
+      const entry2 = stk[nstk];
+      if (entry2 < 0) {
+        capArray[capOffset - entry2 - 1] = stk[nstk + 1];
+        pc = 0;
+      } else pc = entry2;
     }
   }
 };
@@ -22390,35 +22426,86 @@ var arraysEqual = (a, b) => {
   return true;
 };
 var DFAState = class {
-  constructor(nfaStates, isMatch, matchIDs = []) {
+  constructor(nfaStates, isMatch, matchIDs) {
     this.nfaStates = nfaStates;
     this.isMatch = isMatch;
     this.matchIDs = matchIDs;
-    this.nextLatin1 = new Array(Unicode.MAX_LATIN1 + 1).fill(null);
-    this.nextLatin1Anchored = new Array(Unicode.MAX_LATIN1 + 1).fill(null);
-    this.transKeys = [];
-    this.transVals = [];
-    this.lastSeen = 0;
+    this.next = null;
+    this.nextAnchored = null;
   }
 };
 var DFA = class DFA2 {
-  static MAX_CACHE_CLEARS = 5;
-  static STATE_MEMORY_ESTIMATE = 838;
+  static STATE_OVERHEAD = 160;
+  static TABLE_OVERHEAD = 16;
+  static PROGRESS_PER_STATE = 10;
   constructor(prog, maxMem = 8388608) {
     this.prog = prog;
+    this.maxMem = maxMem;
     this.stateCache = /* @__PURE__ */ new Map();
     this.stateCount = 0;
     this.startState = null;
-    this.stateLimit = Math.max(1, Math.floor(maxMem / DFA2.STATE_MEMORY_ESTIMATE));
-    this.cacheClears = 0;
     this.failed = false;
-    this.clock = 0;
+    for (let pc = 0; pc < prog.numInst(); pc++) {
+      const op = prog.getInst(pc).op;
+      if (op === Inst.EMPTY_WIDTH || op === Inst.LB_WRITE || op === Inst.LB_CHECK) {
+        this.failed = true;
+        break;
+      }
+    }
+    this.computeRuneClasses();
+    this.stateBudget = maxMem;
+    this.memBudget = maxMem;
+  }
+  computeRuneClasses() {
+    const bounds = /* @__PURE__ */ new Set();
+    const addRune = (r) => {
+      bounds.add(r);
+      bounds.add(r + 1);
+    };
+    for (let pc = 0; pc < this.prog.numInst(); pc++) {
+      const inst = this.prog.getInst(pc);
+      switch (inst.op) {
+        case Inst.RUNE:
+        case Inst.RUNE1:
+          if (inst.runes.length === 1) {
+            addRune(inst.runes[0]);
+            if ((inst.arg & RE2Flags.FOLD_CASE) !== 0) for (let f2 = Unicode.simpleFold(inst.runes[0]); f2 !== inst.runes[0]; f2 = Unicode.simpleFold(f2)) addRune(f2);
+          } else for (let j = 0; j < inst.runes.length; j += 2) {
+            bounds.add(inst.runes[j]);
+            bounds.add(inst.runes[j + 1] + 1);
+          }
+          break;
+        case Inst.RUNE_ANY_NOT_NL:
+          addRune(10);
+      }
+    }
+    bounds.delete(0);
+    this.classBounds = Int32Array.from(bounds).sort();
+    this.numClasses = this.classBounds.length + 1;
+    const latin1Class = new Int32Array(Unicode.MAX_LATIN1 + 1);
+    for (let r = 0; r <= Unicode.MAX_LATIN1; r++) latin1Class[r] = this.searchClass(r);
+    this.latin1Class = latin1Class;
+  }
+  runeClass(r) {
+    if (r <= Unicode.MAX_LATIN1) return this.latin1Class[r];
+    return this.searchClass(r);
+  }
+  searchClass(r) {
+    const bounds = this.classBounds;
+    let lo = 0;
+    let hi = bounds.length;
+    while (lo < hi) {
+      const mid = lo + hi >> 1;
+      if (bounds[mid] <= r) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
   }
   computeClosure(pcs) {
     const closure = /* @__PURE__ */ new Set();
     const stack = [...pcs];
     let isMatch = false;
-    const matchIDs = [];
+    const matchIDs = /* @__PURE__ */ new Set();
     while (stack.length > 0) {
       const pc = stack.pop();
       if (closure.has(pc)) continue;
@@ -22427,7 +22514,7 @@ var DFA = class DFA2 {
       switch (inst.op) {
         case Inst.MATCH:
           isMatch = true;
-          if (!matchIDs.includes(inst.arg)) matchIDs.push(inst.arg);
+          matchIDs.add(inst.arg);
           break;
         case Inst.ALT:
         case Inst.ALT_MATCH:
@@ -22445,11 +22532,11 @@ var DFA = class DFA2 {
       }
     }
     const sortedPCs = Int32Array.from(closure).sort();
-    matchIDs.sort((a, b) => a - b);
+    const ids = Array.from(matchIDs).sort((a, b) => a - b);
     return {
       pcs: sortedPCs,
       isMatch,
-      matchIDs
+      matchIDs: ids
     };
   }
   getState(pcs) {
@@ -22460,174 +22547,144 @@ var DFA = class DFA2 {
     let bucket2 = this.stateCache.get(hash);
     if (bucket2) for (let i = 0; i < bucket2.length; i++) {
       const state2 = bucket2[i];
-      if (arraysEqual(state2.nfaStates, sortedPCs)) {
-        state2.lastSeen = ++this.clock;
-        return state2;
-      }
+      if (arraysEqual(state2.nfaStates, sortedPCs)) return state2;
     }
-    else {
+    const cost = DFA2.STATE_OVERHEAD + 4 * sortedPCs.length + 8 * closureResult.matchIDs.length;
+    if (this.memBudget < cost) return null;
+    this.memBudget -= cost;
+    if (!bucket2) {
       bucket2 = [];
       this.stateCache.set(hash, bucket2);
     }
-    if (this.failed) return null;
-    if (this.stateCount >= this.stateLimit) {
-      this.cacheClears++;
-      if (this.cacheClears >= DFA2.MAX_CACHE_CLEARS) {
-        this.failed = true;
-        this.stateCache.clear();
-        this.stateCount = 0;
-        this.startState = null;
-        return null;
-      }
-      this.evictCache();
-      bucket2 = this.stateCache.get(hash);
-      if (!bucket2) {
-        bucket2 = [];
-        this.stateCache.set(hash, bucket2);
-      }
-    }
     const state = new DFAState(sortedPCs, closureResult.isMatch, closureResult.matchIDs);
-    state.lastSeen = ++this.clock;
     bucket2.push(state);
     this.stateCount++;
     return state;
   }
-  evictCache() {
-    const allStates = [];
-    for (const bucket2 of this.stateCache.values()) for (let i = 0; i < bucket2.length; i++) allStates.push(bucket2[i]);
-    allStates.sort((a, b) => a.lastSeen - b.lastSeen);
-    const keepCount = Math.max(1, Math.floor(this.stateLimit / 2));
-    const startIndex = allStates.length - keepCount;
-    const survivorsArray = allStates.slice(startIndex);
-    const survivors = new Set(survivorsArray);
+  allocTable(state, anchor) {
+    const cost = DFA2.TABLE_OVERHEAD + 8 * this.numClasses;
+    if (this.memBudget < cost) return null;
+    this.memBudget -= cost;
+    const table2 = new Array(this.numClasses).fill(null);
+    if (anchor === RE2Flags.UNANCHORED) state.next = table2;
+    else state.nextAnchored = table2;
+    return table2;
+  }
+  clearCache() {
     this.stateCache.clear();
     this.stateCount = 0;
-    for (let i = 0; i < survivorsArray.length; i++) {
-      const state = survivorsArray[i];
-      state.nextLatin1.fill(null);
-      state.nextLatin1Anchored.fill(null);
-      state.transKeys.length = 0;
-      state.transVals.length = 0;
-      const hash = hashPCs(state.nfaStates);
-      let bucket2 = this.stateCache.get(hash);
-      if (!bucket2) {
-        bucket2 = [];
-        this.stateCache.set(hash, bucket2);
-      }
-      bucket2.push(state);
-      this.stateCount++;
-    }
-    if (this.startState && !survivors.has(this.startState)) this.startState = null;
+    this.startState = null;
+    this.memBudget = this.stateBudget;
   }
-  step(state, charCode, anchor) {
-    if (charCode <= Unicode.MAX_LATIN1) if (anchor === RE2Flags.UNANCHORED) {
-      const next = state.nextLatin1[charCode];
-      if (next !== null) return next;
+  resetCache(current) {
+    this.clearCache();
+    return this.getState(current.nfaStates);
+  }
+  step(state, cls, rune, anchor) {
+    let table2 = anchor === RE2Flags.UNANCHORED ? state.next : state.nextAnchored;
+    if (table2 !== null) {
+      const cached = table2[cls];
+      if (cached !== null) return cached;
     } else {
-      const next = state.nextLatin1Anchored[charCode];
-      if (next !== null) return next;
-    }
-    else {
-      const key3 = charCode + (anchor === RE2Flags.UNANCHORED ? 0 : Unicode.MAX_RUNE + 1);
-      const keys = state.transKeys;
-      const len = keys.length;
-      for (let i = 0; i < len; i++) if (keys[i] === key3) return state.transVals[i];
+      table2 = this.allocTable(state, anchor);
+      if (table2 === null) return null;
     }
     const nextPCs = [];
     for (let i = 0; i < state.nfaStates.length; i++) {
       const pc = state.nfaStates[i];
       const inst = this.prog.getInst(pc);
-      if (Inst.isRuneOp(inst.op) && inst.matchRune(charCode)) nextPCs.push(inst.out);
+      if (Inst.isRuneOp(inst.op) && inst.matchRune(rune)) nextPCs.push(inst.out);
     }
     if (anchor === RE2Flags.UNANCHORED) nextPCs.push(this.prog.start);
     const nextState = this.getState(nextPCs);
-    if (charCode <= Unicode.MAX_LATIN1) if (anchor === RE2Flags.UNANCHORED) state.nextLatin1[charCode] = nextState;
-    else state.nextLatin1Anchored[charCode] = nextState;
-    else {
-      const key3 = charCode + (anchor === RE2Flags.UNANCHORED ? 0 : Unicode.MAX_RUNE + 1);
-      state.transKeys.push(key3);
-      state.transVals.push(nextState);
-    }
+    if (nextState === null) return null;
+    table2[cls] = nextState;
     return nextState;
   }
-  match(input, pos, anchor) {
-    if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && pos !== 0) return false;
-    if (!this.startState) {
+  start() {
+    if (this.startState === null) {
       this.startState = this.getState([this.prog.start]);
-      if (!this.startState) return null;
+      if (this.startState === null && !this.failed) {
+        this.clearCache();
+        this.startState = this.getState([this.prog.start]);
+      }
     }
-    let endPos = input.endPos();
-    let currentState = this.startState;
-    if (currentState.isMatch) if (anchor === RE2Flags.ANCHOR_BOTH) {
-      if (pos === endPos) return true;
-    } else return true;
+    return this.startState;
+  }
+  run(input, pos, anchor, state, onState, noMatch) {
+    const endPos = input.endPos();
+    const latin1Class = this.latin1Class;
+    let resetPos = -1;
     let i = pos;
     while (i < endPos) {
       const r = input.step(i);
       const rune = r >> 3;
       const width = r & 7;
       if (width === 0) break;
-      currentState = anchor === RE2Flags.UNANCHORED && rune <= Unicode.MAX_LATIN1 && currentState.nextLatin1[rune] || this.step(currentState, rune, anchor);
-      if (currentState === null) return null;
-      currentState.lastSeen = ++this.clock;
-      if (currentState.isMatch) if (anchor === RE2Flags.ANCHOR_BOTH) {
-        if (i + width === endPos) return true;
-      } else return true;
-      if (currentState.nfaStates.length === 0) {
-        if (anchor !== RE2Flags.UNANCHORED) return false;
+      const cls = rune <= Unicode.MAX_LATIN1 ? latin1Class[rune] : this.runeClass(rune);
+      let next = anchor === RE2Flags.UNANCHORED && state.next !== null ? state.next[cls] : null;
+      if (next === null) {
+        next = this.step(state, cls, rune, anchor);
+        if (next === null) {
+          if (resetPos >= 0 && i - resetPos < DFA2.PROGRESS_PER_STATE * this.stateCount) return null;
+          resetPos = i;
+          state = this.resetCache(state);
+          if (state === null) return null;
+          next = this.step(state, cls, rune, anchor);
+          if (next === null) return null;
+        }
       }
+      state = next;
       i += width;
+      const result = onState(state, i);
+      if (result !== null) return result;
+      if (state.nfaStates.length === 0 && anchor !== RE2Flags.UNANCHORED) return noMatch;
     }
-    return false;
+    return noMatch;
+  }
+  match(input, pos, anchor) {
+    if (this.failed) return null;
+    if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && pos !== 0) return false;
+    const startState = this.start();
+    if (startState === null) return null;
+    const endPos = input.endPos();
+    if (startState.isMatch && (anchor !== RE2Flags.ANCHOR_BOTH || pos === endPos)) return true;
+    return this.run(input, pos, anchor, startState, (state, nextPos) => {
+      if (state.isMatch && (anchor !== RE2Flags.ANCHOR_BOTH || nextPos === endPos)) return true;
+      return null;
+    }, false);
   }
   matchSet(input, pos, anchor) {
+    if (this.failed) return null;
     if ((anchor === RE2Flags.ANCHOR_START || anchor === RE2Flags.ANCHOR_BOTH) && pos !== 0) return [];
-    if (!this.startState) {
-      this.startState = this.getState([this.prog.start]);
-      if (!this.startState) return null;
-    }
-    let endPos = input.endPos();
-    let currentState = this.startState;
+    const startState = this.start();
+    if (startState === null) return null;
+    const endPos = input.endPos();
     const matches = /* @__PURE__ */ new Set();
-    const checkMatch = (state, currentPos) => {
-      if (state.isMatch) if (anchor === RE2Flags.ANCHOR_BOTH) {
-        if (currentPos === endPos) state.matchIDs.forEach((id) => matches.add(id));
-      } else state.matchIDs.forEach((id) => matches.add(id));
+    const collect4 = (state, currentPos) => {
+      if (state.isMatch && (anchor !== RE2Flags.ANCHOR_BOTH || currentPos === endPos)) for (let k = 0; k < state.matchIDs.length; k++) matches.add(state.matchIDs[k]);
+      return null;
     };
-    checkMatch(currentState, pos);
-    let i = pos;
-    while (i < endPos) {
-      const r = input.step(i);
-      const rune = r >> 3;
-      const width = r & 7;
-      if (width === 0) break;
-      currentState = anchor === RE2Flags.UNANCHORED && rune <= Unicode.MAX_LATIN1 && currentState.nextLatin1[rune] || this.step(currentState, rune, anchor);
-      if (currentState === null) return null;
-      currentState.lastSeen = ++this.clock;
-      i += width;
-      checkMatch(currentState, i);
-      if (currentState.nfaStates.length === 0) {
-        if (anchor !== RE2Flags.UNANCHORED) break;
-      }
-    }
+    collect4(startState, pos);
+    if (this.run(input, pos, anchor, startState, collect4, false) === null) return null;
     return Array.from(matches).sort((a, b) => a - b);
   }
 };
 var VISITED_BITS = 32;
 var MAX_BACKTRACK_PROG = 500;
 var INITIAL_JOB_CAPACITY = 256;
-var MAX_BACKTRACK_VECTOR = 256 * 1024;
+var MAX_BACKTRACK_VECTOR = 262144;
 var BitState = class {
   constructor() {
     this.end = 0;
-    this.cap = new Int32Array(0);
-    this.matchcap = new Int32Array(0);
+    this.cap = /* @__PURE__ */ new Int32Array(0);
+    this.matchcap = /* @__PURE__ */ new Int32Array(0);
     this.ncap = 0;
     this.jobPc = new Int32Array(INITIAL_JOB_CAPACITY);
     this.jobArg = new Uint8Array(INITIAL_JOB_CAPACITY);
     this.jobPos = new Int32Array(INITIAL_JOB_CAPACITY);
     this.jobLen = 0;
-    this.visited = new Uint32Array(0);
+    this.visited = /* @__PURE__ */ new Uint32Array(0);
   }
   reset(prog, end, ncap) {
     this.end = end;
@@ -22902,7 +22959,7 @@ var OnePassProg = class {
       const inst = new Inst(orig.op);
       inst.out = orig.out;
       inst.arg = orig.arg;
-      inst.runes = orig.runes ? orig.runes.slice() : [];
+      inst.runes = orig.runes ? new Int32Array(orig.runes) : /* @__PURE__ */ new Int32Array(0);
       inst.next = null;
       this.inst[i] = inst;
     }
@@ -22968,9 +23025,11 @@ var makeOnePass = (p) => {
           m[pc] = true;
           inst.op = Inst.ALT_MATCH;
         }
-        const mergeRes = mergeRuneSets(onePassRunes[inst.out] || [], onePassRunes[inst.arg] || [], inst.out, inst.arg);
+        const leftRunes = onePassRunes[inst.out] || [];
+        const rightRunes = onePassRunes[inst.arg] || [];
+        const mergeRes = mergeRuneSets(leftRunes, rightRunes, inst.out, inst.arg);
         if (!mergeRes) return false;
-        onePassRunes[pc] = mergeRes.merged;
+        onePassRunes[pc] = new Int32Array(mergeRes.merged);
         inst.next = new Uint32Array(mergeRes.next);
         break;
       }
@@ -22979,7 +23038,7 @@ var makeOnePass = (p) => {
       case Inst.NOP:
         ok = check(inst.out);
         m[pc] = m[inst.out];
-        onePassRunes[pc] = onePassRunes[inst.out] ? onePassRunes[inst.out].slice() : [];
+        onePassRunes[pc] = onePassRunes[inst.out] ? new Int32Array(onePassRunes[inst.out]) : /* @__PURE__ */ new Int32Array(0);
         inst.next = new Uint32Array(Math.floor(onePassRunes[pc].length / 2) + 1).fill(inst.out);
         break;
       case Inst.MATCH:
@@ -22991,7 +23050,7 @@ var makeOnePass = (p) => {
         if (inst.next && inst.next.length > 0) break;
         instQueue.insert(inst.out);
         if (!inst.runes || inst.runes.length === 0) {
-          onePassRunes[pc] = [];
+          onePassRunes[pc] = /* @__PURE__ */ new Int32Array(0);
           inst.next = new Uint32Array([inst.out]);
           break;
         }
@@ -23002,7 +23061,7 @@ var makeOnePass = (p) => {
           for (let r1 = Unicode.simpleFold(r0); r1 !== r0; r1 = Unicode.simpleFold(r1)) runes.push(r1, r1);
           runes.sort((a, b) => a - b);
         } else for (let j = 0; j < inst.runes.length; j++) runes.push(inst.runes[j]);
-        onePassRunes[pc] = runes;
+        onePassRunes[pc] = new Int32Array(runes);
         inst.next = new Uint32Array(Math.floor(runes.length / 2) + 1).fill(inst.out);
         inst.op = Inst.RUNE;
         break;
@@ -23018,7 +23077,7 @@ var makeOnePass = (p) => {
           for (let r1 = Unicode.simpleFold(r0); r1 !== r0; r1 = Unicode.simpleFold(r1)) runes.push(r1, r1);
           runes.sort((a, b) => a - b);
         } else runes.push(inst.runes[0], inst.runes[0]);
-        onePassRunes[pc] = runes;
+        onePassRunes[pc] = new Int32Array(runes);
         inst.next = new Uint32Array(Math.floor(runes.length / 2) + 1).fill(inst.out);
         inst.op = Inst.RUNE;
         break;
@@ -23027,21 +23086,20 @@ var makeOnePass = (p) => {
         m[pc] = false;
         if (inst.next && inst.next.length > 0) break;
         instQueue.insert(inst.out);
-        onePassRunes[pc] = [0, Unicode.MAX_RUNE];
+        onePassRunes[pc] = new Int32Array([0, Unicode.MAX_RUNE]);
         inst.next = new Uint32Array([inst.out]);
         break;
       case Inst.RUNE_ANY_NOT_NL:
         m[pc] = false;
         if (inst.next && inst.next.length > 0) break;
         instQueue.insert(inst.out);
-        onePassRunes[pc] = [
+        onePassRunes[pc] = new Int32Array([
           0,
           9,
           11,
           Unicode.MAX_RUNE
-        ];
+        ]);
         inst.next = new Uint32Array(Math.floor(onePassRunes[pc].length / 2) + 1).fill(inst.out);
-        break;
     }
     return ok;
   };
@@ -23074,8 +23132,7 @@ var cleanupOnePass = (p, original) => {
       case Inst.RUNE_ANY_NOT_NL:
         p.inst[ix].next = null;
         p.inst[ix].op = instOriginal.op;
-        p.inst[ix].runes = instOriginal.runes ? instOriginal.runes.slice() : [];
-        break;
+        p.inst[ix].runes = instOriginal.runes ? new Int32Array(instOriginal.runes) : /* @__PURE__ */ new Int32Array(0);
     }
   }
 };
@@ -23106,7 +23163,6 @@ var OnePass = class OnePass2 {
           break;
         default:
           if (opOut === Inst.MATCH && hasAlt) return null;
-          break;
       }
     }
     let p = onePassCopy(prog);
@@ -23254,7 +23310,7 @@ var Regexp = class Regexp2 {
     this.op = op;
     this.flags = 0;
     this.subs = Regexp2.emptySubs();
-    this.runes = [];
+    this.runes = /* @__PURE__ */ new Int32Array(0);
     this.min = 0;
     this.max = 0;
     this.cap = 0;
@@ -23265,7 +23321,7 @@ var Regexp = class Regexp2 {
   reinit() {
     this.flags = 0;
     this.subs = Regexp2.emptySubs();
-    this.runes = [];
+    this.runes = /* @__PURE__ */ new Int32Array(0);
     this.cap = 0;
     this.min = 0;
     this.max = 0;
@@ -23309,7 +23365,6 @@ var Regexp = class Regexp2 {
               if (this.max >= 0) out += this.max;
             }
             out += "}";
-            break;
         }
         if ((this.flags & RE2Flags.NON_GREEDY) !== 0) out += "?";
         break;
@@ -23404,7 +23459,6 @@ var Regexp = class Regexp2 {
         break;
       default:
         out += this.op;
-        break;
     }
     return out;
   }
@@ -23450,66 +23504,137 @@ var Regexp = class Regexp2 {
       case Regexp2.Op.PLB:
       case Regexp2.Op.NLB:
         if (this.lb !== that.lb || !this.subs[0].equals(that.subs[0])) return false;
-        break;
     }
     return true;
   }
 };
+var RegexpWalker = class {
+  static walk(root, handler) {
+    const stack = [];
+    let re2 = root;
+    let result;
+    for (; ; ) {
+      if (re2.subs.length === 0) result = handler.leaf(re2);
+      else {
+        const state = handler.enter(re2);
+        if (state.result === void 0) {
+          stack.push({
+            re: re2,
+            state,
+            i: 0
+          });
+          re2 = re2.subs[0];
+          continue;
+        }
+        result = state.result;
+      }
+      for (; ; ) {
+        if (stack.length === 0) return result;
+        const frame = stack[stack.length - 1];
+        handler.child(frame.re, frame.state, result, frame.i);
+        frame.i++;
+        if (frame.state.result === void 0 && frame.i < frame.re.subs.length) {
+          re2 = frame.re.subs[frame.i];
+          break;
+        }
+        stack.pop();
+        result = frame.state.result !== void 0 ? frame.state.result : handler.leave(frame.re, frame.state);
+      }
+    }
+  }
+};
 var AhoCorasick = class {
-  constructor(wordArrays) {
-    this.next = [/* @__PURE__ */ Object.create(null)];
-    this.fail = [0];
-    this.match = [false];
-    for (const word of wordArrays) {
+  constructor(words, alphabetSize) {
+    const edges = /* @__PURE__ */ new Map();
+    const parent = [0];
+    const unit = [0];
+    const depth = [0];
+    const terminal = [0];
+    for (const word of words) {
       let node = 0;
       for (let i = 0; i < word.length; i++) {
-        const val = word[i];
-        if (!(val in this.next[node])) {
-          this.next.push(/* @__PURE__ */ Object.create(null));
-          this.fail.push(0);
-          this.match.push(false);
-          this.next[node][val] = this.next.length - 1;
+        const key3 = node * alphabetSize + word[i];
+        let child = edges.get(key3);
+        if (child === void 0) {
+          child = parent.length;
+          edges.set(key3, child);
+          parent.push(node);
+          unit.push(word[i]);
+          depth.push(depth[node] + 1);
+          terminal.push(0);
         }
-        node = this.next[node][val];
+        node = child;
       }
-      this.match[node] = true;
+      terminal[node] = 1;
     }
-    const queue = [];
-    for (const val in this.next[0]) if (Object.prototype.hasOwnProperty.call(this.next[0], val)) {
-      const child = this.next[0][val];
-      this.fail[child] = 0;
-      queue.push(child);
-    }
-    while (queue.length > 0) {
-      const curr = queue.shift();
-      for (const val in this.next[curr]) if (Object.prototype.hasOwnProperty.call(this.next[curr], val)) {
-        const child = this.next[curr][val];
-        let failNode = this.fail[curr];
-        while (failNode !== 0 && !(val in this.next[failNode])) failNode = this.fail[failNode];
-        if (val in this.next[failNode]) this.fail[child] = this.next[failNode][val];
-        else this.fail[child] = 0;
-        this.match[child] = this.match[child] || this.match[this.fail[child]];
-        queue.push(child);
+    const numNodes = parent.length;
+    const children = new Int32Array(numNodes - 1);
+    for (let c = 1; c < numNodes; c++) children[c - 1] = c;
+    children.sort((a, b) => parent[a] - parent[b] || unit[a] - unit[b]);
+    const childStart = new Int32Array(numNodes + 1);
+    for (let c = 1; c < numNodes; c++) childStart[parent[c] + 1]++;
+    for (let n = 0; n < numNodes; n++) childStart[n + 1] += childStart[n];
+    const childUnit = new Int32Array(numNodes - 1);
+    for (let k = 0; k < children.length; k++) childUnit[k] = unit[children[k]];
+    this.childStart = childStart;
+    this.childUnit = childUnit;
+    this.childNode = children;
+    const byDepth = new Int32Array(numNodes);
+    for (let n = 0; n < numNodes; n++) byDepth[n] = n;
+    byDepth.sort((a, b) => depth[a] - depth[b]);
+    const fail = new Int32Array(numNodes);
+    const match = Uint8Array.from(terminal);
+    for (let k = 1; k < numNodes; k++) {
+      const c = byDepth[k];
+      const p = parent[c];
+      if (p !== 0) {
+        let f2 = fail[p];
+        let next = this.next(f2, unit[c]);
+        while (next < 0 && f2 !== 0) {
+          f2 = fail[f2];
+          next = this.next(f2, unit[c]);
+        }
+        fail[c] = next >= 0 ? next : 0;
       }
+      match[c] |= match[fail[c]];
+    }
+    this.fail = fail;
+    this.match = match;
+  }
+  next(node, u) {
+    let lo = this.childStart[node];
+    let hi = this.childStart[node + 1];
+    const units = this.childUnit;
+    while (lo < hi) {
+      const mid = lo + hi >> 1;
+      const m = units[mid];
+      if (m === u) return this.childNode[mid];
+      if (m < u) lo = mid + 1;
+      else hi = mid;
+    }
+    return -1;
+  }
+  advance(node, u) {
+    for (; ; ) {
+      const next = this.next(node, u);
+      if (next >= 0) return next;
+      if (node === 0) return 0;
+      node = this.fail[node];
     }
   }
   searchUTF16(charSeq, start, end) {
     let node = 0;
     for (let i = start; i < end; i++) {
-      const val = charSeq.charCodeAt(i);
-      while (node !== 0 && !(val in this.next[node])) node = this.fail[node];
-      if (val in this.next[node]) node = this.next[node][val];
-      if (this.match[node]) return true;
+      node = this.advance(node, charSeq.charCodeAt(i));
+      if (this.match[node] === 1) return true;
     }
     return false;
   }
   searchUTF8(bytes3, start, end) {
     let node = 0;
     for (let i = start; i < end; i++) {
-      const val = bytes3[i];
-      while (node !== 0 && !(val in this.next[node])) node = this.fail[node];
-      if (val in this.next[node]) node = this.next[node][val];
-      if (this.match[node]) return true;
+      node = this.advance(node, bytes3[i]);
+      if (this.match[node] === 1) return true;
     }
     return false;
   }
@@ -23521,13 +23646,32 @@ var Prefilter = class Prefilter2 {
     AND: 2,
     OR: 3
   };
+  static MAX_SCANS = 32;
+  static MAX_AC_UNITS = 1 << 18;
   constructor(type) {
     this.type = type;
     this.subs = [];
     this.str = "";
     this.bytes = null;
+    this.cost = type === Prefilter2.Type.EXACT ? 1 : 0;
+    this.allExact = false;
     this.ac16 = null;
     this.ac8 = null;
+  }
+  automaton16() {
+    if (this.ac16 === null) {
+      const words = this.subs.map((s) => {
+        const arr = new Array(s.str.length);
+        for (let i = 0; i < s.str.length; i++) arr[i] = s.str.charCodeAt(i);
+        return arr;
+      });
+      this.ac16 = new AhoCorasick(words, 65536);
+    }
+    return this.ac16;
+  }
+  automaton8() {
+    if (this.ac8 === null) this.ac8 = new AhoCorasick(this.subs.map((s) => s.bytes), 256);
+    return this.ac8;
   }
   eval(input, pos) {
     switch (this.type) {
@@ -23539,7 +23683,7 @@ var Prefilter = class Prefilter2 {
         for (let i = 0; i < this.subs.length; i++) if (!this.subs[i].eval(input, pos)) return false;
         return true;
       case Prefilter2.Type.OR:
-        if (this.ac16 && this.ac8) return input.hasAnyString(this, pos);
+        if (this.allExact) return input.hasAnyString(this, pos);
         for (let i = 0; i < this.subs.length; i++) if (this.subs[i].eval(input, pos)) return true;
         return false;
       default:
@@ -23549,103 +23693,119 @@ var Prefilter = class Prefilter2 {
 };
 var PrefilterTree = class PrefilterTree2 {
   static build(re2) {
-    const pf = PrefilterTree2.fromRegexp(re2);
-    return PrefilterTree2.simplify(pf);
-  }
-  static fromRegexp(re2) {
     if (!re2) return new Prefilter(Prefilter.Type.NONE);
+    return RegexpWalker.walk(re2, PrefilterTree2.WALKER);
+  }
+  static WALKER = {
+    leaf: (re2) => PrefilterTree2.leaf(re2),
+    enter: (re2) => PrefilterTree2.enter(re2),
+    child: (re2, state, result) => PrefilterTree2.child(re2, state, result),
+    leave: (re2, state) => PrefilterTree2.leave(re2, state)
+  };
+  static leaf(re2) {
+    if (re2.op !== Regexp.Op.LITERAL) return new Prefilter(Prefilter.Type.NONE);
+    if (re2.runes.length === 0 || (re2.flags & RE2Flags.FOLD_CASE) !== 0) return new Prefilter(Prefilter.Type.NONE);
+    let str = "";
+    for (let i = 0; i < re2.runes.length; i++) {
+      if (Unicode.isUnsearchable(re2.runes[i])) return new Prefilter(Prefilter.Type.NONE);
+      str += String.fromCodePoint(re2.runes[i]);
+    }
+    const pf = new Prefilter(Prefilter.Type.EXACT);
+    pf.str = str;
+    pf.bytes = Utils.stringToUtf8ByteArray(pf.str);
+    return pf;
+  }
+  static enter(re2) {
     switch (re2.op) {
-      case Regexp.Op.PLB:
-      case Regexp.Op.NLB:
-      case Regexp.Op.NO_MATCH:
-      case Regexp.Op.EMPTY_MATCH:
-      case Regexp.Op.BEGIN_LINE:
-      case Regexp.Op.END_LINE:
-      case Regexp.Op.BEGIN_TEXT:
-      case Regexp.Op.END_TEXT:
-      case Regexp.Op.WORD_BOUNDARY:
-      case Regexp.Op.NO_WORD_BOUNDARY:
-      case Regexp.Op.CHAR_CLASS:
-      case Regexp.Op.ANY_CHAR_NOT_NL:
-      case Regexp.Op.ANY_CHAR:
-        return new Prefilter(Prefilter.Type.NONE);
-      case Regexp.Op.LITERAL: {
-        if (re2.runes.length === 0 || (re2.flags & RE2Flags.FOLD_CASE) !== 0) return new Prefilter(Prefilter.Type.NONE);
-        const pf = new Prefilter(Prefilter.Type.EXACT);
-        let str = "";
-        for (let i = 0; i < re2.runes.length; i++) str += String.fromCodePoint(re2.runes[i]);
-        pf.str = str;
-        pf.bytes = Utils.stringToUtf8ByteArray(pf.str);
-        return pf;
-      }
       case Regexp.Op.CAPTURE:
       case Regexp.Op.PLUS:
-        return PrefilterTree2.fromRegexp(re2.subs[0]);
+        return { sub: null };
       case Regexp.Op.REPEAT:
-        if (re2.min >= 1) return PrefilterTree2.fromRegexp(re2.subs[0]);
-        return new Prefilter(Prefilter.Type.NONE);
-      case Regexp.Op.CONCAT: {
-        const pf = new Prefilter(Prefilter.Type.AND);
-        for (const sub of re2.subs) pf.subs.push(PrefilterTree2.fromRegexp(sub));
-        return pf;
-      }
-      case Regexp.Op.ALTERNATE: {
-        const pf = new Prefilter(Prefilter.Type.OR);
-        for (const sub of re2.subs) pf.subs.push(PrefilterTree2.fromRegexp(sub));
-        return pf;
-      }
+        if (re2.min >= 1) return { sub: null };
+        return { result: new Prefilter(Prefilter.Type.NONE) };
+      case Regexp.Op.CONCAT:
+        return {
+          pf: new Prefilter(Prefilter.Type.AND),
+          subs: []
+        };
+      case Regexp.Op.ALTERNATE:
+        return {
+          pf: new Prefilter(Prefilter.Type.OR),
+          subs: []
+        };
       default:
-        return new Prefilter(Prefilter.Type.NONE);
+        return { result: new Prefilter(Prefilter.Type.NONE) };
     }
   }
-  static simplify(pf) {
-    if (pf.type === Prefilter.Type.EXACT || pf.type === Prefilter.Type.NONE) return pf;
+  static child(re2, state, s) {
+    if (state.subs === void 0) {
+      state.sub = s;
+      return;
+    }
+    if (state.pf.type === Prefilter.Type.AND) {
+      if (s.type === Prefilter.Type.NONE) return;
+      if (s.type === Prefilter.Type.AND) {
+        for (let j = 0; j < s.subs.length; j++) state.subs.push(s.subs[j]);
+        return;
+      }
+      state.subs.push(s);
+      return;
+    }
+    if (s.type === Prefilter.Type.NONE) {
+      state.result = new Prefilter(Prefilter.Type.NONE);
+      return;
+    }
+    if (s.type === Prefilter.Type.OR) {
+      for (let j = 0; j < s.subs.length; j++) state.subs.push(s.subs[j]);
+      return;
+    }
+    state.subs.push(s);
+  }
+  static leave(re2, state) {
+    if (state.subs === void 0) return state.sub;
+    const pf = state.pf;
+    const seen = /* @__PURE__ */ new Set();
+    const subs = [];
+    for (const sub of state.subs) {
+      if (sub.type === Prefilter.Type.EXACT) {
+        if (seen.has(sub.str)) continue;
+        seen.add(sub.str);
+      }
+      subs.push(sub);
+    }
     if (pf.type === Prefilter.Type.AND) {
-      const newSubs = [];
-      for (const sub of pf.subs) {
-        const s = PrefilterTree2.simplify(sub);
-        if (s.type !== Prefilter.Type.NONE) if (s.type === Prefilter.Type.AND) for (let j = 0; j < s.subs.length; j++) newSubs.push(s.subs[j]);
-        else newSubs.push(s);
+      const kept = [];
+      let cost2 = 0;
+      for (const sub of subs) {
+        if (cost2 + sub.cost > Prefilter.MAX_SCANS) continue;
+        kept.push(sub);
+        cost2 += sub.cost;
       }
-      if (newSubs.length === 0) return new Prefilter(Prefilter.Type.NONE);
-      if (newSubs.length === 1) return newSubs[0];
-      pf.subs = newSubs;
+      if (kept.length === 0) return new Prefilter(Prefilter.Type.NONE);
+      if (kept.length === 1) return kept[0];
+      pf.subs = kept;
+      pf.cost = cost2;
       return pf;
     }
-    if (pf.type === Prefilter.Type.OR) {
-      const newSubs = [];
-      for (const sub of pf.subs) {
-        const s = PrefilterTree2.simplify(sub);
-        if (s.type === Prefilter.Type.NONE) return new Prefilter(Prefilter.Type.NONE);
-        if (s.type === Prefilter.Type.OR) for (let j = 0; j < s.subs.length; j++) newSubs.push(s.subs[j]);
-        else newSubs.push(s);
-      }
-      if (newSubs.length === 0) return new Prefilter(Prefilter.Type.NONE);
-      if (newSubs.length === 1) return newSubs[0];
-      const seen = /* @__PURE__ */ new Set();
-      const uniqueSubs = [];
-      for (const sub of newSubs) if (sub.type === Prefilter.Type.EXACT) {
-        if (!seen.has(sub.str)) {
-          seen.add(sub.str);
-          uniqueSubs.push(sub);
-        }
-      } else uniqueSubs.push(sub);
-      pf.subs = uniqueSubs;
-      let allExact = true;
-      for (const sub of uniqueSubs) if (sub.type !== Prefilter.Type.EXACT) {
-        allExact = false;
-        break;
-      }
-      if (allExact && uniqueSubs.length > 1) {
-        pf.ac16 = new AhoCorasick(uniqueSubs.map((s) => {
-          const arr = [];
-          for (let i = 0; i < s.str.length; i++) arr.push(s.str.charCodeAt(i));
-          return arr;
-        }));
-        pf.ac8 = new AhoCorasick(uniqueSubs.map((s) => s.bytes));
-      }
+    if (subs.length === 0) return new Prefilter(Prefilter.Type.NONE);
+    if (subs.length === 1) return subs[0];
+    pf.subs = subs;
+    let allExact = true;
+    let cost = 0;
+    let units = 0;
+    for (const sub of subs) {
+      if (sub.type !== Prefilter.Type.EXACT) allExact = false;
+      else units += sub.bytes.length;
+      cost += sub.cost;
+    }
+    if (allExact) {
+      if (units > Prefilter.MAX_AC_UNITS) return new Prefilter(Prefilter.Type.NONE);
+      pf.allExact = true;
+      pf.cost = 1;
       return pf;
     }
+    if (cost > Prefilter.MAX_SCANS) return new Prefilter(Prefilter.Type.NONE);
+    pf.cost = cost;
     return pf;
   }
 };
@@ -23666,6 +23826,7 @@ var Prog = class {
     this.numCap = 2;
     this.lbStarts = [];
     this.numLb = 0;
+    this.lbInst = null;
   }
   getInst(pc) {
     return this.inst[pc];
@@ -23675,6 +23836,28 @@ var Prog = class {
   }
   addInst(op) {
     this.inst.push(new Inst(op));
+  }
+  markLookbehindInsts() {
+    const lbInst = new Uint8Array(this.inst.length);
+    const pending = this.lbStarts.slice();
+    while (pending.length > 0) {
+      const pc = pending.pop();
+      if (pc === 0 || lbInst[pc] === 1) continue;
+      lbInst[pc] = 1;
+      const i = this.inst[pc];
+      switch (i.op) {
+        case Inst.ALT:
+        case Inst.ALT_MATCH:
+          pending.push(i.out, i.arg);
+          break;
+        case Inst.MATCH:
+        case Inst.FAIL:
+          break;
+        default:
+          pending.push(i.out);
+      }
+    }
+    this.lbInst = lbInst;
   }
   skipNop(pc) {
     let i = this.inst[pc];
@@ -23688,7 +23871,7 @@ var Prog = class {
     let prefix = "";
     let i = this.skipNop(this.start);
     if (!Inst.isRuneOp(i.op) || i.runes.length !== 1) return [i.op === Inst.MATCH, prefix];
-    while (Inst.isRuneOp(i.op) && i.runes.length === 1 && (i.arg & RE2Flags.FOLD_CASE) === 0) {
+    while (Inst.isRuneOp(i.op) && i.runes.length === 1 && (i.arg & RE2Flags.FOLD_CASE) === 0 && !Unicode.isUnsearchable(i.runes[0])) {
       prefix += String.fromCodePoint(i.runes[0]);
       i = this.skipNop(i.out);
     }
@@ -23753,6 +23936,13 @@ var Prog = class {
     return out;
   }
 };
+var ANY_RUNE_NOT_NL = new Int32Array([
+  0,
+  Codepoint.CODES.get("\n") - 1,
+  Codepoint.CODES.get("\n") + 1,
+  Unicode.MAX_RUNE
+]);
+var ANY_RUNE = new Int32Array([0, Unicode.MAX_RUNE]);
 var Frag = class {
   constructor(i = 0, out = new PatchList(), nullable2 = false) {
     this.i = i;
@@ -23761,28 +23951,19 @@ var Frag = class {
   }
 };
 var Compiler = class Compiler2 {
-  static ANY_RUNE_NOT_NL() {
-    return [
-      0,
-      Codepoint.CODES.get("\n") - 1,
-      Codepoint.CODES.get("\n") + 1,
-      Unicode.MAX_RUNE
-    ];
-  }
-  static ANY_RUNE() {
-    return [0, Unicode.MAX_RUNE];
-  }
   static compileRegexp(re2) {
     const c = new Compiler2();
     const f2 = c.compile(re2);
     c.prog.patch(f2.out, c.newInst(Inst.MATCH).i);
     c.prog.start = f2.i;
+    c.prog.markLookbehindInsts();
     return c.prog;
   }
   static compileSet(regexps) {
     const c = new Compiler2();
     if (regexps.length === 0) {
       c.prog.start = c.newInst(Inst.FAIL).i;
+      c.prog.markLookbehindInsts();
       return c.prog;
     }
     let starts = [];
@@ -23802,11 +23983,19 @@ var Compiler = class Compiler2 {
       start = f2.i;
     }
     c.prog.start = start;
+    c.prog.markLookbehindInsts();
     return c.prog;
   }
   constructor() {
     this.prog = new Prog();
     this.newInst(Inst.FAIL);
+    this.runeCache = /* @__PURE__ */ new Map();
+    this.walker = {
+      leaf: (re2) => this.leaf(re2),
+      enter: (re2) => this.enter(re2),
+      child: (re2, state, result) => this.child(re2, state, result),
+      leave: (re2, state) => this.leave(re2, state)
+    };
   }
   newInst(op) {
     this.prog.addInst(op);
@@ -23899,7 +24088,7 @@ var Compiler = class Compiler2 {
   lookBehind(a, lb) {
     const id = this.newInst(Inst.LB_WRITE);
     this.prog.getInst(id.i).arg = lb;
-    const any = this.rune(Compiler2.ANY_RUNE(), 0);
+    const any = this.rune(ANY_RUNE, 0);
     const dotStar = this.star(any, true);
     const lbAutomaton = this.cat(dotStar, a);
     this.prog.patch(lbAutomaton.out, id.i);
@@ -23911,27 +24100,34 @@ var Compiler = class Compiler2 {
     return checkId;
   }
   compile(re2) {
+    return RegexpWalker.walk(re2, this.walker);
+  }
+  leaf(re2) {
     switch (re2.op) {
       case Regexp.Op.NO_MATCH:
         return this.fail();
       case Regexp.Op.EMPTY_MATCH:
         return this.nop();
-      case Regexp.Op.LITERAL:
+      case Regexp.Op.LITERAL: {
         if (re2.runes.length === 0) return this.nop();
-        else {
-          let f2 = null;
-          for (let r of re2.runes) {
-            const f1 = this.rune([r], re2.flags);
-            f2 = f2 === null ? f1 : this.cat(f2, f1);
+        let f2 = null;
+        for (let r of re2.runes) {
+          let singleRune = this.runeCache.get(r);
+          if (singleRune === void 0) {
+            singleRune = new Int32Array([r]);
+            this.runeCache.set(r, singleRune);
           }
-          return f2;
+          const f1 = this.rune(singleRune, re2.flags);
+          f2 = f2 === null ? f1 : this.cat(f2, f1);
         }
+        return f2;
+      }
       case Regexp.Op.CHAR_CLASS:
         return this.rune(re2.runes, re2.flags);
       case Regexp.Op.ANY_CHAR_NOT_NL:
-        return this.rune(Compiler2.ANY_RUNE_NOT_NL(), 0);
+        return this.rune(ANY_RUNE_NOT_NL, 0);
       case Regexp.Op.ANY_CHAR:
-        return this.rune(Compiler2.ANY_RUNE(), 0);
+        return this.rune(ANY_RUNE, 0);
       case Regexp.Op.BEGIN_LINE:
         return this.empty(Utils.EMPTY_BEGIN_LINE);
       case Regexp.Op.END_LINE:
@@ -23944,41 +24140,56 @@ var Compiler = class Compiler2 {
         return this.empty(Utils.EMPTY_WORD_BOUNDARY);
       case Regexp.Op.NO_WORD_BOUNDARY:
         return this.empty(Utils.EMPTY_NO_WORD_BOUNDARY);
+      case Regexp.Op.CONCAT:
+      case Regexp.Op.ALTERNATE:
+        return this.nop();
+      default:
+        throw new RE2JSCompileException("regexp: unhandled case in compile");
+    }
+  }
+  enter(re2) {
+    switch (re2.op) {
       case Regexp.Op.PLB:
       case Regexp.Op.NLB:
-        return this.lookBehind(this.compile(re2.subs[0]), re2.lb);
+      case Regexp.Op.STAR:
+      case Regexp.Op.PLUS:
+      case Regexp.Op.QUEST:
+        return { sub: null };
+      case Regexp.Op.CAPTURE:
+        return {
+          bra: this.cap(re2.cap << 1),
+          sub: null
+        };
+      case Regexp.Op.CONCAT:
+      case Regexp.Op.ALTERNATE:
+        return { f: null };
+      default:
+        throw new RE2JSCompileException("regexp: unhandled case in compile");
+    }
+  }
+  child(re2, state, f1) {
+    if (re2.op === Regexp.Op.CONCAT) state.f = state.f === null ? f1 : this.cat(state.f, f1);
+    else if (re2.op === Regexp.Op.ALTERNATE) state.f = state.f === null ? f1 : this.alt(state.f, f1);
+    else state.sub = f1;
+  }
+  leave(re2, state) {
+    switch (re2.op) {
+      case Regexp.Op.PLB:
+      case Regexp.Op.NLB:
+        return this.lookBehind(state.sub, re2.lb);
       case Regexp.Op.CAPTURE: {
-        const bra = this.cap(re2.cap << 1);
-        const sub = this.compile(re2.subs[0]);
         const ket = this.cap(re2.cap << 1 | 1);
-        return this.cat(this.cat(bra, sub), ket);
+        return this.cat(this.cat(state.bra, state.sub), ket);
       }
       case Regexp.Op.STAR:
-        return this.star(this.compile(re2.subs[0]), (re2.flags & RE2Flags.NON_GREEDY) !== 0);
+        return this.star(state.sub, (re2.flags & RE2Flags.NON_GREEDY) !== 0);
       case Regexp.Op.PLUS:
-        return this.plus(this.compile(re2.subs[0]), (re2.flags & RE2Flags.NON_GREEDY) !== 0);
+        return this.plus(state.sub, (re2.flags & RE2Flags.NON_GREEDY) !== 0);
       case Regexp.Op.QUEST:
-        return this.quest(this.compile(re2.subs[0]), (re2.flags & RE2Flags.NON_GREEDY) !== 0);
+        return this.quest(state.sub, (re2.flags & RE2Flags.NON_GREEDY) !== 0);
       case Regexp.Op.CONCAT:
-        if (re2.subs.length === 0) return this.nop();
-        else {
-          let f2 = null;
-          for (let sub of re2.subs) {
-            const f1 = this.compile(sub);
-            f2 = f2 === null ? f1 : this.cat(f2, f1);
-          }
-          return f2;
-        }
       case Regexp.Op.ALTERNATE:
-        if (re2.subs.length === 0) return this.nop();
-        else {
-          let f2 = null;
-          for (let sub of re2.subs) {
-            const f1 = this.compile(sub);
-            f2 = f2 === null ? f1 : this.alt(f2, f1);
-          }
-          return f2;
-        }
+        return state.f;
       default:
         throw new RE2JSCompileException("regexp: unhandled case in compile");
     }
@@ -23987,111 +24198,155 @@ var Compiler = class Compiler2 {
 var Simplify = class Simplify2 {
   static simplify(re2) {
     if (re2 === null) return null;
+    return RegexpWalker.walk(re2, Simplify2.WALKER);
+  }
+  static WALKER = {
+    leaf: (re2) => Simplify2.leaf(re2),
+    enter: (re2) => Simplify2.enter(re2),
+    child: (re2, state, result, i) => Simplify2.child(re2, state, result, i),
+    leave: (re2, state) => Simplify2.leave(re2, state)
+  };
+  static leaf(re2) {
+    if (re2.op === Regexp.Op.CHAR_CLASS) {
+      if (re2.runes === null) return re2;
+      if (re2.runes.length === 0) return new Regexp(Regexp.Op.NO_MATCH);
+      if (re2.runes.length === 2 && re2.runes[0] === 0 && re2.runes[1] === Unicode.MAX_RUNE) return new Regexp(Regexp.Op.ANY_CHAR);
+      if (re2.runes.length === 4 && re2.runes[0] === 0 && re2.runes[1] === Codepoint.CODES.get("\n") - 1 && re2.runes[2] === Codepoint.CODES.get("\n") + 1 && re2.runes[3] === Unicode.MAX_RUNE) return new Regexp(Regexp.Op.ANY_CHAR_NOT_NL);
+    }
+    return re2;
+  }
+  static enter(re2) {
+    switch (re2.op) {
+      case Regexp.Op.PLB:
+      case Regexp.Op.NLB:
+      case Regexp.Op.CAPTURE:
+      case Regexp.Op.STAR:
+      case Regexp.Op.PLUS:
+      case Regexp.Op.QUEST:
+        return { sub: null };
+      case Regexp.Op.CONCAT:
+      case Regexp.Op.ALTERNATE:
+        return {
+          subs: [],
+          changed: false
+        };
+      case Regexp.Op.REPEAT:
+        if (re2.min === 0 && re2.max === 0) return { result: new Regexp(Regexp.Op.EMPTY_MATCH) };
+        return { sub: null };
+      default:
+        return { result: re2 };
+    }
+  }
+  static child(re2, state, nsub, i) {
+    if (state.subs === void 0) {
+      state.sub = nsub;
+      return;
+    }
+    if (nsub !== re2.subs[i]) state.changed = true;
+    if (re2.op === Regexp.Op.CONCAT) {
+      if (nsub.op === Regexp.Op.NO_MATCH) {
+        state.result = new Regexp(Regexp.Op.NO_MATCH);
+        return;
+      }
+      if (nsub.op === Regexp.Op.EMPTY_MATCH) {
+        state.changed = true;
+        return;
+      }
+      if (nsub.op === Regexp.Op.CONCAT) {
+        state.changed = true;
+        for (let j = 0; j < nsub.subs.length; j++) state.subs.push(nsub.subs[j]);
+        return;
+      }
+    } else {
+      if (nsub.op === Regexp.Op.NO_MATCH) {
+        state.changed = true;
+        return;
+      }
+      if (nsub.op === Regexp.Op.ALTERNATE) {
+        state.changed = true;
+        for (let j = 0; j < nsub.subs.length; j++) state.subs.push(nsub.subs[j]);
+        return;
+      }
+    }
+    state.subs.push(nsub);
+  }
+  static leave(re2, state) {
     switch (re2.op) {
       case Regexp.Op.PLB:
       case Regexp.Op.NLB:
       case Regexp.Op.CAPTURE: {
-        const sub = Simplify2.simplify(re2.subs[0]);
+        const sub = state.sub;
         if (sub !== re2.subs[0]) {
           const nre = Regexp.fromRegexp(re2);
-          nre.runes = [];
+          nre.runes = /* @__PURE__ */ new Int32Array(0);
           nre.subs = [sub];
           return nre;
         }
         return re2;
       }
       case Regexp.Op.CONCAT:
-      case Regexp.Op.ALTERNATE: {
-        const newSubs = [];
-        let changed = false;
-        for (let i = 0; i < re2.subs.length; i++) {
-          const sub = re2.subs[i];
-          const nsub = Simplify2.simplify(sub);
-          if (nsub !== sub) changed = true;
-          if (re2.op === Regexp.Op.CONCAT) {
-            if (nsub.op === Regexp.Op.NO_MATCH) return new Regexp(Regexp.Op.NO_MATCH);
-            if (nsub.op === Regexp.Op.EMPTY_MATCH) {
-              changed = true;
-              continue;
-            }
-            if (nsub.op === Regexp.Op.CONCAT) {
-              changed = true;
-              for (let j = 0; j < nsub.subs.length; j++) newSubs.push(nsub.subs[j]);
-              continue;
-            }
-          } else if (re2.op === Regexp.Op.ALTERNATE) {
-            if (nsub.op === Regexp.Op.NO_MATCH) {
-              changed = true;
-              continue;
-            }
-            if (nsub.op === Regexp.Op.ALTERNATE) {
-              changed = true;
-              for (let j = 0; j < nsub.subs.length; j++) newSubs.push(nsub.subs[j]);
-              continue;
-            }
-          }
-          newSubs.push(nsub);
-        }
-        if (changed) {
+      case Regexp.Op.ALTERNATE:
+        if (state.changed) {
+          const newSubs = state.subs;
           if (newSubs.length === 0) return new Regexp(re2.op === Regexp.Op.CONCAT ? Regexp.Op.EMPTY_MATCH : Regexp.Op.NO_MATCH);
           if (newSubs.length === 1) return newSubs[0];
           const nre = Regexp.fromRegexp(re2);
-          nre.runes = [];
+          nre.runes = /* @__PURE__ */ new Int32Array(0);
           nre.subs = newSubs;
           return nre;
         }
         return re2;
-      }
-      case Regexp.Op.CHAR_CLASS:
-        if (re2.runes === null) return re2;
-        if (re2.runes.length === 0) return new Regexp(Regexp.Op.NO_MATCH);
-        if (re2.runes.length === 2 && re2.runes[0] === 0 && re2.runes[1] === Unicode.MAX_RUNE) return new Regexp(Regexp.Op.ANY_CHAR);
-        if (re2.runes.length === 4 && re2.runes[0] === 0 && re2.runes[1] === Codepoint.CODES.get("\n") - 1 && re2.runes[2] === Codepoint.CODES.get("\n") + 1 && re2.runes[3] === Unicode.MAX_RUNE) return new Regexp(Regexp.Op.ANY_CHAR_NOT_NL);
-        return re2;
       case Regexp.Op.STAR:
       case Regexp.Op.PLUS:
-      case Regexp.Op.QUEST: {
-        const sub = Simplify2.simplify(re2.subs[0]);
-        return Simplify2.simplify1(re2.op, re2.flags, sub, re2);
-      }
-      case Regexp.Op.REPEAT: {
-        if (re2.min === 0 && re2.max === 0) return new Regexp(Regexp.Op.EMPTY_MATCH);
-        const sub = Simplify2.simplify(re2.subs[0]);
-        if (re2.max === -1) {
-          if (re2.min === 0) return Simplify2.simplify1(Regexp.Op.STAR, re2.flags, sub, null);
-          if (re2.min === 1) return Simplify2.simplify1(Regexp.Op.PLUS, re2.flags, sub, null);
-          const nre = new Regexp(Regexp.Op.CONCAT);
-          const subs = [];
-          for (let i = 0; i < re2.min - 1; i++) subs.push(sub);
-          subs.push(Simplify2.simplify1(Regexp.Op.PLUS, re2.flags, sub, null));
-          nre.subs = subs.slice(0);
-          return Simplify2.simplify(nre);
-        }
-        if (re2.min === 1 && re2.max === 1) return sub;
-        let prefixSubs = null;
-        if (re2.min > 0) {
-          prefixSubs = [];
-          for (let i = 0; i < re2.min; i++) prefixSubs.push(sub);
-        }
-        if (re2.max > re2.min) {
-          let suffix = Simplify2.simplify1(Regexp.Op.QUEST, re2.flags, sub, null);
-          for (let i = re2.min + 1; i < re2.max; i++) {
-            const nre2 = new Regexp(Regexp.Op.CONCAT);
-            nre2.subs = [sub, suffix];
-            suffix = Simplify2.simplify1(Regexp.Op.QUEST, re2.flags, nre2, null);
-          }
-          if (prefixSubs === null) return suffix;
-          prefixSubs.push(suffix);
-        }
-        if (prefixSubs !== null) {
-          const prefix = new Regexp(Regexp.Op.CONCAT);
-          prefix.subs = prefixSubs.slice(0);
-          return Simplify2.simplify(prefix);
-        }
-        return new Regexp(Regexp.Op.NO_MATCH);
-      }
+      case Regexp.Op.QUEST:
+        return Simplify2.simplify1(re2.op, re2.flags, state.sub, re2);
+      case Regexp.Op.REPEAT:
+        return Simplify2.simplifyRepeat(re2, state.sub);
+      default:
+        return re2;
     }
-    return re2;
+  }
+  static simplifyRepeat(re2, sub) {
+    if (re2.max === -1) {
+      if (re2.min === 0) return Simplify2.simplify1(Regexp.Op.STAR, re2.flags, sub, null);
+      if (re2.min === 1) return Simplify2.simplify1(Regexp.Op.PLUS, re2.flags, sub, null);
+      const subs = [];
+      for (let i = 0; i < re2.min - 1; i++) subs.push(sub);
+      subs.push(Simplify2.simplify1(Regexp.Op.PLUS, re2.flags, sub, null));
+      return Simplify2.concat(subs);
+    }
+    if (re2.min === 1 && re2.max === 1) return sub;
+    let prefixSubs = null;
+    if (re2.min > 0) {
+      prefixSubs = [];
+      for (let i = 0; i < re2.min; i++) prefixSubs.push(sub);
+    }
+    if (re2.max > re2.min) {
+      let suffix = Simplify2.simplify1(Regexp.Op.QUEST, re2.flags, sub, null);
+      for (let i = re2.min + 1; i < re2.max; i++) suffix = Simplify2.simplify1(Regexp.Op.QUEST, re2.flags, Simplify2.concat([sub, suffix]), null);
+      if (prefixSubs === null) return suffix;
+      prefixSubs.push(suffix);
+    }
+    if (prefixSubs !== null) return Simplify2.concat(prefixSubs);
+    return new Regexp(Regexp.Op.NO_MATCH);
+  }
+  static concat(subs) {
+    const newSubs = [];
+    for (let i = 0; i < subs.length; i++) {
+      const sub = subs[i];
+      if (sub.op === Regexp.Op.NO_MATCH) return new Regexp(Regexp.Op.NO_MATCH);
+      if (sub.op === Regexp.Op.EMPTY_MATCH) continue;
+      if (sub.op === Regexp.Op.CONCAT) {
+        for (let j = 0; j < sub.subs.length; j++) newSubs.push(sub.subs[j]);
+        continue;
+      }
+      newSubs.push(sub);
+    }
+    if (newSubs.length === 0) return new Regexp(Regexp.Op.EMPTY_MATCH);
+    if (newSubs.length === 1) return newSubs[0];
+    const nre = new Regexp(Regexp.Op.CONCAT);
+    nre.subs = newSubs;
+    return nre;
   }
   static simplify1(op, flags, sub, re2) {
     if (sub.op === Regexp.Op.EMPTY_MATCH) return sub;
@@ -24249,46 +24504,35 @@ var CharClass = class CharClass2 {
     result += "]";
     return result;
   }
-  static cmp(array, i, pivotFrom, pivotTo) {
-    const cmp = array[i] - pivotFrom;
-    return cmp !== 0 ? cmp : pivotTo - array[i + 1];
-  }
-  static qsortIntPair(array, left, right) {
-    const pivotIndex = ((left + right) / 2 | 0) & -2;
-    const pivotFrom = array[pivotIndex];
-    const pivotTo = array[pivotIndex + 1];
-    let i = left;
-    let j = right;
-    while (i <= j) {
-      while (i < right && CharClass2.cmp(array, i, pivotFrom, pivotTo) < 0) i += 2;
-      while (j > left && CharClass2.cmp(array, j, pivotFrom, pivotTo) > 0) j -= 2;
-      if (i <= j) {
-        if (i !== j) {
-          let temp = array[i];
-          array[i] = array[j];
-          array[j] = temp;
-          temp = array[i + 1];
-          array[i + 1] = array[j + 1];
-          array[j + 1] = temp;
-        }
-        i += 2;
-        j -= 2;
-      }
+  static sortRanges(array, len) {
+    const n = len >> 1;
+    const order = new Array(n);
+    for (let i = 0; i < n; i++) order[i] = i;
+    order.sort((a, b) => array[2 * a] - array[2 * b] || array[2 * b + 1] - array[2 * a + 1]);
+    const sorted2 = array.slice(0, len);
+    for (let i = 0; i < n; i++) {
+      array[2 * i] = sorted2[2 * order[i]];
+      array[2 * i + 1] = sorted2[2 * order[i] + 1];
     }
-    if (left < j) CharClass2.qsortIntPair(array, left, j);
-    if (i < right) CharClass2.qsortIntPair(array, i, right);
   }
   constructor(r = Utils.emptyInts()) {
     this.r = r;
     this.len = r.length;
   }
   toArray() {
-    if (this.len === this.r.length) return this.r;
-    else return this.r.slice(0, this.len);
+    if (this.r instanceof Int32Array) return this.len === this.r.length ? this.r : this.r.subarray(0, this.len);
+    return new Int32Array(this.len === this.r.length ? this.r : this.r.slice(0, this.len));
+  }
+  toGrowableArray() {
+    if (Array.isArray(this.r)) {
+      this.r.length = this.len;
+      return this.r;
+    }
+    return Array.from(this.r.subarray(0, this.len));
   }
   cleanClass() {
     if (this.len < 4) return this;
-    CharClass2.qsortIntPair(this.r, 0, this.len - 2);
+    CharClass2.sortRanges(this.r, this.len);
     let w = 2;
     for (let i = 2; i < this.len; i += 2) {
       const lo = this.r[i];
@@ -24485,7 +24729,7 @@ var Parser2 = class Parser3 {
   static ERR_LARGE = "expression too large";
   static ERR_INVALID_CAPTURE_IN_LOOKBEHIND = "invalid capture in lookbehind";
   static MAX_HEIGHT = 1e3;
-  static MAX_SIZE = 3355443;
+  static MAX_SIZE = 1398101;
   static MAX_RUNES = 33554432;
   static ANY_TABLE = new UnicodeRangeTable(new Uint32Array([
     0,
@@ -24631,15 +24875,17 @@ var Parser2 = class Parser3 {
       case Regexp.Op.ANY_CHAR_NOT_NL:
         if (Parser3.matchRune(src, Codepoint.CODES.get("\n"))) dst.op = Regexp.Op.ANY_CHAR;
         break;
-      case Regexp.Op.CHAR_CLASS:
-        if (src.op === Regexp.Op.LITERAL) dst.runes = new CharClass(dst.runes).appendLiteral(src.runes[0], src.flags).toArray();
-        else dst.runes = new CharClass(dst.runes).appendClass(src.runes).toArray();
+      case Regexp.Op.CHAR_CLASS: {
+        const cc = new CharClass(Array.isArray(dst.runes) ? dst.runes : Array.from(dst.runes));
+        if (src.op === Regexp.Op.LITERAL) cc.appendLiteral(src.runes[0], src.flags);
+        else cc.appendClass(src.runes);
+        dst.runes = cc.toGrowableArray();
         break;
+      }
       case Regexp.Op.LITERAL:
         if (src.runes[0] === dst.runes[0] && src.flags === dst.flags) break;
         dst.op = Regexp.Op.CHAR_CLASS;
-        dst.runes = new CharClass().appendLiteral(dst.runes[0], dst.flags).appendLiteral(src.runes[0], src.flags).toArray();
-        break;
+        dst.runes = new CharClass().appendLiteral(dst.runes[0], dst.flags).appendLiteral(src.runes[0], src.flags).toGrowableArray();
     }
   }
   static parseEscape(t) {
@@ -24705,7 +24951,6 @@ var Parser2 = class Parser3 {
         return Codepoint.CODES.get("\v");
       default:
         if (c <= Unicode.MAX_ASCII && !Utils.isalnum(c)) return c;
-        break;
     }
     throw new RE2JSSyntaxException(Parser3.ERR_INVALID_ESCAPE, t.from(startPos));
   }
@@ -24713,10 +24958,6 @@ var Parser2 = class Parser3 {
     if (!t.more()) throw new RE2JSSyntaxException(Parser3.ERR_MISSING_BRACKET, t.from(wholeClassPos));
     if (t.lookingAt("\\")) return Parser3.parseEscape(t);
     return t.pop();
-  }
-  static concatRunes(x, y) {
-    for (let i = 0; i < y.length; i++) x.push(y[i]);
-    return x;
   }
   static hasCapture(re2) {
     if (re2 === null) return false;
@@ -24848,9 +25089,7 @@ var Parser2 = class Parser3 {
     const n = this.stack.length;
     let i = n;
     while (i > 0 && !Regexp.isPseudoOp(this.stack[i - 1].op)) i--;
-    const r = this.stack.slice(i, n);
-    this.stack = this.stack.slice(0, i);
-    return r;
+    return this.stack.splice(i, n - i);
   }
   push(re2) {
     this.numRunes += re2.runes.length;
@@ -24875,7 +25114,8 @@ var Parser2 = class Parser3 {
     const re1 = this.stack[n - 1];
     const re2 = this.stack[n - 2];
     if (re1.op !== Regexp.Op.LITERAL || re2.op !== Regexp.Op.LITERAL || (re1.flags & RE2Flags.FOLD_CASE) !== (re2.flags & RE2Flags.FOLD_CASE)) return false;
-    re2.runes = Parser3.concatRunes(re2.runes, re1.runes);
+    if (!Array.isArray(re2.runes)) re2.runes = Array.from(re2.runes);
+    for (let i = 0; i < re1.runes.length; i++) re2.runes.push(re1.runes[i]);
     if (r >= 0) {
       re1.runes = [r];
       re1.flags = flags;
@@ -24947,12 +25187,12 @@ var Parser2 = class Parser3 {
   }
   cleanAlt(re2) {
     if (re2.op === Regexp.Op.CHAR_CLASS) {
-      re2.runes = new CharClass(re2.runes).cleanClass().toArray();
+      re2.runes = new CharClass(Array.from(re2.runes)).cleanClass().toArray();
       if (re2.runes.length === 2 && re2.runes[0] === 0 && re2.runes[1] === Unicode.MAX_RUNE) {
-        re2.runes = [];
+        re2.runes = /* @__PURE__ */ new Int32Array(0);
         re2.op = Regexp.Op.ANY_CHAR;
       } else if (re2.runes.length === 4 && re2.runes[0] === 0 && re2.runes[1] === Codepoint.CODES.get("\n") - 1 && re2.runes[2] === Codepoint.CODES.get("\n") + 1 && re2.runes[3] === Unicode.MAX_RUNE) {
-        re2.runes = [];
+        re2.runes = /* @__PURE__ */ new Int32Array(0);
         re2.op = Regexp.Op.ANY_CHAR_NOT_NL;
       }
     }
@@ -25117,7 +25357,6 @@ var Parser2 = class Parser3 {
           }
           default:
             re2.subs = re2.subs.slice(1, re2.subs.length);
-            break;
         }
       }
       return re2;
@@ -25218,7 +25457,6 @@ var Parser2 = class Parser3 {
               break;
             case Codepoint.CODES.get("?"):
               op = Regexp.Op.QUEST;
-              break;
           }
           this.repeat(op, min, max, repeatPos, t, lastRepeatPos);
           break;
@@ -25272,7 +25510,6 @@ var Parser2 = class Parser3 {
               break bigswitch;
             default:
               t.rewindTo(savedPos);
-              break;
           }
           else t.rewindTo(savedPos);
           const re2 = this.newRegexp(Regexp.Op.CHAR_CLASS);
@@ -25298,7 +25535,6 @@ var Parser2 = class Parser3 {
         }
         default:
           this.literal(t.pop());
-          break;
       }
       lastRepeatPos = repeatPos;
     }
@@ -25497,7 +25733,7 @@ var Parser2 = class Parser3 {
     if ((this.flags & RE2Flags.FOLD_CASE) === 0 || fold === null) cc.appendTableWithSign(tab, sign);
     else {
       const tmp = new CharClass().appendTable(tab).appendTable(fold).cleanClass().toArray();
-      cc.appendClassWithSign(tmp, sign);
+      cc.appendClassWithSign(Array.from(tmp), sign);
     }
     return true;
   }
@@ -25549,24 +25785,6 @@ var Parser2 = class Parser3 {
     if (sign < 0) cc.negateClass();
     re2.runes = cc.toArray();
     this.push(re2);
-  }
-};
-var AtomicReference = class {
-  constructor(initialValue) {
-    this.value = initialValue;
-  }
-  get() {
-    return this.value;
-  }
-  set(newValue) {
-    this.value = newValue;
-  }
-  compareAndSet(expect, update) {
-    if (this.value === expect) {
-      this.value = update;
-      return true;
-    }
-    return false;
   }
 };
 var RE2 = class RE22 {
@@ -25647,7 +25865,7 @@ var RE2 = class RE22 {
     this.prefixUTF8 = null;
     this.prefixComplete = false;
     this.prefixRune = 0;
-    this.pooled = new AtomicReference();
+    this.machinePool = [];
     this.dfa = new DFA(this.prog);
     this.onepass = OnePass.compile(this.prog);
     this.prefilter = null;
@@ -25681,7 +25899,10 @@ var RE2 = class RE22 {
     }
     return [];
   }
-  executeEngine(input, pos, anchor, ncap) {
+  createLookbehindState() {
+    return this.prog.numLb > 0 ? new LookbehindState(this.prog) : null;
+  }
+  executeEngine(input, pos, anchor, ncap, lbState = null) {
     if (this.prefixComplete && (ncap === 0 || this.numSubexp === 0)) return this.matchPrefixComplete(input, pos, anchor, ncap);
     if (this.prefilter !== null && anchor === RE2Flags.UNANCHORED) {
       if (!this.prefilter.eval(input, pos)) return null;
@@ -25689,14 +25910,14 @@ var RE2 = class RE22 {
     if (this.onepass !== null) return OnePass.execute(this, input, pos, anchor, ncap);
     if (ncap > 0) {
       if (this.prog.numLb === 0 && input.endPos() <= Backtracker.maxBitStateLen(this.prog)) return Backtracker.execute(this, input, pos, anchor, ncap);
-      return this.doExecuteNFA(input, pos, anchor, ncap);
+      return this.doExecuteNFA(input, pos, anchor, ncap, lbState);
     }
     if (this.prog.numLb === 0) {
       const dfaResult = this.dfa.match(input, pos, anchor);
       if (dfaResult !== null) return dfaResult ? [] : null;
       if (input.endPos() <= Backtracker.maxBitStateLen(this.prog)) return Backtracker.execute(this, input, pos, anchor, ncap);
     }
-    return this.doExecuteNFA(input, pos, anchor, ncap);
+    return this.doExecuteNFA(input, pos, anchor, ncap, lbState);
   }
   /**
   * Returns the number of parenthesized subexpressions in this regular expression.
@@ -25711,42 +25932,23 @@ var RE2 = class RE22 {
     return this.prog.numInst();
   }
   get() {
-    let head;
-    do
-      head = this.pooled.get();
-    while (head && !this.pooled.compareAndSet(head, head.next));
-    return head;
+    return this.machinePool.length > 0 ? this.machinePool.pop() : null;
   }
   reset() {
-    this.pooled.set(null);
+    this.machinePool.length = 0;
   }
-  put(m, isNew) {
-    let head = this.pooled.get();
-    do {
-      head = this.pooled.get();
-      if (!isNew && head) {
-        m = Machine.fromMachine(m);
-        isNew = true;
-      }
-      if (m.next !== head) m.next = head;
-    } while (!this.pooled.compareAndSet(head, m));
+  put(m) {
+    this.machinePool.push(m);
   }
   toString() {
     return this.expr;
   }
-  doExecuteNFA(input, pos, anchor, ncap) {
+  doExecuteNFA(input, pos, anchor, ncap, lbState = null) {
     let m = this.get();
-    let isNew = false;
-    if (!m) {
-      m = Machine.fromRE2(this);
-      isNew = true;
-    } else if (m.next !== null) {
-      m = Machine.fromMachine(m);
-      isNew = true;
-    }
+    if (!m) m = Machine.fromRE2(this);
     m.init(ncap);
-    const cap = m.match(input, pos, anchor) ? m.submatches() : null;
-    this.put(m, isNew);
+    const cap = m.match(input, pos, anchor, lbState) ? m.submatches() : null;
+    this.put(m);
     return cap;
   }
   match(s) {
@@ -25764,17 +25966,21 @@ var RE2 = class RE22 {
   * @param anchor the anchoring flag (UNANCHORED, ANCHOR_START, ANCHOR_BOTH)
   * @param group the array to fill with submatch positions
   * @param ngroup the number of array pairs to fill in
+  * @param lbState optional state carried between successive matches over the same input (see
+  *   createLookbehindState); omit it to evaluate lookbehinds from the beginning of the input
   * @returns true if a match was found
   */
-  matchWithGroup(input, start, end, anchor, ngroup) {
-    if (!(input instanceof MatcherInputBase)) if (Utils.isByteArray(input)) input = MatcherInput.utf8(input);
-    else input = MatcherInput.utf16(input);
-    return this.matchMachineInput(input, start, end, anchor, ngroup);
+  matchWithGroup(input, start, end, anchor, ngroup, lbState = null) {
+    if (!(input instanceof MatcherInputBase)) {
+      if (Utils.isByteArray(input)) input = MatcherInput.utf8(input);
+      else input = MatcherInput.utf16(input);
+    }
+    return this.matchMachineInput(input, start, end, anchor, ngroup, lbState);
   }
-  matchMachineInput(input, start, end, anchor, ngroup) {
+  matchMachineInput(input, start, end, anchor, ngroup, lbState = null) {
     if (start > end) return [false, null];
     const machineInput = input.isUTF16Encoding() ? MachineInput.fromUTF16(input.asCharSequence(), 0, end) : MachineInput.fromUTF8(input.asBytes(), 0, end);
-    const groupMatch = this.executeEngine(machineInput, start, anchor, 2 * ngroup);
+    const groupMatch = this.executeEngine(machineInput, start, anchor, 2 * ngroup, lbState);
     if (groupMatch === null) return [false, null];
     return [true, groupMatch];
   }
@@ -25811,9 +26017,10 @@ var RE2 = class RE22 {
     let searchPos = 0;
     let out = "";
     const input = MachineInput.fromUTF16(src);
+    const lbState = this.createLookbehindState();
     let numReplaces = 0;
     while (searchPos <= src.length) {
-      const a = this.executeEngine(input, searchPos, RE2Flags.UNANCHORED, 2);
+      const a = this.executeEngine(input, searchPos, RE2Flags.UNANCHORED, 2, lbState);
       if (a === null || a.length === 0) break;
       out += src.substring(lastMatchEnd, a[0]);
       if (a[1] > lastMatchEnd || a[0] === 0) {
@@ -25847,8 +26054,9 @@ var RE2 = class RE22 {
     let pos = 0;
     let i = 0;
     let prevMatchEnd = -1;
+    const lbState = this.createLookbehindState();
     while (i < n && pos <= end) {
-      const matches = this.executeEngine(input, pos, RE2Flags.UNANCHORED, this.prog.numCap);
+      const matches = this.executeEngine(input, pos, RE2Flags.UNANCHORED, this.prog.numCap, lbState);
       if (matches === null || matches.length === 0) break;
       let accept = true;
       if (matches[1] === pos) {
@@ -26116,7 +26324,9 @@ var RE2Set = class RE2Set2 {
   */
   compile() {
     if (this.prog) return;
-    this.prog = Compiler.compileSet(this.regexps);
+    const prog = Compiler.compileSet(this.regexps);
+    if (prog.numInst() > Parser2.MAX_SIZE) throw new RE2JSCompileException(`${Parser2.ERR_LARGE}: the set compiles to ${prog.numInst()} instructions, more than ${Parser2.MAX_SIZE}`);
+    this.prog = prog;
     this.dfa = new DFA(this.prog, this.maxMem);
     this.dummyRe2 = {
       prog: this.prog,
@@ -26522,6 +26732,33 @@ var RE2JS = class RE2JS2 {
     return this.re2Input.executeEngine(machineInput, 0, RE2Flags.ANCHOR_BOTH, 0) !== null;
   }
   /**
+  * Executes a search for a match in a specified string.
+  * Returns a result array, or null if no match is found.
+  * The returned array perfectly mirrors standard JavaScript `RegExpExecArray`,
+  * including `.index`, `.input`, and `.groups` properties.
+  *
+  * @param {string|number[]|Uint8Array} input the input string or byte array
+  * @returns {Array|null} the match array with index, input, and groups properties, or null
+  */
+  exec(input) {
+    const m = this.matcher(input);
+    if (!m.find()) return null;
+    const result = [m.group(0)];
+    for (let i = 1; i <= m.groupCount(); i++) {
+      const val = m.group(i);
+      result.push(val === null ? void 0 : val);
+    }
+    result.index = m.start(0);
+    result.input = input;
+    const namedGroups = this.namedGroups();
+    if (Object.keys(namedGroups).length > 0) {
+      const parsedGroups = m.getNamedGroups();
+      for (const key3 in parsedGroups) if (parsedGroups[key3] === null) parsedGroups[key3] = void 0;
+      result.groups = parsedGroups;
+    } else result.groups = void 0;
+    return result;
+  }
+  /**
   * Splits input around instances of the regular expression. It returns an array giving the strings
   * that occur before, between, and after instances of the regular expression.
   *
@@ -26565,7 +26802,7 @@ var RE2JS = class RE2JS2 {
       }
       result.push(m.substring(last, m.inputLength()));
     }
-    if (limit !== 0 || result.length === 0) result.push(m.substring(last, m.inputLength()));
+    if (limit !== 0 || result.length === 0 && !(last === m.inputLength() && last > 0)) result.push(m.substring(last, m.inputLength()));
     return result;
   }
   /**
@@ -26573,7 +26810,7 @@ var RE2JS = class RE2JS2 {
   * including capturing groups.
   *
   * @param {string|number[]|Uint8Array} input the input string or byte array
-  * @returns {IterableIterator<Array>}
+  * @returns {IterableIterator<RegExpMatchArray>}
   */
   *matchAll(input) {
     const m = this.matcher(input);
@@ -31729,7 +31966,7 @@ var Program = class {
 };
 
 // ../../cel/nodejs/src/engine-version.ts
-var ENGINE_VERSION = "0.142.0+unreleased";
+var ENGINE_VERSION = "0.143.1+unreleased";
 
 // ../../cel/nodejs/src/js-emitter.ts
 var RUNTIME_BINDINGS = [
@@ -57522,7 +57759,7 @@ function evalPathCovers(evalPath, target) {
   if (isEvalPathPattern(evalPath)) return coverRegex(evalPath).test(target);
   return target === evalPath || target.startsWith(`${evalPath}.`) || target.startsWith(`${evalPath}[`);
 }
-function concreteEvalPaths(value2, evalPath, isLeaf = () => false) {
+function concreteEvalPaths(value2, evalPath, isLeaf2 = () => false) {
   if (!isEvalPathPattern(evalPath)) return [evalPath.split(".")];
   const exact = exactRegex(evalPath);
   const prefix = evalPath.slice(0, evalPath.search(PATTERN_FORM));
@@ -57533,7 +57770,7 @@ function concreteEvalPaths(value2, evalPath, isLeaf = () => false) {
       return;
     }
     if (!prefix.startsWith(text3) && !text3.startsWith(prefix)) return;
-    if (!node || typeof node !== "object" || isLeaf(node)) return;
+    if (!node || typeof node !== "object" || isLeaf2(node)) return;
     if (Array.isArray(node)) {
       node.forEach((item, index) => walk7(item, `${text3}[${index}]`, [...segments, String(index)]));
       return;
@@ -62327,34 +62564,91 @@ function injectedNeedOf(manifest) {
   return marker && typeof marker === "object" ? marker : void 0;
 }
 
-// ../../analyzer/nodejs/src/contract-shapes.ts
-var KIND_SHAPE_FIELDS = ["inputType", "outputType", "params", "returns"];
-var INSTANCE_SHAPE_FIELDS = ["params", "returns"];
-function forwardedShapeFieldsOf(manifest) {
-  if (manifest.kind === CEL_ENVIRONMENT_KIND) return ["context"];
-  return manifest.kind === "Telo.Definition" || manifest.kind === "Telo.Abstract" ? KIND_SHAPE_FIELDS : [...INSTANCE_SHAPE_FIELDS, "inputType", "outputType", "schema"];
+// ../../analyzer/nodejs/src/export-entries.ts
+function parseExportEntry(entry2) {
+  const dot = entry2.indexOf(".");
+  return dot > 0 ? { name: entry2.slice(dot + 1), alias: entry2.slice(0, dot) } : { name: entry2 };
 }
-function shapeFieldsOf(manifest) {
-  return manifest.kind === "Telo.Definition" || manifest.kind === "Telo.Abstract" ? KIND_SHAPE_FIELDS : INSTANCE_SHAPE_FIELDS;
-}
-function refSentinelsIn(value2, path) {
-  const out = [];
-  const walk7 = (node, at2) => {
-    if (isRefSentinel(node)) {
-      out.push({ sentinel: node, path: at2 });
-      return;
-    }
-    if (!node || typeof node !== "object" || isTaggedSentinel(node)) return;
-    if (Array.isArray(node)) {
-      node.forEach((item, index) => walk7(item, `${at2}[${index}]`));
-      return;
-    }
-    for (const [key3, child] of Object.entries(node)) {
-      walk7(child, `${at2}.${key3}`);
-    }
+function resolveExportedKinds(modules, aliasToModule) {
+  const out = /* @__PURE__ */ new Map();
+  const ungated = new Set(
+    modules.filter((m) => m.exportsKinds === void 0).map((m) => m.module)
+  );
+  const tableFor = (m) => {
+    let t = out.get(m);
+    if (!t) out.set(m, t = /* @__PURE__ */ new Map());
+    return t;
   };
-  walk7(value2, path);
+  for (let pass = 0; pass <= modules.length; pass++) {
+    let changed = false;
+    for (const { module, exportsKinds } of modules) {
+      const table2 = tableFor(module);
+      for (const entry2 of exportsKinds ?? []) {
+        const { name: suffix, alias } = parseExportEntry(entry2);
+        if (table2.has(suffix)) continue;
+        if (!alias) {
+          table2.set(suffix, `${module}.${suffix}`);
+          changed = true;
+          continue;
+        }
+        const source = aliasToModule(module, alias);
+        const canonical = source ? out.get(source)?.get(suffix) ?? (ungated.has(source) ? `${source}.${suffix}` : void 0) : void 0;
+        if (canonical) {
+          table2.set(suffix, canonical);
+          changed = true;
+        }
+      }
+    }
+    if (!changed) break;
+  }
   return out;
+}
+function stampReExportedKinds(imports, exportedKinds) {
+  for (const { manifest, targetModule } of imports) {
+    const table2 = exportedKinds.get(targetModule);
+    if (!table2) continue;
+    const reExported = {};
+    for (const [suffix, canonical] of table2) {
+      if (canonical !== `${targetModule}.${suffix}`) reExported[suffix] = canonical;
+    }
+    if (Object.keys(reExported).length === 0) continue;
+    manifest.metadata.reExportedKinds = reExported;
+  }
+}
+function stampExportedKinds(imports, declaredKinds) {
+  for (const { manifest, targetModule } of imports) {
+    const declared = declaredKinds.get(targetModule);
+    if (!declared) continue;
+    manifest.metadata.exportedKinds = [...declared];
+  }
+}
+function resolveExportedEnvironments(modules, aliasToModule) {
+  const out = new Map(modules.map(({ module }) => [module, /* @__PURE__ */ new Map()]));
+  for (let pass = 0; pass <= modules.length; pass++) {
+    let changed = false;
+    for (const { module, exported, declared } of modules) {
+      const table2 = out.get(module);
+      for (const entry2 of exported) {
+        if (typeof entry2 !== "string") continue;
+        const { name: name2, alias } = parseExportEntry(entry2);
+        if (table2.has(name2)) continue;
+        const source = alias ? aliasToModule(module, alias) : void 0;
+        const canonical = alias ? source && out.get(source)?.get(name2) : declared.has(name2) ? `${module}.${name2}` : void 0;
+        if (!canonical) continue;
+        table2.set(name2, canonical);
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return out;
+}
+function stampExportedEnvironments(imports, environments) {
+  for (const { manifest, targetModule } of imports) {
+    const table2 = environments.get(targetModule);
+    if (!table2 || table2.size === 0) continue;
+    manifest.metadata.exportedEnvironments = Object.fromEntries(table2);
+  }
 }
 
 // ../../analyzer/nodejs/src/loader-expansion-refusals.ts
@@ -62908,6 +63202,150 @@ function scopedImportsOf(graph, mod, manifests) {
   return out;
 }
 
+// ../../analyzer/nodejs/src/scoped-import-stamps.ts
+function stampScopedImportIdentity(graph) {
+  for (const [file, edges] of graph.scopedImportEdges ?? []) {
+    for (const edge of edges) stampScopedMember(edge.member, edge, file, graph);
+  }
+}
+function stampScopedMember(member, edge, file, graph) {
+  const target = graph.modules.get(edge.targetSource);
+  const libDoc = target?.owner.manifests.find((m) => m && isModuleKind(m.kind));
+  const meta = { ...member.metadata ?? {} };
+  meta.resolvedModuleName = edge.targetModuleName;
+  meta.resolvedNamespace = edge.targetNamespace;
+  meta.resolvedSource = edge.targetSource;
+  meta.scopeHolders = edge.holders.map((h) => h.name);
+  meta.scopePath = scopedMemberPath(edge.place);
+  meta.scopeField = edge.holders[edge.holders.length - 1].field;
+  meta.scopeAnchor = {
+    filePath: file,
+    resource: { kind: edge.holderKind, name: edge.holders[0].name },
+    path: meta.scopePath
+  };
+  if (readLibraryLifecycle(libDoc) === "shared") meta.sharedLibrary = true;
+  member.metadata = meta;
+}
+
+// ../../analyzer/nodejs/src/module-documents.ts
+function collectModuleDocuments(graph) {
+  stampScopedImportIdentity(graph);
+  const reached = reachedModuleSources(graph);
+  const out = [];
+  for (const [source, mod] of graph.modules) {
+    if (source === graph.rootSource) continue;
+    const libDoc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
+    const moduleName2 = libDoc?.metadata?.name;
+    if (!libDoc || !moduleName2) continue;
+    const exportedNames = [];
+    for (const entry2 of libDoc.exports?.resources ?? []) {
+      if (typeof entry2 !== "string") continue;
+      exportedNames.push(parseExportEntry(entry2).name);
+    }
+    out.push({
+      module: moduleName2,
+      sourceId: mod.owner.source,
+      manifests: collectModuleManifests(mod),
+      exportedNames,
+      reached: reached.has(mod.owner.source)
+    });
+  }
+  return out;
+}
+function reachedModuleSources(graph) {
+  const reached = /* @__PURE__ */ new Set();
+  const visit4 = (mod) => {
+    if (reached.has(mod.owner.source)) return;
+    reached.add(mod.owner.source);
+    for (const file of [mod.owner, ...mod.partials]) {
+      const edges = [
+        ...graph.importEdges.get(file.source)?.values() ?? [],
+        ...graph.scopedImportEdges?.get(file.source) ?? []
+      ];
+      for (const edge of edges) {
+        const target = graph.modules.get(edge.targetSource);
+        if (target) visit4(target);
+      }
+    }
+  };
+  visit4(graph.entry);
+  reached.delete(graph.entry.owner.source);
+  return reached;
+}
+function collectModuleManifests(mod) {
+  const owner = stampFile(mod.owner, ownerModuleName(mod.owner));
+  const partials = [];
+  for (const p of mod.partials) {
+    partials.push(...stampFile(p, ownerModuleName(mod.owner)));
+  }
+  const all = [...owner, ...partials];
+  const moduleDoc3 = all.find((m) => isModuleKind(m.kind));
+  if (moduleDoc3) {
+    const ownModule = moduleDoc3.metadata?.name;
+    all.push(...injectedDeclarations(moduleDoc3, ownModule));
+    all.push(...injectedNeedDeclarations(moduleDoc3, ownModule));
+  }
+  return all;
+}
+function ownerModuleName(file) {
+  for (const m of file.manifests) {
+    if (m && isModuleKind(m.kind)) {
+      const name2 = m.metadata?.name;
+      if (typeof name2 === "string") return name2;
+    }
+  }
+  return void 0;
+}
+function stampFile(file, ownerModule2) {
+  const out = [];
+  for (let i = 0; i < file.manifests.length; i++) {
+    const m = file.manifests[i];
+    if (m === null || m === void 0) continue;
+    if (isRefusedImport(m)) continue;
+    const { sourceLine } = file.positions[i];
+    const metadata = {
+      ...m.metadata,
+      source: file.source,
+      sourceLine
+    };
+    if (ownerModule2 && !isModuleKind(m.kind) && !metadata.module) {
+      metadata.module = ownerModule2;
+    }
+    out.push({ ...m, metadata });
+  }
+  return out;
+}
+
+// ../../analyzer/nodejs/src/contract-shapes.ts
+var KIND_SHAPE_FIELDS = ["inputType", "outputType", "params", "returns"];
+var INSTANCE_SHAPE_FIELDS = ["params", "returns"];
+function forwardedShapeFieldsOf(manifest) {
+  if (manifest.kind === CEL_ENVIRONMENT_KIND) return ["context"];
+  return manifest.kind === "Telo.Definition" || manifest.kind === "Telo.Abstract" ? KIND_SHAPE_FIELDS : [...INSTANCE_SHAPE_FIELDS, "inputType", "outputType", "schema"];
+}
+function shapeFieldsOf(manifest) {
+  return manifest.kind === "Telo.Definition" || manifest.kind === "Telo.Abstract" ? KIND_SHAPE_FIELDS : INSTANCE_SHAPE_FIELDS;
+}
+function refSentinelsIn(value2, path) {
+  const out = [];
+  const walk7 = (node, at2) => {
+    if (isRefSentinel(node)) {
+      out.push({ sentinel: node, path: at2 });
+      return;
+    }
+    if (!node || typeof node !== "object" || isTaggedSentinel(node)) return;
+    if (Array.isArray(node)) {
+      node.forEach((item, index) => walk7(item, `${at2}[${index}]`));
+      return;
+    }
+    for (const [key3, child] of Object.entries(node)) {
+      walk7(child, `${at2}.${key3}`);
+    }
+  };
+  walk7(value2, path);
+  return out;
+}
+
 // ../../analyzer/nodejs/src/scoped-import-identity.ts
 function scopeHoldersOf(manifest) {
   const holders = manifest?.metadata?.scopeHolders;
@@ -62976,11 +63414,188 @@ function scopedPathText(keys) {
   return out;
 }
 
-// ../../analyzer/nodejs/src/flatten-for-analyzer.ts
-function parseExportEntry(entry2) {
-  const dot = entry2.indexOf(".");
-  return dot > 0 ? { name: entry2.slice(dot + 1), alias: entry2.slice(0, dot) } : { name: entry2 };
+// ../../analyzer/nodejs/src/re-export-forwarding.ts
+function reExportSpecsFromExports(moduleName2, exportsResources) {
+  const specs = [];
+  for (const entry2 of exportsResources ?? []) {
+    if (typeof entry2 !== "string") continue;
+    const { name: name2, alias } = parseExportEntry(entry2);
+    if (!alias || alias === "Self") continue;
+    specs.push({ module: moduleName2, alias, name: name2 });
+  }
+  return specs;
 }
+function forwardReExportManifests(result, specs, aliasToModule) {
+  const forwarded2 = /* @__PURE__ */ new Map();
+  const add = (key3, m) => forwarded2.set(key3, [...forwarded2.get(key3) ?? [], m]);
+  for (const m of result) {
+    const meta = m.metadata;
+    if (meta?.forwardedExport && meta.module && meta.name) add(`${meta.module}\0${meta.name}`, m);
+  }
+  const canonicalKind = (kind, ownerModule2) => {
+    if (kind.startsWith("Self.")) return `${ownerModule2}.${kind.slice("Self.".length)}`;
+    const dot = kind.indexOf(".");
+    if (dot <= 0) return kind;
+    const target = aliasToModule(ownerModule2, kind.slice(0, dot));
+    return target ? `${target}.${kind.slice(dot + 1)}` : kind;
+  };
+  for (let pass = 0; pass <= specs.length; pass++) {
+    let added2 = false;
+    for (const spec of specs) {
+      const key3 = `${spec.module}\0${spec.name}`;
+      if (forwarded2.has(key3)) continue;
+      const sourceModule = aliasToModule(spec.module, spec.alias);
+      if (!sourceModule) continue;
+      const sources = forwarded2.get(`${sourceModule}\0${spec.name}`);
+      if (!sources) continue;
+      for (const src of sources) {
+        const sourceMeta = src.metadata;
+        const sourcePath2 = sourceMeta.reExport ? sourceMeta.reExport.importPath : sourceMeta.importPath;
+        if (sourcePath2 && sourcePath2[sourcePath2.length - 1] !== spec.alias) continue;
+        if (isExpansionSentinel(src)) {
+          const manifest2 = reExportedChoice(src, spec, sourceModule, sourcePath2, canonicalKind);
+          result.push(manifest2);
+          add(key3, manifest2);
+          added2 = true;
+          continue;
+        }
+        const kind = canonicalKind(src.kind, sourceModule);
+        const manifest = {
+          ...src,
+          kind,
+          metadata: {
+            ...src.metadata,
+            name: spec.name,
+            module: spec.module,
+            forwardedExport: true,
+            // The module that DECLARED it, whose scope its own references are
+            // written in — a projection hop through the copy resolves there.
+            declaringModule: src.metadata.declaringModule ?? sourceModule,
+            ...sourcePath2 ? { importPath: sourcePath2.slice(0, -1) } : {}
+          }
+        };
+        result.push(manifest);
+        add(key3, manifest);
+        added2 = true;
+      }
+    }
+    if (!added2) break;
+  }
+}
+function reExportedChoice(src, spec, sourceModule, sourcePath2, canonicalKind) {
+  const meta = src.metadata;
+  const previous = meta.reExport;
+  const canonicalBranches = (value2) => {
+    if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return value2;
+    const record = value2;
+    if (isExpansionSentinel(value2)) {
+      const out = { ...record };
+      for (const key3 of ["then", "else", "default"]) if (key3 in out) out[key3] = canonicalBranches(out[key3]);
+      const cases = out.cases;
+      if (cases && typeof cases === "object" && !Array.isArray(cases)) {
+        out.cases = Object.fromEntries(Object.entries(cases).map(([k, v]) => [k, canonicalBranches(v)]));
+      }
+      return out;
+    }
+    return typeof record.kind === "string" ? { ...record, kind: canonicalKind(record.kind, sourceModule) } : value2;
+  };
+  const body2 = previous ? src : canonicalBranches(src);
+  return {
+    ...body2,
+    metadata: {
+      ...src.metadata,
+      reExport: {
+        name: spec.name,
+        module: spec.module,
+        declaringModule: previous?.declaringModule ?? meta.declaringModule ?? sourceModule,
+        ...sourcePath2 ? { importPath: sourcePath2.slice(0, -1) } : {}
+      }
+    }
+  };
+}
+
+// ../../analyzer/nodejs/src/module-globals.ts
+function readModuleGlobals(libDoc) {
+  const doc = libDoc;
+  if (!doc) return void 0;
+  const globals = {};
+  for (const key3 of ["variables", "secrets", "ports"]) {
+    const block = key3 === "ports" ? doc[key3] : moduleInputBlock(doc, key3);
+    if (block && typeof block === "object" && !Array.isArray(block)) globals[key3] = block;
+  }
+  const metadata = doc.metadata;
+  if (metadata && typeof metadata === "object" && !Array.isArray(metadata)) {
+    globals.module = metadata;
+  }
+  return Object.keys(globals).length > 0 ? globals : void 0;
+}
+
+// ../../analyzer/nodejs/src/import-stamps.ts
+function stampDeclaredResources(imports, declared) {
+  for (const { manifest, targetModule } of imports) {
+    const names = declared.get(targetModule);
+    if (!names) continue;
+    manifest.metadata.declaredResources = [...names];
+  }
+}
+function stampResolvedSource(imports) {
+  for (const { manifest, targetSource } of imports) {
+    manifest.metadata.resolvedSource = targetSource;
+  }
+}
+function stampSharedLifecycle(imports, shared) {
+  for (const { manifest, targetModule } of imports) {
+    if (!shared.has(targetModule)) continue;
+    manifest.metadata.sharedLibrary = true;
+  }
+}
+function stampRequiredResources(imports, declared, aliasToModule) {
+  for (const { manifest, targetModule } of imports) {
+    const inputs = declared.get(targetModule);
+    if (!inputs?.length) continue;
+    const table2 = {};
+    for (const input of inputs) {
+      table2[input.name] = canonicalizeInputKind(input.kind, targetModule, aliasToModule);
+    }
+    manifest.metadata.requiredResources = table2;
+    const optional2 = inputs.filter((input) => input.optional).map((input) => input.name);
+    if (optional2.length > 0) manifest.metadata.optionalResources = optional2;
+  }
+}
+function stampRequiredNeeds(imports, declared) {
+  for (const { manifest, targetModule } of imports) {
+    const needs = declared.get(targetModule);
+    if (!needs?.length) continue;
+    const table2 = {};
+    for (const need of needs) {
+      table2[need.name] = {
+        kind: need.kind,
+        optional: need.optional,
+        ...need.parameters !== void 0 ? { parameters: need.parameters } : {},
+        ...need.version !== void 0 ? { version: need.version } : {},
+        ...need.features !== void 0 ? { features: need.features } : {}
+      };
+    }
+    manifest.metadata.requiredNeeds = table2;
+  }
+}
+function stampedNeedParametersPaths(manifest) {
+  const stamp = manifest.metadata?.requiredNeeds;
+  if (!stamp || typeof stamp !== "object") return [];
+  return Object.entries(stamp).filter(([, need]) => need?.parameters !== void 0).map(([name2]) => `metadata.requiredNeeds.${name2}.parameters`);
+}
+function canonicalizeInputKind(kind, ownModule, aliasToModule) {
+  const dot = kind.indexOf(".");
+  if (dot <= 0) return kind;
+  const alias = kind.slice(0, dot);
+  const suffix = kind.slice(dot + 1);
+  if (alias === "Self") return `${ownModule}.${suffix}`;
+  if (alias === "Telo") return kind;
+  const module = aliasToModule(ownModule, alias);
+  return module ? `${module}.${suffix}` : kind;
+}
+
+// ../../analyzer/nodejs/src/flatten-for-analyzer.ts
 function declaresKindOrImport(m) {
   return m.kind === "Telo.Import" || isKindDocument2(m);
 }
@@ -63146,20 +63761,6 @@ function ownShapeIdsIn(value2, ownNames) {
   walk7(value2);
   return out;
 }
-function readModuleGlobals(libDoc) {
-  const doc = libDoc;
-  if (!doc) return void 0;
-  const globals = {};
-  for (const key3 of ["variables", "secrets", "ports"]) {
-    const block = key3 === "ports" ? doc[key3] : moduleInputBlock(doc, key3);
-    if (block && typeof block === "object" && !Array.isArray(block)) globals[key3] = block;
-  }
-  const metadata = doc.metadata;
-  if (metadata && typeof metadata === "object" && !Array.isArray(metadata)) {
-    globals.module = metadata;
-  }
-  return Object.keys(globals).length > 0 ? globals : void 0;
-}
 function withModuleGlobals(m, moduleGlobals) {
   if (!moduleGlobals) return m;
   return {
@@ -63263,29 +63864,6 @@ function edgesFrom(graph, source) {
 function holdersOf(edge) {
   return "holders" in edge ? edge.holders.map((h) => h.name) : [];
 }
-function stampScopedImportIdentity(graph) {
-  for (const [file, edges] of graph.scopedImportEdges ?? []) {
-    for (const edge of edges) stampScopedMember(edge.member, edge, file, graph);
-  }
-}
-function stampScopedMember(member, edge, file, graph) {
-  const target = graph.modules.get(edge.targetSource);
-  const libDoc = target?.owner.manifests.find((m) => m && isModuleKind(m.kind));
-  const meta = { ...member.metadata ?? {} };
-  meta.resolvedModuleName = edge.targetModuleName;
-  meta.resolvedNamespace = edge.targetNamespace;
-  meta.resolvedSource = edge.targetSource;
-  meta.scopeHolders = edge.holders.map((h) => h.name);
-  meta.scopePath = scopedMemberPath(edge.place);
-  meta.scopeField = edge.holders[edge.holders.length - 1].field;
-  meta.scopeAnchor = {
-    filePath: file,
-    resource: { kind: edge.holderKind, name: edge.holders[0].name },
-    path: meta.scopePath
-  };
-  if (readLibraryLifecycle(libDoc) === "shared") meta.sharedLibrary = true;
-  member.metadata = meta;
-}
 function withOwnChoices(manifest) {
   const visit4 = (node) => {
     if (!node || typeof node !== "object" || isTaggedSentinel(node) || isCompiledValue(node)) return node;
@@ -63334,185 +63912,6 @@ function importPathsOf(graph) {
   };
   walk7(graph.rootSource, [], /* @__PURE__ */ new Set([graph.rootSource]));
   return out;
-}
-function reExportSpecsFromExports(moduleName2, exportsResources) {
-  const specs = [];
-  for (const entry2 of exportsResources ?? []) {
-    if (typeof entry2 !== "string") continue;
-    const { name: name2, alias } = parseExportEntry(entry2);
-    if (!alias || alias === "Self") continue;
-    specs.push({ module: moduleName2, alias, name: name2 });
-  }
-  return specs;
-}
-function forwardReExportManifests(result, specs, aliasToModule) {
-  const forwarded2 = /* @__PURE__ */ new Map();
-  const add = (key3, m) => forwarded2.set(key3, [...forwarded2.get(key3) ?? [], m]);
-  for (const m of result) {
-    const meta = m.metadata;
-    if (meta?.forwardedExport && meta.module && meta.name) add(`${meta.module}\0${meta.name}`, m);
-  }
-  const canonicalKind = (kind, ownerModule2) => {
-    if (kind.startsWith("Self.")) return `${ownerModule2}.${kind.slice("Self.".length)}`;
-    const dot = kind.indexOf(".");
-    if (dot <= 0) return kind;
-    const target = aliasToModule(ownerModule2, kind.slice(0, dot));
-    return target ? `${target}.${kind.slice(dot + 1)}` : kind;
-  };
-  for (let pass = 0; pass <= specs.length; pass++) {
-    let added2 = false;
-    for (const spec of specs) {
-      const key3 = `${spec.module}\0${spec.name}`;
-      if (forwarded2.has(key3)) continue;
-      const sourceModule = aliasToModule(spec.module, spec.alias);
-      if (!sourceModule) continue;
-      const sources = forwarded2.get(`${sourceModule}\0${spec.name}`);
-      if (!sources) continue;
-      for (const src of sources) {
-        const sourceMeta = src.metadata;
-        const sourcePath2 = sourceMeta.reExport ? sourceMeta.reExport.importPath : sourceMeta.importPath;
-        if (sourcePath2 && sourcePath2[sourcePath2.length - 1] !== spec.alias) continue;
-        if (isExpansionSentinel(src)) {
-          const manifest2 = reExportedChoice(src, spec, sourceModule, sourcePath2, canonicalKind);
-          result.push(manifest2);
-          add(key3, manifest2);
-          added2 = true;
-          continue;
-        }
-        const kind = canonicalKind(src.kind, sourceModule);
-        const manifest = {
-          ...src,
-          kind,
-          metadata: {
-            ...src.metadata,
-            name: spec.name,
-            module: spec.module,
-            forwardedExport: true,
-            // The module that DECLARED it, whose scope its own references are
-            // written in — a projection hop through the copy resolves there.
-            declaringModule: src.metadata.declaringModule ?? sourceModule,
-            ...sourcePath2 ? { importPath: sourcePath2.slice(0, -1) } : {}
-          }
-        };
-        result.push(manifest);
-        add(key3, manifest);
-        added2 = true;
-      }
-    }
-    if (!added2) break;
-  }
-}
-function reExportedChoice(src, spec, sourceModule, sourcePath2, canonicalKind) {
-  const meta = src.metadata;
-  const previous = meta.reExport;
-  const canonicalBranches = (value2) => {
-    if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return value2;
-    const record = value2;
-    if (isExpansionSentinel(value2)) {
-      const out = { ...record };
-      for (const key3 of ["then", "else", "default"]) if (key3 in out) out[key3] = canonicalBranches(out[key3]);
-      const cases = out.cases;
-      if (cases && typeof cases === "object" && !Array.isArray(cases)) {
-        out.cases = Object.fromEntries(Object.entries(cases).map(([k, v]) => [k, canonicalBranches(v)]));
-      }
-      return out;
-    }
-    return typeof record.kind === "string" ? { ...record, kind: canonicalKind(record.kind, sourceModule) } : value2;
-  };
-  const body2 = previous ? src : canonicalBranches(src);
-  return {
-    ...body2,
-    metadata: {
-      ...src.metadata,
-      reExport: {
-        name: spec.name,
-        module: spec.module,
-        declaringModule: previous?.declaringModule ?? meta.declaringModule ?? sourceModule,
-        ...sourcePath2 ? { importPath: sourcePath2.slice(0, -1) } : {}
-      }
-    }
-  };
-}
-function resolveExportedKinds(modules, aliasToModule) {
-  const out = /* @__PURE__ */ new Map();
-  const ungated = new Set(
-    modules.filter((m) => m.exportsKinds === void 0).map((m) => m.module)
-  );
-  const tableFor = (m) => {
-    let t = out.get(m);
-    if (!t) out.set(m, t = /* @__PURE__ */ new Map());
-    return t;
-  };
-  for (let pass = 0; pass <= modules.length; pass++) {
-    let changed = false;
-    for (const { module, exportsKinds } of modules) {
-      const table2 = tableFor(module);
-      for (const entry2 of exportsKinds ?? []) {
-        const { name: suffix, alias } = parseExportEntry(entry2);
-        if (table2.has(suffix)) continue;
-        if (!alias) {
-          table2.set(suffix, `${module}.${suffix}`);
-          changed = true;
-          continue;
-        }
-        const source = aliasToModule(module, alias);
-        const canonical = source ? out.get(source)?.get(suffix) ?? (ungated.has(source) ? `${source}.${suffix}` : void 0) : void 0;
-        if (canonical) {
-          table2.set(suffix, canonical);
-          changed = true;
-        }
-      }
-    }
-    if (!changed) break;
-  }
-  return out;
-}
-function stampReExportedKinds(imports, exportedKinds) {
-  for (const { manifest, targetModule } of imports) {
-    const table2 = exportedKinds.get(targetModule);
-    if (!table2) continue;
-    const reExported = {};
-    for (const [suffix, canonical] of table2) {
-      if (canonical !== `${targetModule}.${suffix}`) reExported[suffix] = canonical;
-    }
-    if (Object.keys(reExported).length === 0) continue;
-    manifest.metadata.reExportedKinds = reExported;
-  }
-}
-function stampExportedKinds(imports, declaredKinds) {
-  for (const { manifest, targetModule } of imports) {
-    const declared = declaredKinds.get(targetModule);
-    if (!declared) continue;
-    manifest.metadata.exportedKinds = [...declared];
-  }
-}
-function resolveExportedEnvironments(modules, aliasToModule) {
-  const out = new Map(modules.map(({ module }) => [module, /* @__PURE__ */ new Map()]));
-  for (let pass = 0; pass <= modules.length; pass++) {
-    let changed = false;
-    for (const { module, exported, declared } of modules) {
-      const table2 = out.get(module);
-      for (const entry2 of exported) {
-        if (typeof entry2 !== "string") continue;
-        const { name: name2, alias } = parseExportEntry(entry2);
-        if (table2.has(name2)) continue;
-        const source = alias ? aliasToModule(module, alias) : void 0;
-        const canonical = alias ? source && out.get(source)?.get(name2) : declared.has(name2) ? `${module}.${name2}` : void 0;
-        if (!canonical) continue;
-        table2.set(name2, canonical);
-        changed = true;
-      }
-    }
-    if (!changed) break;
-  }
-  return out;
-}
-function stampExportedEnvironments(imports, environments) {
-  for (const { manifest, targetModule } of imports) {
-    const table2 = environments.get(targetModule);
-    if (!table2 || table2.size === 0) continue;
-    manifest.metadata.exportedEnvironments = Object.fromEntries(table2);
-  }
 }
 function forwardReExports(graph, result) {
   const ownerSourceOf = /* @__PURE__ */ new Map();
@@ -63590,156 +63989,6 @@ function forwardReExports(graph, result) {
     const inputs = hostPathInputs2.get(targetModule);
     if (inputs) manifest.metadata.hostPathInputs = inputs;
   }
-}
-function stampDeclaredResources(imports, declared) {
-  for (const { manifest, targetModule } of imports) {
-    const names = declared.get(targetModule);
-    if (!names) continue;
-    manifest.metadata.declaredResources = [...names];
-  }
-}
-function stampResolvedSource(imports) {
-  for (const { manifest, targetSource } of imports) {
-    manifest.metadata.resolvedSource = targetSource;
-  }
-}
-function stampSharedLifecycle(imports, shared) {
-  for (const { manifest, targetModule } of imports) {
-    if (!shared.has(targetModule)) continue;
-    manifest.metadata.sharedLibrary = true;
-  }
-}
-function stampRequiredResources(imports, declared, aliasToModule) {
-  for (const { manifest, targetModule } of imports) {
-    const inputs = declared.get(targetModule);
-    if (!inputs?.length) continue;
-    const table2 = {};
-    for (const input of inputs) {
-      table2[input.name] = canonicalizeInputKind(input.kind, targetModule, aliasToModule);
-    }
-    manifest.metadata.requiredResources = table2;
-    const optional2 = inputs.filter((input) => input.optional).map((input) => input.name);
-    if (optional2.length > 0) manifest.metadata.optionalResources = optional2;
-  }
-}
-function stampRequiredNeeds(imports, declared) {
-  for (const { manifest, targetModule } of imports) {
-    const needs = declared.get(targetModule);
-    if (!needs?.length) continue;
-    const table2 = {};
-    for (const need of needs) {
-      table2[need.name] = {
-        kind: need.kind,
-        optional: need.optional,
-        ...need.parameters !== void 0 ? { parameters: need.parameters } : {},
-        ...need.version !== void 0 ? { version: need.version } : {},
-        ...need.features !== void 0 ? { features: need.features } : {}
-      };
-    }
-    manifest.metadata.requiredNeeds = table2;
-  }
-}
-function stampedNeedParametersPaths(manifest) {
-  const stamp = manifest.metadata?.requiredNeeds;
-  if (!stamp || typeof stamp !== "object") return [];
-  return Object.entries(stamp).filter(([, need]) => need?.parameters !== void 0).map(([name2]) => `metadata.requiredNeeds.${name2}.parameters`);
-}
-function canonicalizeInputKind(kind, ownModule, aliasToModule) {
-  const dot = kind.indexOf(".");
-  if (dot <= 0) return kind;
-  const alias = kind.slice(0, dot);
-  const suffix = kind.slice(dot + 1);
-  if (alias === "Self") return `${ownModule}.${suffix}`;
-  if (alias === "Telo") return kind;
-  const module = aliasToModule(ownModule, alias);
-  return module ? `${module}.${suffix}` : kind;
-}
-function collectModuleDocuments(graph) {
-  stampScopedImportIdentity(graph);
-  const reached = reachedModuleSources(graph);
-  const out = [];
-  for (const [source, mod] of graph.modules) {
-    if (source === graph.rootSource) continue;
-    const libDoc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
-    const moduleName2 = libDoc?.metadata?.name;
-    if (!libDoc || !moduleName2) continue;
-    const exportedNames = [];
-    for (const entry2 of libDoc.exports?.resources ?? []) {
-      if (typeof entry2 !== "string") continue;
-      exportedNames.push(parseExportEntry(entry2).name);
-    }
-    out.push({
-      module: moduleName2,
-      sourceId: mod.owner.source,
-      manifests: collectModuleManifests(mod),
-      exportedNames,
-      reached: reached.has(mod.owner.source)
-    });
-  }
-  return out;
-}
-function reachedModuleSources(graph) {
-  const reached = /* @__PURE__ */ new Set();
-  const visit4 = (mod) => {
-    if (reached.has(mod.owner.source)) return;
-    reached.add(mod.owner.source);
-    for (const file of [mod.owner, ...mod.partials]) {
-      const edges = [
-        ...graph.importEdges.get(file.source)?.values() ?? [],
-        ...graph.scopedImportEdges?.get(file.source) ?? []
-      ];
-      for (const edge of edges) {
-        const target = graph.modules.get(edge.targetSource);
-        if (target) visit4(target);
-      }
-    }
-  };
-  visit4(graph.entry);
-  reached.delete(graph.entry.owner.source);
-  return reached;
-}
-function collectModuleManifests(mod) {
-  const owner = stampFile(mod.owner, ownerModuleName(mod.owner));
-  const partials = [];
-  for (const p of mod.partials) {
-    partials.push(...stampFile(p, ownerModuleName(mod.owner)));
-  }
-  const all = [...owner, ...partials];
-  const moduleDoc3 = all.find((m) => isModuleKind(m.kind));
-  if (moduleDoc3) {
-    const ownModule = moduleDoc3.metadata?.name;
-    all.push(...injectedDeclarations(moduleDoc3, ownModule));
-    all.push(...injectedNeedDeclarations(moduleDoc3, ownModule));
-  }
-  return all;
-}
-function ownerModuleName(file) {
-  for (const m of file.manifests) {
-    if (m && isModuleKind(m.kind)) {
-      const name2 = m.metadata?.name;
-      if (typeof name2 === "string") return name2;
-    }
-  }
-  return void 0;
-}
-function stampFile(file, ownerModule2) {
-  const out = [];
-  for (let i = 0; i < file.manifests.length; i++) {
-    const m = file.manifests[i];
-    if (m === null || m === void 0) continue;
-    if (isRefusedImport(m)) continue;
-    const { sourceLine } = file.positions[i];
-    const metadata = {
-      ...m.metadata,
-      source: file.source,
-      sourceLine
-    };
-    if (ownerModule2 && !isModuleKind(m.kind) && !metadata.module) {
-      metadata.module = ownerModule2;
-    }
-    out.push({ ...m, metadata });
-  }
-  return out;
 }
 
 // ../../analyzer/nodejs/src/alias-resolver.ts
@@ -65170,14 +65419,17 @@ function expandUnion(manifests, space, conditions, skip, mark = false, unreachab
     const beneath2 = (key3) => paths.filter((path) => String(path[0]) === String(key3)).map((path) => path.slice(1));
     const copy = Array.isArray(value2) ? [] : {};
     for (const [key3, field] of Object.entries(value2)) copy[Array.isArray(value2) ? Number(key3) : key3] = carve(field, beneath2(key3), standIn2);
-    const written = built.get(value2);
-    if (written) built.set(copy, written);
-    else if (unwritten.has(value2)) unwritten.add(copy);
+    holdCopy(copy, value2);
     return copy;
   };
   const hold = (container, written) => {
     if (written) built.set(container, written);
     else unwritten.add(container);
+  };
+  const holdCopy = (copy, original) => {
+    const written = built.get(original);
+    if (written) built.set(copy, written);
+    else if (unwritten.has(original)) unwritten.add(copy);
   };
   const placeOf2 = (declaration) => {
     const root = roots.get(declaration);
@@ -65197,6 +65449,7 @@ function expandUnion(manifests, space, conditions, skip, mark = false, unreachab
       bodies.set(reading.definition, reading);
     },
     hold,
+    holdCopy,
     placeOf: placeOf2,
     elements: elements2,
     at: at2,
@@ -73745,6 +73998,15 @@ var SchemaNodeValidator = class {
       return this.validate(node, value2, true);
     };
   }
+  /**
+   * Every finding `node` raises against `value` on its own, as for a node inside
+   * a judged schema: `document` is the one `node` lies in, held as a whole
+   * schema of its own unless a held document already places `node`.
+   */
+  findingsWithin(document, node, value2) {
+    if (!this.placeOf(node)) this.hold(document);
+    return this.validate(node, value2, false);
+  }
   /** What an absolute `$ref` names in a document this validator holds. */
   absoluteReference(ref) {
     return this.referenceTarget(ref, "")?.node;
@@ -74337,94 +74599,263 @@ function copyPlainContainers(value2) {
   );
 }
 
-// ../../analyzer/nodejs/src/value-type-defaults.ts
-var isSchemaObject5 = (node) => !!node && typeof node === "object" && !Array.isArray(node);
+// ../../analyzer/nodejs/src/schema-defaults.ts
 function decodedSchemaDefault(node, external, root = node) {
   return decodePlainLiterals(structuredClone(node.default), node, external, root);
 }
-function valueTypeDefaultFiller(schema4, external) {
-  const expanded = /* @__PURE__ */ new Map();
-  const expand4 = (start) => {
-    const memo3 = expanded.get(start.schema);
-    if (memo3) return memo3;
-    const parts = [];
+var isSchemaObject5 = (node) => !!node && typeof node === "object" && !Array.isArray(node);
+var isPart = (part) => part !== void 0;
+function isLeaf(value2) {
+  return isCompiledValue(value2) || isTaggedSentinel(value2) || isResolvedReference(value2);
+}
+function schemaDefaults(schema4, options = {}) {
+  const { external, admits: admits2 = () => true, inPlace = false, other, copied, decide: decide2 } = options;
+  const holds3 = "held" in options;
+  const held = options.held;
+  const leaf = (value2) => holds3 && value2 === held || isLeaf(value2) || (options.leaf?.(value2) ?? false);
+  const read2 = options.read ?? ((part) => decodedSchemaDefault(part.schema, external, part.root));
+  const top = { schema: isSchemaObject5(schema4) ? schema4 : {}, root: schema4 };
+  const sub = (node, part) => isSchemaObject5(node) ? { schema: node, root: part.root } : void 0;
+  const fillsHere = (part) => "default" in part.schema && admits2(part);
+  const referenced2 = (part) => {
+    if (typeof part.schema.$ref !== "string") return void 0;
+    const target = resolveRefIn(part.schema, part.root, external);
+    return target.schema !== part.schema ? target : void 0;
+  };
+  const ownProperties = (part) => isSchemaObject5(part.schema.properties) ? Object.entries(part.schema.properties).flatMap(([key3, child]) => {
+    const at2 = sub(child, part);
+    return at2 ? [[key3, at2]] : [];
+  }) : [];
+  const patterns = (part) => isSchemaObject5(part.schema.patternProperties) ? Object.entries(part.schema.patternProperties).flatMap(([pattern2, child]) => {
+    const at2 = sub(child, part);
+    return at2 ? [[pattern2, at2]] : [];
+  }) : [];
+  const matchers = /* @__PURE__ */ new Map();
+  const matches = (pattern2, key3) => {
+    let matcher = matchers.get(pattern2);
+    if (!matcher) matchers.set(pattern2, matcher = schemaPattern(pattern2, "u"));
+    return matcher.test(key3);
+  };
+  const isAdditional = (part, key3) => !(isSchemaObject5(part.schema.properties) && Object.hasOwn(part.schema.properties, key3)) && !patterns(part).some(([pattern2]) => matches(pattern2, key3));
+  const tuple = (part) => Array.isArray(part.schema.items) ? part.schema.items.map((item) => sub(item, part) ?? { schema: {}, root: part.root }) : void 0;
+  const dependencySchemas = (part) => isSchemaObject5(part.schema.dependencies) ? Object.entries(part.schema.dependencies).flatMap(([key3, dependency]) => {
+    const at2 = sub(dependency, part);
+    return at2 ? [[key3, at2]] : [];
+  }) : [];
+  const branches = (part) => "if" in part.schema ? [sub(part.schema.then, part), sub(part.schema.else, part)].filter(isPart) : [];
+  const sameValue5 = (part) => [
+    ...[referenced2(part)].filter(isPart),
+    ...Array.isArray(part.schema.allOf) ? part.schema.allOf.flatMap((m) => [sub(m, part)].filter(isPart)) : [],
+    ...branches(part),
+    ...dependencySchemas(part).map(([, p]) => p)
+  ];
+  const memberParts = (part) => [
+    ...ownProperties(part).map(([, p]) => p),
+    ...patterns(part).map(([, p]) => p),
+    ...[sub(part.schema.additionalProperties, part), sub(part.schema.additionalItems, part)].filter(isPart),
+    ...isSchemaObject5(part.schema.items) ? [sub(part.schema.items, part)] : tuple(part) ?? []
+  ];
+  const beneath2 = /* @__PURE__ */ new Map();
+  const fillsBeneath = (start) => {
+    const known = beneath2.get(start.schema);
+    if (known !== void 0) return known;
     const seen = /* @__PURE__ */ new Set();
-    const visit4 = (part) => {
-      if (seen.has(part.schema)) return;
-      seen.add(part.schema);
-      parts.push(part);
-      if (typeof part.schema.$ref === "string") {
-        const target = resolveRefIn(part.schema, part.root, external);
-        if (target.schema !== part.schema) visit4(target);
+    const pending = [start];
+    let reached = false;
+    while (pending.length > 0 && !reached) {
+      const next = pending.pop();
+      if (seen.has(next.schema)) continue;
+      seen.add(next.schema);
+      const answered = beneath2.get(next.schema);
+      if (answered !== void 0) {
+        reached = answered;
+        continue;
       }
-      for (const member of Array.isArray(part.schema.allOf) ? part.schema.allOf : []) {
-        if (isSchemaObject5(member)) visit4({ schema: member, root: part.root });
+      pending.push(...sameValue5(next));
+      for (const child of memberParts(next)) {
+        if (fillsHere(child)) reached = true;
+        pending.push(child);
+      }
+    }
+    beneath2.set(start.schema, reached);
+    return reached;
+  };
+  const isContainer4 = (value2) => Array.isArray(value2) || isCelRecord(value2);
+  const isOther = (value2) => value2 !== null && typeof value2 === "object" && !leaf(value2) && !isContainer4(value2);
+  const visit4 = (value2, part, at2) => {
+    if (value2 === null || typeof value2 !== "object" || leaf(value2)) return value2;
+    if (!at2.trace && !fillsBeneath(part)) return value2;
+    if (!isContainer4(value2)) {
+      return other ? other(value2, (inner) => visit4(inner, part, { ...at2, inPlace: false, trace: void 0 }), () => void 0) : value2;
+    }
+    let out = value2;
+    let owned3 = at2.inPlace;
+    const set2 = (key3, next) => {
+      if (next === out[key3]) return;
+      if (!owned3) {
+        const copy = Array.isArray(out) ? [...out] : { ...out };
+        copied?.(copy, out);
+        out = copy;
+        owned3 = true;
+      }
+      out[key3] = next;
+    };
+    const same = (p, holding2 = at2.holding) => {
+      const next = visit4(out, p, { ...at2, holding: holding2, inPlace: owned3 });
+      if (next !== out) {
+        out = next;
+        owned3 = true;
       }
     };
-    visit4(start);
-    expanded.set(start.schema, parts);
-    return parts;
+    const member = (key3, child) => {
+      at2.trace?.(key3, child, at2.holding);
+      const held2 = out[key3];
+      if (held2 === void 0) return;
+      const within5 = fillsHere(child) ? /* @__PURE__ */ new Set([...at2.filling, child.schema]) : at2.filling;
+      set2(key3, visit4(held2, child, { filling: within5, holding: at2.holding, keys: [...at2.keys, key3], inPlace: false }));
+    };
+    const assign2 = (key3, child) => {
+      if (!fillsHere(child) || at2.filling.has(child.schema)) return;
+      const missing = () => at2.holding ? held : read2(child);
+      if (out[key3] === void 0) set2(key3, missing());
+      else if (other && isOther(out[key3])) set2(key3, other(out[key3], (inner) => inner, missing));
+    };
+    const target = referenced2(part);
+    if (target) same(target);
+    for (const m of Array.isArray(part.schema.allOf) ? part.schema.allOf : []) {
+      const p = sub(m, part);
+      if (p) same(p);
+    }
+    if ("if" in part.schema && (isSchemaObject5(part.schema.then) || isSchemaObject5(part.schema.else))) {
+      const condition = part.schema.if;
+      const verdict = typeof condition === "boolean" ? condition : isSchemaObject5(condition) && decide2 ? decide2({ schema: condition, root: part.root }, out, at2.keys) : void 0;
+      if (verdict === "held" && holds3) {
+        for (const branch of branches(part)) same(branch, true);
+      } else if (verdict === true || verdict === false) {
+        const branch = sub(verdict ? part.schema.then : part.schema.else, part);
+        if (branch) same(branch);
+      }
+    }
+    if (Array.isArray(out)) {
+      const positions = tuple(part);
+      positions?.forEach((position, i) => assign2(i, position));
+      const additional2 = sub(part.schema.additionalItems, part);
+      if (positions && additional2) {
+        for (let i = positions.length; i < out.length; i++) member(i, additional2);
+      }
+      if (positions) positions.forEach((position, i) => i < out.length && member(i, position));
+      else {
+        const items = sub(part.schema.items, part);
+        if (items) for (let i = 0; i < out.length; i++) member(i, items);
+      }
+      return out;
+    }
+    const properties = ownProperties(part);
+    for (const [key3, child] of properties) assign2(key3, child);
+    const additional = sub(part.schema.additionalProperties, part);
+    if (additional) {
+      for (const key3 of Object.keys(out)) if (isAdditional(part, key3)) member(key3, additional);
+    }
+    for (const [key3, dependency] of dependencySchemas(part)) {
+      if (out[key3] !== void 0) same(dependency);
+    }
+    for (const [key3, child] of properties) member(key3, child);
+    for (const [pattern2, child] of patterns(part)) {
+      for (const key3 of Object.keys(out)) if (matches(pattern2, key3)) member(key3, child);
+    }
+    return out;
   };
-  const holdsInstance = reachability((part) => {
-    const s = part.schema;
-    const children = [
-      ...Object.values(isSchemaObject5(s.properties) ? s.properties : {}),
-      ...Object.values(isSchemaObject5(s.patternProperties) ? s.patternProperties : {}),
-      s.items,
-      s.additionalProperties,
-      ...["allOf", "anyOf", "oneOf"].flatMap((key3) => Array.isArray(s[key3]) ? s[key3] : [])
-    ];
-    const next = children.filter(isSchemaObject5).map((child) => ({ schema: child, root: part.root }));
-    if (typeof s.$ref === "string") {
-      const target = resolveRefIn(s, part.root, external);
-      if (target.schema !== s) next.push(target);
+  const schemaMembers = (part, key3, holding2, out, seen) => {
+    if (seen.has(part.schema)) return;
+    seen.add(part.schema);
+    const target = referenced2(part);
+    if (target) schemaMembers(target, key3, holding2, out, seen);
+    for (const m of Array.isArray(part.schema.allOf) ? part.schema.allOf : []) {
+      const p = sub(m, part);
+      if (p) schemaMembers(p, key3, holding2, out, seen);
     }
-    return { found: isInstanceSlot(s), next };
-  });
-  const fillsBeneath = reachability((part) => {
-    const next = [];
-    let found = false;
-    for (const { schema: s, root } of expand4(part)) {
-      for (const child of isSchemaObject5(s.properties) ? Object.values(s.properties) : []) {
-        if (!isSchemaObject5(child)) continue;
-        const at2 = { schema: child, root };
-        if ("default" in child && holdsInstance(at2)) found = true;
-        next.push(at2);
-      }
-      if (isSchemaObject5(s.items)) next.push({ schema: s.items, root });
+    if (holds3) {
+      for (const branch of branches(part)) schemaMembers(branch, key3, true, out, seen);
+      for (const [, dependency] of dependencySchemas(part)) schemaMembers(dependency, key3, true, out, seen);
     }
-    return { found, next };
-  });
-  const top = { schema: schema4, root: schema4 };
-  if (!fillsBeneath(top)) return void 0;
-  const fill = (value2, part) => {
-    if (!value2 || typeof value2 !== "object" || isCompiledValue(value2) || isTaggedSentinel(value2)) return;
-    const parts = expand4(part);
-    if (Array.isArray(value2)) {
-      for (const { schema: s, root } of parts) {
-        if (!isSchemaObject5(s.items)) continue;
-        const items = { schema: s.items, root };
-        if (fillsBeneath(items)) for (const item of value2) fill(item, items);
-      }
+    if (typeof key3 === "number") {
+      const positions = tuple(part);
+      const items = positions ? key3 < positions.length ? positions[key3] : sub(part.schema.additionalItems, part) : sub(part.schema.items, part);
+      if (items) out.push({ part: items, holding: holding2 });
       return;
     }
-    if (!isCelRecord(value2)) return;
-    const record = value2;
-    for (const { schema: s, root } of parts) {
-      if (!isSchemaObject5(s.properties)) continue;
-      for (const [key3, child] of Object.entries(s.properties)) {
-        if (!isSchemaObject5(child)) continue;
-        const at2 = { schema: child, root };
-        if (record[key3] === void 0 && "default" in child && holdsInstance(at2)) {
-          record[key3] = decodedSchemaDefault(child, external, root);
+    const additional = sub(part.schema.additionalProperties, part);
+    if (additional && isAdditional(part, key3)) out.push({ part: additional, holding: holding2 });
+    const named2 = ownProperties(part).find(([name2]) => name2 === key3);
+    if (named2) out.push({ part: named2[1], holding: holding2 });
+    for (const [pattern2, child] of patterns(part)) if (matches(pattern2, key3)) out.push({ part: child, holding: holding2 });
+  };
+  const partsAt = (keys, path) => {
+    let parts = [{ part: top, holding: false }];
+    keys.forEach((key3, i) => {
+      const next = [];
+      const parent = path?.[i];
+      if (isContainer4(parent)) {
+        let value2 = parent;
+        for (const { part, holding: holding2 } of parts) {
+          value2 = visit4(value2, part, {
+            filling: /* @__PURE__ */ new Set(),
+            holding: holding2,
+            keys: keys.slice(0, i),
+            inPlace: false,
+            trace: (k, child, h) => {
+              if (k === key3) next.push({ part: child, holding: h });
+            }
+          });
         }
-        if (record[key3] !== void 0 && fillsBeneath(at2)) fill(record[key3], at2);
+      } else {
+        for (const { part, holding: holding2 } of parts) schemaMembers(part, key3, holding2, next, /* @__PURE__ */ new Set());
       }
+      parts = next;
+    });
+    return parts;
+  };
+  const fill = (value2, keys = [], path) => {
+    let out = value2;
+    for (const { part, holding: holding2 } of partsAt(keys, path)) {
+      out = visit4(out, part, { filling: /* @__PURE__ */ new Set(), holding: holding2, keys, inPlace });
+    }
+    return out;
+  };
+  let any;
+  return {
+    get fillsAny() {
+      return any ??= fillsBeneath(top);
+    },
+    fill,
+    missingAt: (missing, rest = [], path) => {
+      if (missing.length === 0) return void 0;
+      const key3 = missing[missing.length - 1];
+      const written = path?.[missing.length - 1];
+      const holder = Array.isArray(written) ? [...written] : isContainer4(written) ? { ...written } : typeof key3 === "number" ? [] : {};
+      delete holder[key3];
+      let node = fill(holder, missing.slice(0, -1), path?.slice(0, missing.length - 1))[key3];
+      for (const segment2 of rest) {
+        if (holds3 && node === held) return held;
+        if (node === null || typeof node !== "object") return void 0;
+        node = node[segment2];
+      }
+      return node;
     }
   };
-  return (value2) => fill(value2, top);
 }
-function reachability(step) {
+
+// ../../analyzer/nodejs/src/value-type-defaults.ts
+var isSchemaObject6 = (node) => !!node && typeof node === "object" && !Array.isArray(node);
+function valueTypeDefaultFiller(schema4, external, decide2) {
+  const holdsInstance = instanceReach(external);
+  if (!schemaDefaults(schema4, { external, admits: holdsInstance }).fillsAny) return void 0;
+  const reader = schemaDefaults(schema4, { external, inPlace: true, ...decide2 ? { decide: decide2 } : {} });
+  return (value2) => {
+    reader.fill(value2);
+  };
+}
+function instanceReach(external) {
   const answers = /* @__PURE__ */ new Map();
   return (start) => {
     const known = answers.get(start.schema);
@@ -74441,13 +74872,100 @@ function reachability(step) {
         reached = answered;
         continue;
       }
-      const { found, next } = step(part);
-      reached = found;
-      pending.push(...next);
+      const s = part.schema;
+      if (isInstanceSlot(s)) {
+        reached = true;
+        continue;
+      }
+      const children = [
+        ...Object.values(isSchemaObject6(s.properties) ? s.properties : {}),
+        ...Object.values(isSchemaObject6(s.patternProperties) ? s.patternProperties : {}),
+        ...Object.values(isSchemaObject6(s.dependencies) ? s.dependencies : {}),
+        ...Array.isArray(s.items) ? s.items : [s.items],
+        s.additionalItems,
+        s.additionalProperties,
+        s.then,
+        s.else,
+        ...["allOf", "anyOf", "oneOf"].flatMap((key3) => Array.isArray(s[key3]) ? s[key3] : [])
+      ];
+      pending.push(...children.filter(isSchemaObject6).map((child) => ({ schema: child, root: part.root })));
+      if (typeof s.$ref === "string") {
+        const target = resolveRefIn(s, part.root, external);
+        if (target.schema !== s) pending.push(target);
+      }
     }
     answers.set(start.schema, reached);
     return reached;
   };
+}
+
+// ../../analyzer/nodejs/src/schema-if-judgement.ts
+var shapeValidators = /* @__PURE__ */ new WeakMap();
+function shapeNodeValidator(shapes) {
+  let nodes = shapeValidators.get(shapes);
+  if (!nodes) {
+    nodes = new SchemaNodeValidator(createAjv("analysis-verbose"), {
+      resolveReference: (id) => shapes(id),
+      run: (check, value2) => check(opaqueSchemaView(value2))
+    });
+    shapeValidators.set(shapes, nodes);
+  }
+  return nodes;
+}
+function schemaIfJudgement(nodes, options = {}) {
+  const { unknown, knownAtCreation } = options;
+  return (part, value2, keys) => {
+    const standIns = /* @__PURE__ */ new Map();
+    const data2 = standingIn(value2, "", standIns, unknown);
+    const viewed = opaqueSchemaView(data2);
+    const raised = nodes.findingsWithin(part.root, part.schema, viewed);
+    if (raised === void 0 || !Array.isArray(raised)) return undecided2();
+    if (raised.length === 0) return true;
+    if (standIns.size === 0) return false;
+    const judged = judgeSchemaFindings(raised, {
+      value: data2,
+      schema: part.schema,
+      standIns,
+      validate: (node, v) => nodes.findingsWithin(part.root, node, opaqueSchemaView(v)),
+      reference: (node, ref) => nodes.reference(node, ref)
+    });
+    if (!judged.finished) return undecided2();
+    if (judged.issues.length > 0) return false;
+    return undecided2();
+    function undecided2() {
+      if (!knownAtCreation) return void 0;
+      for (const pointer of standIns.keys()) {
+        const at2 = pointer === "" ? [] : pointer.slice(1).split("/").map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+        if (knownAtCreation([...keys, ...at2.map((s, i) => Array.isArray(valueAt5(value2, at2.slice(0, i))) ? Number(s) : s)], valueAt5(value2, at2))) {
+          return "held";
+        }
+      }
+      return void 0;
+    }
+  };
+}
+function valueAt5(root, keys) {
+  let node = root;
+  for (const key3 of keys) {
+    if (node === null || typeof node !== "object") return void 0;
+    node = node[key3];
+  }
+  return node;
+}
+function standingIn(value2, pointer, standIns, unknown) {
+  const reading = unknown?.(value2) ? void 0 : readStandIn(value2);
+  if (reading?.kind === "value") return reading.value;
+  if (reading || unknown?.(value2)) {
+    standIns.set(pointer, { class: "computed" });
+    return Symbol("not known yet");
+  }
+  if (Array.isArray(value2)) return value2.map((item, i) => standingIn(item, `${pointer}/${i}`, standIns, unknown));
+  if (!isCelRecord(value2)) return value2;
+  const out = {};
+  for (const [key3, member] of Object.entries(value2)) {
+    out[key3] = standingIn(member, `${pointer}/${key3.replace(/~/g, "~0").replace(/\//g, "~1")}`, standIns, unknown);
+  }
+  return out;
 }
 
 // ../../analyzer/nodejs/src/schema-validation.ts
@@ -74486,7 +75004,7 @@ function schemaPatternRefusalIn(schema4) {
       if (error.keyword !== "format" || error.params?.format !== "regex") continue;
       const key3 = error.propertyName;
       const pointer = key3 === void 0 ? error.instancePath : `${error.instancePath}/${key3.replace(/~/g, "~0").replace(/\//g, "~1")}`;
-      const pattern2 = key3 ?? valueAt5(schema4, error.instancePath);
+      const pattern2 = key3 ?? valueAt6(schema4, error.instancePath);
       const reason = typeof pattern2 === "string" ? schemaPatternRefusal(pattern2) : void 0;
       if (reason === void 0) continue;
       refusal = new SchemaPatternError(reason, pointer);
@@ -74496,7 +75014,7 @@ function schemaPatternRefusalIn(schema4) {
   judgedPatterns.set(schema4, refusal);
   return refusal;
 }
-function valueAt5(document, pointer) {
+function valueAt6(document, pointer) {
   let at2 = document;
   for (const raw of pointer.split("/").slice(1)) {
     if (!at2 || typeof at2 !== "object") return void 0;
@@ -74670,6 +75188,13 @@ var localCycleGuard;
 var recursesInPlace = (schema4) => (localCycleGuard ??= new InPlaceCycleGuard(() => void 0)).holds(schema4);
 var defaultFillingValidators = /* @__PURE__ */ new WeakMap();
 var defaultFillers = /* @__PURE__ */ new WeakMap();
+var defaultIfJudgement;
+var ifJudgement = () => defaultIfJudgement ??= schemaIfJudgement(
+  new SchemaNodeValidator(createAjv("analysis-verbose"), {
+    resolveReference: (id) => registeredDocument(defaultFillingAjv, id),
+    run: (check, value2) => check(opaqueSchemaView(value2))
+  })
+);
 function validateAgainstSchemaWithDefaults(data2, schema4) {
   if (recursesInPlace(schema4)) return finishedValidation([]);
   let validate2 = defaultFillingValidators.get(schema4);
@@ -74684,7 +75209,7 @@ function validateAgainstSchemaWithDefaults(data2, schema4) {
   }
   const compiled2 = validate2;
   let filler = defaultFillers.get(schema4);
-  if (filler === void 0) defaultFillers.set(schema4, filler = valueTypeDefaultFiller(schema4) ?? null);
+  if (filler === void 0) defaultFillers.set(schema4, filler = valueTypeDefaultFiller(schema4, void 0, ifJudgement()) ?? null);
   const fill = filler;
   return withinValueDepth(data2, () => {
     const copy = structuredClone(data2);
@@ -86754,7 +87279,7 @@ function forwardPointOf(places2, path) {
   return match;
 }
 var ONE_CONFIGURATION = new ConditionSpace([]);
-function buildTemplateForwardViews(manifests, names, declarations, registry, aliases, scopes, bodyOf, bindingOf3) {
+function buildTemplateForwardViews(manifests, names, declarations, registry, aliases, scopes, bodyOf, bindingOf3, shapes) {
   const union = expandUnion([], ONE_CONFIGURATION, /* @__PURE__ */ new Map());
   const taken = /* @__PURE__ */ new Set();
   for (const m of manifests) if (typeof m.metadata?.name === "string") taken.add(m.metadata.name);
@@ -86767,6 +87292,7 @@ function buildTemplateForwardViews(manifests, names, declarations, registry, ali
     scopes,
     ...bodyOf ? { bodyOf } : {},
     ...bindingOf3 ? { bindingOf: bindingOf3 } : {},
+    ...shapes ? { shapes } : {},
     taken
   });
   const views = new TemplateForwardViews();
@@ -87096,7 +87622,7 @@ function forwardedEntries(holder, runner, input, expanded) {
     const links = [];
     const crossed = [];
     for (const forward of templateForwardsOf(entry2.manifest)) {
-      const source = forward.consumer ? fromConsumer(holder, forward.consumer, union.space) : base == null ? fromSelf(holder, forward.self, input) : throughBase(base, forward.self, holder, input);
+      const source = forward.consumer ? fromConsumer(holder, forward.consumer, input, base) : base == null ? fromSelf(holder, forward.self, input) : throughBase(base, forward.self, holder, input);
       if (source === ABSENT2 || !source && forward.consumer) {
         unset(view, forward.at, forward.route);
         const at3 = formatPath(forward.at);
@@ -87298,14 +87824,19 @@ function forwardNode(reached, space) {
   for (const r of reached) add(r, r.node, r.holding, r.written, r.exact);
   return options.some((option) => option.present) ? new Alternatives(options) : void 0;
 }
-function fromSelf(holder, self, input) {
+function fromSelf(holder, self, input, mapped2 = UNMAPPED) {
   const { union, crossing } = input;
   const { space } = union;
   const reached = [];
   let unknown = false;
   let crossedAt;
   const crossed = /* @__PURE__ */ new Map();
-  const selfDefault = selfDefaults(holder, input);
+  const defaults = selfDefaults(holder, input, mapped2 !== UNMAPPED);
+  const runnerKeys = (keys) => keys.length <= mapped2.from ? [...mapped2.at] : [...mapped2.at, ...keys.slice(mapped2.from)];
+  const runnerPath = (values) => [
+    ...mapped2.at.map(() => void 0),
+    ...values.slice(mapped2.from)
+  ];
   const optionsOf = (node2, written, exact, holding2, each) => {
     for (const option of node2.options) {
       const h = meet(space, holding2, holdingOf(option));
@@ -87313,23 +87844,36 @@ function fromSelf(holder, self, input) {
       each(option.present ? option.value : void 0, exact ? written : option.moved ? option.at : written, exact || !!option.exact, h);
     }
   };
-  const unset2 = (declaration, within5, i, holding2) => {
-    const filled = declaration === holder.manifest ? valueAlong(selfDefault(within5), self.slice(i)) : void 0;
+  const unset2 = (declaration, within5, values, holding2) => {
+    let filled;
+    if (declaration === holder.manifest) {
+      const missing = runnerKeys(within5);
+      filled = defaults.missingAt(missing, runnerKeys([...self]).slice(missing.length), runnerPath(values));
+      if (holdsHeld(filled)) {
+        unknown = true;
+        return;
+      }
+    }
     reached.push(
       filled !== void 0 ? { node: structuredClone(filled), written: void 0, exact: false, holding: holding2 } : { absent: true, node: void 0, written: void 0, exact: false, holding: holding2 }
     );
   };
-  const walk7 = (node2, declaration, within5, i, written, exact, holding2) => {
+  const walk7 = (node2, declaration, within5, values, i, written, exact, holding2) => {
     if (isAlternatives(node2)) {
-      optionsOf(node2, written, exact, holding2, (value2, w, e, h) => walk7(value2, declaration, within5, i, w, e, h));
+      optionsOf(node2, written, exact, holding2, (value2, w, e, h) => walk7(value2, declaration, within5, values, i, w, e, h));
       return;
     }
     if (node2 === void 0) {
-      unset2(declaration, within5, i, holding2);
+      unset2(declaration, within5, values, holding2);
       return;
     }
     if (i === self.length) {
-      reached.push({ node: node2, written, exact, holding: holding2 });
+      const filled = declaration === holder.manifest && self.length > 0 ? defaults.fill(node2, runnerKeys([...self]), runnerPath(values)) : node2;
+      if (holdsHeld(filled)) {
+        unknown = true;
+        return;
+      }
+      reached.push({ node: filled, written, exact, holding: holding2 });
       return;
     }
     if (!isPlainObject19(node2)) {
@@ -87339,21 +87883,22 @@ function fromSelf(holder, self, input) {
     const segment2 = self[i];
     const next = node2[segment2];
     const nextWritten = written && !exact ? [...written, segment2] : written;
-    if (i === self.length - 1) walk7(next, declaration, [...within5, segment2], i + 1, nextWritten, exact, holding2);
-    else at2(next, declaration, [...within5, segment2], i + 1, nextWritten, exact, holding2);
+    const nextValues = [...values, node2];
+    if (i === self.length - 1) walk7(next, declaration, [...within5, segment2], nextValues, i + 1, nextWritten, exact, holding2);
+    else at2(next, declaration, [...within5, segment2], nextValues, i + 1, nextWritten, exact, holding2);
   };
-  const at2 = (node2, declaration, within5, i, written, exact, holding2) => {
+  const at2 = (node2, declaration, within5, values, i, written, exact, holding2) => {
     if (isAlternatives(node2)) {
-      optionsOf(node2, written, exact, holding2, (value2, w, e, h) => at2(value2, declaration, within5, i, w, e, h));
+      optionsOf(node2, written, exact, holding2, (value2, w, e, h) => at2(value2, declaration, within5, values, i, w, e, h));
       return;
     }
     if (node2 === void 0) {
-      unset2(declaration, within5, i, holding2);
+      unset2(declaration, within5, values, holding2);
       return;
     }
     const targets = crossing.isSite(declaration, within5, holding2) ? crossing.targets(node2, declaration, holding2) : void 0;
     if (!targets) {
-      walk7(node2, declaration, within5, i, written, exact, holding2);
+      walk7(node2, declaration, within5, values, i, written, exact, holding2);
       return;
     }
     crossedAt ??= self.slice(0, i);
@@ -87368,10 +87913,10 @@ function fromSelf(holder, self, input) {
         unknown = true;
         continue;
       }
-      walk7(crossing.read(named2), named2, [], i, written, true, h);
+      walk7(crossing.read(named2), named2, [], [], i, written, true, h);
     }
   };
-  walk7(holder.manifest, holder.manifest, [], 0, rootWritten(holder, union), false, EVERYWHERE);
+  walk7(holder.manifest, holder.manifest, [], [], 0, rootWritten(holder, union), false, EVERYWHERE);
   const node = forwardNode(reached, space);
   if (!node) return unknown ? void 0 : ABSENT2;
   return {
@@ -87380,31 +87925,89 @@ function fromSelf(holder, self, input) {
     crossed: [...crossed.values()].flatMap((byPlace) => [...byPlace.values()])
   };
 }
-function selfDefaults(holder, input) {
+var UNMAPPED = { at: [], from: 0 };
+var HELD2 = Object.freeze({ heldByAnUndecidedBranch: true });
+function holdsHeld(value2) {
+  if (value2 === HELD2) return true;
+  if (isAlternatives(value2)) return value2.options.some((option) => option.present && holdsHeld(option.value));
+  if (!value2 || typeof value2 !== "object" || isOpaque(value2)) return false;
+  return Object.values(value2).some(holdsHeld);
+}
+var selfDefaultReaders = /* @__PURE__ */ new WeakMap();
+function selfDefaults(holder, input, mapped2 = false) {
+  let byDefinition = selfDefaultReaders.get(input);
+  if (!byDefinition) selfDefaultReaders.set(input, byDefinition = /* @__PURE__ */ new Map());
+  let readers = byDefinition.get(holder.definition);
+  if (!readers) byDefinition.set(holder.definition, readers = {});
+  const known = mapped2 ? readers.mapped : readers.own;
+  if (known) return known;
   const resolveDef = moduleScopedDefResolver(input.registry, input.aliases, input.scopes);
   const runner = templateRunnerOf(holder.definition, resolveDef);
-  const schema4 = input.registry.effectiveSchemaOf(runner);
-  return (keys) => {
-    let node = schema4;
-    for (const key3 of keys) {
-      const properties = node?.properties;
-      node = properties && typeof properties === "object" ? properties[String(key3)] : void 0;
-      if (!node || typeof node !== "object") return void 0;
-    }
-    return keys.length > 0 && "default" in node ? node.default : void 0;
-  };
+  const schema4 = input.registry.effectiveSchemaOf(runner) ?? {};
+  const external = input.shapes ?? input.registry.shapeLookup;
+  let sites;
+  const evaluatedAtCreation = (keys) => celEvalModeAt(sites ??= kindCelEvalSites(holder.definition, input.registry, input.registry.shapeLookup), formatPath(keys)) === "compile";
+  const reader = schemaDefaults(schema4, {
+    external,
+    read: (part) => structuredClone(part.schema.default),
+    leaf: (value2) => isOpaque(value2) || isConsumerForward(value2),
+    decide: schemaIfJudgement(shapeNodeValidator(external), {
+      unknown: (value2) => isAlternatives(value2) || value2 === HELD2 || isConsumerForward(value2),
+      knownAtCreation: (keys, value2) => mapped2 || isAlternatives(value2) || value2 === HELD2 || evaluatedAtCreation(keys)
+    }),
+    held: HELD2,
+    other: (value2, fill, missing) => {
+      if (!isAlternatives(value2)) return value2;
+      let changed = false;
+      const options = value2.options.map((option) => {
+        const held = option.present ? fill(option.value) : missing();
+        if (held === void 0 || option.present && held === option.value) return option;
+        changed = true;
+        return { ...option, present: true, value: held };
+      });
+      return changed ? new Alternatives(options) : value2;
+    },
+    copied: (copy, original) => input.union.holdCopy(copy, original)
+  });
+  if (mapped2) readers.mapped = reader;
+  else readers.own = reader;
+  return reader;
 }
-function valueAlong(value2, keys) {
-  let node = value2;
+function valuesAlong(holder, keys) {
+  const values = [];
+  let node = holder;
   for (const key3 of keys) {
-    if (!isPlainObject19(node)) return void 0;
-    node = node[key3];
+    values.push(node);
+    node = isPlainObject19(node) || Array.isArray(node) ? node[key3] : void 0;
   }
-  return node;
+  return values;
 }
-function fromConsumer(holder, forward, space) {
+function runnerKeysThroughBase(base, keys) {
+  let best;
+  readBaseMapping(base, {
+    forward: (path, at2) => {
+      const leads = path.length <= keys.length && path.every((segment2, i) => String(segment2) === String(keys[i]));
+      if (leads && (!best || path.length > best.from)) best = { at: at2, from: path.length };
+      return void 0;
+    },
+    opaque: () => void 0
+  });
+  return best ? [...best.at, ...keys.slice(best.from)] : void 0;
+}
+function fromConsumer(holder, forward, input, base) {
+  const { space } = input.union;
+  const filled = (node2, keys) => {
+    if (keys.length === 0) return node2;
+    let out;
+    if (base == null) out = selfDefaults(holder, input).fill(node2, keys, valuesAlong(holder.manifest, keys));
+    else {
+      const runnerKeys = runnerKeysThroughBase(base, keys);
+      out = runnerKeys ? selfDefaults(holder, input, true).fill(node2, runnerKeys) : node2;
+    }
+    return holdsHeld(out) ? node2 : out;
+  };
   if (forward.outcomes) {
-    const reached = forward.outcomes.filter((o) => o.holder === holder.manifest).map((o) => ({ node: o.value, written: o.written, exact: false, holding: o.holding }));
+    const reached = forward.outcomes.filter((o) => o.holder === holder.manifest).map((o) => ({ node: filled(o.value, o.keys), written: o.written, exact: false, holding: o.holding }));
     const node2 = forwardNode(reached, space);
     return node2 && { node: node2, links: [{ at: [], from: [...forward.keys] }] };
   }
@@ -87416,7 +88019,7 @@ function fromConsumer(holder, forward, space) {
   }
   if (node === void 0) return void 0;
   const written = holder.isView ? void 0 : forward.keys;
-  const built = forwardNode([{ node, written, exact: false, holding: EVERYWHERE }], space);
+  const built = forwardNode([{ node: filled(node, forward.keys), written, exact: false, holding: EVERYWHERE }], space);
   return built && { node: built, links: [{ at: [], from: [...forward.keys] }] };
 }
 function throughBase(base, self, holder, input) {
@@ -87424,13 +88027,13 @@ function throughBase(base, self, holder, input) {
   let node = base;
   for (let i = 0; i < self.length; i++) {
     const forwarded3 = selfForwardPath(node);
-    if (forwarded3) return fromSelf(holder, [...forwarded3, ...self.slice(i)], input);
+    if (forwarded3) return fromSelf(holder, [...forwarded3, ...self.slice(i)], input, { at: self.slice(0, i), from: forwarded3.length });
     if (!isPlainObject19(node)) return void 0;
     node = node[self[i]];
     if (node === void 0) return void 0;
   }
   const forwarded2 = selfForwardPath(node);
-  if (forwarded2) return fromSelf(holder, forwarded2, input);
+  if (forwarded2) return fromSelf(holder, forwarded2, input, { at: self, from: forwarded2.length });
   const links = [];
   const value2 = readBaseMapping(node, {
     forward: (path, at2) => {
@@ -87443,7 +88046,9 @@ function throughBase(base, self, holder, input) {
     hold: (container) => union.hold(container)
   });
   if (links.length === 0) return void 0;
-  return { node: heldNode(value2, EVERYWHERE, [], false), links };
+  const filled = self.length > 0 ? selfDefaults(holder, input, true).fill(value2, self) : value2;
+  if (holdsHeld(filled)) return void 0;
+  return { node: heldNode(filled, EVERYWHERE, [], false), links };
 }
 function readBaseMapping(node, reading, at2 = []) {
   const path = selfForwardPath(node);
@@ -89752,7 +90357,7 @@ function controllerConfiguration(manifest, definition, resolveDef, authorSchemaO
     const writer = mapper.metadata?.module;
     const from = data2;
     data2 = readBaseMapping(mapper.base, {
-      forward: (path) => valueAt6(from, path),
+      forward: (path) => valueAt7(from, path),
       opaque: (value2) => {
         if (!isRefSentinel(value2)) return COMPUTED;
         if (writer && value2 && typeof value2 === "object") writers.set(value2, writer);
@@ -89781,7 +90386,7 @@ function mapperOf(def, resolveDef) {
   }
   return void 0;
 }
-function valueAt6(root, path) {
+function valueAt7(root, path) {
   let cur = root;
   for (const key3 of path) {
     if (!cur || typeof cur !== "object") return void 0;
@@ -93170,7 +93775,7 @@ function resolveNeedTable(graph) {
     if (module.checked) checkModule(graph, module, problem, logic);
   }
   checkConstraintsVerified(graph, problem, logic);
-  const { entries, environment: environment2, applications } = walkTree2(graph);
+  const { entries, environment: environment2, applications, applicationSites } = walkTree2(graph);
   const root = graph.modules.get(graph.root);
   checkLibraryAddressNeeds(graph, problem);
   if (root?.application) {
@@ -93178,7 +93783,7 @@ function resolveNeedTable(graph) {
     checkAddressNeeds(root, problem);
     checkEnvNames(root, environment2, problem, graph.logic);
   }
-  return { entries, problems, environment: environment2, applications };
+  return { entries, problems, environment: environment2, applications, applicationSites };
 }
 function checkRootSupplyReached(graph, root, environment2, report) {
   const reported = /* @__PURE__ */ new Set();
@@ -94174,10 +94779,18 @@ function walkTree2(graph) {
       add(target, need, [...instance.path, need.name], supply, instance.reachedVia, link, heldOf.get(instance));
     }
   }
+  const applicationSites = instancesOf(tree).flatMap(
+    (instance) => (graph.modules.get(instance.module)?.applicationDeclarations ?? []).map((declaration) => ({
+      ...declaration,
+      path: [...instance.path, ...declaration.place],
+      module: instance.module
+    }))
+  );
   const applications = instancesOf(tree).flatMap(
     (instance) => (graph.modules.get(instance.module)?.applications ?? []).map((place2) => [...instance.path, ...place2])
   );
   return {
+    applicationSites,
     entries,
     environment: entries.filter((entry2) => entry2.supply === "environment"),
     applications
@@ -94274,7 +94887,8 @@ function moduleUnit(key3, manifests, scope, targetOf) {
     needs: readNeeds(doc).map((need) => ({ ...need, type: resolve2(need.kind) })),
     resourceInputs,
     declarations,
-    applications: applicationsOf(declarations, resolve2, scope),
+    applications: applicationDeclarationsOf(declarations, resolve2, scope).map((entry2) => entry2.place),
+    applicationDeclarations: applicationDeclarationsOf(declarations, resolve2, scope),
     ...scope.referenceSites ? {
       references: referencesOf(
         declarations,
@@ -94290,12 +94904,14 @@ function moduleUnit(key3, manifests, scope, targetOf) {
     checked: true
   };
 }
-function applicationsOf(declarations, resolve2, scope) {
+function applicationDeclarationsOf(declarations, resolve2, scope) {
   const out = [];
   const visit4 = (manifest, type, holders) => {
     const name2 = manifest.metadata?.name;
     const place2 = [...holders, name2];
-    if (type !== void 0 && scope.runsApplication?.(type) === true) out.push(place2);
+    if (type !== void 0 && scope.runsApplication?.(type) === true) {
+      out.push({ place: place2, manifest, field: scope.applicationSourceField?.(type) });
+    }
     if (type === void 0 || !scope.referenceSites) return;
     const view = manifest.kind === type ? manifest : { ...manifest, kind: type };
     for (const site of scope.referenceSites(view)) {
@@ -96761,11 +97377,11 @@ function outlineResource(node, manifest, sources, valueOf, matchOf2) {
 function predicateOf(row, manifest, valueOf) {
   if (row.predicateField === void 0) return void 0;
   const path = `${row.path}.${row.predicateField}`;
-  return valueOf(manifest, path, valueAt7(manifest, path));
+  return valueOf(manifest, path, valueAt8(manifest, path));
 }
 function outlineEdge(edge, row, manifest, valueOf, match) {
   const inputsPath = row?.inputs ?? (edge.inputs !== void 0 && !row ? edge.inputs.replace(/^\//, "").replace(/\//g, ".") : void 0);
-  const inputs = inputsPath !== void 0 ? valueOf(manifest, inputsPath, valueAt7(manifest, inputsPath)) : void 0;
+  const inputs = inputsPath !== void 0 ? valueOf(manifest, inputsPath, valueAt8(manifest, inputsPath)) : void 0;
   return {
     id: edge.id,
     use: [...edge.use],
@@ -96992,7 +97608,7 @@ function readsOf(sources, manifestOf, rootId) {
   }
   return out;
 }
-function valueAt7(manifest, path) {
+function valueAt8(manifest, path) {
   let current = manifest;
   for (const segment2 of path.match(/[^.[\]]+|\[\d+\]/g) ?? []) {
     if (current === null || typeof current !== "object") return void 0;
@@ -97499,6 +98115,364 @@ function libraryNamedShapes(options, defs, aliases, aliasesByModule, rootModules
   }
   return out;
 }
+function namedShapesAmong(manifests, defs, aliases, aliasesByModule) {
+  return manifests.filter(
+    (m) => typeof m.kind === "string" && inheritedCapability(definitionInScope(defs, m.kind, m.metadata, aliases, aliasesByModule), (k) => defs.resolve(k)) === "Telo.Type"
+  );
+}
+function viewShapeLookup(scope, declarations, options) {
+  let declared;
+  return (id) => {
+    const registered = scope.defs.shapeLookup(id);
+    if (registered) return registered;
+    const named2 = parseCanonicalTypeSchemaId(id);
+    if (!named2) return void 0;
+    declared ??= configuredNamedShapes(
+      declarations(),
+      scope,
+      libraryNamedShapes(options, scope.defs, scope.aliases, scope.aliasesByModule, scope.rootModules)
+    );
+    return declared(named2.moduleName, named2.typeName);
+  };
+}
+
+// ../../analyzer/nodejs/src/definition-ancestry.ts
+var DefinitionAncestry = class {
+  constructor(kinds) {
+    this.kinds = kinds;
+  }
+  /** Reverse inheritance index: parent kind → direct child kinds. */
+  extendedBy = /* @__PURE__ */ new Map();
+  /** Each kind's {@link EffectiveKind}, until a registration. */
+  effectiveKinds = /* @__PURE__ */ new Map();
+  /** Drops every kind's {@link EffectiveKind}: a registration changed what it is built from. */
+  clearEffectiveKinds() {
+    this.effectiveKinds.clear();
+  }
+  /** Indexes the edges a definition adds: the role its `capability:` names and the
+   *  kind its `extends:` names. */
+  indexDefinition(definition, key3) {
+    if (typeof definition.capability === "string" && definition.capability !== key3 && isCapabilityRole(definition.capability)) {
+      this.addExtendedBy(definition.capability, key3);
+    }
+    if (definition.extends) {
+      this.addExtendedBy(definition.extends, key3);
+    }
+  }
+  /** The keys of every kind extending `key`, to any depth. */
+  descendantKeys(key3) {
+    const out = [];
+    const queue = [key3];
+    const seen = new Set(queue);
+    while (queue.length > 0) {
+      for (const child of this.extendedBy.get(queue.shift()) ?? []) {
+        if (seen.has(child)) continue;
+        seen.add(child);
+        out.push(child);
+        queue.push(child);
+      }
+    }
+    return out;
+  }
+  addExtendedBy(parent, child) {
+    const children = this.extendedBy.get(parent);
+    if (children) {
+      if (!children.includes(child)) children.push(child);
+    } else {
+      this.extendedBy.set(parent, [child]);
+    }
+  }
+  /**
+   * What the registered kind means along `extends` — the one answer every
+   * reader interpreting an instance, or treating the kind as a slot or a
+   * target, reads. A reader judging the declaration itself reads the
+   * definition as written.
+   *
+   * Resolved through this registry's own definitions, whose `extends` names the
+   * canonical kind. Lazy, so a child registered before its parent sees the
+   * inherited half once both are present; the same object until a registration.
+   */
+  effectiveKind(kind) {
+    const cached = this.effectiveKinds.get(kind);
+    if (cached) return cached;
+    const def = this.kinds.defs.get(kind);
+    if (!def) return void 0;
+    const resolve2 = (k) => this.kinds.defs.get(k);
+    const declaresSchema = authorSchemaChain(def, resolve2).some((d) => d.schema !== void 0);
+    const schema4 = declaresSchema ? effectiveAuthorSchema(def, resolve2) : void 0;
+    const effective = {
+      // Frozen as the kind's own schema is.
+      schema: schema4 && frozenSchemaCopy(schema4),
+      status: effectiveStatusSchema(def, resolve2),
+      throws: effectiveThrows(def, resolve2),
+      publishedOwnFields: publishedOwnFields(def, resolve2),
+      displayMessages: declaredDisplayMessageEntries(def, resolve2),
+      capability: inheritedCapability(def, resolve2),
+      projectionDeclarer: kindProjectionDeclarer(def, (k) => this.kinds.defs.get(k))
+    };
+    this.effectiveKinds.set(kind, effective);
+    return effective;
+  }
+  /** {@link effectiveKind} for a definition, by the kind it is registered
+   *  under. Undefined for one this registry does not hold. */
+  effectiveKindOf(definition) {
+    if (!definition) return void 0;
+    const { name: name2, module: mod } = definition.metadata;
+    return this.effectiveKind(mod ? `${mod}.${name2}` : name2);
+  }
+  /** The kind's effective author schema ({@link EffectiveKind.schema}). */
+  effectiveSchema(kind) {
+    return this.effectiveKind(kind)?.schema;
+  }
+  /** The effective author schema of a definition, by the kind it is registered
+   *  under; for one this registry does not hold (a synthesized kind), its own. */
+  effectiveSchemaOf(definition) {
+    if (!definition) return void 0;
+    const effective = this.effectiveKindOf(definition);
+    return effective ? effective.schema : definition.schema;
+  }
+  /** The kinds a definition is accepted as DIRECTLY — the same two edges
+   *  `register` feeds into `extendedBy`, read the other way: the role its
+   *  `capability:` names and the kind its `extends:` names. A consumer walking
+   *  these by hand would be a second reading of what an edge IS, and the
+   *  downward index and the upward walk have to agree about that forever. */
+  parentsOf(kind) {
+    const def = this.kinds.defs.get(kind);
+    if (!def) return [];
+    const role = typeof def.capability === "string" && def.capability !== kind && isCapabilityRole(def.capability) ? def.capability : void 0;
+    return [role, def.extends].filter(
+      (parent) => typeof parent === "string" && parent.length > 0
+    );
+  }
+  /** Whether every kind this one descends from is registered.
+   *
+   *  When it is, what the kind implements is FULLY KNOWN: a target it does not
+   *  reach is one it genuinely does not implement, so a mismatch is a verdict.
+   *  When a hop is missing — an unimported abstract, an alias the declaring file
+   *  could not resolve — a mismatch cannot be told from a missing dependency,
+   *  which is the partial context every reference check stays lenient in. */
+  ancestryResolved(kind) {
+    const queue = [kind];
+    const seen = /* @__PURE__ */ new Set();
+    while (queue.length > 0) {
+      const current = queue.shift();
+      if (seen.has(current)) continue;
+      seen.add(current);
+      if (!this.kinds.defs.has(current)) return false;
+      queue.push(...this.parentsOf(current));
+    }
+    return true;
+  }
+  /** Returns all definitions that transitively extend the given abstract kind,
+   *  or play the role it names, to any depth (equivalent to instanceof in OOP).
+   *  Definitions are included regardless of registration order. */
+  getByExtends(abstractKind) {
+    const result = [];
+    const queue = [abstractKind];
+    const seen = new Set(queue);
+    while (queue.length > 0) {
+      const parent = queue.shift();
+      const children = this.extendedBy.get(parent);
+      if (!children) continue;
+      for (const child of children) {
+        if (seen.has(child)) continue;
+        seen.add(child);
+        const def = this.kinds.defs.get(child);
+        if (def) result.push(def);
+        queue.push(child);
+      }
+    }
+    return result;
+  }
+};
+
+// ../../analyzer/nodejs/src/definition-kind-map.ts
+function registryKeyOf(definition) {
+  const { name: name2, module: mod } = definition.metadata;
+  return mod ? `${mod}.${name2}` : name2;
+}
+var DefinitionKindMap = class {
+  environmentsByName = /* @__PURE__ */ new Map();
+  /** Each kind's claimed `telo://<module>/<Kind>` id, by kind key. */
+  kindIdByKey = /* @__PURE__ */ new Map();
+  /** Claimed kind ids not yet registered, with the kind each addresses. */
+  pendingKindIds = /* @__PURE__ */ new Map();
+  /** Registered kind ids, with whether AJV accepted the schema. */
+  materializedKindIds = /* @__PURE__ */ new Map();
+  /** The built-in kinds, whose schemas are not meta-validated. */
+  trustedKinds = /* @__PURE__ */ new Set();
+  /** The subset of `registeredSchemaIds` claimed by a kind's schema. Kinds and
+   *  named `Telo.Type`s share one `telo://<module>/<Name>` id space, so this is
+   *  what lets a colliding type name be reported instead of silently dropped. */
+  definitionSchemaIds = /* @__PURE__ */ new Set();
+  defs = /* @__PURE__ */ new Map();
+  /** DEPRECATED module identity table: identity string → canonical module name
+   *  ("std/pipeline" → "pipeline"). Serves only the legacy
+   *  `<namespace>/<module>#<Kind>` form of `x-telo-ref`, kept resolvable for
+   *  module versions published before constraints named their target by import
+   *  alias. Fed by `metadata.namespace`, which nothing else reads. */
+  identityMap = /* @__PURE__ */ new Map();
+  /** Records the definition under its key, counting the registration. */
+  store(definition) {
+    const key3 = registryKeyOf(definition);
+    this.defs.set(key3, definition);
+    this.registrations++;
+    return key3;
+  }
+  /** `written` is the document `definition` was derived from, and `kinds` the
+   *  step of that derivation holding only its annotation kinds canonical
+   *  (`AnalysisRegistry.registerDefinition`). */
+  recordRegistration(definition, written, kinds) {
+    if (written) this.registeredFrom.set(definition, written);
+    const key3 = registryKeyOf(definition);
+    if (written && kinds && kinds !== written) {
+      this.canonicalKindCopies.set(written, kinds);
+      this.canonicalKindsByKey.set(key3, kinds);
+    } else {
+      this.canonicalKindsByKey.delete(key3);
+    }
+  }
+  /** Auto-registers the legacy telo identity when any Telo built-in is registered,
+   *  so an already-published `x-telo-ref: "telo#Invocable"` still resolves. */
+  registerBuiltinIdentity(definition) {
+    if (definition.kind === "Telo.Abstract" && definition.metadata.module === "Telo") {
+      this.identityMap.set("telo", "Telo");
+    }
+  }
+  setTrusted(key3, trustedSchema) {
+    if (trustedSchema) this.trustedKinds.add(key3);
+    else this.trustedKinds.delete(key3);
+  }
+  /** The kind document `written` with the kinds its annotations name canonical
+   *  in its declaring module and every other node as written — what a reader
+   *  judging the document's annotations compares — or `written` itself when it
+   *  names none to change. */
+  withCanonicalKinds(written) {
+    const known = this.canonicalKindCopies.get(written);
+    if (known) return known;
+    const metadata = written.metadata;
+    if (typeof metadata?.name !== "string") return written;
+    const key3 = typeof metadata.module === "string" && metadata.module ? `${metadata.module}.${metadata.name}` : metadata.name;
+    return this.canonicalKindsByKey.get(key3) ?? written;
+  }
+  canonicalKindCopies = /* @__PURE__ */ new WeakMap();
+  /** The document each registered definition was derived from. */
+  registeredFrom = /* @__PURE__ */ new WeakMap();
+  /** The frozen canonical schema registered for the kind `kind` declares, when
+   *  `kind` — or the document it was copied from — is the document registered
+   *  for that kind; the passes judging a kind document read it rather than a
+   *  copy of their own. */
+  registeredSchemaOf(kind) {
+    const metadata = kind.metadata;
+    if (typeof metadata?.name !== "string") return void 0;
+    const key3 = typeof metadata.module === "string" && metadata.module ? `${metadata.module}.${metadata.name}` : metadata.name;
+    const definition = this.defs.get(key3);
+    const written = definition && this.registeredFrom.get(definition);
+    if (!written || kind !== written && sourceDocumentOf(kind) !== written) return void 0;
+    const schema4 = definition.schema;
+    return isFrozenSchema(schema4) ? schema4 : void 0;
+  }
+  canonicalKindsByKey = /* @__PURE__ */ new Map();
+  /** Bumped by every registration, a re-registration of a kind included: what
+   *  a reader memoizing over the registered definitions keys on. */
+  get generation() {
+    return this.registrations;
+  }
+  registrations = 0;
+  /** DEPRECATED. Register a module identity so the legacy
+   *  `<namespace>/<module>#<Kind>` form of `x-telo-ref` still resolves for module
+   *  versions published before constraints named their target by import alias.
+   *  New manifests declare no namespace and need no identity — their constraints
+   *  are canonicalized to `<module>.<Kind>` before registration.
+   *
+   *  The "telo" identity is reserved for the built-in module and is populated
+   *  automatically when a `Telo.Abstract` registers. A namespace-less module must
+   *  not claim it: overwriting the entry would repoint every legacy `telo#…`
+   *  constraint at a module that declares no such kind, and the resulting
+   *  unresolvable ref reads as partial context rather than an error.
+   *
+   *  @param namespace  The module's `metadata.namespace`, or null when it declares none.
+   *  @param moduleName The module's `metadata.name` (e.g. "pipeline", "web-server"). */
+  registerModuleIdentity(namespace, moduleName2) {
+    if (!namespace || moduleName2 === "Telo") return;
+    this.identityMap.set(`${namespace}/${moduleName2}`, moduleName2);
+  }
+  /** Registers an evaluation environment under its canonical name. */
+  registerEnvironment(environment2) {
+    this.environmentsByName.set(environment2.name, environment2);
+  }
+  /** The evaluation environment registered under a canonical `<Module>.<Name>`. */
+  environment(name2) {
+    return this.environmentsByName.get(name2);
+  }
+  /** Every evaluation environment registered, in registration order. */
+  environments() {
+    return this.environmentsByName.values();
+  }
+  /** Whether a kind's schema claims `id`, so a named type of that id is a collision. */
+  claimsSchemaId(id) {
+    return this.definitionSchemaIds.has(id);
+  }
+  /**
+   * Claims a kind's id in the module-scoped `telo://` space a named `Telo.Type`
+   * uses, so a kind schema and a type schema are addressable the same way and a
+   * `$ref` between them resolves at AJV compile time. One id space per module: a
+   * kind and a named type may not share a name, which `registerNamedTypeSchema`
+   * reports rather than resolving silently.
+   *
+   * The id addresses the kind's EFFECTIVE schema, which its parent decides, so
+   * it is registered on its first lookup (`materializeKindSchema`) rather
+   * than here, where the parent may not be registered yet. `registered` and
+   * `ajvHolds` ask the schema store whether the id is taken there.
+   */
+  claimKindSchemaId(moduleName2, typeName3, key3, registered, ajvHolds) {
+    const id = canonicalTypeSchemaId(moduleName2, typeName3);
+    this.definitionSchemaIds.add(id);
+    if (this.kindIdByKey.get(key3) === id && this.pendingKindIds.has(id)) return;
+    if (registered(id)) return;
+    if (ajvHolds(id)) {
+      throw new Error(`Duplicate definition schema $id: "${id}" is already registered`);
+    }
+    this.kindIdByKey.set(key3, id);
+    this.pendingKindIds.set(id, key3);
+  }
+  /** Resolves an `x-telo-ref` constraint to a canonical registry kind key.
+   *
+   *  The constraint is already canonical `<module>.<Kind>`: a registered copy
+   *  holds alias-form values (`Acme.Store`, `Self.Store`, `Telo.Invocable`)
+   *  resolved in the declaring module's scope (`registeredDefinitionCopy`), so
+   *  no module context is needed here.
+   *
+   *  The legacy `<namespace>/<module>#<Kind>` form still resolves through the
+   *  identity table for module versions published before the alias form existed:
+   *
+   *    "telo#Invocable"         → "Telo.Invocable"
+   *    "std/acme#Server"        → "acme.Server"
+   *
+   *  Returns undefined when a legacy string is malformed or its identity was
+   *  never registered. */
+  resolveRef(xTeloRef) {
+    const hash = xTeloRef.indexOf("#");
+    if (hash === -1) return xTeloRef;
+    if (hash === xTeloRef.length - 1) return void 0;
+    const moduleName2 = this.identityMap.get(xTeloRef.slice(0, hash));
+    if (!moduleName2) return void 0;
+    return `${moduleName2}.${xTeloRef.slice(hash + 1)}`;
+  }
+  resolve(kind) {
+    return this.defs.get(kind);
+  }
+  /** The registry key a resource's kind resolves to — the kind as written
+   *  first, then through `scope` (the declaring module's alias table). */
+  kindKeyOf(kind, scope) {
+    if (this.defs.has(kind)) return kind;
+    const resolved2 = scope?.resolveKind(kind);
+    return resolved2 && this.defs.has(resolved2) ? resolved2 : void 0;
+  }
+  kinds() {
+    return Array.from(this.defs.keys());
+  }
+};
 
 // ../../analyzer/nodejs/src/schema-tag-text.ts
 function schemaWithTagsAsText(value2) {
@@ -97561,8 +98535,11 @@ function withReachedFragmentDefs(schema4, lookup2, base) {
   return { ...schema4, $defs: { ...isObject19(schema4.$defs) ? schema4.$defs : {}, ...added2 } };
 }
 
-// ../../analyzer/nodejs/src/definition-registry.ts
-var varyingCopyRead;
+// ../../analyzer/nodejs/src/definition-schema-store.ts
+function missingSchemaOf2(err) {
+  const missing = err?.missingSchema;
+  return typeof missing === "string" && missing.length > 0 ? missing : void 0;
+}
 function shapeId(ref, module, scope) {
   if (parseCanonicalTypeSchemaId(ref)) return ref;
   const authored = parseTeloTypeRef(ref);
@@ -97570,28 +98547,18 @@ function shapeId(ref, module, scope) {
   const owner = authored.authority === "Self" ? module : scope?.moduleForAlias?.(authored.authority);
   return owner === void 0 ? void 0 : canonicalTypeSchemaId(owner, authored.typeName);
 }
-function missingSchemaOf2(err) {
-  const missing = err?.missingSchema;
-  return typeof missing === "string" && missing.length > 0 ? missing : void 0;
-}
-var CANONICAL_SCOPE = {};
-var DefinitionRegistry = class {
-  environmentsByName = /* @__PURE__ */ new Map();
-  constructor() {
-    for (const def of KERNEL_BUILTINS) this.add(def, true);
+var DefinitionSchemaStore = class {
+  /** `onShapesChanged` runs when a registration or announcement changes what a
+   *  reference reach is built from. */
+  constructor(kinds, ancestry, onShapesChanged) {
+    this.kinds = kinds;
+    this.ancestry = ancestry;
+    this.onShapesChanged = onShapesChanged;
   }
   /** Per-instance AJV for cross-module $ref resolution. Isolated so each registry
    *  (and thus each AnalysisContext) has its own schema store — no stale schemas
    *  across analyze() calls and no unbounded growth across the process lifetime. */
   sharedStore = { ajv: createAjv(), compiled: /* @__PURE__ */ new WeakMap() };
-  /** Each kind's claimed `telo://<module>/<Kind>` id, by kind key. */
-  kindIdByKey = /* @__PURE__ */ new Map();
-  /** Claimed kind ids not yet registered, with the kind each addresses. */
-  pendingKindIds = /* @__PURE__ */ new Map();
-  /** Registered kind ids, with whether AJV accepted the schema. */
-  materializedKindIds = /* @__PURE__ */ new Map();
-  /** The built-in kinds, whose schemas are not meta-validated. */
-  trustedKinds = /* @__PURE__ */ new Set();
   /** The run's named-shape layer, while one is open. */
   layer;
   /** How the unions of a value judged in parts are decided, while a judgement
@@ -97611,169 +98578,26 @@ var DefinitionRegistry = class {
   get ajv() {
     return this.store.ajv;
   }
-  /** The subset of `registeredSchemaIds` claimed by a kind's schema. Kinds and
-   *  named `Telo.Type`s share one `telo://<module>/<Name>` id space, so this is
-   *  what lets a colliding type name be reported instead of silently dropped. */
-  definitionSchemaIds = /* @__PURE__ */ new Set();
   /** Each named `Telo.Type`'s schema as its resource holds it, by canonical id —
    *  the document the reference reach walks where a kind's schema `$ref`s it. */
   namedShapes = /* @__PURE__ */ new Map();
-  defs = /* @__PURE__ */ new Map();
-  /** Reverse inheritance index: parent kind → direct child kinds. */
-  extendedBy = /* @__PURE__ */ new Map();
-  /** Each kind's {@link EffectiveKind}, until a registration. */
-  effectiveKinds = /* @__PURE__ */ new Map();
-  /** Per kind key, per owner alias scope — cleared with `effectiveKinds`. */
-  kindReaches = /* @__PURE__ */ new Map();
-  /** The reaches read through a configuration's own named shapes, by lookup. */
-  configuredReaches = /* @__PURE__ */ new WeakMap();
-  /** Per resource, per reach: a configuration view and the registry read one
-   *  resource through different reaches, and neither evicts the other's. */
-  resourceSites = /* @__PURE__ */ new WeakMap();
-  conditionedSites = /* @__PURE__ */ new WeakMap();
-  decided;
-  /** DEPRECATED module identity table: identity string → canonical module name
-   *  ("std/pipeline" → "pipeline"). Serves only the legacy
-   *  `<namespace>/<module>#<Kind>` form of `x-telo-ref`, kept resolvable for
-   *  module versions published before constraints named their target by import
-   *  alias. Fed by `metadata.namespace`, which nothing else reads. */
-  identityMap = /* @__PURE__ */ new Map();
-  /** Drops every cached reach, a configuration view's included: what a reach
-   *  is built from has changed. */
-  clearReaches() {
-    this.kindReaches.clear();
-    this.configuredReaches = /* @__PURE__ */ new WeakMap();
+  /** Whether a named type or a kind schema is registered under `id`. */
+  isRegisteredSchemaId(id) {
+    return this.registeredSchemaIds.has(id);
   }
-  /** `written` is the document `definition` was derived from, and `kinds` the
-   *  step of that derivation holding only its annotation kinds canonical
-   *  (`AnalysisRegistry.registerDefinition`). */
-  register(definition, written, kinds) {
-    this.add(definition, false);
-    if (written) this.registeredFrom.set(definition, written);
-    const key3 = registryKeyOf(definition);
-    if (written && kinds && kinds !== written) {
-      this.canonicalKindCopies.set(written, kinds);
-      this.canonicalKindsByKey.set(key3, kinds);
-    } else {
-      this.canonicalKindsByKey.delete(key3);
-    }
+  /** Whether the shared AJV instance holds a schema under `id`. */
+  isSharedSchemaHeld(id) {
+    return !!this.sharedStore.ajv.getSchema(id);
   }
-  /** The kind document `written` with the kinds its annotations name canonical
-   *  in its declaring module and every other node as written — what a reader
-   *  judging the document's annotations compares — or `written` itself when it
-   *  names none to change. */
-  withCanonicalKinds(written) {
-    const known = this.canonicalKindCopies.get(written);
-    if (known) return known;
-    const metadata = written.metadata;
-    if (typeof metadata?.name !== "string") return written;
-    const key3 = typeof metadata.module === "string" && metadata.module ? `${metadata.module}.${metadata.name}` : metadata.name;
-    return this.canonicalKindsByKey.get(key3) ?? written;
-  }
-  canonicalKindCopies = /* @__PURE__ */ new WeakMap();
-  /** The document each registered definition was derived from. */
-  registeredFrom = /* @__PURE__ */ new WeakMap();
-  /** The frozen canonical schema registered for the kind `kind` declares, when
-   *  `kind` — or the document it was copied from — is the document registered
-   *  for that kind; the passes judging a kind document read it rather than a
-   *  copy of their own. */
-  registeredSchemaOf(kind) {
-    const metadata = kind.metadata;
-    if (typeof metadata?.name !== "string") return void 0;
-    const key3 = typeof metadata.module === "string" && metadata.module ? `${metadata.module}.${metadata.name}` : metadata.name;
-    const definition = this.defs.get(key3);
-    const written = definition && this.registeredFrom.get(definition);
-    if (!written || kind !== written && sourceDocumentOf(kind) !== written) return void 0;
-    const schema4 = definition.schema;
-    return isFrozenSchema(schema4) ? schema4 : void 0;
-  }
-  canonicalKindsByKey = /* @__PURE__ */ new Map();
-  /** Bumped by every registration, a re-registration of a kind included: what
-   *  a reader memoizing over the registered definitions keys on. */
-  get generation() {
-    return this.registrations;
-  }
-  registrations = 0;
-  /** `trustedSchema` skips meta-validating the schema — only for the built-ins,
-   *  whose validity a test asserts once. */
-  add(definition, trustedSchema) {
-    const { name: name2, module: mod } = definition.metadata;
-    const key3 = registryKeyOf(definition);
-    this.defs.set(key3, definition);
-    this.registrations++;
-    this.effectiveKinds.clear();
-    this.clearReaches();
-    if (typeof definition.capability === "string" && definition.capability !== key3 && isCapabilityRole(definition.capability)) {
-      this.addExtendedBy(definition.capability, key3);
-    }
-    if (definition.extends) {
-      this.addExtendedBy(definition.extends, key3);
-    }
-    if (definition.kind === "Telo.Abstract" && mod === "Telo") {
-      this.identityMap.set("telo", "Telo");
-    }
-    if (trustedSchema) this.trustedKinds.add(key3);
-    else this.trustedKinds.delete(key3);
+  /** Returns the kind ids of `keys` to their claims, rebuilding the stores when a
+   *  registered one was replaced. */
+  releaseKindSchemas(keys) {
     let replaced2 = false;
-    for (const affected of [key3, ...this.descendantKeys(key3)]) {
-      const id = this.kindIdByKey.get(affected);
+    for (const affected of keys) {
+      const id = this.kinds.kindIdByKey.get(affected);
       if (id !== void 0 && this.dematerializeKindSchema(id, affected)) replaced2 = true;
     }
     if (replaced2) this.rebuildStores();
-    if (mod && (definition.schema || definition.extends)) this.claimKindSchemaId(mod, name2, key3);
-  }
-  /** The keys of every kind extending `key`, to any depth. */
-  descendantKeys(key3) {
-    const out = [];
-    const queue = [key3];
-    const seen = new Set(queue);
-    while (queue.length > 0) {
-      for (const child of this.extendedBy.get(queue.shift()) ?? []) {
-        if (seen.has(child)) continue;
-        seen.add(child);
-        out.push(child);
-        queue.push(child);
-      }
-    }
-    return out;
-  }
-  addExtendedBy(parent, child) {
-    const children = this.extendedBy.get(parent);
-    if (children) {
-      if (!children.includes(child)) children.push(child);
-    } else {
-      this.extendedBy.set(parent, [child]);
-    }
-  }
-  /** DEPRECATED. Register a module identity so the legacy
-   *  `<namespace>/<module>#<Kind>` form of `x-telo-ref` still resolves for module
-   *  versions published before constraints named their target by import alias.
-   *  New manifests declare no namespace and need no identity — their constraints
-   *  are canonicalized to `<module>.<Kind>` before registration.
-   *
-   *  The "telo" identity is reserved for the built-in module and is populated
-   *  automatically when a `Telo.Abstract` registers. A namespace-less module must
-   *  not claim it: overwriting the entry would repoint every legacy `telo#…`
-   *  constraint at a module that declares no such kind, and the resulting
-   *  unresolvable ref reads as partial context rather than an error.
-   *
-   *  @param namespace  The module's `metadata.namespace`, or null when it declares none.
-   *  @param moduleName The module's `metadata.name` (e.g. "pipeline", "web-server"). */
-  registerModuleIdentity(namespace, moduleName2) {
-    if (!namespace || moduleName2 === "Telo") return;
-    this.identityMap.set(`${namespace}/${moduleName2}`, moduleName2);
-  }
-  /** Registers an evaluation environment under its canonical name. */
-  registerEnvironment(environment2) {
-    this.environmentsByName.set(environment2.name, environment2);
-  }
-  /** The evaluation environment registered under a canonical `<Module>.<Name>`. */
-  environment(name2) {
-    return this.environmentsByName.get(name2);
-  }
-  /** Every evaluation environment registered, in registration order. */
-  environments() {
-    return this.environmentsByName.values();
   }
   /** Registers a named `Telo.Type` resource's schema under its canonical
    *  module-scoped URI `$id` (`telo://<module>/<name>`), so a sibling schema's
@@ -97787,7 +98611,7 @@ var DefinitionRegistry = class {
    *  `$ref: "telo://<module>/<Name>"` would then silently validate against the
    *  kind's schema instead. The caller reports it; nothing is overwritten. */
   registerNamedTypeSchema(id, schema4) {
-    if (this.definitionSchemaIds.has(id)) return false;
+    if (this.kinds.definitionSchemaIds.has(id)) return false;
     const layer = this.layer;
     if (layer && !layer.shared(id)) {
       if (layer.registered.has(id)) return true;
@@ -97801,14 +98625,14 @@ var DefinitionRegistry = class {
       store.nodes?.ajv.addSchema(registered, id, void 0, false);
       layer.registered.set(id, schema4);
       layer.shapes.set(id, schema4);
-      this.clearReaches();
+      this.onShapesChanged();
       return true;
     }
     if (this.registeredSchemaIds.has(id) || this.sharedStore.ajv.getSchema(id)) return true;
     if (!this.tryAddSchema(schema4, id)) return true;
     this.registeredSchemaIds.add(id);
     this.namedShapes.set(id, schema4);
-    this.clearReaches();
+    this.onShapesChanged();
     return true;
   }
   /** The named shape a non-local `$ref` written in `module` names — announced
@@ -97822,7 +98646,7 @@ var DefinitionRegistry = class {
   }
   /** Whether a kind's schema claims `id`, so a named type of that id is a collision. */
   claimsSchemaId(id) {
-    return this.definitionSchemaIds.has(id);
+    return this.kinds.definitionSchemaIds.has(id);
   }
   /**
    * Announces a named `Telo.Type`'s schema to the reference reach, ahead of its
@@ -97833,7 +98657,7 @@ var DefinitionRegistry = class {
    * produce. A shape already registered, and a kind's own id, are left alone.
    */
   announceNamedShape(id, schema4) {
-    if (this.definitionSchemaIds.has(id) || this.registeredSchemaIds.has(id)) return;
+    if (this.kinds.definitionSchemaIds.has(id) || this.registeredSchemaIds.has(id)) return;
     const layer = this.layer;
     if (layer && !layer.shared(id)) {
       if (layer.registered.has(id)) return;
@@ -97841,7 +98665,7 @@ var DefinitionRegistry = class {
     } else {
       this.namedShapes.set(id, schema4);
     }
-    this.clearReaches();
+    this.onShapesChanged();
   }
   /** `schema` carrying the hoisted fragments of every named shape it reaches,
    *  announced or registered, which a pointer `$ref` based in it needs. */
@@ -97863,7 +98687,7 @@ var DefinitionRegistry = class {
     if (this.layer) throw new Error("internal: a named-shape layer is already open.");
     this.layer = { shared, shapes: /* @__PURE__ */ new Map(), registered: /* @__PURE__ */ new Map() };
     if (this.withheld.size > 0) this.layerStore(this.layer);
-    this.clearReaches();
+    this.onShapesChanged();
   }
   /** Closes the open layer, dropping it, and returns what it registered. */
   closeShapeLayer() {
@@ -97871,7 +98695,7 @@ var DefinitionRegistry = class {
     if (!layer) throw new Error("internal: no named-shape layer is open.");
     this.layer = void 0;
     this.releaseLayerStore(layer);
-    this.clearReaches();
+    this.onShapesChanged();
     return layer.registered;
   }
   /** Hands a layer's instances back blank: nothing compiled for one run
@@ -97893,7 +98717,7 @@ var DefinitionRegistry = class {
   }
   /** The ids of the named shapes the shared registry holds. */
   sharedNamedShapeIds() {
-    return new Set([...this.registeredSchemaIds].filter((id) => !this.definitionSchemaIds.has(id)));
+    return new Set([...this.registeredSchemaIds].filter((id) => !this.kinds.definitionSchemaIds.has(id)));
   }
   /** The open layer's instance: every shared registration, then its own. */
   layerStore(layer) {
@@ -98175,47 +98999,25 @@ var DefinitionRegistry = class {
       }
     };
   }
-  /**
-   * Claims a kind's id in the module-scoped `telo://` space a named `Telo.Type`
-   * uses, so a kind schema and a type schema are addressable the same way and a
-   * `$ref` between them resolves at AJV compile time. One id space per module: a
-   * kind and a named type may not share a name, which `registerNamedTypeSchema`
-   * reports rather than resolving silently.
-   *
-   * The id addresses the kind's EFFECTIVE schema, which its parent decides, so
-   * it is registered on its first lookup ({@link materializeKindSchema}) rather
-   * than here, where the parent may not be registered yet.
-   */
-  claimKindSchemaId(moduleName2, typeName3, key3) {
-    const id = canonicalTypeSchemaId(moduleName2, typeName3);
-    this.definitionSchemaIds.add(id);
-    if (this.kindIdByKey.get(key3) === id && this.pendingKindIds.has(id)) return;
-    if (this.registeredSchemaIds.has(id)) return;
-    if (this.sharedStore.ajv.getSchema(id)) {
-      throw new Error(`Duplicate definition schema $id: "${id}" is already registered`);
-    }
-    this.kindIdByKey.set(key3, id);
-    this.pendingKindIds.set(id, key3);
-  }
   /** Registers a claimed kind id's effective schema, once it is looked up. A
    *  schema AJV refuses is left unregistered rather than aborting the pass — see
    *  {@link tryAddSchema}; the id stays claimed either way. */
   materializeKindSchema(id) {
-    const key3 = this.pendingKindIds.get(id);
+    const key3 = this.kinds.pendingKindIds.get(id);
     if (key3 === void 0) return false;
-    this.pendingKindIds.delete(id);
-    const schema4 = this.effectiveKind(key3)?.schema;
-    const added2 = !!schema4 && this.tryAddSchema(schema4, id, this.trustedKinds.has(key3));
-    this.materializedKindIds.set(id, added2);
+    this.kinds.pendingKindIds.delete(id);
+    const schema4 = this.ancestry.effectiveKind(key3)?.schema;
+    const added2 = !!schema4 && this.tryAddSchema(schema4, id, this.kinds.trustedKinds.has(key3));
+    this.kinds.materializedKindIds.set(id, added2);
     if (added2) this.registeredSchemaIds.add(id);
     return true;
   }
   /** Returns a registered kind id to its claim, with whether AJV held it. */
   dematerializeKindSchema(id, key3) {
-    const added2 = this.materializedKindIds.get(id);
+    const added2 = this.kinds.materializedKindIds.get(id);
     if (added2 === void 0) return false;
-    this.materializedKindIds.delete(id);
-    this.pendingKindIds.set(id, key3);
+    this.kinds.materializedKindIds.delete(id);
+    this.kinds.pendingKindIds.set(id, key3);
     if (!added2) return false;
     this.registeredSchemaIds.delete(id);
     const at2 = this.registeredSchemas.findIndex((entry2) => entry2.id === id);
@@ -98248,87 +99050,41 @@ var DefinitionRegistry = class {
       }
     }
   }
-  /** Resolves an `x-telo-ref` constraint to a canonical registry kind key.
-   *
-   *  The constraint is already canonical `<module>.<Kind>`: a registered copy
-   *  holds alias-form values (`Acme.Store`, `Self.Store`, `Telo.Invocable`)
-   *  resolved in the declaring module's scope (`registeredDefinitionCopy`), so
-   *  no module context is needed here.
-   *
-   *  The legacy `<namespace>/<module>#<Kind>` form still resolves through the
-   *  identity table for module versions published before the alias form existed:
-   *
-   *    "telo#Invocable"         → "Telo.Invocable"
-   *    "std/acme#Server"        → "acme.Server"
-   *
-   *  Returns undefined when a legacy string is malformed or its identity was
-   *  never registered. */
-  resolveRef(xTeloRef) {
-    const hash = xTeloRef.indexOf("#");
-    if (hash === -1) return xTeloRef;
-    if (hash === xTeloRef.length - 1) return void 0;
-    const moduleName2 = this.identityMap.get(xTeloRef.slice(0, hash));
-    if (!moduleName2) return void 0;
-    return `${moduleName2}.${xTeloRef.slice(hash + 1)}`;
+};
+function carvingAjv() {
+  const ajv3 = createAjv();
+  registerSchemaCarveKeyword(ajv3);
+  return ajv3;
+}
+function verboseCarvingAjv() {
+  const ajv3 = createAjv("analysis-verbose");
+  registerSchemaCarveKeyword(ajv3);
+  return ajv3;
+}
+
+// ../../analyzer/nodejs/src/definition-reference-reach.ts
+var varyingCopyRead;
+var CANONICAL_SCOPE = {};
+var DefinitionReferenceReach = class {
+  constructor(kinds, ancestry, schemas3) {
+    this.kinds = kinds;
+    this.ancestry = ancestry;
+    this.schemas = schemas3;
   }
-  resolve(kind) {
-    return this.defs.get(kind);
-  }
-  /**
-   * What the registered kind means along `extends` — the one answer every
-   * reader interpreting an instance, or treating the kind as a slot or a
-   * target, reads. A reader judging the declaration itself reads the
-   * definition as written.
-   *
-   * Resolved through this registry's own definitions, whose `extends` names the
-   * canonical kind. Lazy, so a child registered before its parent sees the
-   * inherited half once both are present; the same object until a registration.
-   */
-  effectiveKind(kind) {
-    const cached = this.effectiveKinds.get(kind);
-    if (cached) return cached;
-    const def = this.defs.get(kind);
-    if (!def) return void 0;
-    const resolve2 = (k) => this.defs.get(k);
-    const declaresSchema = authorSchemaChain(def, resolve2).some((d) => d.schema !== void 0);
-    const schema4 = declaresSchema ? effectiveAuthorSchema(def, resolve2) : void 0;
-    const effective = {
-      // Frozen as the kind's own schema is.
-      schema: schema4 && frozenSchemaCopy(schema4),
-      status: effectiveStatusSchema(def, resolve2),
-      throws: effectiveThrows(def, resolve2),
-      publishedOwnFields: publishedOwnFields(def, resolve2),
-      displayMessages: declaredDisplayMessageEntries(def, resolve2),
-      capability: inheritedCapability(def, resolve2),
-      projectionDeclarer: kindProjectionDeclarer(def, (k) => this.defs.get(k))
-    };
-    this.effectiveKinds.set(kind, effective);
-    return effective;
-  }
-  /** {@link effectiveKind} for a definition, by the kind it is registered
-   *  under. Undefined for one this registry does not hold. */
-  effectiveKindOf(definition) {
-    if (!definition) return void 0;
-    const { name: name2, module: mod } = definition.metadata;
-    return this.effectiveKind(mod ? `${mod}.${name2}` : name2);
-  }
-  /** The kind's effective author schema ({@link EffectiveKind.schema}). */
-  effectiveSchema(kind) {
-    return this.effectiveKind(kind)?.schema;
-  }
-  /** The effective author schema of a definition, by the kind it is registered
-   *  under; for one this registry does not hold (a synthesized kind), its own. */
-  effectiveSchemaOf(definition) {
-    if (!definition) return void 0;
-    const effective = this.effectiveKindOf(definition);
-    return effective ? effective.schema : definition.schema;
-  }
-  /** The registry key a resource's kind resolves to — the kind as written
-   *  first, then through `scope` (the declaring module's alias table). */
-  kindKeyOf(kind, scope) {
-    if (this.defs.has(kind)) return kind;
-    const resolved2 = scope?.resolveKind(kind);
-    return resolved2 && this.defs.has(resolved2) ? resolved2 : void 0;
+  /** Per kind key, per owner alias scope — cleared with `effectiveKinds`. */
+  kindReaches = /* @__PURE__ */ new Map();
+  /** The reaches read through a configuration's own named shapes, by lookup. */
+  configuredReaches = /* @__PURE__ */ new WeakMap();
+  /** Per resource, per reach: a configuration view and the registry read one
+   *  resource through different reaches, and neither evicts the other's. */
+  resourceSites = /* @__PURE__ */ new WeakMap();
+  conditionedSites = /* @__PURE__ */ new WeakMap();
+  decided;
+  /** Drops every cached reach, a configuration view's included: what a reach
+   *  is built from has changed. */
+  clearReaches() {
+    this.kindReaches.clear();
+    this.configuredReaches = /* @__PURE__ */ new WeakMap();
   }
   /**
    * Where a resource's kind reaches (`reference-reach.ts`): the kind's
@@ -98342,9 +99098,9 @@ var DefinitionRegistry = class {
    */
   reachOf(resource, aliases, aliasesByModule, configured) {
     const moduleScope = aliases ? moduleAliasScope(resource.metadata, aliases, aliasesByModule) : void 0;
-    const key3 = this.kindKeyOf(String(resource.kind), moduleScope);
+    const key3 = this.kinds.kindKeyOf(String(resource.kind), moduleScope);
     if (!key3) return void 0;
-    const def = this.defs.get(key3);
+    const def = this.kinds.defs.get(key3);
     const ownerScope = aliases ? moduleAliasScope(def.metadata, aliases, aliasesByModule) : void 0;
     let reaches2 = this.kindReaches;
     if (configured) {
@@ -98355,14 +99111,14 @@ var DefinitionRegistry = class {
     if (!byScope) reaches2.set(key3, byScope = /* @__PURE__ */ new WeakMap());
     const cached = byScope.get(ownerScope ?? CANONICAL_SCOPE);
     if (cached) return cached;
-    const schema4 = this.effectiveSchema(key3) ?? {};
+    const schema4 = this.ancestry.effectiveSchema(key3) ?? {};
     const scopes = new WeakMap([[schema4, ownerScope]]);
     const modules = new WeakMap([
       [schema4, def.metadata.module]
     ]);
     const shapes = (ref, document) => {
       const id = shapeId(ref, modules.get(document), scopes.get(document));
-      const shape = id === void 0 ? void 0 : configured?.(id) ?? this.namedShapeFor(id);
+      const shape = id === void 0 ? void 0 : configured?.(id) ?? this.schemas.namedShapeFor(id);
       if (id !== void 0 && !configured && this.decided?.varying.classesOf(id)) varyingCopyRead?.(id);
       if (shape && !modules.has(shape)) {
         const module = parseCanonicalTypeSchemaId(id).moduleName;
@@ -98487,7 +99243,7 @@ var DefinitionRegistry = class {
     const before = this.decided;
     const lookup2 = (id) => {
       const classes = varying.classesOf(id);
-      if (!classes) return this.namedShapeFor(id);
+      if (!classes) return this.schemas.namedShapeFor(id);
       if (holds3) return classes.find((each) => holds3(each.condition))?.schema;
       return { anyOf: classes.map((each) => each.schema) };
     };
@@ -98511,7 +99267,7 @@ var DefinitionRegistry = class {
     const before = this.decided;
     const lookup2 = (id) => {
       const classes = varying.classesOf(id);
-      if (!classes) return this.namedShapeFor(id);
+      if (!classes) return this.schemas.namedShapeFor(id);
       return { anyOf: classes.map((each) => each.schema) };
     };
     this.decided = { varying, lookup: lookup2 };
@@ -98560,84 +99316,177 @@ var DefinitionRegistry = class {
     const { anchor: anchorName, pointer: jsonPointer } = read2;
     const targetKind = ownerScope ? ownerScope.resolveKind(anchorName) : anchorName;
     if (!targetKind) return void 0;
-    const targetDef = this.resolve(targetKind);
-    const document = this.effectiveSchemaOf(targetDef);
+    const targetDef = this.kinds.resolve(targetKind);
+    const document = this.ancestry.effectiveSchemaOf(targetDef);
     if (!targetDef || !document) return void 0;
     const subSchema = navigateJsonPointer(document, jsonPointer);
     if (!subSchema || typeof subSchema !== "object") return void 0;
     return { node: subSchema, document, definition: targetDef };
   }
-  /** The kinds a definition is accepted as DIRECTLY — the same two edges
-   *  `register` feeds into `extendedBy`, read the other way: the role its
-   *  `capability:` names and the kind its `extends:` names. A consumer walking
-   *  these by hand would be a second reading of what an edge IS, and the
-   *  downward index and the upward walk have to agree about that forever. */
+};
+
+// ../../analyzer/nodejs/src/definition-registry.ts
+var DefinitionRegistry = class {
+  kindMap = new DefinitionKindMap();
+  ancestry = new DefinitionAncestry(this.kindMap);
+  schemas = new DefinitionSchemaStore(this.kindMap, this.ancestry, () => this.reach.clearReaches());
+  reach = new DefinitionReferenceReach(this.kindMap, this.ancestry, this.schemas);
+  constructor() {
+    for (const def of KERNEL_BUILTINS) this.add(def, true);
+  }
+  register(definition, written, kinds) {
+    this.add(definition, false);
+    this.kindMap.recordRegistration(definition, written, kinds);
+  }
+  withCanonicalKinds(written) {
+    return this.kindMap.withCanonicalKinds(written);
+  }
+  registeredSchemaOf(kind) {
+    return this.kindMap.registeredSchemaOf(kind);
+  }
+  /** Bumped by every registration, a re-registration of a kind included: what
+   *  a reader memoizing over the registered definitions keys on. */
+  get generation() {
+    return this.kindMap.generation;
+  }
+  /** `trustedSchema` skips meta-validating the schema — only for the built-ins,
+   *  whose validity a test asserts once. */
+  add(definition, trustedSchema) {
+    const { name: name2, module: mod } = definition.metadata;
+    const key3 = this.kindMap.store(definition);
+    this.ancestry.clearEffectiveKinds();
+    this.reach.clearReaches();
+    this.ancestry.indexDefinition(definition, key3);
+    this.kindMap.registerBuiltinIdentity(definition);
+    this.kindMap.setTrusted(key3, trustedSchema);
+    this.schemas.releaseKindSchemas([key3, ...this.ancestry.descendantKeys(key3)]);
+    if (mod && (definition.schema || definition.extends)) {
+      this.kindMap.claimKindSchemaId(
+        mod,
+        name2,
+        key3,
+        (id) => this.schemas.isRegisteredSchemaId(id),
+        (id) => this.schemas.isSharedSchemaHeld(id)
+      );
+    }
+  }
+  registerModuleIdentity(namespace, moduleName2) {
+    this.kindMap.registerModuleIdentity(namespace, moduleName2);
+  }
+  registerEnvironment(environment2) {
+    this.kindMap.registerEnvironment(environment2);
+  }
+  environment(name2) {
+    return this.kindMap.environment(name2);
+  }
+  environments() {
+    return this.kindMap.environments();
+  }
+  registerNamedTypeSchema(id, schema4) {
+    return this.schemas.registerNamedTypeSchema(id, schema4);
+  }
+  namedShapeAt(ref, module, scope) {
+    return this.schemas.namedShapeAt(ref, module, scope);
+  }
+  claimsSchemaId(id) {
+    return this.kindMap.claimsSchemaId(id);
+  }
+  announceNamedShape(id, schema4) {
+    this.schemas.announceNamedShape(id, schema4);
+  }
+  openShapeLayer(shared) {
+    this.schemas.openShapeLayer(shared);
+  }
+  closeShapeLayer() {
+    return this.schemas.closeShapeLayer();
+  }
+  withholdShapes(ids) {
+    this.schemas.withholdShapes(ids);
+  }
+  releaseWithheldShapes() {
+    this.schemas.releaseWithheldShapes();
+  }
+  sharedNamedShapeIds() {
+    return this.schemas.sharedNamedShapeIds();
+  }
+  withUnionPlan(plan, body2) {
+    return this.schemas.withUnionPlan(plan, body2);
+  }
+  hasSchemaId(id) {
+    return this.schemas.hasSchemaId(id);
+  }
+  /** {@link schemaForId} as the named-shape lookup every eval-site walk takes. */
+  shapeLookup = (id) => this.schemaForId(id);
+  schemaForId(id) {
+    return this.schemas.schemaForId(id);
+  }
+  validateWithRefs(data2, schema4, standIns) {
+    return this.schemas.validateWithRefs(data2, schema4, standIns);
+  }
+  validateAtPointer(data2, document, keys, standIns) {
+    return this.schemas.validateAtPointer(data2, document, keys, standIns);
+  }
+  validateResourceConfig(data2, schema4, standIns, ownValues2) {
+    return this.schemas.validateResourceConfig(data2, schema4, standIns, ownValues2);
+  }
+  schemaCompileError(schema4) {
+    return this.schemas.schemaCompileError(schema4);
+  }
+  withStandInCompiler(standIns, body2) {
+    return this.schemas.withStandInCompiler(standIns, body2);
+  }
+  resolveRef(xTeloRef) {
+    return this.kindMap.resolveRef(xTeloRef);
+  }
+  resolve(kind) {
+    return this.kindMap.resolve(kind);
+  }
+  effectiveKind(kind) {
+    return this.ancestry.effectiveKind(kind);
+  }
+  effectiveKindOf(definition) {
+    return this.ancestry.effectiveKindOf(definition);
+  }
+  effectiveSchema(kind) {
+    return this.ancestry.effectiveSchema(kind);
+  }
+  effectiveSchemaOf(definition) {
+    return this.ancestry.effectiveSchemaOf(definition);
+  }
+  referenceSites(resource, aliases, aliasesByModule, data2 = resource, configured) {
+    return this.reach.referenceSites(resource, aliases, aliasesByModule, data2, configured);
+  }
+  conditionedReferenceSites(resource, varying, aliases, aliasesByModule, data2 = resource) {
+    return this.reach.conditionedReferenceSites(resource, varying, aliases, aliasesByModule, data2);
+  }
+  withDecidedReach(varying, decide2, body2, holds3) {
+    return this.reach.withDecidedReach(varying, decide2, body2, holds3);
+  }
+  withConditionedReach(varying, body2) {
+    return this.reach.withConditionedReach(varying, body2);
+  }
+  referencePositions(resource, aliases, aliasesByModule, data2 = resource, configured) {
+    return this.reach.referencePositions(resource, aliases, aliasesByModule, data2, configured);
+  }
+  declaredReachOf(resource, aliases, aliasesByModule, configured) {
+    return this.reach.declaredReachOf(resource, aliases, aliasesByModule, configured);
+  }
+  resolveSchemaFromNode(schemaFrom, ownerScope) {
+    return this.reach.resolveSchemaFromNode(schemaFrom, ownerScope);
+  }
   parentsOf(kind) {
-    const def = this.defs.get(kind);
-    if (!def) return [];
-    const role = typeof def.capability === "string" && def.capability !== kind && isCapabilityRole(def.capability) ? def.capability : void 0;
-    return [role, def.extends].filter(
-      (parent) => typeof parent === "string" && parent.length > 0
-    );
+    return this.ancestry.parentsOf(kind);
   }
-  /** Whether every kind this one descends from is registered.
-   *
-   *  When it is, what the kind implements is FULLY KNOWN: a target it does not
-   *  reach is one it genuinely does not implement, so a mismatch is a verdict.
-   *  When a hop is missing — an unimported abstract, an alias the declaring file
-   *  could not resolve — a mismatch cannot be told from a missing dependency,
-   *  which is the partial context every reference check stays lenient in. */
   ancestryResolved(kind) {
-    const queue = [kind];
-    const seen = /* @__PURE__ */ new Set();
-    while (queue.length > 0) {
-      const current = queue.shift();
-      if (seen.has(current)) continue;
-      seen.add(current);
-      if (!this.defs.has(current)) return false;
-      queue.push(...this.parentsOf(current));
-    }
-    return true;
+    return this.ancestry.ancestryResolved(kind);
   }
-  /** Returns all definitions that transitively extend the given abstract kind,
-   *  or play the role it names, to any depth (equivalent to instanceof in OOP).
-   *  Definitions are included regardless of registration order. */
   getByExtends(abstractKind) {
-    const result = [];
-    const queue = [abstractKind];
-    const seen = new Set(queue);
-    while (queue.length > 0) {
-      const parent = queue.shift();
-      const children = this.extendedBy.get(parent);
-      if (!children) continue;
-      for (const child of children) {
-        if (seen.has(child)) continue;
-        seen.add(child);
-        const def = this.defs.get(child);
-        if (def) result.push(def);
-        queue.push(child);
-      }
-    }
-    return result;
+    return this.ancestry.getByExtends(abstractKind);
   }
   kinds() {
-    return Array.from(this.defs.keys());
+    return this.kindMap.kinds();
   }
 };
-function registryKeyOf(definition) {
-  const { name: name2, module: mod } = definition.metadata;
-  return mod ? `${mod}.${name2}` : name2;
-}
-function carvingAjv() {
-  const ajv3 = createAjv();
-  registerSchemaCarveKeyword(ajv3);
-  return ajv3;
-}
-function verboseCarvingAjv() {
-  const ajv3 = createAjv("analysis-verbose");
-  registerSchemaCarveKeyword(ajv3);
-  return ajv3;
-}
 
 // ../../analyzer/nodejs/src/instantiable-kind.ts
 function isInstantiableDefinition(def) {
@@ -100151,7 +101000,7 @@ function* memberReads2(value2, path) {
   }
 }
 var IDENTIFIER3 = /^[A-Za-z_]\w*$/;
-var valueAt8 = (root, pointer) => {
+var valueAt9 = (root, pointer) => {
   if (pointer === "") return root;
   let node = root;
   for (const segment2 of pointer.slice(1).split("/")) {
@@ -100200,7 +101049,7 @@ function contextFillCycles(owner, host) {
         const fills = list6.map((item, i) => {
           const declaration = targetOf(owner, `${listPath}[${i}]`) ?? item;
           for (const pointer of pointers2) {
-            const filled = valueAt8(pointer === "" ? item : declaration, pointer);
+            const filled = valueAt9(pointer === "" ? item : declaration, pointer);
             if (typeof filled === "string") return filled;
           }
           return void 0;
@@ -101851,7 +102700,7 @@ function conditionedCallGraph(inputs) {
       const reached = byName2.get(edge.toName);
       if (reached && readOrigin(reached)) return { form: "extracted", id: unionIdOf.get(edge.to).id };
     }
-    const value2 = valueAt9(source, parseKeys(edge.path));
+    const value2 = valueAt10(source, parseKeys(edge.path));
     const sentinel = refSentinelTarget2(value2);
     const written = sentinel ? { alias: sentinel.alias, name: sentinel.name } : isResolvedReference(value2) ? { alias: value2.alias, name: value2.name } : void 0;
     if (!written) return { form: "none" };
@@ -101994,7 +102843,7 @@ function ordered(edges, sequences) {
   }
   return out;
 }
-function valueAt9(root, keys) {
+function valueAt10(root, keys) {
   let node = root;
   for (const key3 of keys) {
     if (node === null || typeof node !== "object") return void 0;
@@ -115645,8 +116494,8 @@ function failed(direction, key3, comparator, running, source) {
 }
 
 // ../../analyzer/nodejs/src/telo-version.ts
-var TELO_SURFACE_VERSION = "0.142.0";
-var TELO_RUNNING_SURFACE = "0.142.0+unreleased";
+var TELO_SURFACE_VERSION = "0.143.1";
+var TELO_RUNNING_SURFACE = "0.143.1+unreleased";
 
 // ../../analyzer/nodejs/src/validate-requires.ts
 var SOURCE39 = "telo-analyzer";
@@ -116278,7 +117127,7 @@ function builtinTranslationCatalogs() {
 var SOURCE40 = "telo-analyzer";
 var isExpression3 = (value2) => isTaggedSentinel(value2);
 var isPlainObject26 = (value2) => !!value2 && typeof value2 === "object" && !Array.isArray(value2);
-function valueAt10(container, path) {
+function valueAt11(container, path) {
   let at2 = container;
   for (const key3 of path) at2 = at2 && typeof at2 === "object" ? at2[key3] : void 0;
   return at2;
@@ -116565,7 +117414,7 @@ function textReader(options) {
             if (!isTextOrRecordUnion(expression.schema, expression.root, walkOptions.resolveRef)) continue;
             const at2 = [...writing.base, ...expression.path];
             extents.push(at2);
-            if (writing.forwards && selfForwardPath(valueAt10(manifest, at2))) continue;
+            if (writing.forwards && selfForwardPath(valueAt11(manifest, at2))) continue;
             const produced2 = options.producedSchemaAt?.(manifest, renderValuePath(at2));
             if (produced2 && producesTextRecord(produced2, produced2, walkOptions.resolveRef)) continue;
             found(
@@ -116582,7 +117431,7 @@ function textReader(options) {
         for (const path of catalogsComputedAbove(writing.walk, walkOptions)) {
           const at2 = [...writing.base, ...path];
           extents.push(at2);
-          if (writing.forwards && selfForwardPath(valueAt10(manifest, at2))) continue;
+          if (writing.forwards && selfForwardPath(valueAt11(manifest, at2))) continue;
           found(3, problemDiagnostic(catalogComputedProblem(), manifest, at2, "the value"));
         }
         for (const pairing of writing.walk.values) {
@@ -122754,7 +123603,7 @@ function holdsWrittenChoice2(value2) {
   if (value2 === null || typeof value2 !== "object" || isTaggedSentinel(value2) || isRefSentinel(value2)) return false;
   return (Array.isArray(value2) ? value2 : Object.values(value2)).some(holdsWrittenChoice2);
 }
-function valueAt11(root, keys) {
+function valueAt12(root, keys) {
   let at2 = root;
   for (const key3 of keys) {
     if (at2 === null || typeof at2 !== "object") return void 0;
@@ -122996,7 +123845,7 @@ function needTableFindings(inputs) {
           for (const view of viewsOf.get(writer) ?? []) {
             const at2 = heldOf(view);
             if (logic.isFalse(at2)) continue;
-            const written = first.site ? valueAt11(view.manifests[0]?.manifest, at0) : view.manifests.find((entry2) => entry2.id === id)?.manifest;
+            const written = first.site ? valueAt12(view.manifests[0]?.manifest, at0) : view.manifests.find((entry2) => entry2.id === id)?.manifest;
             if (!written || typeof written !== "object") continue;
             const fields = written.fields;
             if (fields && typeof fields === "object" && !Array.isArray(fields)) {
@@ -126237,7 +127086,7 @@ function readTemplateDefinitions(inputs) {
           return;
         }
         for (const [, branchKeys2] of branchesOf2({ sentinel: item, tag })) {
-          judgeFamilyEmit(valueAt12(item, branchKeys2), [...where, ...branchKeys2]);
+          judgeFamilyEmit(valueAt13(item, branchKeys2), [...where, ...branchKeys2]);
         }
         return;
       }
@@ -126291,7 +127140,7 @@ function readTemplateDefinitions(inputs) {
         const violation = checkName(loop.name, "value", "family name");
         if (violation) report(violation.code, at2, violation.message, violation.severity);
         const listKeys = at2.slice(0, -2);
-        const list6 = valueAt12(definition, listKeys.slice(0, -1));
+        const list6 = valueAt13(definition, listKeys.slice(0, -1));
         if (!Array.isArray(list6)) continue;
         const own2 = listKeys[listKeys.length - 1];
         list6.forEach((entry2, i) => {
@@ -126408,7 +127257,7 @@ function readTemplateDefinitions(inputs) {
       if (declarationPosition) {
         let first;
         for (const [branch, branchKeys2] of branchesOf2({ sentinel, tag })) {
-          const value2 = valueAt12(sentinel, branchKeys2);
+          const value2 = valueAt13(sentinel, branchKeys2);
           const arity = declarationArity(value2);
           if (arity !== void 0) {
             if (!first) first = { arity, branch };
@@ -126720,7 +127569,7 @@ function declarationArity(value2) {
     return inner === void 0 ? void 0 : inner + 1;
   }
   if (tag === "if" || tag === "switch") {
-    const arities = branchesOf2({ sentinel: value2, tag }).map(([, keys]) => declarationArity(valueAt12(value2, keys)));
+    const arities = branchesOf2({ sentinel: value2, tag }).map(([, keys]) => declarationArity(valueAt13(value2, keys)));
     const first = arities[0];
     return arities.every((a) => a === first) ? first : void 0;
   }
@@ -126799,7 +127648,7 @@ function describeValue2(value2) {
   if (typeof value2 === "object") return "a literal map";
   return `the literal ${JSON.stringify(value2)}`;
 }
-function valueAt12(root, keys) {
+function valueAt13(root, keys) {
   let at2 = root;
   for (const key3 of keys) at2 = at2?.[key3];
   return at2;
@@ -127091,7 +127940,29 @@ function createConsumerExpander(env) {
   const readerOf2 = (consumer, runner, located, recording) => {
     const runnerDoc = runner;
     const consumerModule = moduleOf16(consumer);
+    let ownDefaults;
+    const selfDefaultAt = (keys) => {
+      if (!ownDefaults) {
+        const kind = definitionInScope(registry, consumer.kind, consumer.metadata, aliases, aliasesByModule);
+        const schema4 = kind ? registry.effectiveSchemaOf(kind) : void 0;
+        const external = env.shapes ?? registry.shapeLookup;
+        ownDefaults = schemaDefaults(schema4 ?? {}, {
+          external,
+          read: (part) => structuredClone(part.schema.default),
+          decide: schemaIfJudgement(shapeNodeValidator(external), { unknown: isAlternatives })
+        });
+      }
+      const path = [];
+      let node = consumer;
+      for (const key3 of keys.slice(0, -1)) {
+        path.push(node);
+        node = node !== null && typeof node === "object" ? node[key3] : void 0;
+      }
+      path.push(node);
+      return ownDefaults.missingAt(keys, [], path);
+    };
     const defaultAt = (holder, keys) => {
+      if (holder === consumer) return selfDefaultAt(keys);
       const kind = definitionInScope(registry, holder.kind, holder.metadata, aliases, aliasesByModule);
       const schema4 = kind ? registry.effectiveSchemaOf(kind) : void 0;
       let node = schema4;
@@ -127533,6 +128404,7 @@ function createConsumerExpander(env) {
             (o) => o.resolved.kind === "value" && o.resolved.at ? [{
               holder: o.resolved.at.holder,
               value: o.resolved.value,
+              keys: o.resolved.at.keys,
               written: o.resolved.at.written ?? o.resolved.at.keys,
               holding: o.holding
             }] : []
@@ -127649,6 +128521,7 @@ function readTemplateConsumers(inputs) {
   const sitesByRunner = /* @__PURE__ */ new Map();
   const expander = createConsumerExpander({
     registry,
+    ...inputs.shapes ? { shapes: inputs.shapes } : {},
     aliases,
     aliasesByModule,
     declarationAt: (value2, at2, consumer) => {
@@ -129230,7 +130103,7 @@ function nestedPlacesOf(union, declaration, enumerate) {
 
 // ../../analyzer/nodejs/src/schema-boundaries.ts
 var isObject28 = (value2) => !!value2 && typeof value2 === "object" && !Array.isArray(value2);
-var valueAt13 = (data2, keys) => {
+var valueAt14 = (data2, keys) => {
   let at2 = data2;
   for (const key3 of keys) {
     if (at2 === null || typeof at2 !== "object") return void 0;
@@ -129248,7 +130121,7 @@ function schemaBoundaries(data2, at2, schema4, document, inShape, walk7) {
     const carve = relation !== void 0;
     if (!isObject28(node) || seen.has(node)) return;
     const guard = new Set(seen).add(node);
-    const value2 = valueAt13(data2, place2);
+    const value2 = valueAt14(data2, place2);
     if (typeof node.$ref === "string") {
       const ref = node.$ref;
       const { shape } = schemaReferenceParts(ref);
@@ -129282,7 +130155,7 @@ function schemaBoundaries(data2, at2, schema4, document, inShape, walk7) {
       }
     }
     const onTheWay = region !== void 0 && place2.length < region.length;
-    const children = onTheWay ? [[region[place2.length], valueAt13(value2, [region[place2.length]])]] : Array.isArray(value2) ? value2.map((item, i) => [i, item]) : Object.entries(value2);
+    const children = onTheWay ? [[region[place2.length], valueAt14(value2, [region[place2.length]])]] : Array.isArray(value2) ? value2.map((item, i) => [i, item]) : Object.entries(value2);
     for (const [key3, child] of children) {
       if (child === void 0) continue;
       const next = [...place2, key3];
@@ -130197,7 +131070,7 @@ function solveCelSites(input) {
     return out;
   };
   const stepRecordAt = (declaration, projected, root, wit) => {
-    const holder = valueAt14(projected, root);
+    const holder = valueAt15(projected, root);
     const schema4 = holder && typeof holder === "object" ? input.schemaOf(holder, declaration.manifest) : void 0;
     const names = schema4 ? stepRecordNames(holder, schema4) : void 0;
     const body3 = schema4 ? stepRecordBodies(holder, schema4).find((each) => each.entries.some((e) => e.form !== "none")) : void 0;
@@ -130728,7 +131601,7 @@ function solveCelSites(input) {
       }
       if (depth >= keys.length) return;
       const key3 = keys[depth];
-      const value2 = valueAt14(data2, keys.slice(0, depth + 1));
+      const value2 = valueAt15(data2, keys.slice(0, depth + 1));
       if (record && depth + 1 < keys.length && value2 && typeof value2 === "object" && !Array.isArray(value2) && typeof value2.kind === "string" && value2.kind !== "Telo.Definition") {
         const nested = input.schemaOf(value2, within5);
         if (nested) {
@@ -130766,7 +131639,7 @@ function solveCelSites(input) {
     return out;
   };
   const definitionAt = (data2, root, within5) => {
-    const value2 = valueAt14(data2, root);
+    const value2 = valueAt15(data2, root);
     return value2 && typeof value2 === "object" && !Array.isArray(value2) ? input.definitionOf(value2, within5) : void 0;
   };
   const annotationPlaces = (along, keys, data2, within5) => {
@@ -130967,7 +131840,7 @@ function solveCelSites(input) {
           takeNames();
         }
       } else if (head === "inputs") {
-        const holder = valueAt14(projected, root) ?? {};
+        const holder = valueAt15(projected, root) ?? {};
         const kindContract = input.kindContractOf(holder, site.declaration.manifest, "inputType");
         for (const place2 of contractReads("inputType", holder, kindContract, ...contractKindArgs(input, holder, site.declaration.manifest))) {
           if (place2.kind !== "referrers") reads.push([...root, ...place2.keys]);
@@ -131459,9 +132332,9 @@ function solveCelSites(input) {
       for (const branch of ["allOf", "anyOf", "oneOf"]) {
         if (Array.isArray(schema4[branch])) for (const member of schema4[branch]) visit4(member, at2, root, document, guard);
       }
-      const value2 = valueAt14(data2, at2);
+      const value2 = valueAt15(data2, at2);
       if (value2 === null || typeof value2 !== "object" || isTaggedSentinel(value2)) return;
-      const children = at2.length < keys.length ? [[keys[at2.length], valueAt14(value2, [keys[at2.length]])]] : Array.isArray(value2) ? value2.map((item, i) => [i, item]) : Object.entries(value2);
+      const children = at2.length < keys.length ? [[keys[at2.length], valueAt15(value2, [keys[at2.length]])]] : Array.isArray(value2) ? value2.map((item, i) => [i, item]) : Object.entries(value2);
       for (const [key3, child] of children) {
         const next = [...at2, key3];
         if (at2.length > 0 && child && typeof child === "object" && !Array.isArray(child) && typeof child.kind === "string" && child.kind !== "Telo.Definition") {
@@ -131560,7 +132433,7 @@ function solveCelSites(input) {
         }
       }
       const items = [deepest];
-      const value2 = valueAt14(data2, at2);
+      const value2 = valueAt15(data2, at2);
       if (Array.isArray(value2)) value2.forEach((_2, i) => items.push([...local, i]));
       for (const item of items) {
         const annotated = (target) => {
@@ -131700,7 +132573,7 @@ function solveCelSites(input) {
     const bodyUnit = site.unit !== void 0 || site.units !== void 0;
     const boundaries = bodyUnit ? [] : boundariesAt(projected, [], declaration.manifest, keys, carvedAt, wit);
     const readKeys = [];
-    if (valueAt14(projected, keys) !== void 0) {
+    if (valueAt15(projected, keys) !== void 0) {
       const nodes = nodesUnder(projected, keys, declaration.manifest, shapes, wit, carvedAt, bodyUnit ? void 0 : { stops: shapeVaries });
       for (const { node } of nodes) {
         for (const [keyword, value2] of Object.entries(node)) if (keyword.startsWith("x-telo-")) namesIn(value2, shapes, false);
@@ -133284,7 +134157,7 @@ function readsObservedStateGate(declaration, keys, chains) {
   if (isModuleKind(declaration.kind) && keys[0] === "imports") return true;
   return chains.some((chain) => observedStateRead(chain) !== void 0);
 }
-function valueAt14(root, keys) {
+function valueAt15(root, keys) {
   let node = root;
   for (const key3 of keys) {
     if (node === null || typeof node !== "object") return void 0;
@@ -137553,7 +138426,7 @@ var StaticAnalyzer = class {
         libraries: libraryDeclarations(options?.moduleDocuments ?? [])
       }
     );
-    const conditioned = options?.skipValidation ? void 0 : this.configurationUnion(manifests, choices, read2.refused, scopeRegistry, space, templates);
+    const conditioned = options?.skipValidation ? void 0 : this.configurationUnion(manifests, choices, read2.refused, scopeRegistry, space, templates, options?.moduleDocuments);
     const union = conditioned?.union;
     const viewEvaluated = conditioned?.views;
     if (union) {
@@ -138572,7 +139445,7 @@ var StaticAnalyzer = class {
     const space = analysisSpace(choices.dimensions, templates);
     templates?.lift(space);
     const restricted = restrictConfigurations(choices.dimensions, enumerateConfigurations(choices.dimensions), options?.within ?? {}, space);
-    const { union } = this.configurationUnion(manifests, choices, refused2, scopeRegistry, space, templates);
+    const { union } = this.configurationUnion(manifests, choices, refused2, scopeRegistry, space, templates, options?.moduleDocuments);
     return {
       dimensions: choices.dimensions,
       templates,
@@ -138600,7 +139473,8 @@ var StaticAnalyzer = class {
             const decided = choices.valueIn(holder, source, assignment);
             return decided && [{ value: decided.value, condition: TRUE }];
           },
-          this.runNestedConsumers(one, scopeRegistry)
+          this.runNestedConsumers(one, scopeRegistry),
+          options?.moduleDocuments
         );
         return one.views.map((view) => ({ view, projected: one.project(view.manifest, {}) }));
       }
@@ -138611,7 +139485,7 @@ var StaticAnalyzer = class {
    * element under its condition there, and its forward views held beside it:
    * what an analysis reads whatever `within` keeps.
    */
-  configurationUnion(manifests, choices, refused2, registry, space, templates) {
+  configurationUnion(manifests, choices, refused2, registry, space, templates, libraries) {
     const union = expandUnion(
       manifests,
       space,
@@ -138625,7 +139499,8 @@ var StaticAnalyzer = class {
       union,
       registry,
       (holder, source) => choices.valueOutcomes(holder, source, space),
-      this.liftedNestedConsumers(union, registry)
+      this.liftedNestedConsumers(union, registry),
+      libraries
     );
     return { union, views };
   }
@@ -138727,7 +139602,7 @@ var StaticAnalyzer = class {
    * value chained to a dimension in each value `valueOutcomes` gives it, a
    * reference in each declaration it names where it names it.
    */
-  holdForwardViews(union, registry, valueOutcomes, nested) {
+  holdForwardViews(union, registry, valueOutcomes, nested, libraries) {
     const ctx = registry._context();
     const defs = ctx.definitions;
     const aliases = ctx.aliases;
@@ -138736,6 +139611,11 @@ var StaticAnalyzer = class {
     const manifests = union.declarations.map((d) => d.manifest);
     const rootModules = new Set(
       manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+    );
+    const shapes = viewShapeLookup(
+      { defs, aliases, aliasesByModule, rootModules },
+      () => namedShapesAmong(union.declarations.map((d) => everyOptionOf(d.manifest)), defs, aliases, aliasesByModule),
+      { moduleDocuments: libraries }
     );
     const names = new ConditionedNameIndex(union);
     const declared = new Map(union.declarations.map((d) => [d.manifest, d]));
@@ -138774,6 +139654,7 @@ var StaticAnalyzer = class {
       // Lifted, a reference is read through the conditioned name index alone.
       names: namesResolution([]),
       registry: defs,
+      shapes,
       aliases,
       aliasesByModule,
       rootModules,
@@ -138822,6 +139703,7 @@ var StaticAnalyzer = class {
         read: namedShapeReading(listRequests(manifests))
       },
       registry: defs,
+      shapes,
       aliases,
       scopes: { aliasesByModule, rootModules },
       bodyOf: (consumer) => consumerBody(consumers.expansions.get(consumer)),
@@ -139129,10 +140011,16 @@ var StaticAnalyzer = class {
     ];
     const before = layered(regionMembers.length === 0 ? own2 : [...own2, ...regionMembers].sort(analysisOrder));
     const over = views === "group" ? [...groupManifests] : [];
+    const viewShapes = viewShapeLookup(
+      { defs, aliases, aliasesByModule, rootModules: new Set(rootModules) },
+      () => namedShapesAmong(over, defs, aliases, aliasesByModule),
+      options
+    );
     const consumers = setup.templated && over.length > 0 ? readTemplateConsumers({
       manifests: over,
       names: doorResolution(before, scope),
       registry: defs,
+      shapes: viewShapes,
       aliases,
       aliasesByModule,
       rootModules,
@@ -139146,7 +140034,8 @@ var StaticAnalyzer = class {
       aliases,
       { aliasesByModule, rootModules },
       (consumer) => consumerBody(consumers?.expansions.get(consumer)),
-      consumers?.bindingOf
+      consumers?.bindingOf,
+      viewShapes
     );
     const allManifests = [...own2];
     const moduleDocuments = whole ? own2.filter((m) => isModuleKind(m.kind)) : setup.moduleBases(witness);
@@ -140647,10 +141536,16 @@ var StaticAnalyzer = class {
       pushIn("scopedImportKinds", ...scopedImportAliasCollisions(written2, moduleImportAliases(declared), rootModules).map((found) => found.diagnostic));
       pushIn("scopedDuplicates", ...declared.flatMap((holder) => scopeArrayNameCollisions(holder, rootModules)));
     }
+    const viewShapes = viewShapeLookup(
+      { defs, aliases, aliasesByModule, rootModules },
+      () => namedShapesAmong(allManifests, defs, aliases, aliasesByModule),
+      options
+    );
     const consumers = written.some(holdsTemplateConstructs) ? readTemplateConsumers({
       manifests: allManifests,
       names: namesResolution(allManifests),
       registry: defs,
+      shapes: viewShapes,
       aliases,
       aliasesByModule,
       rootModules,
@@ -140674,6 +141569,7 @@ var StaticAnalyzer = class {
           manifests: instanceManifests,
           names: namesResolution(instanceManifests),
           registry: defs,
+          shapes: viewShapes,
           aliases,
           aliasesByModule,
           rootModules,
@@ -140696,7 +141592,8 @@ var StaticAnalyzer = class {
       aliases,
       { aliasesByModule, rootModules },
       (consumer) => consumerBody(consumers?.expansions.get(consumer)),
-      consumers?.bindingOf
+      consumers?.bindingOf,
+      viewShapes
     );
     if (forwardViews) allManifests.push(...forwardViews.analyzed);
     const analysisOnlyDocs = new Set(forwardViews?.analyzed ?? []);
@@ -143279,7 +144176,7 @@ function parsePath2(path) {
   return out;
 }
 var startsWith4 = (path, prefix) => prefix.length <= path.length && prefix.every((segment2, i) => path[i] === segment2);
-function valueAt15(value2, path) {
+function valueAt16(value2, path) {
   let at2 = value2;
   for (const segment2 of path) {
     if (at2 === null || typeof at2 !== "object") return void 0;
@@ -143308,7 +144205,7 @@ function withLibraryMigrationsApplied(graph, analysis) {
     const anchor = at2 ? outcome.rewritten.find((pointer) => matches(pointer, at2)) : void 0;
     if (anchor && at2 && at2.path.length > anchor.path.length) {
       const original = outcome.originals.get(anchor.file)?.[anchor.document];
-      if (valueAt15(original, at2.path) === void 0) {
+      if (valueAt16(original, at2.path) === void 0) {
         out.push({ ...d, data: { ...d.data, path: renderValuePath(anchor.path) } });
         continue;
       }
@@ -143699,7 +144596,7 @@ function takeLibraryMigrationCopies(graph) {
 var SEVERITY_ORDER = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 var pathKey = (path) => JSON.stringify(path);
 var startsWithPath = (path, prefix) => prefix.length <= path.length && prefix.every((segment2, i) => path[i] === segment2);
-function valueAt16(value2, path) {
+function valueAt17(value2, path) {
   let at2 = value2;
   for (const segment2 of path) {
     if (at2 === null || typeof at2 !== "object") return void 0;
@@ -144134,7 +145031,7 @@ var ModulePass = class {
     let rootFailed = false;
     const changed = [];
     for (const candidate of candidates.sort((a, b) => b.path.length - a.path.length)) {
-      const at2 = valueAt16(working, candidate.path);
+      const at2 = valueAt17(working, candidate.path);
       if (at2 === void 0) continue;
       if (at2 !== null && typeof at2 === "object" && this.settled.has(at2)) continue;
       try {
@@ -144196,7 +145093,7 @@ var ModulePass = class {
    */
   bound(file, document, path, node, binding, library, migration) {
     const at2 = migrationPointerSegments(binding.at);
-    const written = valueAt16(node, at2);
+    const written = valueAt17(node, at2);
     if (written === void 0) return void 0;
     const ref = refSentinelTarget2(written);
     if (ref) {
@@ -144331,7 +145228,7 @@ var ModulePass = class {
       }
       const inner = this.stage.innerCandidates(current, target, declaration).sort((a, b) => b.path.length - a.path.length);
       for (const candidate of inner) {
-        const at2 = valueAt16(current, candidate.path);
+        const at2 = valueAt17(current, candidate.path);
         if (at2 === void 0 || at2 !== null && typeof at2 === "object" && this.settled.has(at2)) continue;
         const outcome = this.fixpoint(file, document, [...path, ...candidate.path], at2, candidate, candidate.declaration);
         for (const f2 of outcome.fired) if (!fired.some((g) => g.migration === f2.migration)) fired.push(f2);
@@ -144564,7 +145461,7 @@ function migrateModule(graph, mod, libraries, defs, findings, rewritten, failed2
     const outermost = paths.filter((path) => !paths.some((other) => other !== path && other.length < path.length && startsWithPath(path, other)));
     for (const path of outermost) {
       const anchor = { file: file.source, document, path };
-      entries.push({ anchor, node: encodeMigratedNode(valueAt16(working, path), index, read2) });
+      entries.push({ anchor, node: encodeMigratedNode(valueAt17(working, path), index, read2) });
       rewritten.push(anchor);
       read2.add(file.source);
     }
@@ -148970,6 +149867,233 @@ var teloAdapter = {
 };
 var TELO_RELEASE_ADAPTERS = [...SHIPPED_ADAPTERS, teloAdapter];
 
+// ../../analyzer/nodejs/src/release/workspace-deploy.ts
+var EXACT_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-rc\.(0|[1-9]\d*))?$/;
+var OCI_REPOSITORY = /^oci:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d+)?(\/[a-z0-9]+([._-][a-z0-9]+)*)+$/;
+var PROJECT_ID = /^[a-z]{3,4}_[A-Za-z0-9]{1,64}$/;
+var STAGE_NAME = /^[a-z][a-z0-9-]{0,62}$/;
+function normalizeApplicationPath(written) {
+  const posix = written.replace(/\\/g, "/");
+  if (posix.startsWith("/") || /^[A-Za-z]:/.test(posix)) {
+    return { problem: "is an absolute path; write it relative to the workspace" };
+  }
+  if (/[*?[\]]/.test(posix)) return { problem: "holds a glob character; name one application" };
+  const segments = [];
+  for (const segment2 of posix.split("/")) {
+    if (segment2 === "" || segment2 === ".") continue;
+    if (segment2 === "..") return { problem: "leaves the workspace through '..'" };
+    segments.push(segment2);
+  }
+  if (segments.length === 0) return { problem: "names the workspace itself, not an application" };
+  return { path: segments.join("/") };
+}
+function readTeloBlock(raw, where, report) {
+  if (raw === void 0) return void 0;
+  if (raw === null) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: 'telo' has no value. Write the version applications deploy on, e.g. 'telo: 0.150.0'.`, ["telo"]);
+    return void 0;
+  }
+  if (typeof raw === "string") {
+    return readVersion(raw, where, ["telo"], report) ? { version: raw, overrides: [] } : void 0;
+  }
+  if (typeof raw !== "object" || Array.isArray(raw)) {
+    report(
+      "WORKSPACE_INVALID_VALUE",
+      `${where}: 'telo' must be an exact version ('telo: 0.150.0') or a mapping with 'version' and/or 'overrides'.`,
+      ["telo"]
+    );
+    return void 0;
+  }
+  const block = raw;
+  reportUnknownKeys(block, ["version", "overrides"], where, ["telo"], report);
+  if (block.version === void 0 && block.overrides === void 0) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: 'telo' holds neither 'version' nor 'overrides'. Give at least one.`, ["telo"]);
+    return void 0;
+  }
+  let version2;
+  if (block.version !== void 0) {
+    if (readVersion(block.version, where, ["telo", "version"], report)) version2 = block.version;
+  }
+  const overrides = [];
+  if (block.overrides !== void 0) {
+    const map3 = block.overrides;
+    if (map3 === null || typeof map3 !== "object" || Array.isArray(map3)) {
+      report(
+        "WORKSPACE_INVALID_VALUE",
+        `${where}: 'telo.overrides' must be a mapping from an application path or an oci:// repository to a version.`,
+        ["telo", "overrides"]
+      );
+    } else {
+      const seen = /* @__PURE__ */ new Map();
+      for (const [written, value2] of Object.entries(map3)) {
+        const at2 = ["telo", "overrides", written];
+        const key3 = readOverrideKey(written, where, at2, report);
+        const valid = readVersion(value2, where, at2, report);
+        if (!key3) continue;
+        const earlier = seen.get(key3.key);
+        if (earlier !== void 0) {
+          report(
+            "WORKSPACE_INVALID_VALUE",
+            `${where}: 'telo.overrides' names '${key3.key}' twice ('${earlier}' and '${written}'). Keep one.`,
+            at2
+          );
+          continue;
+        }
+        seen.set(key3.key, written);
+        if (valid) overrides.push({ ...key3, written, version: value2 });
+      }
+    }
+  }
+  return { ...version2 !== void 0 ? { version: version2 } : {}, overrides };
+}
+function readVersion(value2, where, at2, report) {
+  const name2 = at2.join(".");
+  if (typeof value2 !== "string") {
+    report("WORKSPACE_INVALID_VALUE", `${where}: '${name2}' must be an exact telo version such as 0.150.0, written as text.`, at2);
+    return false;
+  }
+  if (!EXACT_VERSION.test(value2)) {
+    report(
+      "WORKSPACE_INVALID_VALUE",
+      `${where}: '${name2}' is '${value2}', which is not an exact published version. Write a full major.minor.patch (a candidate as 0.150.0-rc.1); ranges such as '^0.150.0' or '>=0.150.0' are not accepted, because one commit must give one runtime.`,
+      at2
+    );
+    return false;
+  }
+  return true;
+}
+function readOverrideKey(written, where, at2, report) {
+  if (written.startsWith("oci://")) {
+    if (!OCI_REPOSITORY.test(written)) {
+      report(
+        "WORKSPACE_INVALID_VALUE",
+        `${where}: override key '${written}' is not an oci:// repository. Write host/path in lowercase with no tag, digest or trailing slash, e.g. 'oci://ghcr.io/acme/status'.`,
+        at2
+      );
+      return void 0;
+    }
+    return { kind: "repository", key: written };
+  }
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(written)) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: override key '${written}' is a URL other than oci://. Name a workspace path or an oci:// repository.`, at2);
+    return void 0;
+  }
+  const normalized = normalizeApplicationPath(written);
+  if ("problem" in normalized) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: override key '${written}' ${normalized.problem}.`, at2);
+    return void 0;
+  }
+  return { kind: "path", key: normalized.path };
+}
+function checkOverridePaths(telo, probe, where = "telo-workspace.yaml") {
+  const out = [];
+  for (const override of telo?.overrides ?? []) {
+    if (override.kind !== "path") continue;
+    const found = probe(override.key);
+    if (found === "application") continue;
+    out.push({
+      code: "WORKSPACE_INVALID_VALUE",
+      severity: "error",
+      message: found === "missing" ? `${where}: 'telo.overrides' key '${override.written}' names nothing in the workspace. Name the application's directory or manifest.` : `${where}: 'telo.overrides' key '${override.written}' is not a Telo.Application, so no deploy reads it. Name an application.`,
+      path: ["telo", "overrides", override.written]
+    });
+  }
+  return out;
+}
+var LOOPBACK = /^(localhost|127(\.\d{1,3}){3}|\[::1\])$/;
+function normalizeControlPlane(written) {
+  let url;
+  try {
+    url = new URL(written);
+  } catch {
+    return { problem: "is not a URL. Write the address, e.g. https://console.telo.cloud/acme" };
+  }
+  if (url.username !== "" || url.password !== "") return { problem: "carries credentials; a token is given at run time, never in the marker" };
+  if (written.includes("?") || written.includes("#")) return { problem: "carries a query or fragment" };
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && LOOPBACK.test(url.hostname))) {
+    return { problem: url.protocol === "http:" ? "is plain http, which is allowed only for localhost" : "must be an https URL" };
+  }
+  return { url: `${url.origin}${url.pathname.replace(/\/+$/, "")}` };
+}
+function readDeployBlock(raw, where, report) {
+  if (raw === void 0) return void 0;
+  if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: 'deploy' must be a mapping holding 'controlPlane', 'project' and 'stages'.`, ["deploy"]);
+    return void 0;
+  }
+  const block = raw;
+  reportUnknownKeys(block, ["controlPlane", "project", "stages"], where, ["deploy"], report);
+  const controlPlane = readControlPlane(block.controlPlane, where, ["deploy", "controlPlane"], report);
+  const project = readProject(block.project, where, ["deploy", "project"], report);
+  if (block.controlPlane === void 0 || block.controlPlane === null) {
+    report(
+      "WORKSPACE_INVALID_VALUE",
+      block.project !== void 0 ? `${where}: 'deploy.project' has no 'deploy.controlPlane'. A project id means nothing without the control plane that holds it.` : `${where}: 'deploy' has no 'controlPlane'. Name the address deploys go to.`,
+      ["deploy", block.project !== void 0 ? "project" : "controlPlane"]
+    );
+  }
+  const stages = {};
+  if (block.stages !== void 0) {
+    const map3 = block.stages;
+    if (map3 === null || typeof map3 !== "object" || Array.isArray(map3)) {
+      report("WORKSPACE_INVALID_VALUE", `${where}: 'deploy.stages' must be a mapping from a stage name to { controlPlane?, project? }.`, ["deploy", "stages"]);
+    } else {
+      for (const [name2, entry2] of Object.entries(map3)) {
+        const at2 = ["deploy", "stages", name2];
+        if (!STAGE_NAME.test(name2)) {
+          report(
+            "WORKSPACE_INVALID_VALUE",
+            `${where}: stage name '${name2}' is not a slug. Use lowercase letters, digits and '-', starting with a letter, at most 63 characters.`,
+            at2
+          );
+          continue;
+        }
+        if (entry2 === null || typeof entry2 !== "object" || Array.isArray(entry2)) {
+          report("WORKSPACE_INVALID_VALUE", `${where}: 'deploy.stages.${name2}' must be a mapping with 'controlPlane' and/or 'project'. A stage that differs in neither needs no entry.`, at2);
+          continue;
+        }
+        const stage = entry2;
+        reportUnknownKeys(stage, ["controlPlane", "project"], where, at2, report);
+        const cp = readControlPlane(stage.controlPlane, where, [...at2, "controlPlane"], report);
+        const pr = readProject(stage.project, where, [...at2, "project"], report);
+        if (stage.controlPlane === void 0 && stage.project === void 0) {
+          report("WORKSPACE_INVALID_VALUE", `${where}: 'deploy.stages.${name2}' sets neither 'controlPlane' nor 'project', so it says nothing. Remove it or say how the stage differs.`, at2);
+          continue;
+        }
+        if (stage.controlPlane === void 0 && block.controlPlane === void 0) continue;
+        stages[name2] = { ...cp ? { controlPlane: cp } : {}, ...pr ? { project: pr } : {} };
+      }
+    }
+  }
+  if (!controlPlane) return void 0;
+  return { controlPlane, ...project ? { project } : {}, stages };
+}
+function readControlPlane(raw, where, at2, report) {
+  if (raw === void 0 || raw === null) return void 0;
+  if (typeof raw !== "string" || raw === "") {
+    report("WORKSPACE_INVALID_VALUE", `${where}: '${at2.join(".")}' must be the control plane's address, an https URL.`, at2);
+    return void 0;
+  }
+  const normalized = normalizeControlPlane(raw);
+  if ("problem" in normalized) {
+    report("WORKSPACE_INVALID_VALUE", `${where}: '${at2.join(".")}' (${raw}) ${normalized.problem}.`, at2);
+    return void 0;
+  }
+  return normalized.url;
+}
+function readProject(raw, where, at2, report) {
+  if (raw === void 0 || raw === null) return void 0;
+  if (typeof raw !== "string" || !PROJECT_ID.test(raw)) {
+    report(
+      "WORKSPACE_INVALID_VALUE",
+      `${where}: '${at2.join(".")}' must be a project id as the control plane printed it (a short prefix, '_', then letters and digits, e.g. prj_7Qk2Ab3x). Do not write a project's name.`,
+      at2
+    );
+    return void 0;
+  }
+  return raw;
+}
+
 // ../../analyzer/nodejs/src/release/workspace-schema.ts
 var ENV_FILE_ENTRY_KEYS = {
   name: {
@@ -149024,8 +150148,58 @@ var AUDIT_BLOCK_SCHEMA = {
     }
   }
 };
+var TELO_BLOCK_SCHEMA = {
+  description: "The telo version this workspace's applications are deployed on: `telo: 0.150.0`, or the long form below. Only deploying reads it.",
+  properties: {
+    version: {
+      type: "string",
+      description: "The exact published telo version every application deploys on: a full major.minor.patch, a candidate as 0.150.0-rc.1. Ranges are refused.",
+      examples: ["0.150.0"]
+    },
+    overrides: {
+      type: "mapping",
+      description: "Applications that deploy on another version, keyed by the application's workspace-relative path or an oci:// repository, each valued with an exact version. A path must name a Telo.Application.",
+      examples: ["apps/worker", "oci://ghcr.io/acme/status"]
+    }
+  }
+};
+var DEPLOY_STAGE_KEYS = {
+  controlPlane: {
+    type: "string",
+    description: "Another control plane for this stage. It never inherits the block's project: a deploy there creates or links one.",
+    examples: ["https://console.telo.cloud/acme"]
+  },
+  project: {
+    type: "string",
+    description: "Another project for this stage, on the block's control plane unless the stage names its own."
+  }
+};
+var DEPLOY_BLOCK_SCHEMA = {
+  description: "Where `telo deploy` and Studio deploy this workspace's applications.",
+  properties: {
+    controlPlane: {
+      type: "string",
+      description: "The control plane's address: an https URL, which may carry a path (http only for localhost). No query, fragment or credentials.",
+      examples: ["https://console.telo.cloud/acme"]
+    },
+    project: {
+      type: "string",
+      description: "The project's id as the control plane printed it. Absent until the first deploy has created or chosen one."
+    },
+    stages: {
+      type: "mapping",
+      description: "Stages that differ from the block, each { controlPlane?, project? }. The stages themselves are kept at the control plane; an entry only says where one deploys differently."
+    }
+  }
+};
 function workspaceSchema(adapters) {
-  return { release: releaseBlockSchema(adapters), env: ENV_BLOCK_SCHEMA, audit: AUDIT_BLOCK_SCHEMA };
+  return {
+    release: releaseBlockSchema(adapters),
+    env: ENV_BLOCK_SCHEMA,
+    audit: AUDIT_BLOCK_SCHEMA,
+    telo: TELO_BLOCK_SCHEMA,
+    deploy: DEPLOY_BLOCK_SCHEMA
+  };
 }
 var WORKSPACE_SCHEMA = workspaceSchema(TELO_RELEASE_ADAPTERS);
 var WORKSPACE_BLOCKS = Object.keys(WORKSPACE_SCHEMA);
@@ -149069,11 +150243,15 @@ function readWorkspaceConfig(text3, where, adapters = TELO_RELEASE_ADAPTERS) {
   const release = readReleaseBlock(record.release, where, report, new AdapterRegistry(adapters));
   const env = readEnv(record.env, where, report);
   const audit = readAudit(record.audit, report);
+  const telo = readTeloBlock(record.telo, where, report);
+  const deploy = readDeployBlock(record.deploy, where, report);
   return {
     config: {
       ...release ? { release } : {},
       ...env ? { env } : {},
-      ...audit ? { audit } : {}
+      ...audit ? { audit } : {},
+      ...telo ? { telo } : {},
+      ...deploy ? { deploy } : {}
     },
     diagnostics
   };
@@ -152492,6 +153670,11 @@ function workspaceDiagnostics(text3, env) {
   const { config, diagnostics } = readWorkspaceConfig(text3, "telo-workspace.yaml");
   const out = diagnostics.map((diagnostic2) => normalize2(diagnostic2, doc, text3));
   if (!env) return out;
+  if (env.applicationAt) {
+    for (const diagnostic2 of checkOverridePaths(config.telo, env.applicationAt)) {
+      out.push(normalize2(diagnostic2, doc, text3));
+    }
+  }
   const release = config.release;
   const dirs = env.directories?.();
   if (release && dirs) {
@@ -152630,6 +153813,9 @@ function workspaceCompletions(text3, position, env) {
         detail: "recorded in .changes/ledger.yaml"
       }));
     }
+    if (at2.path.length === 4 && at2.path[0] === "deploy" && at2.path[1] === "stages" && at2.path[3] === "controlPlane") {
+      return valuesFrom(DEPLOY_STAGE_KEYS.controlPlane.examples);
+    }
     switch (at2.path.join(".")) {
       case "release.units":
       case "release.units.path":
@@ -152647,6 +153833,11 @@ function workspaceCompletions(text3, position, env) {
       case "env.files":
       case "env.files.name":
         return valuesFrom(WORKSPACE_SCHEMA.env.properties.files.examples);
+      case "telo":
+      case "telo.version":
+        return valuesFrom(WORKSPACE_SCHEMA.telo.properties.version.examples);
+      case "deploy.controlPlane":
+        return valuesFrom(WORKSPACE_SCHEMA.deploy.properties.controlPlane.examples);
       default:
         return keySchemaAt(at2.path)?.type === "boolean" ? valuesFrom(["true", "false"]) : [];
     }
@@ -152663,6 +153854,9 @@ function workspaceCompletions(text3, position, env) {
   }
   if (at2.path.join(".") === "release.ecosystems") {
     return Object.keys(WORKSPACE_SCHEMA.release?.ecosystems ?? {}).map((name2) => keyItem(name2, `Settings every ${name2} anchor takes.`));
+  }
+  if (at2.path.length === 3 && at2.path[0] === "deploy" && at2.path[1] === "stages") {
+    return Object.entries(DEPLOY_STAGE_KEYS).map(([name2, schema4]) => keyItem(name2, schema4.description));
   }
   const [block, ...rest] = at2.path;
   const blockSchema = WORKSPACE_SCHEMA[block];
@@ -154333,10 +155527,10 @@ re2js/build/index.js:
   * re2js
   * RE2JS is the JavaScript port of RE2, a regular expression engine that provides linear time matching
   *
-  * @version v2.8.3
+  * @version v2.8.7
   * @author Oleksii Vasyliev
   * @homepage https://github.com/le0pard/re2js#readme
-  * @repository github:le0pard/re2js
+  * @repository [object Object]
   * @license MIT
   *)
 */
