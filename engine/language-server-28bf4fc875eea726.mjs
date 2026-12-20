@@ -112,30 +112,30 @@ var require_messages = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Message = exports.NotificationType9 = exports.NotificationType8 = exports.NotificationType7 = exports.NotificationType6 = exports.NotificationType5 = exports.NotificationType4 = exports.NotificationType3 = exports.NotificationType2 = exports.NotificationType1 = exports.NotificationType0 = exports.NotificationType = exports.RequestType9 = exports.RequestType8 = exports.RequestType7 = exports.RequestType6 = exports.RequestType5 = exports.RequestType4 = exports.RequestType3 = exports.RequestType2 = exports.RequestType1 = exports.RequestType = exports.RequestType0 = exports.AbstractMessageSignature = exports.ParameterStructures = exports.ResponseError = exports.ErrorCodes = void 0;
     var is = __importStar(require_is());
-    var ErrorCodes;
-    (function(ErrorCodes2) {
-      ErrorCodes2.ParseError = -32700;
-      ErrorCodes2.InvalidRequest = -32600;
-      ErrorCodes2.MethodNotFound = -32601;
-      ErrorCodes2.InvalidParams = -32602;
-      ErrorCodes2.InternalError = -32603;
-      ErrorCodes2.jsonrpcReservedErrorRangeStart = -32099;
-      ErrorCodes2.serverErrorStart = -32099;
-      ErrorCodes2.MessageWriteError = -32099;
-      ErrorCodes2.MessageReadError = -32098;
-      ErrorCodes2.PendingResponseRejected = -32097;
-      ErrorCodes2.ConnectionInactive = -32096;
-      ErrorCodes2.ServerNotInitialized = -32002;
-      ErrorCodes2.UnknownErrorCode = -32001;
-      ErrorCodes2.jsonrpcReservedErrorRangeEnd = -32e3;
-      ErrorCodes2.serverErrorEnd = -32e3;
-    })(ErrorCodes || (exports.ErrorCodes = ErrorCodes = {}));
-    var ResponseError2 = class _ResponseError extends Error {
+    var ErrorCodes2;
+    (function(ErrorCodes3) {
+      ErrorCodes3.ParseError = -32700;
+      ErrorCodes3.InvalidRequest = -32600;
+      ErrorCodes3.MethodNotFound = -32601;
+      ErrorCodes3.InvalidParams = -32602;
+      ErrorCodes3.InternalError = -32603;
+      ErrorCodes3.jsonrpcReservedErrorRangeStart = -32099;
+      ErrorCodes3.serverErrorStart = -32099;
+      ErrorCodes3.MessageWriteError = -32099;
+      ErrorCodes3.MessageReadError = -32098;
+      ErrorCodes3.PendingResponseRejected = -32097;
+      ErrorCodes3.ConnectionInactive = -32096;
+      ErrorCodes3.ServerNotInitialized = -32002;
+      ErrorCodes3.UnknownErrorCode = -32001;
+      ErrorCodes3.jsonrpcReservedErrorRangeEnd = -32e3;
+      ErrorCodes3.serverErrorEnd = -32e3;
+    })(ErrorCodes2 || (exports.ErrorCodes = ErrorCodes2 = {}));
+    var ResponseError3 = class _ResponseError extends Error {
       code;
       data;
       constructor(code, message, data2) {
         super(message);
-        this.code = is.number(code) ? code : ErrorCodes.UnknownErrorCode;
+        this.code = is.number(code) ? code : ErrorCodes2.UnknownErrorCode;
         this.data = data2;
         Object.setPrototypeOf(this, _ResponseError.prototype);
       }
@@ -150,7 +150,7 @@ var require_messages = __commonJS({
         return result;
       }
     };
-    exports.ResponseError = ResponseError2;
+    exports.ResponseError = ResponseError3;
     var ParameterStructures = class _ParameterStructures {
       kind;
       /**
@@ -6527,15 +6527,15 @@ var require_api2 = __commonJS({
     Object.defineProperty(exports, "createProtocolConnection", { enumerable: true, get: function() {
       return connection_1.createProtocolConnection;
     } });
-    var LSPErrorCodes2;
-    (function(LSPErrorCodes3) {
-      LSPErrorCodes3.lspReservedErrorRangeStart = -32899;
-      LSPErrorCodes3.RequestFailed = -32803;
-      LSPErrorCodes3.ServerCancelled = -32802;
-      LSPErrorCodes3.ContentModified = -32801;
-      LSPErrorCodes3.RequestCancelled = -32800;
-      LSPErrorCodes3.lspReservedErrorRangeEnd = -32800;
-    })(LSPErrorCodes2 || (exports.LSPErrorCodes = LSPErrorCodes2 = {}));
+    var LSPErrorCodes3;
+    (function(LSPErrorCodes4) {
+      LSPErrorCodes4.lspReservedErrorRangeStart = -32899;
+      LSPErrorCodes4.RequestFailed = -32803;
+      LSPErrorCodes4.ServerCancelled = -32802;
+      LSPErrorCodes4.ContentModified = -32801;
+      LSPErrorCodes4.RequestCancelled = -32800;
+      LSPErrorCodes4.lspReservedErrorRangeEnd = -32800;
+    })(LSPErrorCodes3 || (exports.LSPErrorCodes = LSPErrorCodes3 = {}));
   }
 });
 
@@ -9486,10 +9486,10 @@ var require_code = __commonJS({
       }
       get names() {
         var _a;
-        return (_a = this._names) !== null && _a !== void 0 ? _a : this._names = this._items.reduce((names, c) => {
+        return (_a = this._names) !== null && _a !== void 0 ? _a : this._names = this._items.reduce((names2, c) => {
           if (c instanceof Name)
-            names[c.str] = (names[c.str] || 0) + 1;
-          return names;
+            names2[c.str] = (names2[c.str] || 0) + 1;
+          return names2;
         }, {});
       }
     };
@@ -9815,11 +9815,11 @@ var require_codegen = __commonJS({
         const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
         return `${varKind} ${this.name}${rhs};` + _n;
       }
-      optimizeNames(names, constants) {
-        if (!names[this.name.str])
+      optimizeNames(names2, constants) {
+        if (!names2[this.name.str])
           return;
         if (this.rhs)
-          this.rhs = optimizeExpr(this.rhs, names, constants);
+          this.rhs = optimizeExpr(this.rhs, names2, constants);
         return this;
       }
       get names() {
@@ -9836,15 +9836,15 @@ var require_codegen = __commonJS({
       render({ _n }) {
         return `${this.lhs} = ${this.rhs};` + _n;
       }
-      optimizeNames(names, constants) {
-        if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects)
+      optimizeNames(names2, constants) {
+        if (this.lhs instanceof code_1.Name && !names2[this.lhs.str] && !this.sideEffects)
           return;
-        this.rhs = optimizeExpr(this.rhs, names, constants);
+        this.rhs = optimizeExpr(this.rhs, names2, constants);
         return this;
       }
       get names() {
-        const names = this.lhs instanceof code_1.Name ? {} : { ...this.lhs.names };
-        return addExprNames(names, this.rhs);
+        const names2 = this.lhs instanceof code_1.Name ? {} : { ...this.lhs.names };
+        return addExprNames(names2, this.rhs);
       }
     };
     var AssignOp = class extends Assign {
@@ -9900,8 +9900,8 @@ var require_codegen = __commonJS({
       optimizeNodes() {
         return `${this.code}` ? this : void 0;
       }
-      optimizeNames(names, constants) {
-        this.code = optimizeExpr(this.code, names, constants);
+      optimizeNames(names2, constants) {
+        this.code = optimizeExpr(this.code, names2, constants);
         return this;
       }
       get names() {
@@ -9930,20 +9930,20 @@ var require_codegen = __commonJS({
         }
         return nodes.length > 0 ? this : void 0;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names2, constants) {
         const { nodes } = this;
         let i = nodes.length;
         while (i--) {
           const n = nodes[i];
-          if (n.optimizeNames(names, constants))
+          if (n.optimizeNames(names2, constants))
             continue;
-          subtractNames(names, n.names);
+          subtractNames(names2, n.names);
           nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       get names() {
-        return this.nodes.reduce((names, n) => addNames(names, n.names), {});
+        return this.nodes.reduce((names2, n) => addNames(names2, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -9988,20 +9988,20 @@ var require_codegen = __commonJS({
           return void 0;
         return this;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names2, constants) {
         var _a;
-        this.else = (_a = this.else) === null || _a === void 0 ? void 0 : _a.optimizeNames(names, constants);
-        if (!(super.optimizeNames(names, constants) || this.else))
+        this.else = (_a = this.else) === null || _a === void 0 ? void 0 : _a.optimizeNames(names2, constants);
+        if (!(super.optimizeNames(names2, constants) || this.else))
           return;
-        this.condition = optimizeExpr(this.condition, names, constants);
+        this.condition = optimizeExpr(this.condition, names2, constants);
         return this;
       }
       get names() {
-        const names = super.names;
-        addExprNames(names, this.condition);
+        const names2 = super.names;
+        addExprNames(names2, this.condition);
         if (this.else)
-          addNames(names, this.else.names);
-        return names;
+          addNames(names2, this.else.names);
+        return names2;
       }
     };
     If.kind = "if";
@@ -10016,10 +10016,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.iteration})` + super.render(opts);
       }
-      optimizeNames(names, constants) {
-        if (!super.optimizeNames(names, constants))
+      optimizeNames(names2, constants) {
+        if (!super.optimizeNames(names2, constants))
           return;
-        this.iteration = optimizeExpr(this.iteration, names, constants);
+        this.iteration = optimizeExpr(this.iteration, names2, constants);
         return this;
       }
       get names() {
@@ -10040,8 +10040,8 @@ var require_codegen = __commonJS({
         return `for(${varKind} ${name2}=${from}; ${name2}<${to}; ${name2}++)` + super.render(opts);
       }
       get names() {
-        const names = addExprNames(super.names, this.from);
-        return addExprNames(names, this.to);
+        const names2 = addExprNames(super.names, this.from);
+        return addExprNames(names2, this.to);
       }
     };
     var ForIter = class extends For {
@@ -10055,10 +10055,10 @@ var require_codegen = __commonJS({
       render(opts) {
         return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
       }
-      optimizeNames(names, constants) {
-        if (!super.optimizeNames(names, constants))
+      optimizeNames(names2, constants) {
+        if (!super.optimizeNames(names2, constants))
           return;
-        this.iterable = optimizeExpr(this.iterable, names, constants);
+        this.iterable = optimizeExpr(this.iterable, names2, constants);
         return this;
       }
       get names() {
@@ -10100,20 +10100,20 @@ var require_codegen = __commonJS({
         (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNodes();
         return this;
       }
-      optimizeNames(names, constants) {
+      optimizeNames(names2, constants) {
         var _a, _b;
-        super.optimizeNames(names, constants);
-        (_a = this.catch) === null || _a === void 0 ? void 0 : _a.optimizeNames(names, constants);
-        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names, constants);
+        super.optimizeNames(names2, constants);
+        (_a = this.catch) === null || _a === void 0 ? void 0 : _a.optimizeNames(names2, constants);
+        (_b = this.finally) === null || _b === void 0 ? void 0 : _b.optimizeNames(names2, constants);
         return this;
       }
       get names() {
-        const names = super.names;
+        const names2 = super.names;
         if (this.catch)
-          addNames(names, this.catch.names);
+          addNames(names2, this.catch.names);
         if (this.finally)
-          addNames(names, this.finally.names);
-        return names;
+          addNames(names2, this.finally.names);
+        return names2;
       }
     };
     var Catch = class extends BlockNode {
@@ -10397,15 +10397,15 @@ var require_codegen = __commonJS({
       }
     };
     exports.CodeGen = CodeGen;
-    function addNames(names, from) {
+    function addNames(names2, from) {
       for (const n in from)
-        names[n] = (names[n] || 0) + (from[n] || 0);
-      return names;
+        names2[n] = (names2[n] || 0) + (from[n] || 0);
+      return names2;
     }
-    function addExprNames(names, from) {
-      return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
+    function addExprNames(names2, from) {
+      return from instanceof code_1._CodeOrName ? addNames(names2, from.names) : names2;
     }
-    function optimizeExpr(expr, names, constants) {
+    function optimizeExpr(expr, names2, constants) {
       if (expr instanceof code_1.Name)
         return replaceName(expr);
       if (!canOptimize(expr))
@@ -10421,18 +10421,18 @@ var require_codegen = __commonJS({
       }, []));
       function replaceName(n) {
         const c = constants[n.str];
-        if (c === void 0 || names[n.str] !== 1)
+        if (c === void 0 || names2[n.str] !== 1)
           return n;
-        delete names[n.str];
+        delete names2[n.str];
         return c;
       }
       function canOptimize(e) {
-        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants[c.str] !== void 0);
+        return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names2[c.str] === 1 && constants[c.str] !== void 0);
       }
     }
-    function subtractNames(names, from) {
+    function subtractNames(names2, from) {
       for (const n in from)
-        names[n] = (names[n] || 0) - (from[n] || 0);
+        names2[n] = (names2[n] || 0) - (from[n] || 0);
     }
     function not(x) {
       return typeof x == "boolean" || typeof x == "number" || x === null ? !x : (0, code_1._)`!${par(x)}`;
@@ -10630,7 +10630,7 @@ var require_names = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var codegen_1 = require_codegen();
-    var names = {
+    var names2 = {
       // validation function arguments
       data: new codegen_1.Name("data"),
       // data passed to validation function
@@ -10659,7 +10659,7 @@ var require_names = __commonJS({
       jsonLen: new codegen_1.Name("jsonLen"),
       jsonPart: new codegen_1.Name("jsonPart")
     };
-    exports.default = names;
+    exports.default = names2;
   }
 });
 
@@ -12099,8 +12099,8 @@ var require_validate = __commonJS({
         if (!this.allErrors)
           this.gen.if(cond);
       }
-      setParams(obj, assign2) {
-        if (assign2)
+      setParams(obj, assign3) {
+        if (assign3)
           Object.assign(this.params, obj);
         else
           this.params = obj;
@@ -17595,6 +17595,7 @@ var TeloMethod = {
   viewModel: "telo/viewModel",
   celCompletion: "telo/celCompletion",
   knownValues: "telo/knownValues",
+  kindSchema: "telo/kindSchema",
   viewModelChanged: "telo/viewModelChanged"
 };
 var TeloCommand = {
@@ -17604,7 +17605,7 @@ var TeloCommand = {
 };
 
 // src/serve.ts
-var import_browser9 = __toESM(require_main3(), 1);
+var import_browser10 = __toESM(require_main3(), 1);
 
 // ../../node_modules/.pnpm/vscode-languageserver-textdocument@1.0.16/node_modules/vscode-languageserver-textdocument/lib/esm/main.js
 var FullTextDocument2 = class _FullTextDocument {
@@ -17951,7 +17952,7 @@ function resolveAgainst(base, relative) {
 }
 
 // src/engine-version.ts
-var TELO_ENGINE_VERSION = "0.146.1+unreleased";
+var TELO_ENGINE_VERSION = "0.147.0+unreleased";
 
 // src/engine-port.ts
 var import_browser = __toESM(require_main3(), 1);
@@ -18038,9 +18039,9 @@ var CelNamespaceError = class extends Error {
     this.name = "CelNamespaceError";
   }
 };
-function normalizeNamespaces(names) {
+function normalizeNamespaces(names2) {
   const normalized = [];
-  for (const name2 of names) {
+  for (const name2 of names2) {
     if (!isIdentifierSpelling(name2)) {
       throw new CelNamespaceError(`${JSON.stringify(name2)} is not spelled as a name, so it names no namespace`);
     }
@@ -29047,9 +29048,9 @@ function standardConstantValues(optionalTypes) {
   }
   if (optionalTypes) values.set("optional_type", celTypeValue("optional_type"));
   const google = {};
-  for (const [namespace, names] of googleTypeNames()) {
+  for (const [namespace, names2] of googleTypeNames()) {
     const held2 = {};
-    for (const name2 of names) held2[name2] = celTypeValue(`google.${namespace}.${name2}`);
+    for (const name2 of names2) held2[name2] = celTypeValue(`google.${namespace}.${name2}`);
     google[namespace] = held2;
   }
   values.set("google", google);
@@ -29680,8 +29681,8 @@ var SchemaReader = class {
     }
   }
   /** The fields at `names` whose value sets a meeting of `first` and `second` met, read for their values. */
-  compareValues(compared, first, second, names) {
-    for (const name2 of names) compared.push(literalReads(this.joined(this.heldByBoth(first, second, name2).map((holder) => holder.reads))));
+  compareValues(compared, first, second, names2) {
+    for (const name2 of names2) compared.push(literalReads(this.joined(this.heldByBoth(first, second, name2).map((holder) => holder.reads))));
   }
   /** A site's meet past the limit, reported at its node and read as {@link joinedMembers} of what it met. */
   joinedPastLimit(types, pointer2, through, keywords) {
@@ -30297,11 +30298,11 @@ var Meeting = class _Meeting {
     else site.reader.compare(site.compared, first, second, keys);
   }
   /** The fields at `names` whose value sets this meeting meets. */
-  compareValues(first, second, names) {
+  compareValues(first, second, names2) {
     const site = this.site;
-    if (!site || names.length === 0) return;
-    if (this.mode === 1) site.reader.compareValues(site.compared, second, first, names);
-    else site.reader.compareValues(site.compared, first, second, names);
+    if (!site || names2.length === 0) return;
+    if (this.mode === 1) site.reader.compareValues(site.compared, second, first, names2);
+    else site.reader.compareValues(site.compared, first, second, names2);
   }
   place(built, first, second, positions) {
     const site = this.site;
@@ -30688,9 +30689,9 @@ function acceptsWholly(negation, member) {
   return Object.keys(negation).every((keyword) => keyword === "type" || ANNOTATION_KEYWORDS.has(keyword));
 }
 function typeCovers(type, member) {
-  const names = Array.isArray(type) ? type : [type];
+  const names2 = Array.isArray(type) ? type : [type];
   const covering = member.kind === "primitive" ? { null: ["null"], bool: ["boolean"], string: ["string"], int: ["integer", "number"], uint: ["integer", "number"], double: ["number"] }[member.name] ?? [] : member.kind === "record" || member.kind === "map" ? ["object"] : member.kind === "list" ? ["array"] : [];
-  return names.some((name2) => typeof name2 === "string" && covering.includes(name2));
+  return names2.some((name2) => typeof name2 === "string" && covering.includes(name2));
 }
 function listsEveryValue(values, member) {
   if (member.kind !== "primitive") return false;
@@ -31600,7 +31601,7 @@ var CallSite = class {
    * resolution still runs, so one place decides what a call that resolves to nothing says.
    */
   wide(values) {
-    const names = new Array(values.length);
+    const names2 = new Array(values.length);
     for (let at2 = 0; at2 < values.length; at2 += 1) {
       const held2 = celTypeNameOf(values[at2]);
       if (held2 === void 0) {
@@ -31608,16 +31609,16 @@ var CallSite = class {
         if (isCelError(named2)) return named2;
         return noCelTypeRefusal(this.name, values[at2], this.range);
       }
-      names[at2] = held2;
+      names2[at2] = held2;
     }
     return celError(
       "no_matching_overload",
-      `no overload of ${JSON.stringify(this.name)} takes (${names.join(", ")})`,
+      `no overload of ${JSON.stringify(this.name)} takes (${names2.join(", ")})`,
       this.range
     );
   }
   resolve(frame, count, a, b, c, d) {
-    const names = new Array(count);
+    const names2 = new Array(count);
     for (let at2 = 0; at2 < count; at2 += 1) {
       const value2 = at2 === 0 ? a : at2 === 1 ? b : at2 === 2 ? c : d;
       const held2 = celTypeNameOf(value2);
@@ -31627,12 +31628,12 @@ var CallSite = class {
         if (isCelError(named2)) return named2;
         return noCelTypeRefusal(this.name, value2, this.range);
       }
-      names[at2] = held2;
+      names2[at2] = held2;
     }
-    const key3 = names.join(",");
+    const key3 = names2.join(",");
     let dispatch = this.resolved.get(key3);
     if (dispatch === void 0) {
-      const types = names.map(
+      const types = names2.map(
         (unused, at2) => runtimeType(at2 === 0 ? a : at2 === 1 ? b : at2 === 2 ? c : d, this.nominalArity)
       );
       const resolution = this.registry.resolve(
@@ -31645,10 +31646,10 @@ var CallSite = class {
       this.resolved.set(key3, dispatch);
     }
     this.count = count;
-    this.t0 = names[0];
-    this.t1 = names[1];
-    this.t2 = names[2];
-    this.t3 = names[3];
+    this.t0 = names2[0];
+    this.t1 = names2[1];
+    this.t2 = names2[2];
+    this.t3 = names2[3];
     this.lastDispatch = dispatch;
     return this.answer(dispatch, frame, a, b, c, d);
   }
@@ -31656,10 +31657,10 @@ var CallSite = class {
     const budget = frame.costBudget;
     if (budget !== void 0) budget.charge(dispatch ? callCost(dispatch.cost, a, b, c, d) : 1);
     if (!dispatch) {
-      const names = [this.t0, this.t1, this.t2, this.t3].slice(0, Math.max(this.count, 0));
+      const names2 = [this.t0, this.t1, this.t2, this.t3].slice(0, Math.max(this.count, 0));
       return celError(
         "no_matching_overload",
-        `no overload of ${JSON.stringify(this.name)} takes (${names.join(", ")})`,
+        `no overload of ${JSON.stringify(this.name)} takes (${names2.join(", ")})`,
         this.range
       );
     }
@@ -32271,7 +32272,7 @@ var Program = class {
 };
 
 // ../../cel/nodejs/src/engine-version.ts
-var ENGINE_VERSION = "0.146.1+unreleased";
+var ENGINE_VERSION = "0.147.0+unreleased";
 
 // ../../cel/nodejs/src/js-emitter.ts
 var RUNTIME_BINDINGS = [
@@ -33664,8 +33665,8 @@ var Checker = class {
     return DYN;
   }
   availableNames() {
-    const names = this.context.declaredVariableNames();
-    return names.length === 0 ? "" : ` (declared: ${[...names].sort().join(", ")})`;
+    const names2 = this.context.declaredVariableNames();
+    return names2.length === 0 ? "" : ` (declared: ${[...names2].sort().join(", ")})`;
   }
   listType(node) {
     if (node.elements.length === 0) return listOf(parameterOf("T"));
@@ -34488,10 +34489,10 @@ var Checker = class {
       (name2) => this.context.variable(name2) === void 0 || this.scopes.some((scope) => scope.has(name2))
     );
     if (undeclared.length > 0) {
-      const names = undeclared.map((name2) => `\`${name2}\``).join(", ");
+      const names2 = undeclared.map((name2) => `\`${name2}\``).join(", ");
       this.report(
         "DEPRECATED_FUNCTION",
-        `\`${call2}\` is deprecated: ${deprecation.reason}; its replacement \`${written2}\` reads ${names}, which ${undeclared.length === 1 ? "is" : "are"} not declared here`,
+        `\`${call2}\` is deprecated: ${deprecation.reason}; its replacement \`${written2}\` reads ${names2}, which ${undeclared.length === 1 ? "is" : "are"} not declared here`,
         node.range,
         { severity: "warning" }
       );
@@ -34663,10 +34664,10 @@ var Checker = class {
     });
     const unregistered = declared2.unregisteredTypes ?? [];
     if (unregistered.length > 0) {
-      const names = unregistered.map((name2) => JSON.stringify(name2)).join(", ");
+      const names2 = unregistered.map((name2) => JSON.stringify(name2)).join(", ");
       this.report(
         "CEL_TYPE_ERROR",
-        unregistered.length === 1 ? `${qualified} is declared over the type ${names}, and no type is registered under that name` : `${qualified} is declared over the types ${names}, and no type is registered under those names`,
+        unregistered.length === 1 ? `${qualified} is declared over the type ${names2}, and no type is registered under that name` : `${qualified} is declared over the types ${names2}, and no type is registered under those names`,
         node.range
       );
     }
@@ -39041,115 +39042,6 @@ function replacementProblemsOf(functions, placeholders) {
 // ../../analyzer/nodejs/src/eval-mode.ts
 var CEL_EVAL_MODES = ["compile", "runtime", "accessor", "delegated"];
 
-// ../../analyzer/nodejs/src/manifest-navigation.ts
-function enclosingOf(root, concretePath3) {
-  const lastDot = concretePath3.lastIndexOf(".");
-  const lastSegment2 = concretePath3.slice(lastDot + 1);
-  if (lastSegment2.includes("[")) return void 0;
-  if (lastDot < 0) return root;
-  return navigateConcrete(root, concretePath3.slice(0, lastDot));
-}
-function navigateConcrete(root, path) {
-  let current2 = root;
-  for (const rawSegment of path.split(".")) {
-    if (current2 == null || typeof current2 !== "object") return void 0;
-    let segment2 = rawSegment;
-    const indices = [];
-    const bracket = segment2.indexOf("[");
-    if (bracket >= 0) {
-      for (const m of segment2.slice(bracket).matchAll(/\[(\d+)\]/g)) {
-        indices.push(Number(m[1]));
-      }
-      segment2 = segment2.slice(0, bracket);
-    }
-    if (segment2) current2 = current2[segment2];
-    for (const index of indices) {
-      if (!Array.isArray(current2)) return void 0;
-      current2 = current2[index];
-    }
-  }
-  return current2;
-}
-function resolveSchemaPointer(root, ref) {
-  if (!ref.startsWith("#")) return void 0;
-  let node = root;
-  for (const segment2 of ref.slice(1).split("/")) {
-    if (segment2 === "") continue;
-    if (!node || typeof node !== "object") return void 0;
-    node = node[segment2.replace(/~1/g, "/").replace(/~0/g, "~")];
-  }
-  return node;
-}
-function resolveLocalRef(schema4, root) {
-  if (!schema4) return void 0;
-  const ref = schema4.$ref;
-  if (typeof ref === "string" && ref.startsWith("#/$defs/")) {
-    const resolved2 = root.$defs?.[ref.slice("#/$defs/".length)];
-    if (resolved2 && typeof resolved2 === "object") return resolved2;
-  }
-  return schema4;
-}
-function propertySchemas(schema4) {
-  const out = [];
-  if (schema4.properties && typeof schema4.properties === "object") {
-    for (const [k, v] of Object.entries(schema4.properties)) out.push([k, v]);
-  }
-  for (const key3 of ["oneOf", "anyOf", "allOf"]) {
-    const variants = schema4[key3];
-    if (!Array.isArray(variants)) continue;
-    for (const variant of variants) {
-      if (variant?.properties && typeof variant.properties === "object") {
-        for (const [k, v] of Object.entries(variant.properties)) {
-          out.push([k, v]);
-        }
-      }
-    }
-  }
-  return out;
-}
-
-// ../../analyzer/nodejs/src/schema-reference.ts
-var isSchema = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
-function schemaReferenceParts(ref) {
-  const hash = ref.indexOf("#");
-  if (hash === 0) return { pointer: ref };
-  if (hash < 0) return { shape: ref, pointer: "#" };
-  return { shape: ref.slice(0, hash), pointer: ref.slice(hash) };
-}
-function resolveSchemaReference(ref, document, lookup2) {
-  const { shape, pointer: pointer2 } = schemaReferenceParts(ref);
-  if (shape === void 0) {
-    if (!document) return void 0;
-    const node2 = resolveSchemaPointer(document, pointer2);
-    return isSchema(node2) ? { node: node2, document } : void 0;
-  }
-  const root = lookup2?.(shape);
-  if (!isSchema(root)) return void 0;
-  const node = resolveSchemaPointer(root, pointer2);
-  return isSchema(node) ? { node, document: root, shape } : void 0;
-}
-function followSchemaReferences(node, document, lookup2) {
-  const seen = /* @__PURE__ */ new Set();
-  let at2 = { node, document };
-  while (typeof at2.node.$ref === "string" && !seen.has(at2.node)) {
-    seen.add(at2.node);
-    const next = resolveSchemaReference(at2.node.$ref, at2.document, lookup2);
-    if (!next) break;
-    at2 = { node: next.node, document: next.document };
-  }
-  return at2;
-}
-
-// ../../templating/nodejs/src/cel/catalog-placeholders.json
-var catalog_placeholders_default = {
-  _now: "clock.now"
-};
-
-// ../../templating/nodejs/src/cel/dialect-supplied-libraries.json
-var dialect_supplied_libraries_default = {
-  plainSchema: 1
-};
-
 // ../../sdk/nodejs/src/bigint-json.ts
 var INSTALLED_KEY = Symbol.for("@telorun/sdk:bigint-json:installed");
 
@@ -39612,18 +39504,18 @@ function messageIdentity(message) {
   return serializePattern(at2);
 }
 function messageVariables(message) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   const pending = [message];
   while (pending.length > 0) {
     const at2 = pending.pop();
     if (isPattern(at2)) {
-      for (const part of at2) if (typeof part !== "string") names.add(part.placeholder);
+      for (const part of at2) if (typeof part !== "string") names2.add(part.placeholder);
     } else {
-      names.add(at2.plural);
+      names2.add(at2.plural);
       pending.push(...Object.values(at2.cases));
     }
   }
-  return [...names].sort();
+  return [...names2].sort();
 }
 
 // ../../message-format/nodejs/src/cldr-data.ts
@@ -39849,8 +39741,8 @@ function isCompiledValue(v) {
 }
 
 // ../../sdk/nodejs/src/type-schema-ref.ts
-function canonicalTypeSchemaId(moduleName2, typeName3) {
-  return `telo:${moduleName2}/${typeName3}`;
+function canonicalTypeSchemaId(moduleName, typeName3) {
+  return `telo:${moduleName}/${typeName3}`;
 }
 function parseCanonicalTypeSchemaId(ref) {
   if (typeof ref !== "string") return null;
@@ -41681,8 +41573,16 @@ var REF_IDENTITY = Symbol.for("telo.refIdentity");
 // ../../sdk/nodejs/src/invoke-step.ts
 function retryBackoffMs(policy, resend) {
   const initial = policyDelayMs(policy.initialDelay, "initialDelay") ?? parseDuration2(policy.delay) ?? 250;
-  const factor = policy.factor ?? 2;
-  return Math.min(retryMaxDelayMs(policy), initial * Math.pow(factor, resend));
+  return Math.min(retryMaxDelayMs(policy), initial * Math.pow(retryFactor(policy), resend));
+}
+function retryFactor(policy) {
+  const value2 = policy.factor;
+  if (value2 === void 0) return 2;
+  const factor = Number(value2);
+  if (!Number.isFinite(factor) || factor < 1) {
+    throw new RuntimeError("ERR_INVALID_VALUE", "retry.factor must be a number of at least 1.");
+  }
+  return factor;
 }
 function retryMaxDelayMs(policy) {
   return policyDelayMs(policy.maxDelay, "maxDelay") ?? 32e3;
@@ -42435,6 +42335,226 @@ var ZONE_ATTRIBUTES = buildRegistry2();
 function zoneAttributeNames() {
   return [...ZONE_ATTRIBUTES.keys()];
 }
+
+// ../../sdk/nodejs/src/manifest-path.ts
+var SPLICE_KEY = "...";
+var QUOTED_CHARACTERS = /[.[\]"*()|]/;
+var BARE_KEY = /^[^.[\]"*()|]+/;
+function needsQuoting(key3) {
+  if (key3 === SPLICE_KEY) return false;
+  return key3 === "" || key3 === "{}" || QUOTED_CHARACTERS.test(key3);
+}
+function appendConcreteKey(path, key3) {
+  if (needsQuoting(key3)) return `${path}[${JSON.stringify(key3)}]`;
+  return path ? `${path}.${key3}` : key3;
+}
+function joinConcretePath(base, rel) {
+  if (!base) return rel;
+  if (!rel) return base;
+  return rel.startsWith("[") ? `${base}${rel}` : `${base}.${rel}`;
+}
+function concretePathBelow(path, base) {
+  if (!base) return path;
+  if (path.startsWith(`${base}.`)) return path.slice(base.length + 1);
+  if (path.startsWith(`${base}[`)) return path.slice(base.length);
+  return void 0;
+}
+function concretePathOf(keys) {
+  let out = "";
+  for (const key3 of keys) out = typeof key3 === "number" ? `${out}[${key3}]` : appendConcreteKey(out, key3);
+  return out;
+}
+function fieldPathOf(segments) {
+  let out = "";
+  for (const segment2 of segments) {
+    if (typeof segment2 === "number") out = `${out}[${segment2}]`;
+    else if (typeof segment2 === "string") out = appendConcreteKey(out, segment2);
+    else if (segment2.wildcard === "[]") out = `${out}[]`;
+    else out = out ? `${out}.{}` : "{}";
+  }
+  return out;
+}
+function parseFieldPath(path) {
+  const out = [];
+  let i = 0;
+  let expectKey = true;
+  while (i < path.length) {
+    if (path[i] === "[") {
+      if (path[i + 1] === "]") {
+        out.push({ wildcard: "[]" });
+        i += 2;
+      } else if (path[i + 1] === '"') {
+        const end = quotedEnd(path, i + 1);
+        if (end === void 0 || path[end + 1] !== "]") return void 0;
+        const raw = path.slice(i + 1, end + 1);
+        const key3 = JSON.parse(raw);
+        if (!needsQuoting(key3) || JSON.stringify(key3) !== raw) return void 0;
+        out.push(key3);
+        i = end + 2;
+      } else {
+        const match = /^\[(0|[1-9]\d*)\]/.exec(path.slice(i));
+        if (!match) return void 0;
+        out.push(Number(match[1]));
+        i += match[0].length;
+      }
+      expectKey = false;
+      continue;
+    }
+    if (!expectKey) {
+      if (path[i] !== ".") return void 0;
+      i++;
+    }
+    const rest = path.slice(i);
+    const bare = /^\.\.\.(?=[.[]|$)/.test(rest) ? SPLICE_KEY : BARE_KEY.exec(rest)?.[0];
+    if (bare === void 0) return void 0;
+    out.push(bare === "{}" ? { wildcard: "{}" } : bare);
+    i += bare.length;
+    expectKey = false;
+  }
+  return expectKey && path.length > 0 ? void 0 : out;
+}
+function parseConcretePath(path) {
+  const segments = parseFieldPath(path);
+  if (!segments) return void 0;
+  const keys = [];
+  for (const segment2 of segments) {
+    if (typeof segment2 === "object") return void 0;
+    keys.push(segment2);
+  }
+  return keys;
+}
+function quotedEnd(path, from) {
+  for (let i = from + 1; i < path.length; i++) {
+    if (path[i] === "\\") i++;
+    else if (path[i] === '"') return i;
+  }
+  return void 0;
+}
+function navigateConcretePath(root, path) {
+  const keys = parseConcretePath(path);
+  if (!keys) return void 0;
+  let current2 = root;
+  for (const key3 of keys) {
+    if (typeof key3 === "number") {
+      if (!Array.isArray(current2)) return void 0;
+      current2 = current2[key3];
+    } else {
+      if (current2 === null || typeof current2 !== "object") return void 0;
+      current2 = current2[key3];
+    }
+  }
+  return current2;
+}
+function assignConcretePath(root, path, value2) {
+  const keys = parseConcretePath(path);
+  if (!keys) throw new Error(`manifest path '${path}' is not a concrete path`);
+  const last = keys.pop();
+  let container = root;
+  for (const key3 of keys) container = container?.[key3];
+  if (last === void 0 || container === null || typeof container !== "object") {
+    throw new Error(`manifest path '${path}' addresses no value in the resource`);
+  }
+  Object.defineProperty(container, last, { value: value2, writable: true, enumerable: true, configurable: true });
+}
+
+// ../../analyzer/nodejs/src/manifest-navigation.ts
+function enclosingOf(root, concretePath3) {
+  const keys = parseConcretePath(concretePath3);
+  if (!keys || typeof keys[keys.length - 1] === "number") return void 0;
+  return keys.length <= 1 ? root : navigateConcrete(root, concretePathOf(keys.slice(0, -1)));
+}
+function navigateConcrete(root, path) {
+  const keys = parseConcretePath(path);
+  if (!keys) return void 0;
+  let current2 = root;
+  for (const key3 of keys) {
+    if (current2 == null || typeof current2 !== "object") return void 0;
+    if (typeof key3 === "number") {
+      if (!Array.isArray(current2)) return void 0;
+      current2 = current2[key3];
+    } else current2 = current2[key3];
+  }
+  return current2;
+}
+function resolveSchemaPointer(root, ref) {
+  if (!ref.startsWith("#")) return void 0;
+  let node = root;
+  for (const segment2 of ref.slice(1).split("/")) {
+    if (segment2 === "") continue;
+    if (!node || typeof node !== "object") return void 0;
+    node = node[segment2.replace(/~1/g, "/").replace(/~0/g, "~")];
+  }
+  return node;
+}
+function resolveLocalRef(schema4, root) {
+  if (!schema4) return void 0;
+  const ref = schema4.$ref;
+  if (typeof ref === "string" && ref.startsWith("#/$defs/")) {
+    const resolved2 = root.$defs?.[ref.slice("#/$defs/".length)];
+    if (resolved2 && typeof resolved2 === "object") return resolved2;
+  }
+  return schema4;
+}
+function propertySchemas(schema4) {
+  const out = [];
+  if (schema4.properties && typeof schema4.properties === "object") {
+    for (const [k, v] of Object.entries(schema4.properties)) out.push([k, v]);
+  }
+  for (const key3 of ["oneOf", "anyOf", "allOf"]) {
+    const variants = schema4[key3];
+    if (!Array.isArray(variants)) continue;
+    for (const variant of variants) {
+      if (variant?.properties && typeof variant.properties === "object") {
+        for (const [k, v] of Object.entries(variant.properties)) {
+          out.push([k, v]);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+// ../../analyzer/nodejs/src/schema-reference.ts
+var isSchema = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+function schemaReferenceParts(ref) {
+  const hash = ref.indexOf("#");
+  if (hash === 0) return { pointer: ref };
+  if (hash < 0) return { shape: ref, pointer: "#" };
+  return { shape: ref.slice(0, hash), pointer: ref.slice(hash) };
+}
+function resolveSchemaReference(ref, document, lookup2) {
+  const { shape, pointer: pointer2 } = schemaReferenceParts(ref);
+  if (shape === void 0) {
+    if (!document) return void 0;
+    const node2 = resolveSchemaPointer(document, pointer2);
+    return isSchema(node2) ? { node: node2, document } : void 0;
+  }
+  const root = lookup2?.(shape);
+  if (!isSchema(root)) return void 0;
+  const node = resolveSchemaPointer(root, pointer2);
+  return isSchema(node) ? { node, document: root, shape } : void 0;
+}
+function followSchemaReferences(node, document, lookup2) {
+  const seen = /* @__PURE__ */ new Set();
+  let at2 = { node, document };
+  while (typeof at2.node.$ref === "string" && !seen.has(at2.node)) {
+    seen.add(at2.node);
+    const next = resolveSchemaReference(at2.node.$ref, at2.document, lookup2);
+    if (!next) break;
+    at2 = { node: next.node, document: next.document };
+  }
+  return at2;
+}
+
+// ../../templating/nodejs/src/cel/catalog-placeholders.json
+var catalog_placeholders_default = {
+  _now: "clock.now"
+};
+
+// ../../templating/nodejs/src/cel/dialect-supplied-libraries.json
+var dialect_supplied_libraries_default = {
+  plainSchema: 1
+};
 
 // ../../templating/nodejs/src/cel/value-types.ts
 function registerValueTypes(environment2) {
@@ -43336,7 +43456,7 @@ function walkCelExpressions(value2, path, cb) {
   }
   if (value2 !== null && typeof value2 === "object" && !value2.__compiled && isPlainObject3(value2)) {
     for (const k in value2) {
-      walkCelExpressions(value2[k], path ? `${path}.${k}` : k, cb);
+      walkCelExpressions(value2[k], appendConcreteKey(path, k), cb);
     }
   }
 }
@@ -43383,9 +43503,9 @@ function unknownMemberMessage(select, group) {
   if (group.some((diagnostic3) => diagnostic3.absent === true)) return void 0;
   const available = [];
   for (const diagnostic3 of group) {
-    const names = declaredNames(diagnostic3.schemaNode);
-    if (!names) return void 0;
-    for (const name2 of names) if (!available.includes(name2)) available.push(name2);
+    const names2 = declaredNames(diagnostic3.schemaNode);
+    if (!names2) return void 0;
+    for (const name2 of names2) if (!available.includes(name2)) available.push(name2);
   }
   if (available.includes(select.field)) return void 0;
   return `'${path}' is not defined (available: ${available.length > 0 ? available.join(", ") : "none"})`;
@@ -43424,15 +43544,15 @@ function nodeAt(located) {
   return current2 !== null && typeof current2 === "object" && !Array.isArray(current2) ? current2 : void 0;
 }
 function memberReads(ast2) {
-  const selects = /* @__PURE__ */ new Map();
+  const selects2 = /* @__PURE__ */ new Map();
   const indexes = /* @__PURE__ */ new Map();
   const visit4 = (node) => {
-    if (node.kind === "select") selects.set(`${node.fieldRange[0]}:${node.fieldRange[1]}`, node);
+    if (node.kind === "select") selects2.set(`${node.fieldRange[0]}:${node.fieldRange[1]}`, node);
     if (node.kind === "index") indexes.set(`${node.range[0]}:${node.range[1]}`, node);
     for (const child of childNodes(node)) visit4(child);
   };
   visit4(ast2);
-  return { selects, indexes };
+  return { selects: selects2, indexes };
 }
 
 // ../../templating/nodejs/src/engines/cel.ts
@@ -43538,7 +43658,7 @@ function analyzeCelWithTree(source, env) {
   };
 }
 function chainTypes(ast2, env) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   const types = [];
   for (const chain of extractAccessChains(ast2)) {
     if (chain.includes(INDEX_SEGMENT)) continue;
@@ -43547,10 +43667,10 @@ function chainTypes(ast2, env) {
       env.assumptions && env.assumptions.length > 0 ? { assumptions: env.assumptions } : {}
     );
     if (!result.valid) continue;
-    names.add(result.typeName);
+    names2.add(result.typeName);
     if (!types.some((held2) => typesEqual(held2, result.type))) types.push(result.type);
   }
-  return { readTypes: [...names], readCheckedTypes: types };
+  return { readTypes: [...names2], readCheckedTypes: types };
 }
 var celEngine = {
   name: "cel",
@@ -50124,11 +50244,33 @@ function parseDocument(source, options = {}) {
   }
   return doc;
 }
+function stringify3(value2, replacer, options) {
+  let _replacer = null;
+  if (typeof replacer === "function" || Array.isArray(replacer)) {
+    _replacer = replacer;
+  } else if (options === void 0 && replacer) {
+    options = replacer;
+  }
+  if (typeof options === "string")
+    options = options.length;
+  if (typeof options === "number") {
+    const indent = Math.round(options);
+    options = indent < 1 ? void 0 : indent > 8 ? { indent: 8 } : { indent };
+  }
+  if (value2 === void 0) {
+    const { keepUndefined } = options ?? replacer ?? {};
+    if (!keepUndefined)
+      return void 0;
+  }
+  if (isDocument(value2) && !_replacer)
+    return value2.toString(options);
+  return new Document(value2, _replacer, options).toString(options);
+}
 
 // ../../templating/nodejs/src/expansion-tags.ts
 var EXPANSION_TAGS = ["if", "switch", "for-each"];
 var EXPANSION_MARKER = "__expand";
-var SPLICE_KEY = "...";
+var SPLICE_KEY2 = "...";
 function isExpansionTag(name2) {
   return typeof name2 === "string" && EXPANSION_TAGS.includes(name2);
 }
@@ -50355,9 +50497,7 @@ function canonicalJson3(value2) {
 // ../../analyzer/nodejs/src/schema-provenance.ts
 var BUILT_IN = "built-in";
 function placePath(keys) {
-  let path = "";
-  for (const key3 of keys) path = typeof key3 === "number" ? `${path}[${key3}]` : path === "" ? key3 : `${path}.${key3}`;
-  return path;
+  return concretePathOf(keys);
 }
 var places = /* @__PURE__ */ new WeakMap();
 var lookups = 0;
@@ -50644,13 +50784,12 @@ var BUILTIN_DOCUMENT_FILES = [
             "shared",
             "isolated"
           ],
-          "default": "shared"
+          "default": "shared",
+          "deprecated": true
         },
         "targets": {
-          "x-telo-step-context": {
-            "invoke": "invoke",
-            "outputType": "outputType"
-          },
+          "title": "Targets",
+          "description": "The boot sequence: what runs, in order, when the application starts \u2014 a `!ref` to a service or task, `{ ref, when }` to start it only when `when` holds, or an inline invoke step whose result later entries read.",
           "type": "array",
           "items": {
             "x-telo-ref": {
@@ -50662,9 +50801,11 @@ var BUILTIN_DOCUMENT_FILES = [
             },
             "anyOf": [
               {
+                "title": "start",
                 "type": "string"
               },
               {
+                "title": "start",
                 "type": "object",
                 "required": [
                   "kind",
@@ -50681,6 +50822,7 @@ var BUILTIN_DOCUMENT_FILES = [
                 "additionalProperties": true
               },
               {
+                "title": "start",
                 "type": "object",
                 "required": [
                   "ref"
@@ -50719,6 +50861,10 @@ var BUILTIN_DOCUMENT_FILES = [
                   "when": {
                     "title": "When",
                     "description": "CEL guard \u2014 the target runs only when it evaluates true.",
+                    "x-telo-context": {
+                      "type": "object",
+                      "properties": {}
+                    },
                     "x-telo-topology-role": "predicate",
                     "type": "boolean"
                   }
@@ -50726,6 +50872,7 @@ var BUILTIN_DOCUMENT_FILES = [
                 "additionalProperties": false
               },
               {
+                "title": "invoke",
                 "$ref": "telo://manifest#/$defs/InvokeStep"
               }
             ]
@@ -50756,10 +50903,12 @@ var BUILTIN_DOCUMENT_FILES = [
           "$ref": "telo://manifest#/$defs/ModuleSources"
         },
         "layers": {
-          "$ref": "telo://manifest#/$defs/LayerIndex"
+          "$ref": "telo://manifest#/$defs/LayerIndex",
+          "readOnly": true
         },
         "filesIntegrity": {
-          "type": "string"
+          "type": "string",
+          "readOnly": true
         },
         "imports": {
           "$ref": "telo://manifest#/$defs/ModuleImports"
@@ -51138,7 +51287,8 @@ var BUILTIN_DOCUMENT_FILES = [
           "additionalProperties": false
         },
         "requires": {
-          "$ref": "telo://manifest#/$defs/Requires"
+          "$ref": "telo://manifest#/$defs/Requires",
+          "readOnly": true
         },
         "restrictions": {
           "$ref": "telo://manifest#/$defs/Restrictions"
@@ -52428,27 +52578,33 @@ var BUILTIN_DOCUMENT_FILES = [
           "$ref": "telo://manifest#/$defs/ModuleSources"
         },
         "layers": {
-          "$ref": "telo://manifest#/$defs/LayerIndex"
+          "$ref": "telo://manifest#/$defs/LayerIndex",
+          "readOnly": true
         },
         "filesIntegrity": {
-          "type": "string"
+          "type": "string",
+          "readOnly": true
         },
         "imports": {
           "$ref": "telo://manifest#/$defs/ModuleImports"
         },
         "exports": {
+          "title": "Exports",
+          "description": "What an importer may use from this library: the kinds it may declare, the instances it may reference, and the browser entries it serves.",
           "type": "object",
           "properties": {
             "kinds": {
+              "title": "Kinds",
+              "description": "The kinds an importer may declare, each a kind's name: bare for one this library declares, `<Alias>.<Kind>` to re-export one an import provides.",
               "type": "array",
-              "title": "Exported kinds",
               "items": {
                 "type": "string"
               }
             },
             "resources": {
+              "title": "Resources",
+              "description": "The instances an importer may reference, each a resource's name: bare for one this library declares, `<Alias>.<name>` to re-export one an import provides.",
               "type": "array",
-              "title": "Exported resources",
               "items": {
                 "type": "string",
                 "not": {
@@ -52456,6 +52612,39 @@ var BUILTIN_DOCUMENT_FILES = [
                     "variables",
                     "secrets"
                   ]
+                }
+              }
+            },
+            "browser": {
+              "title": "Browser entries",
+              "description": "The ES modules this library serves to a browser, each built from its source and imported by a page under its specifier.",
+              "items": {
+                "title": "Browser entry",
+                "properties": {
+                  "specifier": {
+                    "title": "Specifier",
+                    "description": "The import-map key a page imports the entry by, and the name a resource refers to it by. One entry per specifier."
+                  },
+                  "path": {
+                    "title": "Path",
+                    "description": "The built file, relative to the module root."
+                  },
+                  "source": {
+                    "title": "Source",
+                    "description": "The file the entry is built from, relative to the module root. Required in a source checkout; a published module ships the built file."
+                  },
+                  "abi": {
+                    "title": "ABI",
+                    "description": "The host contract the entry was written against, as `<family>-<version>` (`ui-1`)."
+                  },
+                  "external": {
+                    "title": "External",
+                    "description": "Bare specifiers the page supplies through its import map, so they are not bundled into the entry."
+                  },
+                  "exports": {
+                    "title": "Exports",
+                    "description": "The export names a resource may name from this entry."
+                  }
                 }
               }
             },
@@ -52531,7 +52720,8 @@ var BUILTIN_DOCUMENT_FILES = [
           "additionalProperties": false
         },
         "requires": {
-          "$ref": "telo://manifest#/$defs/Requires"
+          "$ref": "telo://manifest#/$defs/Requires",
+          "readOnly": true
         },
         "restrictions": {
           "$ref": "telo://manifest#/$defs/Restrictions"
@@ -53207,11 +53397,7 @@ var BUILTIN_DOCUMENT_FILES = [
       "properties": {
         "targets": {
           "title": "Targets",
-          "description": "What starts, in order: a `!ref` to a service or task, `{ ref, when }` to start it only when `when` holds, or an inline invoke step. An entry already started by an earlier one is not started again.",
-          "x-telo-step-context": {
-            "invoke": "invoke",
-            "outputType": "outputType"
-          },
+          "description": "The boot sequence this target stands for: what runs, in order, when the target starts \u2014 a `!ref` to a service or task, `{ ref, when }` to start it only when `when` holds, or an inline invoke step. An entry already started by an earlier one is not started again.",
           "type": "array",
           "items": {
             "x-telo-ref": {
@@ -53223,9 +53409,11 @@ var BUILTIN_DOCUMENT_FILES = [
             },
             "anyOf": [
               {
+                "title": "start",
                 "type": "string"
               },
               {
+                "title": "start",
                 "type": "object",
                 "required": [
                   "kind",
@@ -53242,6 +53430,7 @@ var BUILTIN_DOCUMENT_FILES = [
                 "additionalProperties": true
               },
               {
+                "title": "start",
                 "type": "object",
                 "required": [
                   "ref"
@@ -53280,6 +53469,10 @@ var BUILTIN_DOCUMENT_FILES = [
                   "when": {
                     "title": "When",
                     "description": "CEL guard \u2014 the target runs only when it evaluates true.",
+                    "x-telo-context": {
+                      "type": "object",
+                      "properties": {}
+                    },
                     "x-telo-topology-role": "predicate",
                     "type": "boolean"
                   }
@@ -53287,6 +53480,7 @@ var BUILTIN_DOCUMENT_FILES = [
                 "additionalProperties": false
               },
               {
+                "title": "invoke",
                 "$ref": "telo://manifest#/$defs/InvokeStep"
               }
             ]
@@ -53621,6 +53815,7 @@ var BUILTIN_FRAGMENT_FILES = [
   ["EmittedStep", {
     "title": "Emitted step identity",
     "description": "The identity a template's `!for-each` gives a step it emits, in place of `name`: `{ repeat, key }` for a named repeat (its result is filed under `steps.<repeat>`, keyed by `key`), `{ site, keys }` for an unnamed one. Written only by the template expansion; an author never writes it.",
+    "readOnly": true,
     "anyOf": [
       {
         "type": "object",
@@ -53861,6 +54056,10 @@ var BUILTIN_FRAGMENT_FILES = [
       "inputs": {
         "title": "Inputs",
         "description": "Values passed to the invoked resource. Omitted, it sends `{}`.",
+        "x-telo-context": {
+          "type": "object",
+          "properties": {}
+        },
         "x-telo-topology-role": "inputs",
         "type": "object",
         "additionalProperties": true,
@@ -53869,6 +54068,10 @@ var BUILTIN_FRAGMENT_FILES = [
       "when": {
         "title": "When",
         "description": "CEL guard \u2014 the dispatch is skipped when it evaluates false.",
+        "x-telo-context": {
+          "type": "object",
+          "properties": {}
+        },
         "x-telo-topology-role": "predicate",
         "type": "boolean"
       },
@@ -53879,6 +54082,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "timeout": {
         "title": "Timeout",
         "description": "How long ONE attempt may take \u2014 a positive duration (`500ms`, `30s`) or an integer number of milliseconds; on elapse the dispatch is cancelled and the step fails ERR_STEP_TIMEOUT. Per attempt rather than for the whole retry loop, so what a single call is allowed to take does not depend on how slow the earlier attempts were. It belongs to the step rather than the target because the target does not know who is waiting.",
+        "x-telo-eval": "compile",
         "x-telo-type": {
           "name": "Telo.Duration",
           "exclusiveMinimum": "0s"
@@ -55219,6 +55423,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "attempts": {
         "title": "Attempts",
         "description": "Re-attempts after the first try. 0 disables retrying.",
+        "x-telo-eval": "compile",
         "type": "integer",
         "minimum": 0,
         "default": 0
@@ -55226,6 +55431,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "initialDelay": {
         "title": "Initial delay",
         "description": "How long to wait before the first re-attempt, at least zero: a duration (`250ms`, `2s`) or an integer number of milliseconds. 250ms when omitted.",
+        "x-telo-eval": "compile",
         "x-telo-type": {
           "name": "Telo.Duration",
           "minimum": "0s"
@@ -55234,6 +55440,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "factor": {
         "title": "Factor",
         "description": "Multiplier applied to the delay after each re-attempt.",
+        "x-telo-eval": "compile",
         "type": "number",
         "minimum": 1,
         "default": 2
@@ -55241,6 +55448,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "maxDelay": {
         "title": "Max delay",
         "description": "Ceiling on the delay between re-attempts, at least zero: a duration (`30s`) or an integer number of milliseconds. 32s when omitted.",
+        "x-telo-eval": "compile",
         "x-telo-type": {
           "name": "Telo.Duration",
           "minimum": "0s"
@@ -55249,6 +55457,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "jitter": {
         "title": "Jitter",
         "description": "`full` picks each delay uniformly from [0, delay], which is what stops work that failed together from re-attempting together.",
+        "x-telo-eval": "compile",
         "type": "string",
         "enum": [
           "none",
@@ -55259,6 +55468,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "nonRetryable": {
         "title": "Non-retryable codes",
         "description": "Error codes that end the loop immediately instead of consuming the budget. The built-in exclusions are the ones decidable without judgement \u2014 a cancellation, and the kernel's verdicts on the shape of the call; whether a DOMAIN failure is worth re-attempting only the author knows, and without this every terminal one is retried to exhaustion \u2014 for a non-idempotent target, N extra attempts at a side effect.",
+        "x-telo-eval": "compile",
         "type": "array",
         "items": {
           "type": "string"
@@ -55311,6 +55521,7 @@ var BUILTIN_FRAGMENT_FILES = [
       "delay": {
         "title": "Delay",
         "description": "DEPRECATED \u2014 write `initialDelay`, which takes a duration. A duration string (`250ms`, `1s`) read as `initialDelay` when that is absent. The pattern is what makes a typo a `telo check` failure instead of a silently different backoff.",
+        "x-telo-eval": "compile",
         "type": "string",
         "pattern": "^[0-9]+(\\.[0-9]+)?\\s*(ms|s|m|h)$"
       }
@@ -55352,6 +55563,10 @@ var BUILTIN_FRAGMENT_FILES = [
           "if": {
             "title": "If",
             "description": "CEL boolean expression; true executes then, false executes else.",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            },
             "x-telo-topology-role": "predicate",
             "type": "boolean"
           },
@@ -55366,6 +55581,10 @@ var BUILTIN_FRAGMENT_FILES = [
                 "if": {
                   "title": "If",
                   "description": "CEL boolean expression for this else-if branch.",
+                  "x-telo-context": {
+                    "type": "object",
+                    "properties": {}
+                  },
                   "x-telo-topology-role": "predicate",
                   "type": "boolean"
                 },
@@ -55416,6 +55635,10 @@ var BUILTIN_FRAGMENT_FILES = [
           "while": {
             "title": "While",
             "description": "CEL boolean expression; evaluated before each iteration.",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            },
             "x-telo-topology-role": "predicate",
             "type": "boolean"
           },
@@ -55441,6 +55664,10 @@ var BUILTIN_FRAGMENT_FILES = [
           "switch": {
             "title": "Switch",
             "description": "CEL expression; result matched against case keys.",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            },
             "x-telo-topology-role": "discriminator",
             "type": "string"
           },
@@ -55478,6 +55705,10 @@ var BUILTIN_FRAGMENT_FILES = [
           "when": {
             "title": "When",
             "description": "CEL boolean guard \u2014 the whole try/catch/finally is skipped when it evaluates false.",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            },
             "x-telo-topology-role": "predicate",
             "type": "boolean"
           },
@@ -55589,6 +55820,10 @@ var BUILTIN_FRAGMENT_FILES = [
           "throw": {
             "title": "Throw",
             "description": "InvokeError descriptor; code is required, message/displayMessage/data optional.",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            },
             "type": "object",
             "properties": {
               "code": {
@@ -55653,7 +55888,11 @@ var BUILTIN_FRAGMENT_FILES = [
         "properties": {
           "value": {
             "title": "Value",
-            "description": "A CEL expression \u2014 or a structure (map / array) with `!cel` leaves \u2014 evaluated in the step scope: `inputs`, the results of the steps before it, and whatever the enclosing kind binds (`item` / `index` / `items`, `iteration` / `previous`)."
+            "description": "A CEL expression \u2014 or a structure (map / array) with `!cel` leaves \u2014 evaluated in the step scope: `inputs`, the results of the steps before it, and whatever the enclosing kind binds (`item` / `index` / `items`, `iteration` / `previous`).",
+            "x-telo-context": {
+              "type": "object",
+              "properties": {}
+            }
           }
         },
         "required": [
@@ -56236,7 +56475,7 @@ function refuseRosterMarkers(node, where, path = "") {
         `${where}: '${ROSTER_MARKER}' marker left underived at '${path || "/"}'. The built-in entries are derived by scripts/render-builtin-vocabulary.mjs \u2014 run it (the root and the analyzer's \`prepare\` do).`
       );
     }
-    refuseRosterMarkers(value2, where, path ? `${path}.${key3}` : key3);
+    refuseRosterMarkers(value2, where, appendConcreteKey(path, key3));
   }
 }
 
@@ -56354,7 +56593,7 @@ function slotAtPointer(slot, pointer2) {
     if (first[0] === "$defs" && first[1] !== void 0 && isHoistedFragmentDefKey(first[1])) return ref;
     return `${pointer2}${ref.slice(1)}`;
   };
-  const visit4 = (node, names) => {
+  const visit4 = (node, names2) => {
     if (Array.isArray(node)) {
       const next = node.map((child) => visit4(child, false));
       return next.some((child, index) => child !== node[index]) ? next : node;
@@ -56363,7 +56602,7 @@ function slotAtPointer(slot, pointer2) {
     let out;
     for (const [key3, value2] of Object.entries(node)) {
       let next = value2;
-      if (names) next = visit4(value2, false);
+      if (names2) next = visit4(value2, false);
       else if (key3 === "$ref" && typeof value2 === "string") next = rebased(value2);
       else if (!DATA_KEYWORDS.has(key3) && !key3.startsWith("x-telo-")) next = visit4(value2, NAME_MAP_KEYWORDS.has(key3));
       if (next === value2) continue;
@@ -57861,7 +58100,8 @@ function isTriggerUse(use) {
   return use === "trigger.inbound" || use === "trigger.consumer";
 }
 function topFieldOf(path) {
-  return path.split(/[.[]/, 1)[0];
+  const first = parseFieldPath(path)?.[0];
+  return typeof first === "string" ? first : "";
 }
 function readCoReferrerCall(raw) {
   if (!isSchemaObject2(raw)) return void 0;
@@ -58021,9 +58261,9 @@ function isHolderInputType(value2) {
   return isSchemaObject2(value2) && isSchemaObject2(value2.properties);
 }
 function holderInputNames(slot) {
-  const names = slot.inputType ? Object.keys(slot.inputType.properties) : [];
-  for (const member of Object.keys(slot.passes ?? {})) if (!names.includes(member)) names.push(member);
-  return names;
+  const names2 = slot.inputType ? Object.keys(slot.inputType.properties) : [];
+  for (const member of Object.keys(slot.passes ?? {})) if (!names2.includes(member)) names2.push(member);
+  return names2;
 }
 function isRefSlot(node) {
   return annotationNodes(node).length > 0;
@@ -58092,7 +58332,7 @@ function renderValuePath(path) {
   let out = "";
   for (const segment2 of path) {
     if (typeof segment2 === "number") out += `[${segment2}]`;
-    else out += out === "" ? segment2 : `.${segment2}`;
+    else out = appendConcreteKey(out, segment2);
   }
   return out;
 }
@@ -59274,7 +59514,7 @@ function withheldReason(node) {
 function withheldOnly(node) {
   return Object.fromEntries(Object.entries(node).filter(([key3]) => BESIDE.has(key3)));
 }
-function withheldNodes(context, names) {
+function withheldNodes(context, names2) {
   const out = [];
   const visit4 = (node, location) => {
     if (!isSchema5(node)) return;
@@ -59288,7 +59528,7 @@ function withheldNodes(context, names) {
   };
   const properties = context?.properties;
   if (!isSchema5(properties)) return out;
-  for (const name2 of names ?? Object.keys(properties)) {
+  for (const name2 of names2 ?? Object.keys(properties)) {
     if (Object.prototype.hasOwnProperty.call(properties, name2)) visit4(properties[name2], [name2]);
   }
   return out;
@@ -59398,6 +59638,18 @@ var AliasResolver = class {
   /** `${alias}.${suffix}` → canonical `<owningModule>.<Name>` of each evaluation
    *  environment an import exports, its re-exports resolved to their owner. */
   exportedEnvironments = /* @__PURE__ */ new Map();
+  /** The written-id rule's answers (`written-schema-id.ts`), bound by the registry. */
+  writtenModules;
+  /** Answers the module a written canonical id names through `answer`. */
+  bindWrittenModules(answer) {
+    this.writtenModules = answer;
+  }
+  /** The module the name `name` in a canonical id `telo:<name>/<Type>` written in
+   *  this scope's module means; undefined where no registered graph answers it,
+   *  which leaves the id as written. */
+  writtenModule(name2) {
+    return this.writtenModules?.(name2, this.importAliases.get("Self"));
+  }
   /** Register an import alias gated to the target's `exports.kinds`. Only listed kinds
    *  resolve; an empty list exports nothing. `exportedKinds` is `undefined` for exactly one
    *  case — the target declares no `exports.kinds` at all (the legacy permissive default,
@@ -59557,12 +59809,29 @@ function declaringModuleScope(ownModule, aliases, scopes) {
 
 // ../../analyzer/nodejs/src/kind-spelling.ts
 function printKind(canonical, scope, writtenAs) {
-  const spelled = writtenAs ?? scope?.spellKind(canonical) ?? canonical;
-  return spelled === canonical ? spelled : `${spelled} (${canonical})`;
+  const named2 = canonicalKindName(canonical, nameReaderOf(scope));
+  const spelled = writtenAs ?? scope?.spellKind(canonical) ?? named2;
+  return spelled === named2 ? spelled : `${spelled} (${named2})`;
 }
 function quoteKind(canonical, scope, writtenAs) {
-  const spelled = writtenAs ?? scope?.spellKind(canonical) ?? canonical;
-  return spelled === canonical ? `'${spelled}'` : `'${spelled}' (${canonical})`;
+  const named2 = canonicalKindName(canonical, nameReaderOf(scope));
+  const spelled = writtenAs ?? scope?.spellKind(canonical) ?? named2;
+  return spelled === named2 ? `'${spelled}'` : `'${spelled}' (${named2})`;
+}
+function nameReaderOf(scope) {
+  return scope?.moduleNameOf ? (identity) => scope.moduleNameOf(identity) : printedModuleName;
+}
+function canonicalKindName(canonical, nameOf6 = printedModuleName) {
+  if (typeof canonical !== "string") {
+    throw new RuntimeError("ERR_FATAL", `No kind to print: the declaration names none (got ${String(canonical)}).`);
+  }
+  const dot = canonical.indexOf(".");
+  if (dot <= 0) return canonical;
+  const name2 = nameOf6(canonical.slice(0, dot));
+  return name2 === canonical.slice(0, dot) ? canonical : `${name2}${canonical.slice(dot)}`;
+}
+function printedModuleName(identity) {
+  return current?.moduleNameOf(identity) ?? identity;
 }
 function printWrittenKind(written2, scope) {
   return printKind(scope?.resolveKind(written2) ?? written2, scope, written2);
@@ -59619,7 +59888,9 @@ function quoteKindFor(declaration, canonical) {
 
 // ../../analyzer/nodejs/src/step-slot.ts
 var STEP_FRAGMENT = "Step";
-var STEP_FRAGMENT_SLOT = { invoke: "invoke", outputType: "outputType", value: "value" };
+var INVOKE_STEP_FRAGMENT = "InvokeStep";
+var STEP_FRAGMENT_SLOT = { invoke: "invoke", outputType: "outputType", value: "value", name: "name" };
+var INVOKE_STEP_SLOT = { invoke: "invoke", outputType: "outputType" };
 function readStepSlot(fieldSchema) {
   if (!fieldSchema || typeof fieldSchema !== "object") return void 0;
   const declared2 = fieldSchema["x-telo-step-context"];
@@ -59632,24 +59903,70 @@ function readStepSlot(fieldSchema) {
       ...typeof value2 === "string" ? { value: value2 } : {}
     };
   }
+  return sharedGrammarSlotOf(fieldSchema);
+}
+function sharedGrammarSlotOf(fieldSchema) {
+  if (!fieldSchema || typeof fieldSchema !== "object") return void 0;
   const items = fieldSchema.items;
-  return manifestFragmentOf(items) === STEP_FRAGMENT ? STEP_FRAGMENT_SLOT : void 0;
+  if (manifestFragmentOf(items) === STEP_FRAGMENT) return STEP_FRAGMENT_SLOT;
+  if (!items || typeof items !== "object" || Array.isArray(items)) return void 0;
+  const union = items;
+  const offersInvokeStep = ["anyOf", "oneOf"].some(
+    (key3) => Array.isArray(union[key3]) && union[key3].some((branch) => manifestFragmentOf(branch) === INVOKE_STEP_FRAGMENT)
+  );
+  return offersInvokeStep ? INVOKE_STEP_SLOT : void 0;
 }
 function isStepSlot(fieldSchema) {
   return readStepSlot(fieldSchema) !== void 0;
 }
+function isSharedStepBody(fieldSchema) {
+  if (!fieldSchema || typeof fieldSchema !== "object") return false;
+  if (fieldSchema["x-telo-step-context"] !== void 0) return false;
+  return sharedGrammarSlotOf(fieldSchema) !== void 0;
+}
+function invokeStepBranchOf(fieldSchema, root) {
+  if (!isSharedStepBody(fieldSchema)) return void 0;
+  const items = resolveLocalRef(fieldSchema.items, root);
+  if (!items) return void 0;
+  if (manifestFragmentOf(items) === INVOKE_STEP_FRAGMENT) return items;
+  for (const key3 of ["oneOf", "anyOf"]) {
+    if (!Array.isArray(items[key3])) continue;
+    for (const raw of items[key3]) {
+      const branch = resolveLocalRef(raw, root);
+      if (manifestFragmentOf(branch) === INVOKE_STEP_FRAGMENT) return branch;
+    }
+  }
+  return void 0;
+}
+function freshStepName(taken) {
+  for (let i = taken.size + 1; ; i++) {
+    const name2 = `step${i}`;
+    if (!taken.has(name2)) return name2;
+  }
+}
 
 // ../../analyzer/nodejs/src/authored-schema-refs.ts
 var authoredRefs = /* @__PURE__ */ new WeakMap();
+var mintedRefs = /* @__PURE__ */ new WeakSet();
 function recordAuthoredSchemaRef(node, ref) {
   if (!authoredRefs.has(node)) authoredRefs.set(node, ref);
 }
 function authoredSchemaRef(node) {
   return authoredRefs.get(node);
 }
+function markMintedSchemaRef(node) {
+  mintedRefs.add(node);
+}
+function holdsMintedSchemaRef(node) {
+  return mintedRefs.has(node);
+}
+function carryMintedSchemaRef(node, copy) {
+  if (mintedRefs.has(node)) mintedRefs.add(copy);
+}
 function carryAuthoredSchemaRef(node, copy) {
   const authored = authoredRefs.get(node);
   if (authored !== void 0) authoredRefs.set(copy, authored);
+  if (mintedRefs.has(node)) mintedRefs.add(copy);
 }
 
 // ../../analyzer/nodejs/src/frozen-kind-schema.ts
@@ -59700,8 +60017,42 @@ function frozenWalkSchema(defs, kind) {
 
 // ../../analyzer/nodejs/src/eval-paths.ts
 var PATTERN_FORM = /[*(]/;
+var QUOTED_KEY = /\["(?:[^"\\]|\\.)*"\]/g;
+var ANY_KEY = String.raw`(?:[^.[\]"*()|]+|\["(?:[^"\\]|\\.)*"\])`;
+function masked(path) {
+  return path.replace(QUOTED_KEY, (key3) => `["${"_".repeat(key3.length - 4)}"]`);
+}
 function isEvalPathPattern(path) {
-  return path !== "**" && PATTERN_FORM.test(path);
+  return path !== "**" && PATTERN_FORM.test(masked(path));
+}
+function evalPathAsFieldPath(path) {
+  const mask = masked(path);
+  if (mask.includes("(")) return void 0;
+  let out = "";
+  for (let i = 0; i < path.length; i++) {
+    if (mask.startsWith("[*]", i)) {
+      out += "[]";
+      i += 2;
+    } else if (mask[i] === "*") {
+      out += "{}";
+    } else {
+      out += path[i];
+    }
+  }
+  return out;
+}
+function keyStep(key3) {
+  const spelled = appendConcreteKey("", key3);
+  return spelled.startsWith("[") ? spelled : `.${spelled}`;
+}
+function scopeOfEvalPath(path) {
+  return path === "" || path.startsWith("[") ? `$${path}` : `$.${path}`;
+}
+function evalPathOfScope(scope) {
+  if (scope === "$") return "";
+  if (scope.startsWith("$.")) return scope.slice(2);
+  if (scope.startsWith("$[")) return scope.slice(1);
+  return void 0;
 }
 var patternSources = /* @__PURE__ */ new Map();
 function patternSource(pattern2, capture = false) {
@@ -59709,16 +60060,21 @@ function patternSource(pattern2, capture = false) {
   let source = patternSources.get(key3);
   if (source !== void 0) return source;
   source = "";
+  const mask = masked(pattern2);
   for (let i = 0; i < pattern2.length; i++) {
     const c = pattern2[i];
-    if (pattern2.startsWith("[*]", i)) {
+    if (pattern2.startsWith('["', i)) {
+      const end = mask.indexOf('"]', i + 2) + 2;
+      source += pattern2.slice(i, end).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      i = end - 1;
+    } else if (pattern2.startsWith("[*]", i)) {
       source += capture ? String.raw`(\[\d+\])` : String.raw`\[\d+\]`;
       i += 2;
     } else if (pattern2.startsWith(".*", i)) {
-      source += String.raw`\.[^.[\]]+`;
+      source += String.raw`(?:\.[^.[\]"*()|]+|\["(?:[^"\\]|\\.)*"\])`;
       i += 1;
     } else if (c === "*" && i === 0) {
-      source += String.raw`[^.[\]]+`;
+      source += ANY_KEY;
     } else if (c === "(") {
       source += "(?:";
     } else if (pattern2.startsWith(")*", i)) {
@@ -59757,9 +60113,13 @@ function evalPathCovers(evalPath, target) {
   return target === evalPath || target.startsWith(`${evalPath}.`) || target.startsWith(`${evalPath}[`);
 }
 function concreteEvalPaths(value2, evalPath, isLeaf2 = () => false) {
-  if (!isEvalPathPattern(evalPath)) return [evalPath.split(".")];
+  if (!isEvalPathPattern(evalPath)) {
+    const keys = parseConcretePath(evalPath);
+    if (!keys) throw new Error(`eval path '${evalPath}' is not a concrete path`);
+    return [keys];
+  }
   const exact = exactRegex(evalPath);
-  const prefix = evalPath.slice(0, evalPath.search(PATTERN_FORM));
+  const prefix = evalPath.slice(0, masked(evalPath).search(PATTERN_FORM));
   const out = [];
   const walk7 = (node, text3, segments) => {
     if (text3 !== "" && exact.test(text3)) {
@@ -59769,13 +60129,13 @@ function concreteEvalPaths(value2, evalPath, isLeaf2 = () => false) {
     if (!prefix.startsWith(text3) && !text3.startsWith(prefix)) return;
     if (!node || typeof node !== "object" || isLeaf2(node)) return;
     if (Array.isArray(node)) {
-      node.forEach((item, index) => walk7(item, `${text3}[${index}]`, [...segments, String(index)]));
+      node.forEach((item, index) => walk7(item, `${text3}[${index}]`, [...segments, index]));
       return;
     }
     const proto = Object.getPrototypeOf(node);
     if (proto !== Object.prototype && proto !== null) return;
     for (const [key3, child] of Object.entries(node)) {
-      walk7(child, text3 === "" ? key3 : `${text3}.${key3}`, [...segments, key3]);
+      walk7(child, appendConcreteKey(text3, key3), [...segments, key3]);
     }
   };
   walk7(value2, "", []);
@@ -59812,8 +60172,9 @@ var CEL_REGION_KEYS = [
 ];
 function declaresCelRegion(schema4) {
   if (!schema4 || typeof schema4 !== "object") return false;
+  if (isSharedStepBody(schema4)) return false;
   const node = schema4;
-  return CEL_REGION_KEYS.some((key3) => node[key3] !== void 0) || isStepSlot(node);
+  return CEL_REGION_KEYS.some((key3) => node[key3] !== void 0);
 }
 function contextRegionsOf(schema4, shapes = NO_NAMED_SHAPES, prefix = "$") {
   if (!schema4 || typeof schema4 !== "object") return [];
@@ -59828,7 +60189,7 @@ function deferredEvalWalk(node, document, stops, lookup2, options) {
   if (options.kindRoot) {
     if (node.properties && typeof node.properties === "object") {
       for (const [key3, propSchema] of Object.entries(node.properties)) {
-        walk2(propSchema, `.${key3}`, node, [], found, state, false);
+        walk2(propSchema, keyStep(key3), node, [], found, state, false);
       }
     }
     descendBeyondProperties(node, "", node, [], found, state, true);
@@ -59881,7 +60242,7 @@ function walkedOf(schema4, shapes) {
   if (isContextNode(schema4)) found.contexts.push({ path: "", schema: contextOf(schema4, schema4, state) });
   if (schema4.properties && typeof schema4.properties === "object") {
     for (const [key3, propSchema] of Object.entries(schema4.properties)) {
-      walk2(propSchema, `.${key3}`, schema4, [], found, state, false);
+      walk2(propSchema, keyStep(key3), schema4, [], found, state, false);
     }
   }
   descendBeyondProperties(schema4, "", schema4, [], found, state, true);
@@ -59897,7 +60258,13 @@ function contextOf(schema4, document, state) {
 }
 function isContextNode(schema4) {
   const context = schema4["x-telo-context"];
-  return !!context && typeof context === "object";
+  return !!context && typeof context === "object" && !declaresNoBinding(context);
+}
+var BINDING_FREE_KEYS = /* @__PURE__ */ new Set(["type", "title", "description"]);
+function declaresNoBinding(context) {
+  return Object.entries(context).every(
+    ([key3, value2]) => BINDING_FREE_KEYS.has(key3) || key3 === "properties" && !!value2 && typeof value2 === "object" && Object.keys(value2).length === 0
+  );
 }
 function walk2(node, path, document, frames, out, state, underEval) {
   if (!node || typeof node !== "object" || Array.isArray(node)) return;
@@ -59905,13 +60272,15 @@ function walk2(node, path, document, frames, out, state, underEval) {
   const deferred2 = deferredShapeOf(schema4, state);
   if (state.defers && !underEval && deferred2 === void 0) out.nodes.push({ path, node: schema4, document });
   if (declaresCelRegion(schema4)) out.regions.push(path);
-  if (isStepSlot(schema4)) out.steps.push(path);
+  const stepBody = isSharedStepBody(schema4);
+  if (stepBody) out.steps.push(path);
   if (isContextNode(schema4)) out.contexts.push({ path, schema: contextOf(schema4, document, state) });
   const declared2 = evalAnnotationOf(schema4);
   if (declared2 && !underEval) {
     out.eval.push({ mode: declared2, path });
     underEval = true;
   }
+  if (stepBody) underEval = false;
   if (deferred2 !== void 0) {
     out.refs.push({ path, ref: schema4.$ref, target: deferred2, pointer: schemaReferenceParts(schema4.$ref).pointer, underEval, node: schema4 });
     return;
@@ -59926,7 +60295,7 @@ function walk2(node, path, document, frames, out, state, underEval) {
   }
   if (schema4.properties && typeof schema4.properties === "object") {
     for (const [key3, propSchema] of Object.entries(schema4.properties)) {
-      walk2(propSchema, `${path}.${key3}`, document, frames, out, state, underEval);
+      walk2(propSchema, `${path}${keyStep(key3)}`, document, frames, out, state, underEval);
     }
   }
   descendBeyondProperties(schema4, path, document, frames, out, state, underEval);
@@ -59937,11 +60306,11 @@ function deferredShapeOf(schema4, state) {
   return shape !== void 0 && state.defers(shape) ? shape : void 0;
 }
 function descendBeyondProperties(schema4, path, document, frames, out, state, underEval) {
-  const mapValues2 = [
+  const mapValues3 = [
     schema4.additionalProperties,
     ...Object.values(schema4.patternProperties ?? {})
   ];
-  for (const value2 of mapValues2) {
+  for (const value2 of mapValues3) {
     if (value2 && typeof value2 === "object") {
       walk2(value2, `${path}.*`, document, frames, out, state, underEval);
     }
@@ -60094,7 +60463,7 @@ function firstSegment(place2) {
     }
     rest = rest.slice(end + 2);
   }
-  return /^(\[\*\]|\.[^.[(]+)/.exec(rest)?.[1] ?? "";
+  return /^(\[\*\]|\["(?:[^"\\]|\\.)*"\]|\.[^.[(]+)/.exec(rest)?.[1] ?? "";
 }
 function declaredSegments(node, document, shapes, seen, stops) {
   const out = /* @__PURE__ */ new Set();
@@ -60108,13 +60477,13 @@ function declaredSegments(node, document, shapes, seen, stops) {
     return target ? declaredSegments(target.node, target.document, shapes, seen, stops) : out;
   }
   if (schema4.properties && typeof schema4.properties === "object") {
-    for (const key3 of Object.keys(schema4.properties)) out.add(`.${key3}`);
+    for (const key3 of Object.keys(schema4.properties)) out.add(keyStep(key3));
   }
-  const mapValues2 = [
+  const mapValues3 = [
     schema4.additionalProperties,
     ...Object.values(schema4.patternProperties ?? {})
   ];
-  if (mapValues2.some((value2) => value2 && typeof value2 === "object")) out.add(".*");
+  if (mapValues3.some((value2) => value2 && typeof value2 === "object")) out.add(".*");
   if (schema4.items && typeof schema4.items === "object" && !Array.isArray(schema4.items)) out.add("[*]");
   for (const key3 of ["oneOf", "anyOf", "allOf"]) {
     if (!Array.isArray(schema4[key3])) continue;
@@ -60188,7 +60557,7 @@ var ROOT_MATCH = Object.freeze({ prefix: "", itemEnd: 0 });
 var captureRegexes = /* @__PURE__ */ new Map();
 function scopeMatchOf(exprPath, scope) {
   if (scope === "$") return ROOT_MATCH;
-  const stripped = scope.startsWith("$.") ? scope.slice(2) : scope;
+  const stripped = evalPathOfScope(scope) ?? scope;
   if (!stripped) return void 0;
   if (!isEvalPathPattern(stripped)) {
     return evalPathCovers(stripped, exprPath) ? { prefix: stripped, itemEnd: 0 } : void 0;
@@ -60271,17 +60640,38 @@ function governedCelEvalSites(definition, kinds, shapes) {
   return kindCelEvalSites(definition, kinds, shapes);
 }
 function celEvalModeAt(sites, path) {
-  if (accessorSiteAt(sites, path)) return "accessor";
-  if (delegatedSiteAt(sites, path)) return "delegated";
-  const compiled2 = sites.compile.some((p) => {
+  const body2 = stepBodyAt(sites, path);
+  const own2 = body2 === void 0 ? sites : sitesInsideStepBody(sites, path, body2);
+  if (accessorSiteAt(own2, path)) return "accessor";
+  if (delegatedSiteAt(own2, path)) return "delegated";
+  const compiled2 = own2.compile.some((p) => {
     if (!evalPathCovers(p, path)) return false;
     const effective = p === "**" ? topLevelKey(path) : p;
-    return !sites.runtime.some((rp) => evalPathCovers(rp, effective) || evalPathCovers(effective, rp));
+    return !own2.runtime.some((rp) => evalPathCovers(rp, effective) || evalPathCovers(effective, rp));
   });
   if (compiled2) return "compile";
-  if (evalPathsCover(sites.runtime, path)) return "runtime";
-  if (sites.regions.some((scope) => pathMatchesScope(path, scope))) return "runtime";
+  if (evalPathsCover(own2.runtime, path)) return "runtime";
+  if (own2.regions.some((scope) => pathMatchesScope(path, scope))) return "runtime";
   return null;
+}
+function stepBodyAt(sites, path) {
+  let innermost;
+  for (const scope of sites.steps ?? []) {
+    const prefix = scopeMatchOf(path, scope)?.prefix;
+    if (prefix !== void 0 && (innermost === void 0 || prefix.length > innermost.length)) innermost = prefix;
+  }
+  return innermost;
+}
+function sitesInsideStepBody(sites, path, body2) {
+  const inside = (scope) => scopeMatchOf(path, scope)?.prefix.startsWith(`${body2}[`) === true;
+  const field = (p) => p !== "**" && inside(scopeOfEvalPath(p));
+  return {
+    compile: sites.compile.filter(field),
+    runtime: sites.runtime.filter(field),
+    regions: sites.regions.filter(inside),
+    accessor: (sites.accessor ?? []).filter((site) => field(site.path)),
+    delegated: (sites.delegated ?? []).filter((site) => field(site.path))
+  };
 }
 function contextChainAt(contexts2, path) {
   const matched = [];
@@ -60299,16 +60689,16 @@ function delegatedBindingNamesAt(sites, path) {
   return bindingNamesAt(sites, path, "delegated");
 }
 function bindingNamesAt(sites, path, mode) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   for (const region of contextChainAt(sites.contexts ?? [], path)) {
     const properties = region.schema?.properties;
     if (!properties || typeof properties !== "object") continue;
     for (const [name2, binding] of Object.entries(properties)) {
-      names.delete(name2);
-      if (bindingExistsAt(binding, mode)) names.add(name2);
+      names2.delete(name2);
+      if (bindingExistsAt(binding, mode)) names2.add(name2);
     }
   }
-  return [...names];
+  return [...names2];
 }
 function accessorSiteAt(sites, path) {
   return sites.accessor?.find((site) => evalPathCovers(site.path, path));
@@ -60435,35 +60825,214 @@ function declaringModuleKey(manifest) {
   return typeof stamped === "string" && stamped ? stamped : ROOT_MODULE_KEY;
 }
 
+// ../../analyzer/nodejs/src/module-identity.ts
+function moduleIdentityOfDocument(manifest) {
+  const metadata = manifest?.metadata;
+  if (typeof metadata?.module === "string" && metadata.module !== "") return metadata.module;
+  if (manifest && isModuleKind(manifest.kind) && typeof metadata?.name === "string") return metadata.name;
+  return void 0;
+}
+var DIGEST_LENGTH = 12;
+async function moduleSourceDigest(text3) {
+  const bytes3 = new TextEncoder().encode(text3);
+  const buffer = new ArrayBuffer(bytes3.byteLength);
+  new Uint8Array(buffer).set(bytes3);
+  const digest2 = new Uint8Array(await crypto.subtle.digest("SHA-256", buffer));
+  let hex = "";
+  for (const byte of digest2) hex += byte.toString(16).padStart(2, "0");
+  return hex.slice(0, DIGEST_LENGTH);
+}
+var FILE_URL_KEPT = new Set("/-._~!$&'()*+,;=:@[]|^");
+function locationOf(source) {
+  if (!source.startsWith("/")) return source;
+  let out = "file://";
+  for (const byte of new TextEncoder().encode(source)) {
+    const char = String.fromCharCode(byte);
+    const kept = byte < 128 && (/[A-Za-z0-9]/.test(char) || FILE_URL_KEPT.has(char));
+    out += kept ? char : `%${byte.toString(16).toUpperCase().padStart(2, "0")}`;
+  }
+  return out;
+}
+function fileUrlPath(url) {
+  if (!url.startsWith("file:")) return void 0;
+  const rest = url.slice("file:".length);
+  if (!rest.startsWith("//")) return rest;
+  const afterSlashes = rest.slice(2);
+  const slash = afterSlashes.indexOf("/");
+  return slash < 0 ? "" : afterSlashes.slice(slash);
+}
+function portableModuleSource(source, entry2) {
+  const sourceUrl = locationOf(source);
+  const path = fileUrlPath(sourceUrl);
+  const base = fileUrlPath(locationOf(entry2));
+  if (path === void 0 || base === void 0) return sourceUrl;
+  const target = path.split("/");
+  const directory = base.split("/");
+  directory.pop();
+  let common = 0;
+  while (common < directory.length && common < target.length && directory[common] === target[common]) common++;
+  return [...new Array(directory.length - common).fill(".."), ...target.slice(common)].join("/");
+}
+var ModuleIdentities = class _ModuleIdentities {
+  /** @param entry the entry's canonical source, which a `file:` source's
+   *  digest is read relative to.
+   *  @param overrides version reconciliation's loser → winner sources: a
+   *  loser has its winner's identity and claims none of its own. */
+  constructor(entry2, overrides = /* @__PURE__ */ new Map(), shared) {
+    this.entry = entry2;
+    this.overrides = overrides;
+    this.bySource = shared?.bySource ?? /* @__PURE__ */ new Map();
+    this.names = shared?.names ?? /* @__PURE__ */ new Map();
+  }
+  bySource;
+  names;
+  /** This record read through another graph's reconciliation: a claim made
+   *  through either is a claim of the one record. */
+  through(overrides) {
+    return new _ModuleIdentities(this.entry, overrides, { bySource: this.bySource, names: this.names });
+  }
+  /** The identity of the module at canonical `source`, once it has claimed one. */
+  identityOf(source) {
+    return this.bySource.get(this.overrides.get(source) ?? source);
+  }
+  /** The name `identity` carries; an identity the record never assigned is a
+   *  name no other module shares, so it is its own name. */
+  nameOf(identity) {
+    return this.names.get(identity) ?? identity;
+  }
+  /** Every identity assigned, with the name it carries, in claim order. */
+  entries() {
+    return this.names.entries();
+  }
+  /**
+   * The module at canonical `source`, named `name`, claims an identity after
+   * everything the record holds — how a host registers a library it reads
+   * after the load. A source that claimed already keeps its identity.
+   */
+  async claim(source, name2) {
+    const known = this.identityOf(source);
+    if (known !== void 0) return known;
+    const digest2 = this.names.has(name2) ? await moduleSourceDigest(portableModuleSource(source, this.entry)) : void 0;
+    return this.claimWith(source, name2, digest2);
+  }
+  /** `claim`, the digest supplied: required when `name` is held already. */
+  claimWith(source, name2, digest2) {
+    const known = this.identityOf(source);
+    if (known !== void 0) return known;
+    let identity = name2;
+    if (this.names.has(name2)) {
+      if (digest2 === void 0) {
+        throw new Error(
+          `Module '${name2}' at '${source}' shares its name with another module of the graph, and no digest of its source was computed to tell the two apart.`
+        );
+      }
+      identity = `${name2}-${digest2}`;
+    }
+    this.bySource.set(source, identity);
+    this.names.set(identity, name2);
+    return identity;
+  }
+};
+function declaredModuleName(mod) {
+  const doc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
+  const name2 = doc?.metadata?.name;
+  return typeof name2 === "string" && name2 !== "" ? name2 : void 0;
+}
+function claimants(graph, overrides) {
+  const reached = /* @__PURE__ */ new Set();
+  const walk7 = (source) => {
+    const mod = graph.modules.get(source);
+    if (!mod || reached.has(source)) return;
+    reached.add(source);
+    for (const file of [mod.owner, ...mod.partials]) {
+      const edges = [
+        ...graph.importEdges.get(file.source)?.values() ?? [],
+        ...graph.scopedImportEdges?.get(file.source) ?? []
+      ];
+      for (const edge of edges) walk7(overrides.get(edge.targetSource) ?? edge.targetSource);
+    }
+  };
+  walk7(graph.rootSource);
+  const byCodeUnit = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  const rest = [...graph.modules.keys()].filter((s) => !reached.has(s) && !overrides.has(s));
+  reached.delete(graph.rootSource);
+  return [graph.rootSource, ...[...reached].sort(byCodeUnit), ...rest.sort(byCodeUnit)];
+}
+function sharedNames(graph, sources) {
+  const seen = /* @__PURE__ */ new Set();
+  const shared = /* @__PURE__ */ new Set();
+  for (const source of sources) {
+    const name2 = declaredModuleName(graph.modules.get(source));
+    if (name2 === void 0) continue;
+    if (seen.has(name2)) shared.add(name2);
+    seen.add(name2);
+  }
+  return shared;
+}
+function assign(graph, digestOf) {
+  const overrides = graph.overrides ?? /* @__PURE__ */ new Map();
+  const identities2 = new ModuleIdentities(graph.rootSource, overrides);
+  for (const source of claimants(graph, overrides)) {
+    const name2 = declaredModuleName(graph.modules.get(source));
+    if (name2 !== void 0) identities2.claimWith(source, name2, digestOf(source));
+  }
+  return identities2;
+}
+async function assignModuleIdentities(graph) {
+  const order = claimants(graph, graph.overrides ?? /* @__PURE__ */ new Map());
+  const shared = sharedNames(graph, order);
+  const digests = /* @__PURE__ */ new Map();
+  for (const source of order) {
+    const name2 = declaredModuleName(graph.modules.get(source));
+    if (name2 !== void 0 && shared.has(name2)) {
+      digests.set(source, await moduleSourceDigest(portableModuleSource(source, graph.rootSource)));
+    }
+  }
+  return assign(graph, (source) => digests.get(source));
+}
+var assigned = /* @__PURE__ */ new WeakMap();
+function moduleIdentitiesOf(graph) {
+  if (graph.moduleIdentities) return graph.moduleIdentities;
+  let identities2 = assigned.get(graph.modules);
+  if (!identities2) {
+    identities2 = assign(graph, () => void 0);
+    assigned.set(graph.modules, identities2);
+  }
+  return identities2;
+}
+function moduleIdentityOf(graph, mod) {
+  return moduleIdentitiesOf(graph).identityOf(mod.owner.source);
+}
+
 // ../../analyzer/nodejs/src/module-call-names.ts
 var TELO_MODULE_NAME = "Telo";
 var SELF_ALIAS = "Self";
-function baseNames(moduleName2) {
-  const names = /* @__PURE__ */ new Set([SELF_ALIAS, TELO_MODULE_NAME]);
-  if (moduleName2) names.add(moduleName2);
-  return names;
+function baseNames(moduleName) {
+  const names2 = /* @__PURE__ */ new Set([SELF_ALIAS, TELO_MODULE_NAME]);
+  if (moduleName) names2.add(moduleName);
+  return names2;
 }
 function moduleCallNamesOfFile(manifests, inherited) {
   const moduleDoc3 = manifests.find((m) => m && isModuleKind(m.kind));
   if (!moduleDoc3) return inherited ?? baseNames();
-  const names = baseNames(
+  const names2 = baseNames(
     typeof moduleDoc3.metadata?.name === "string" ? moduleDoc3.metadata.name : void 0
   );
-  for (const { alias } of moduleImports(manifests)) names.add(alias);
-  return names;
+  for (const { alias } of moduleImports(manifests)) names2.add(alias);
+  return names2;
 }
 function moduleCallNamesByModule(manifests) {
   const byModule = /* @__PURE__ */ new Map();
   const rootModules = /* @__PURE__ */ new Set();
   const namesFor = (module) => {
-    let names = byModule.get(module);
-    if (!names) byModule.set(module, names = baseNames(module));
-    return names;
+    let names2 = byModule.get(module);
+    if (!names2) byModule.set(module, names2 = baseNames(printedModuleName(module)));
+    return names2;
   };
   for (const m of manifests) {
     if (!isModuleKind(m.kind)) continue;
-    const name2 = m.metadata?.name;
-    if (typeof name2 !== "string" || !name2) continue;
+    const name2 = moduleIdentityOfDocument(m);
+    if (!name2) continue;
     rootModules.add(name2);
     namesFor(name2);
   }
@@ -61428,8 +61997,8 @@ function judgeSourcedValues(message, sources) {
   for (const source of sources) for (const [name2, kind] of source.values) merged3.set(name2, kind);
   const known = merged3;
   const each = sources.map((source) => {
-    const names = [...source.values.keys()];
-    return `${source.label} ${names.length === 0 ? "gives none" : `gives ${names.map((name2) => `{$${name2}}`).join(", ")}`}`;
+    const names2 = [...source.values.keys()];
+    return `${source.label} ${names2.length === 0 ? "gives none" : `gives ${names2.map((name2) => `{$${name2}}`).join(", ")}`}`;
   });
   const advice = sources.length === 1 && sources[0].data ? `this text is formatted with the required properties of ${sources[0].label}` + (known.size === 0 ? ", which declares none" : `: ${[...known.keys()].map((name2) => `{$${name2}}`).join(", ")}`) + " \u2014 name only those, or declare the property and list it under required" : `this text is formatted with the values its sources give \u2014 ${each.join("; ")} \u2014 name only those`;
   return judgeValues(message, known).map(
@@ -61437,8 +62006,8 @@ function judgeSourcedValues(message, sources) {
   );
 }
 function judgeDeclaredValues(message, declared2) {
-  const names = Object.keys(declared2);
-  const advice = names.length === 0 ? "whoever shows this text formats it with no values \u2014 write it without placeholders" : `whoever shows this text formats it with ${names.map((name2) => `{$${name2}}`).join(", ")} \u2014 write only those placeholders`;
+  const names2 = Object.keys(declared2);
+  const advice = names2.length === 0 ? "whoever shows this text formats it with no values \u2014 write it without placeholders" : `whoever shows this text formats it with ${names2.map((name2) => `{$${name2}}`).join(", ")} \u2014 write only those placeholders`;
   return judgeValues(message, declaredValueKinds(declared2)).map(
     (problem) => problem.code === "MESSAGE_PLACEHOLDER_UNBOUND" ? { ...problem, message: `${problem.message}, but ${advice}` } : problem
   );
@@ -61751,12 +62320,12 @@ function effectiveAuthorSchema(def, resolve2, seen = /* @__PURE__ */ new Set()) 
   return merged3;
 }
 function textKeysDeclarer(def, resolve2) {
-  const names = (candidate) => {
+  const names2 = (candidate) => {
     const schema4 = body(candidate).schema;
     return !!schema4 && typeof schema4 === "object" && hasTextKeys(schema4);
   };
-  if (def && names(def)) return def;
-  return ancestorChain(def, resolve2).find(names);
+  if (def && names2(def)) return def;
+  return ancestorChain(def, resolve2).find(names2);
 }
 function authorSchemaChain(def, resolve2) {
   if (!def) return [];
@@ -62021,7 +62590,7 @@ function namesOnePlace(steps) {
 }
 function joinPath(base, key3) {
   if (typeof key3 === "number" || /^\d+$/.test(key3)) return `${base}[${key3}]`;
-  return base === "" ? key3 : `${base}.${key3}`;
+  return appendConcreteKey(base, key3);
 }
 var MAX_REPEAT_DEPTH = 64;
 function placesAlong(from, steps) {
@@ -62091,10 +62660,7 @@ function resolvePointer(value2, pointer2) {
 }
 function pointerToPath(pointer2) {
   const segments = pointerSegments2(pointer2) ?? [];
-  return segments.reduce((acc, segment2) => {
-    if (/^\d+$/.test(segment2)) return `${acc}[${segment2}]`;
-    return acc === "" ? segment2 : `${acc}.${segment2}`;
-  }, "");
+  return concretePathOf(segments.map((segment2) => /^\d+$/.test(segment2) ? Number(segment2) : segment2));
 }
 function resolveRuleSubjects(config, pointer2) {
   const steps = parseRulePointer(pointer2);
@@ -62122,7 +62688,7 @@ function subjectsOf(collection, base) {
   }
   if (isObject6(collection)) {
     return Object.entries(collection).map(([key3, value2]) => ({
-      path: `${base}.${key3}`,
+      path: appendConcreteKey(base, key3),
       value: value2,
       key: key3
     }));
@@ -62156,7 +62722,7 @@ function findDynamicLeaf(value2, base = "", whole = false, identity = false) {
     const deep = whole || isBoundDeclaration(value2);
     if (typeof value2.kind === "string" && base !== "" && !deep) return void 0;
     for (const [key3, child] of Object.entries(value2)) {
-      const found = findDynamicLeaf(child, base === "" ? key3 : `${base}.${key3}`, deep, identity);
+      const found = findDynamicLeaf(child, appendConcreteKey(base, key3), deep, identity);
       if (found) return found;
     }
     return void 0;
@@ -62191,7 +62757,7 @@ function readNodes(chains, roots) {
           else current2.forEach((item, index) => walk7(item, chain, i + 1, `${path}[${index}]`));
         } else if (isObject6(current2) && !whole) {
           for (const [key3, item] of Object.entries(current2)) {
-            walk7(item, chain, i + 1, `${path}.${key3}`);
+            walk7(item, chain, i + 1, appendConcreteKey(path, key3));
           }
         }
         return;
@@ -62202,7 +62768,7 @@ function readNodes(chains, roots) {
         path = `${path}[${segment2}]`;
       } else if (isObject6(current2)) {
         current2 = current2[segment2];
-        path = `${path}.${segment2}`;
+        path = appendConcreteKey(path, segment2);
       } else {
         current2 = void 0;
       }
@@ -62231,7 +62797,7 @@ function findDynamicRead(chains, roots, identityReads = []) {
     const leaf = findDynamicLeaf(read2.node, "", false, only);
     if (!leaf) continue;
     const own2 = dynamicNode(read2.node, "") !== void 0;
-    const path = own2 ? read2.path : leaf.path.startsWith("[") ? `${read2.path}${leaf.path}` : `${read2.path}.${leaf.path}`;
+    const path = own2 ? read2.path : joinConcretePath(read2.path, leaf.path);
     return { path, what: leaf.what };
   }
   return void 0;
@@ -62799,16 +63365,7 @@ function patternKey(pattern2) {
   );
 }
 function patternText(pattern2) {
-  let out = "";
-  for (const segment2 of pattern2) {
-    if (isWildcard(segment2, "[]")) {
-      out += "[]";
-      continue;
-    }
-    const text3 = typeof segment2 === "string" ? segment2 : "{}";
-    out = out ? `${out}.${text3}` : text3;
-  }
-  return out;
+  return fieldPathOf(pattern2);
 }
 var samePattern = (a, b) => a.length === b.length && a.every((segment2, i) => sameSegment(segment2, b[i]));
 var sameSegment = (a, b) => typeof a === "string" ? a === b : typeof b !== "string" && a.wildcard === b.wildcard;
@@ -62988,7 +63545,7 @@ function enclosingDeclarations(reach, declaredPath, entry2) {
   enclosingMemo.set(entry2, out);
   return out;
 }
-var joinKey = (path, key3) => path ? `${path}.${key3}` : key3;
+var joinKey = (path, key3) => appendConcreteKey(path, key3);
 function locationIn(document, node) {
   if (node === document) return "";
   const seen = /* @__PURE__ */ new Set();
@@ -63409,7 +63966,7 @@ function enumerateSites(schema4, data2, { stops: keepStops, withSchemaFrom, sche
   };
   const entries2 = /* @__PURE__ */ new Map();
   const queue = [];
-  const enter3 = (entry2) => {
+  const enter4 = (entry2) => {
     if (varying.isNever(entry2.condition)) return;
     let byReach = entries2.get(JSON.stringify(entry2.keys));
     if (!byReach) entries2.set(JSON.stringify(entry2.keys), byReach = /* @__PURE__ */ new Map());
@@ -63438,7 +63995,7 @@ function enumerateSites(schema4, data2, { stops: keepStops, withSchemaFrom, sche
       const rel = relativeFieldPath(declaredPath, prefix);
       if (rel === void 0) continue;
       for (const found of resolveSites(at0, rel, prefix, reach)) {
-        const path = joinConcrete(base, found.path);
+        const path = joinConcretePath(base, found.path);
         const keys = [...baseKeys, ...found.keys];
         if (at2.steps.length > 0 || at2.refs.length > 0) {
           const site = siteAt(path, keys, found);
@@ -63484,7 +64041,7 @@ function enumerateSites(schema4, data2, { stops: keepStops, withSchemaFrom, sche
       const rel = relativeFieldPath(declaredPath, prefix);
       if (rel === void 0) continue;
       for (const found of resolveSites(at0, rel, prefix, reach)) {
-        const path = joinConcrete(base, found.path);
+        const path = joinConcretePath(base, found.path);
         const keys = [...baseKeys, ...found.keys];
         if (keepStops && (stop.scopes.length > 0 || withSchemaFrom && stop.schemaFrom.length > 0)) {
           const site = siteAt(path, keys, found);
@@ -63508,7 +64065,7 @@ function enumerateSites(schema4, data2, { stops: keepStops, withSchemaFrom, sche
           const position = [...order, step++];
           if (expansion.classes) {
             expansion.classes.forEach(
-              (each, i) => enter3({
+              (each, i) => enter4({
                 reach: each.reach,
                 found,
                 path,
@@ -63596,7 +64153,7 @@ function reachPositions(schema4, data2, schemaFrom, shapes) {
         const id = JSON.stringify([...baseKeys, ...found.keys]);
         if (positions.has(id)) continue;
         positions.set(id, {
-          path: joinConcrete(base, found.path),
+          path: joinConcretePath(base, found.path),
           value: found.value,
           fieldPath: patternText(fieldKeys),
           fieldKeys
@@ -63618,7 +64175,7 @@ function reachPositions(schema4, data2, schemaFrom, shapes) {
       for (const found of resolveSites(at0, rel, prefix, reach)) {
         if (!found.value || typeof found.value !== "object" || onData.has(found.value)) continue;
         onData.add(found.value);
-        const path = joinConcrete(base, found.path);
+        const path = joinConcretePath(base, found.path);
         const keys = [...baseKeys, ...found.keys];
         for (const to of at2.recurse) walk7(reach, to, found, path, keys, patternBase);
         onData.delete(found.value);
@@ -63643,7 +64200,7 @@ function reachPositions(schema4, data2, schemaFrom, shapes) {
             anchored2,
             [],
             found,
-            joinConcrete(base, found.path),
+            joinConcretePath(base, found.path),
             [...baseKeys, ...found.keys],
             anchoredBase
           );
@@ -63684,7 +64241,7 @@ function resolveSites(start, rel, prefix, reach) {
         if (entry2 == null) continue;
         next.push({
           value: entry2,
-          path: joinKey(site.path, segment2),
+          path: appendConcreteKey(site.path, segment2),
           keys: [...site.keys, segment2],
           holder: site.value,
           key: segment2
@@ -63698,7 +64255,7 @@ function resolveSites(start, rel, prefix, reach) {
           if (entry2 == null || declared2?.has(key3)) continue;
           next.push({
             value: entry2,
-            path: joinKey(site.path, key3),
+            path: appendConcreteKey(site.path, key3),
             keys: [...site.keys, key3],
             holder: site.value,
             key: key3
@@ -63733,11 +64290,6 @@ function relativeFieldPath(pattern2, prefix) {
     if (!sameSegment(pattern2[i], prefix[i])) return void 0;
   }
   return pattern2.slice(prefix.length);
-}
-function joinConcrete(base, rel) {
-  if (!base) return rel;
-  if (!rel) return base;
-  return rel.startsWith("[") ? `${base}${rel}` : `${base}.${rel}`;
 }
 
 // ../../analyzer/nodejs/src/topology-role.ts
@@ -63850,7 +64402,7 @@ function walkStepArray(steps, stepItemSchema, rootSchema, basePath, visit4) {
       walkStepArray(data2, stepItemSchema, rootSchema, path, visit4);
     } else if (role === "case-map" && data2 && typeof data2 === "object" && !Array.isArray(data2)) {
       for (const [caseKey, arr] of Object.entries(data2)) {
-        if (Array.isArray(arr)) walkStepArray(arr, stepItemSchema, rootSchema, `${path}.${caseKey}`, visit4);
+        if (Array.isArray(arr)) walkStepArray(arr, stepItemSchema, rootSchema, appendConcreteKey(path, caseKey), visit4);
       }
     } else if (role === "branch-list" && Array.isArray(data2)) {
       const entrySchema = resolveLocalRef2(itemsSchema, rootSchema);
@@ -63864,7 +64416,7 @@ function walkStepArray(steps, stepItemSchema, rootSchema, basePath, visit4) {
             entry2[subKey],
             subRole,
             subSchema.items,
-            `${path}[${i}].${subKey}`
+            appendConcreteKey(`${path}[${i}]`, subKey)
           );
         }
       });
@@ -63883,7 +64435,7 @@ function walkStepArray(steps, stepItemSchema, rootSchema, basePath, visit4) {
         s[propKey],
         role,
         propSchema.items,
-        `${stepPath2}.${propKey}`
+        appendConcreteKey(stepPath2, propKey)
       );
     }
   });
@@ -64149,7 +64701,7 @@ var ScopeMembers = class {
     while (current2) {
       const index = current2.scope.declarations.indexOf(current2.declaration);
       const at2 = `${current2.scope.path}[${index}]`;
-      path = path ? path.startsWith("[") ? `${at2}${path}` : `${at2}.${path}` : at2;
+      path = path ? joinConcretePath(at2, path) : at2;
       root = current2.holder;
       current2 = members.get(current2.holder);
     }
@@ -64229,7 +64781,7 @@ function walkOwnCelExpressions(value2, path, cb, isMember = isScopeMemberDeclara
   }
   if (value2 !== null && typeof value2 === "object" && !value2.__compiled && isPlainObject12(value2)) {
     for (const k in value2) {
-      walkOwnCelExpressions(value2[k], path ? `${path}.${k}` : k, cb, isMember);
+      walkOwnCelExpressions(value2[k], appendConcreteKey(path, k), cb, isMember);
     }
   }
 }
@@ -64775,19 +65327,19 @@ function moduleCallSites(manifest, moduleNames) {
     }
     const proto = Object.getPrototypeOf(value2);
     if (proto !== Object.prototype && proto !== null) return;
-    for (const [key3, child] of Object.entries(value2)) visit4(child, path ? `${path}.${key3}` : key3);
+    for (const [key3, child] of Object.entries(value2)) visit4(child, appendConcreteKey(path, key3));
   };
   visit4(manifest, "");
   return out;
 }
 function celResourceReads(manifest) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   walkCelExpressions(manifest, "", (source, _path, engine) => {
     for (const expression of celExpressionsOf(engine, source)) {
-      for (const name2 of resourceReadsOf(expression)) names.add(name2);
+      for (const name2 of resourceReadsOf(expression)) names2.add(name2);
     }
   });
-  return [...names];
+  return [...names2];
 }
 var RESOURCE_READS_CAPACITY = 4096;
 var resourceReadsBySource = /* @__PURE__ */ new Map();
@@ -65338,8 +65890,8 @@ function loaderExpansionRefusals(text3, documents, manifests, positions) {
       if (tag) refuse4(path, `'!${tag}'`, tag === "for-each" ? REPEAT : BRANCH, reads);
     };
     const checkSplice = (value2, path, reads) => {
-      if (value2 && typeof value2 === "object" && !Array.isArray(value2) && SPLICE_KEY in value2) {
-        refuse4(`${path}.${SPLICE_KEY}`, `A '${SPLICE_KEY}' splice`, REPEAT, reads);
+      if (value2 && typeof value2 === "object" && !Array.isArray(value2) && SPLICE_KEY2 in value2) {
+        refuse4(`${path}.${SPLICE_KEY2}`, `A '${SPLICE_KEY2}' splice`, REPEAT, reads);
       }
     };
     check(doc.metadata, "metadata", "the module's name");
@@ -65351,7 +65903,7 @@ function loaderExpansionRefusals(text3, documents, manifests, positions) {
     checkSplice(doc.imports, "imports", "every import");
     if (doc.imports && typeof doc.imports === "object" && !Array.isArray(doc.imports) && !isExpansionSentinel(doc.imports)) {
       for (const [alias, entry2] of Object.entries(doc.imports)) {
-        if (alias === SPLICE_KEY) continue;
+        if (alias === SPLICE_KEY2) continue;
         const path = `imports.${alias}`;
         check(entry2, path, "every import");
         if (entry2 && typeof entry2 === "object" && !Array.isArray(entry2) && !isExpansionSentinel(entry2)) {
@@ -65383,12 +65935,12 @@ function importFieldRefusals(record, alias, fields = IMPORT_FIELDS) {
     const tag = expansionTagOf(value2);
     if (tag) refuse4(place2, `'!${tag}'`, tag === "for-each" ? REPEAT : BRANCH);
   };
-  if (SPLICE_KEY in record) refuse4(SPLICE_KEY, `A '${SPLICE_KEY}' splice`, REPEAT);
+  if (SPLICE_KEY2 in record) refuse4(SPLICE_KEY2, `A '${SPLICE_KEY2}' splice`, REPEAT);
   for (const field of fields) {
     const value2 = record[field];
     check(value2, field);
     if (field !== "metadata" || !value2 || typeof value2 !== "object" || Array.isArray(value2) || isExpansionSentinel(value2)) continue;
-    if (SPLICE_KEY in value2) refuse4(`metadata.${SPLICE_KEY}`, `A '${SPLICE_KEY}' splice`, REPEAT);
+    if (SPLICE_KEY2 in value2) refuse4(`metadata.${SPLICE_KEY2}`, `A '${SPLICE_KEY2}' splice`, REPEAT);
     check(value2.name, "metadata.name");
   }
   return out;
@@ -65451,7 +66003,7 @@ function refSentinelsIn(value2, path) {
       return;
     }
     for (const [key3, child] of Object.entries(node)) {
-      walk7(child, `${at2}.${key3}`);
+      walk7(child, appendConcreteKey(at2, key3));
     }
   };
   walk7(value2, path);
@@ -65616,6 +66168,96 @@ var requiresZoneReads = ({ value: value2 }) => {
     }
   }
   return out;
+};
+
+// ../../analyzer/nodejs/src/written-schema-id.ts
+function writtenModuleOf(name2, writer, graph) {
+  if (writer !== void 0 && graph.nameOf(writer) === name2) return { identity: writer };
+  const imported = writer === void 0 ? [] : graph.importTargetsOf(writer).filter((target) => graph.nameOf(target) === name2);
+  const step = imported.length > 0 ? imported : graph.modulesNamed(name2);
+  if (step.length === 0) return void 0;
+  if (step.length === 1) return { identity: step[0] };
+  return { ambiguous: step.map((identity) => ({ identity, source: graph.sourceOf(identity) })) };
+}
+function writtenModuleIdentity(answer) {
+  return answer && "identity" in answer ? answer.identity : void 0;
+}
+function standaloneWrittenModule(identity, name2) {
+  return {
+    nameOf: (key3) => key3 === identity ? name2 : void 0,
+    importTargetsOf: () => [],
+    modulesNamed: () => [],
+    sourceOf: () => void 0
+  };
+}
+var graphs = /* @__PURE__ */ new WeakMap();
+function loadedWrittenModules(graph) {
+  const known = graphs.get(graph.modules);
+  if (known) return known;
+  const identities2 = graph.moduleIdentities ?? (graph.rootSource !== void 0 ? moduleIdentitiesOf(graph) : void 0);
+  const overrides = graph.overrides ?? /* @__PURE__ */ new Map();
+  const keyOf2 = (source) => identities2 ? identities2.identityOf(source) : graph.modules.has(source) ? overrides.get(source) ?? source : void 0;
+  const names2 = /* @__PURE__ */ new Map();
+  const sources = /* @__PURE__ */ new Map();
+  const byName2 = /* @__PURE__ */ new Map();
+  const imports = /* @__PURE__ */ new Map();
+  for (const [source, mod] of graph.modules) {
+    if (overrides.has(source)) continue;
+    const key3 = keyOf2(source);
+    const name2 = declaredModuleName(mod);
+    if (key3 === void 0 || name2 === void 0 || names2.has(key3)) continue;
+    names2.set(key3, name2);
+    sources.set(key3, source);
+    byName2.set(name2, [...byName2.get(name2) ?? [], key3]);
+    const targets = /* @__PURE__ */ new Set();
+    for (const file of [mod.owner, ...mod.partials]) {
+      const edges = [
+        ...graph.importEdges.get(file.source)?.values() ?? [],
+        ...graph.scopedImportEdges?.get(file.source) ?? []
+      ];
+      for (const edge of edges) {
+        const target = keyOf2(edge.targetSource);
+        if (target !== void 0) targets.add(target);
+      }
+    }
+    imports.set(key3, [...targets]);
+  }
+  if (identities2) {
+    const order = /* @__PURE__ */ new Map();
+    let index = 0;
+    for (const [identity] of identities2.entries()) order.set(identity, index++);
+    for (const list6 of byName2.values()) list6.sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0));
+  }
+  const read2 = {
+    graph: {
+      nameOf: (key3) => names2.get(key3),
+      importTargetsOf: (writer) => imports.get(writer) ?? [],
+      modulesNamed: (name2) => byName2.get(name2) ?? [],
+      sourceOf: (key3) => sources.get(key3)
+    },
+    keyOf: keyOf2
+  };
+  graphs.set(graph.modules, read2);
+  return read2;
+}
+var WrittenModules = class {
+  graphByWriter = /* @__PURE__ */ new Map();
+  /** Every module `graph` holds answers through it, unless an earlier graph holds it. */
+  register(graph) {
+    const read2 = loadedWrittenModules(graph);
+    for (const source of graph.modules.keys()) {
+      const identity = read2.keyOf(source);
+      if (identity !== void 0 && read2.graph.nameOf(identity) !== void 0 && !this.graphByWriter.has(identity)) {
+        this.graphByWriter.set(identity, read2.graph);
+      }
+    }
+  }
+  /** What `name`, written in a canonical id by the module `writer`, means;
+   *  undefined for a writer no registered graph holds. */
+  answer = (name2, writer) => {
+    const graph = writer === void 0 ? void 0 : this.graphByWriter.get(writer);
+    return graph ? writtenModuleOf(name2, writer, graph) : void 0;
+  };
 };
 
 // ../../analyzer/nodejs/src/types.ts
@@ -65792,8 +66434,7 @@ var ReexportReader = class {
     const aliasOfOwner = /* @__PURE__ */ new Map();
     for (const alias of marked) {
       const target = importTarget(this.graph, library, alias);
-      const name2 = target ? moduleNameOf(target) : void 0;
-      if (name2 && name2 !== libraryName && !aliasOfOwner.has(name2)) aliasOfOwner.set(name2, alias);
+      if (target && moduleNameOf(target) && target !== library && !aliasOfOwner.has(target)) aliasOfOwner.set(target, alias);
     }
     const own2 = this.kindsOf(library);
     const selected = this.selection(own2);
@@ -65803,12 +66444,12 @@ var ReexportReader = class {
     const resources = /* @__PURE__ */ new Map();
     for (let i = 0; i < reached.length; i++) {
       const node = reached[i];
-      if (!node.abstract && node.moduleName !== libraryName) kinds.set(node.key, node);
-      for (const shape of this.shapesNamedBy(node)) resources.set(`${shape.ownerName}\0${shape.name}`, shape);
-      if (!selected.has(node.key) && !aliasOfOwner.has(node.moduleName)) continue;
+      if (!node.abstract && node.module !== library) kinds.set(node.key, node);
+      for (const shape of this.shapesNamedBy(node)) resources.set(shapeKey(shape), shape);
+      if (!selected.has(node.key) && !aliasOfOwner.has(node.module)) continue;
       for (const slot of this.slotsOf(node)) {
         const target = slot.node;
-        if (!target || target.abstract || target.moduleName === libraryName || seen.has(target.key)) continue;
+        if (!target || target.abstract || target.module === library || seen.has(target.key)) continue;
         seen.add(target.key);
         reached.push(target);
       }
@@ -65817,23 +66458,23 @@ var ReexportReader = class {
       const target = importTarget(this.graph, library, alias);
       if (!target) continue;
       for (const instance of this.instancesOf(target)) {
-        if (seen.has(instance.kind.key)) resources.set(`${instance.shape.ownerName}\0${instance.shape.name}`, instance.shape);
+        if (seen.has(instance.kind.key)) resources.set(shapeKey(instance.shape), instance.shape);
       }
     }
     for (const shape of resources.values()) {
       for (const next of this.shapesNamedByShape(shape)) {
-        const key3 = `${next.ownerName}\0${next.name}`;
+        const key3 = shapeKey(next);
         if (!resources.has(key3)) resources.set(key3, next);
       }
     }
     const candidates = [];
     for (const node of kinds.values()) {
-      const alias = aliasOfOwner.get(node.moduleName);
+      const alias = aliasOfOwner.get(node.module);
       const name2 = node.doc.metadata?.name;
       if (alias && exportsKind(node.module, name2)) candidates.push({ list: "kinds", name: name2, alias, owner: node.moduleName });
     }
     for (const shape of resources.values()) {
-      const alias = aliasOfOwner.get(shape.ownerName);
+      const alias = aliasOfOwner.get(shape.owner);
       if (alias && exportsResource(shape.owner, shape.name)) {
         candidates.push({ list: "resources", name: shape.name, alias, owner: shape.ownerName });
       }
@@ -65923,13 +66564,13 @@ var ReexportReader = class {
   }
   /** Every kind document a module declares. */
   kindsOf(mod) {
-    const moduleName2 = moduleNameOf(mod);
-    if (!moduleName2) return [];
+    const moduleName = moduleNameOf(mod);
+    if (!moduleName) return [];
     const out = [];
     for (const file of filesOf(mod)) {
       for (const doc of file.manifests) {
         if (!isKindDoc(doc) || typeof doc.metadata?.name !== "string") continue;
-        out.push(nodeOf(mod, moduleName2, doc));
+        out.push(nodeOf(mod, moduleName, doc));
       }
     }
     return out;
@@ -65997,7 +66638,7 @@ var ReexportReader = class {
         const named2 = shape === void 0 ? void 0 : this.shapeOfId(mod, shape);
         const schema4 = named2 ? shapeSchemaOf(named2) : void 0;
         if (!named2 || !schema4) continue;
-        const key3 = `${named2.ownerName}\0${named2.name}\0${pointer2}\0${one}`;
+        const key3 = `${shapeKey(named2)}\0${pointer2}\0${one}`;
         if (entered.has(key3)) continue;
         entered.add(key3);
         const target = resolveSchemaReference(ref, void 0, () => schema4);
@@ -66083,13 +66724,18 @@ var ReexportReader = class {
     return owner && ownerName ? { owner, ownerName, name: name2 } : void 0;
   }
   /** The shape a non-local `$ref`'s id names in `mod`: authored `telo://<Alias>/<Shape>`
-   *  through `mod`'s imports, canonical `telo:<Module>/<Shape>` by its module's name. */
+   *  through `mod`'s imports, a written `telo:<Module>/<Shape>` by the written-id rule. */
   shapeOfId(mod, id) {
     const authored = parseTeloTypeRef(id);
     if (authored) return this.shapeOwnedBy(mod, authored.authority, authored.typeName);
     const canonical = parseCanonicalTypeSchemaId(id);
-    const declaring5 = canonical ? this.moduleNamed(canonical.moduleName) : void 0;
-    return canonical && declaring5 ? { owner: declaring5, ownerName: canonical.moduleName, name: canonical.typeName } : void 0;
+    if (!canonical) return void 0;
+    const written2 = loadedWrittenModules(this.graph);
+    const key3 = writtenModuleIdentity(writtenModuleOf(canonical.moduleName, written2.keyOf(mod.owner.source), written2.graph));
+    const source = key3 === void 0 ? void 0 : written2.graph.sourceOf(key3);
+    const declaring5 = source === void 0 ? void 0 : this.graph.modules.get(source);
+    const ownerName = declaring5 ? moduleNameOf(declaring5) : void 0;
+    return declaring5 && ownerName ? { owner: declaring5, ownerName, name: canonical.typeName } : void 0;
   }
   /** Each shape or instance a `$ref` or plain `!ref` under `value` names; a
    *  `!ref` to a name in `locals` names a template's own resource instead. */
@@ -66114,10 +66760,6 @@ var ReexportReader = class {
     };
     walk7(value2);
   }
-  moduleNamed(name2) {
-    for (const mod of this.graph.modules.values()) if (moduleNameOf(mod) === name2) return mod;
-    return void 0;
-  }
 };
 var NO_LOCALS = /* @__PURE__ */ new Set();
 var TEMPLATE_BODY_FIELDS = ["resources", "invoke", "run", "provide", "mount", "targets"];
@@ -66125,12 +66767,12 @@ var isSingleValued = (pattern2) => pattern2.every((segment2) => typeof segment2 
 function templateLocals(doc) {
   const resources = doc.resources;
   if (!Array.isArray(resources)) return NO_LOCALS;
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   for (const item of resources) {
     const name2 = item?.metadata?.name;
-    if (typeof name2 === "string") names.add(name2);
+    if (typeof name2 === "string") names2.add(name2);
   }
-  return names;
+  return names2;
 }
 function shapeSchemaOf(shape) {
   for (const file of filesOf(shape.owner)) {
@@ -66142,11 +66784,13 @@ function shapeSchemaOf(shape) {
   }
   return void 0;
 }
-function nodeOf(module, moduleName2, doc) {
+var shapeKey = (shape) => `${shape.owner.owner.source}\0${shape.name}`;
+function nodeOf(module, moduleName, doc) {
   return {
-    key: `${moduleName2}.${doc.metadata.name}`,
+    // Keyed by the declaring module's source: two modules may share a name.
+    key: `${module.owner.source}\0${doc.metadata.name}`,
     module,
-    moduleName: moduleName2,
+    moduleName,
     doc,
     abstract: doc.kind === "Telo.Abstract"
   };
@@ -66261,9 +66905,25 @@ var ROSTER = builtinDocuments().filter((doc) => doc.kind === "Telo.Abstract" && 
     declarable: doc.declarable === true,
     throwsAllowed: doc.throwsAllowed === true,
     observedState: role ? doc.observedState : void 0,
-    description: typeof doc.metadata?.description === "string" ? doc.metadata.description : ""
+    description: typeof doc.metadata?.description === "string" ? doc.metadata.description : "",
+    parent: typeof doc.extends === "string" ? doc.extends : void 0
   };
 });
+var ROLES_UNDER = new Map(
+  ROSTER.map((entry2) => [
+    entry2.name,
+    ROSTER.filter((candidate) => {
+      if (!candidate.role) return false;
+      const seen = /* @__PURE__ */ new Set();
+      for (let at2 = candidate.name; at2 && !seen.has(at2); ) {
+        if (at2 === entry2.name) return true;
+        seen.add(at2);
+        at2 = ROSTER.find((e) => e.name === at2)?.parent;
+      }
+      return false;
+    }).map((candidate) => candidate.name).sort()
+  ])
+);
 var BUILTIN_KIND_NAMES = new Set(
   builtinDocuments().map((doc) => `${BUILTIN_PREFIX}${String(doc.metadata?.name)}`)
 );
@@ -66284,6 +66944,12 @@ function reportingCapabilities() {
 }
 function isCapabilityRole(name2) {
   return ROSTER.some((e) => e.role && e.name === name2);
+}
+function isRosterEntry(name2) {
+  return ROLES_UNDER.has(name2);
+}
+function rolesUnder(name2) {
+  return ROLES_UNDER.get(name2) ?? [];
 }
 function capabilityDescription(name2) {
   return ROSTER.find((e) => e.name === name2)?.description;
@@ -66377,12 +67043,15 @@ function builtinDocumentSchema(name2) {
   if (!definition?.schema) throw new Error(`No built-in document kind 'Telo.${name2}'.`);
   return definition.schema;
 }
+function declarableBuiltinKinds() {
+  return KERNEL_BUILTINS.filter(
+    (def) => def.kind === "Telo.Definition" && DECLARABLE2.has(def.capability)
+  );
+}
 
 // ../../analyzer/nodejs/src/scoped-imports.ts
 function scopedMemberPath(place2) {
-  let out = "";
-  for (const key3 of place2) out += typeof key3 === "number" ? `[${key3}]` : out.length === 0 ? key3 : `.${key3}`;
-  return out;
+  return concretePathOf(place2);
 }
 function scopeFieldsOfSchema(schema4) {
   if (!schema4 || typeof schema4 !== "object") return [];
@@ -66533,7 +67202,7 @@ function stampScopedMember(member, edge, file, graph) {
   const target = graph.modules.get(edge.targetSource);
   const libDoc = target?.owner.manifests.find((m) => m && isModuleKind(m.kind));
   const meta = { ...member.metadata ?? {} };
-  meta.resolvedModuleName = edge.targetModuleName;
+  meta.resolvedModule = edge.targetModule;
   meta.resolvedNamespace = edge.targetNamespace;
   meta.resolvedSource = edge.targetSource;
   meta.scopeHolders = edge.holders.map((h) => h.name);
@@ -66554,11 +67223,12 @@ function collectModuleDocuments(graph) {
   const reached = reachedModuleSources(graph);
   const out = [];
   const reexports = graphReexports(graph);
+  const identities2 = moduleIdentitiesOf(graph);
   for (const [source, mod] of graph.modules) {
     if (source === graph.rootSource) continue;
     const libDoc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
-    const moduleName2 = libDoc?.metadata?.name;
-    if (!libDoc || !moduleName2) continue;
+    const moduleName = identities2.identityOf(source);
+    if (!libDoc || !moduleName) continue;
     const exportedNames = [];
     for (const entry2 of libDoc.exports?.resources ?? []) {
       if (typeof entry2 !== "string") continue;
@@ -66568,9 +67238,9 @@ function collectModuleDocuments(graph) {
     const reexportedResources = computed ? reexportEntryTexts(computed, "resources") : [];
     for (const entry2 of reexportedResources) exportedNames.push(parseExportEntry(entry2).name);
     out.push({
-      module: moduleName2,
+      module: moduleName,
       sourceId: mod.owner.source,
-      manifests: collectModuleManifests(mod),
+      manifests: collectModuleManifests(mod, moduleName),
       exportedNames,
       ...reexportedResources.length > 0 ? { reexportedResources } : {},
       reached: reached.has(mod.owner.source)
@@ -66598,16 +67268,17 @@ function reachedModuleSources(graph) {
   reached.delete(graph.entry.owner.source);
   return reached;
 }
-function collectModuleManifests(mod) {
-  const owner = stampFile(mod.owner, ownerModuleName(mod.owner));
+function collectModuleManifests(mod, identity) {
+  const ownerModule2 = identity ?? ownerModuleName(mod.owner);
+  const owner = stampFile(mod.owner, ownerModule2);
   const partials = [];
   for (const p of mod.partials) {
-    partials.push(...stampFile(p, ownerModuleName(mod.owner)));
+    partials.push(...stampFile(p, ownerModule2));
   }
   const all = [...owner, ...partials];
   const moduleDoc3 = all.find((m) => isModuleKind(m.kind));
   if (moduleDoc3) {
-    const ownModule = moduleDoc3.metadata?.name;
+    const ownModule = moduleIdentityOfDocument(moduleDoc3);
     all.push(...injectedDeclarations(moduleDoc3, ownModule));
     all.push(...injectedNeedDeclarations(moduleDoc3, ownModule));
   }
@@ -66634,7 +67305,7 @@ function stampFile(file, ownerModule2) {
       source: file.source,
       sourceLine
     };
-    if (ownerModule2 && !isModuleKind(m.kind) && !metadata.module) {
+    if (ownerModule2 && !metadata.module && (!isModuleKind(m.kind) || metadata.name !== ownerModule2)) {
       metadata.module = ownerModule2;
     }
     out.push({ ...m, metadata });
@@ -66706,6 +67377,17 @@ function dispatchTargetOf(definition, slot) {
 function pathInBody(path, prefix) {
   return path === prefix || path.startsWith(`${prefix}.`) || path.startsWith(`${prefix}[`);
 }
+function pathBelowBody(path, prefix) {
+  if (path === prefix) return "";
+  const below2 = concretePathBelow(path, prefix);
+  if (below2 === void 0) throw new Error(`'${path}' is not inside the template body entry at '${prefix}'`);
+  return below2;
+}
+function scopeBelowBody(scope, scopePrefix) {
+  if (scope === scopePrefix) return "$";
+  const below2 = concretePathBelow(scope, scopePrefix);
+  return below2 === void 0 ? void 0 : scopeOfEvalPath(below2);
+}
 function bodyForPath(bodies, path) {
   return bodies.find((b) => pathInBody(path, b.prefix));
 }
@@ -66730,9 +67412,9 @@ function isScopedImport(manifest) {
 function scopedImportReach(member, writer) {
   const holders = scopeHoldersOf(member);
   const meta = member.metadata;
-  if (!holders || typeof meta?.name !== "string" || typeof meta.resolvedModuleName !== "string") return void 0;
+  if (!holders || typeof meta?.name !== "string" || typeof meta.resolvedModule !== "string") return void 0;
   return {
-    module: meta.resolvedModuleName,
+    module: meta.resolvedModule,
     importPath: [...importPathOf(writer) ?? [], ...holders, meta.name]
   };
 }
@@ -66782,19 +67464,17 @@ function scopedImportMembers(manifests) {
   return out;
 }
 function scopedPathText(keys) {
-  let out = "";
-  for (const key3 of keys) out += typeof key3 === "number" ? `[${key3}]` : out.length === 0 ? key3 : `.${key3}`;
-  return out;
+  return concretePathOf(keys);
 }
 
 // ../../analyzer/nodejs/src/re-export-forwarding.ts
-function reExportSpecsFromExports(moduleName2, exportsResources) {
+function reExportSpecsFromExports(moduleName, exportsResources) {
   const specs = [];
   for (const entry2 of exportsResources ?? []) {
     if (typeof entry2 !== "string") continue;
     const { name: name2, alias } = parseExportEntry(entry2);
     if (!alias || alias === "Self") continue;
-    specs.push({ module: moduleName2, alias, name: name2 });
+    specs.push({ module: moduleName, alias, name: name2 });
   }
   return specs;
 }
@@ -66916,9 +67596,9 @@ function readModuleGlobals(libDoc) {
 // ../../analyzer/nodejs/src/import-stamps.ts
 function stampDeclaredResources(imports, declared2) {
   for (const { manifest, targetModule } of imports) {
-    const names = declared2.get(targetModule);
-    if (!names) continue;
-    manifest.metadata.declaredResources = [...names];
+    const names2 = declared2.get(targetModule);
+    if (!names2) continue;
+    manifest.metadata.declaredResources = [...names2];
   }
 }
 function stampResolvedSource(imports) {
@@ -67017,6 +67697,12 @@ function ownModuleNames(libDoc) {
   const libName = libDoc?.metadata?.name;
   return new Set(typeof libName === "string" ? [SELF_ALIAS, libName] : [SELF_ALIAS]);
 }
+function namesOwnModule(name2, libDoc) {
+  const own2 = libDoc?.metadata?.name;
+  const identity = libDoc ? moduleIdentityOfDocument(libDoc) : void 0;
+  if (typeof own2 !== "string" || identity === void 0) return false;
+  return writtenModuleIdentity(writtenModuleOf(name2, identity, standaloneWrittenModule(identity, own2))) === identity;
+}
 function forwardedInternalCalls(moduleManifests, forwarded2, libDoc, moduleGlobals) {
   const ownNames = ownModuleNames(libDoc);
   const byName2 = /* @__PURE__ */ new Map();
@@ -67031,12 +67717,12 @@ function forwardedInternalCalls(moduleManifests, forwarded2, libDoc, moduleGloba
       (m) => !isModuleKind(m.kind) && !isKindDocument2(m)
     ).map((m) => m.metadata?.name)
   );
-  const names = new Set([...moduleCallNamesOfFile(moduleManifests)].filter((n) => ownNames.has(n)));
+  const names2 = new Set([...moduleCallNamesOfFile(moduleManifests)].filter((n) => ownNames.has(n)));
   const out = [];
   const queue = [...forwarded2];
   while (queue.length > 0) {
     const manifest = queue.shift();
-    for (const { call: call2 } of moduleCallSites(manifest, names)) {
+    for (const { call: call2 } of moduleCallSites(manifest, names2)) {
       const dot = call2.indexOf(".");
       if (!ownNames.has(call2.slice(0, dot))) continue;
       const name2 = call2.slice(dot + 1);
@@ -67131,12 +67817,12 @@ function closeOverOwnShapes(moduleManifests, libDoc, present5, queue, seedIds) {
     byName2.set(name2, m);
   }
   const out = [];
-  const forward = (names, byId) => {
-    for (const name2 of [...names, ...byId]) {
+  const forward = (names2, byId) => {
+    for (const name2 of [...names2, ...byId]) {
       if (present5.has(name2)) continue;
       const shape = byName2.get(name2);
       if (!shape) continue;
-      if (!names.includes(name2) && !isShapeDocument(shape)) continue;
+      if (!names2.includes(name2) && !isShapeDocument(shape)) continue;
       present5.add(name2);
       out.push({
         ...shape,
@@ -67149,21 +67835,21 @@ function closeOverOwnShapes(moduleManifests, libDoc, present5, queue, seedIds) {
   while (queue.length > 0) {
     const { manifest, fields } = queue.shift();
     const record = manifest;
-    const names = [];
+    const names2 = [];
     const byId = /* @__PURE__ */ new Set();
     for (const parent of [record.extends].flat()) {
-      if (typeof parent === "string") names.push(parent);
+      if (typeof parent === "string") names2.push(parent);
     }
     for (const field of fields) {
       for (const { sentinel } of refSentinelsIn(record[field], field)) {
         const target = refSentinelTarget2(sentinel);
         if (target && (target.alias === void 0 || ownNames.has(target.alias))) {
-          names.push(target.name);
+          names2.push(target.name);
         }
       }
-      for (const name2 of ownShapeIdsIn(record[field], ownNames)) byId.add(name2);
+      for (const name2 of ownShapeIdsIn(record[field], ownNames, libDoc)) byId.add(name2);
     }
-    forward(names, [...byId]);
+    forward(names2, [...byId]);
   }
   return out;
 }
@@ -67182,7 +67868,7 @@ function isShapeDocument(manifest) {
   };
   return holds3(manifest);
 }
-function ownShapeIdsIn(value2, ownNames) {
+function ownShapeIdsIn(value2, ownNames, libDoc) {
   const out = [];
   const walk7 = (node) => {
     if (!node || typeof node !== "object") return;
@@ -67192,7 +67878,7 @@ function ownShapeIdsIn(value2, ownNames) {
     }
     const ref = node.$ref;
     const canonical = parseCanonicalTypeSchemaId(ref);
-    if (canonical && ownNames.has(canonical.moduleName)) out.push(canonical.typeName);
+    if (canonical && namesOwnModule(canonical.moduleName, libDoc)) out.push(canonical.typeName);
     const authored = parseTeloTypeRef(ref);
     if (authored && ownNames.has(authored.authority)) out.push(authored.typeName);
     Object.values(node).forEach(walk7);
@@ -67242,14 +67928,15 @@ function declarationPlaneOf(graph) {
 }
 function flattenGraph(graph) {
   const result = [];
-  const rootManifests = collectModuleManifests(graph.entry);
+  const identities2 = moduleIdentitiesOf(graph);
+  const rootManifests = collectModuleManifests(graph.entry, identities2.identityOf(graph.rootSource));
   result.push(...selectModuleManifestsForAnalysis(rootManifests, true));
   const paths = importPathsOf(graph);
   const selections = /* @__PURE__ */ new Map();
   const selectionOf = (source) => {
     if (selections.has(source)) return selections.get(source);
     const mod = graph.modules.get(source);
-    const selection = mod ? librarySelection(collectModuleManifests(mod)) : void 0;
+    const selection = mod ? librarySelection(collectModuleManifests(mod, identities2.identityOf(source))) : void 0;
     if (selection) selections.set(source, selection);
     return selection;
   };
@@ -67301,7 +67988,7 @@ function flattenGraph(graph) {
     if (!edge) continue;
     const newMetadata = {
       ...m.metadata,
-      resolvedModuleName: edge.targetModuleName,
+      resolvedModule: edge.targetModule,
       resolvedNamespace: edge.targetNamespace
     };
     result[i] = { ...m, metadata: newMetadata };
@@ -67328,22 +68015,27 @@ function importedShapes(graph, paths, rootManifests, selectionOf) {
     } else {
       const selection = selectionOf(source);
       if (!selection) continue;
-      const names = demanded.get(key3);
-      if (names) {
+      const names2 = demanded.get(key3);
+      if (names2) {
         const libDoc = selection.manifests.find((m) => isModuleKind(m.kind));
         const present5 = new Set(
           selection.selected.filter((m) => !isModuleKind(m.kind)).map((m) => m.metadata?.name)
         );
-        out.set(key3, closeOverOwnShapes(selection.manifests, libDoc, present5, [], [...names]));
+        out.set(key3, closeOverOwnShapes(selection.manifests, libDoc, present5, [], [...names2]));
       }
       read2 = [...selection.selected, ...out.get(key3) ?? []];
     }
     const refs = foreignShapeRefs(read2);
     if (refs.length === 0) continue;
+    const written2 = loadedWrittenModules(graph);
+    const writer = written2.keyOf(source);
+    const writtenTargets = refs.map(
+      (ref) => ref.moduleName === void 0 ? void 0 : writtenModuleIdentity(writtenModuleOf(ref.moduleName, writer, written2.graph))
+    );
     for (const [alias, edge] of graph.importEdges.get(source) ?? []) {
-      const named2 = refs.filter((ref) => ref.alias === alias || ref.moduleName === edge.targetModuleName).map((ref) => ref.typeName);
+      const named2 = refs.filter((ref, index) => ref.alias === alias || writtenTargets[index] !== void 0 && writtenTargets[index] === edge.targetModule).map((ref) => ref.typeName);
       if (named2.length === 0) continue;
-      const childPath2 = isSharedLibrary(graph, edge.targetSource) ? [edge.targetModuleName] : [...importPath, alias];
+      const childPath2 = isSharedLibrary(graph, edge.targetSource) ? [moduleIdentitiesOf(graph).nameOf(edge.targetModule)] : [...importPath, alias];
       const childKey = instanceKey(edge.targetSource, childPath2);
       if (!paths.get(edge.targetSource)?.some((p) => instanceKey(edge.targetSource, p) === childKey)) continue;
       const set2 = demanded.get(childKey) ?? /* @__PURE__ */ new Set();
@@ -67420,6 +68112,7 @@ function isForwardedInstance(m) {
 }
 function importPathsOf(graph) {
   const out = /* @__PURE__ */ new Map();
+  const identities2 = moduleIdentitiesOf(graph);
   const walk7 = (source, path, stack) => {
     for (const edge of edgesFrom(graph, source)) {
       const alias = edge.alias;
@@ -67428,7 +68121,7 @@ function importPathsOf(graph) {
       const libDoc = target?.owner.manifests.find((m) => m && isModuleKind(m.kind));
       if (readLibraryLifecycle(libDoc) === "shared") {
         if (out.has(edge.targetSource)) continue;
-        const reached2 = [edge.targetModuleName];
+        const reached2 = [identities2.nameOf(edge.targetModule)];
         out.set(edge.targetSource, [reached2]);
         walk7(edge.targetSource, reached2, /* @__PURE__ */ new Set([...stack, edge.targetSource]));
         continue;
@@ -67453,45 +68146,47 @@ function forwardReExports(graph, result) {
   const declaredResources = /* @__PURE__ */ new Map();
   const hostPathInputs2 = /* @__PURE__ */ new Map();
   const reexports = graphReexports(graph);
+  const identities2 = moduleIdentitiesOf(graph);
   for (const [source, mod] of graph.modules) {
     if (source === graph.rootSource) continue;
     const libDoc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
-    const moduleName2 = libDoc?.metadata?.name;
-    if (!libDoc || !moduleName2) continue;
+    const moduleName = identities2.identityOf(source);
+    if (!libDoc || !moduleName) continue;
     const computed = reexports.get(mod);
     const computedKinds = computed ? reexportEntryTexts(computed, "kinds") : [];
     const exportedResources = [
       ...libDoc.exports?.resources ?? [],
       ...computed ? reexportEntryTexts(computed, "resources") : []
     ];
-    ownerSourceOf.set(moduleName2, mod.owner.source);
-    specs.push(...reExportSpecsFromExports(moduleName2, exportedResources));
-    kindModules.push({ module: moduleName2, exportsKinds: libDoc.exports?.kinds, reexportedKinds: computedKinds });
+    ownerSourceOf.set(moduleName, mod.owner.source);
+    specs.push(...reExportSpecsFromExports(moduleName, exportedResources));
+    kindModules.push({ module: moduleName, exportsKinds: libDoc.exports?.kinds, reexportedKinds: computedKinds });
     environmentModules.push({
-      module: moduleName2,
+      module: moduleName,
       exported: exportedResources,
       declared: new Set(
-        collectModuleManifests(mod).filter(isCelEnvironmentDoc).map((m) => m.metadata?.name)
+        collectModuleManifests(mod, moduleName).filter(isCelEnvironmentDoc).map((m) => m.metadata?.name)
       )
     });
     const inputs = readResourceInputs(libDoc);
-    if (inputs.length > 0) requiredResources.set(moduleName2, inputs);
+    if (inputs.length > 0) requiredResources.set(moduleName, inputs);
     const needs = readNeeds(libDoc);
-    if (needs.length > 0) requiredNeeds.set(moduleName2, needs);
+    if (needs.length > 0) requiredNeeds.set(moduleName, needs);
     const hostPaths = hostPathInputs(libDoc);
-    if (Object.keys(hostPaths).length > 0) hostPathInputs2.set(moduleName2, hostPaths);
-    if (readLibraryLifecycle(libDoc) === "shared") sharedModules.add(moduleName2);
+    if (Object.keys(hostPaths).length > 0) hostPathInputs2.set(moduleName, hostPaths);
+    if (readLibraryLifecycle(libDoc) === "shared") sharedModules.add(moduleName);
     declaredResources.set(
-      moduleName2,
-      collectModuleManifests(mod).filter((m) => !isModuleKind(m.kind)).map((m) => m.metadata?.name).filter((name2) => typeof name2 === "string")
+      moduleName,
+      collectModuleManifests(mod, moduleName).filter((m) => !isModuleKind(m.kind)).map((m) => m.metadata?.name).filter((name2) => typeof name2 === "string")
     );
     if (libDoc.exports?.kinds !== void 0) {
-      declaredKinds.set(moduleName2, [...libDoc.exports.kinds, ...computedKinds].map((e) => parseExportEntry(e).name));
+      declaredKinds.set(moduleName, [...libDoc.exports.kinds, ...computedKinds].map((e) => parseExportEntry(e).name));
     }
   }
   const aliasToModule = (module, alias) => {
+    if (ownerSourceOf.has(module) && alias === identities2.nameOf(module)) return module;
     const ownerSource = ownerSourceOf.get(module);
-    return ownerSource ? graph.importEdges.get(ownerSource)?.get(alias)?.targetModuleName ?? void 0 : void 0;
+    return ownerSource ? graph.importEdges.get(ownerSource)?.get(alias)?.targetModule ?? void 0 : void 0;
   };
   const pathsBySource = importPathsOf(graph);
   forwardReExportManifests(result, specs, aliasToModule, (module) => {
@@ -67506,13 +68201,13 @@ function forwardReExports(graph, result) {
     const owner = m.metadata?.source;
     const alias = m.metadata?.name;
     const edge = owner && alias ? graph.importEdges.get(owner)?.get(alias) : void 0;
-    if (edge?.targetModuleName) imports.push({ manifest: m, targetModule: edge.targetModuleName });
+    if (edge?.targetModule) imports.push({ manifest: m, targetModule: edge.targetModule });
     if (edge?.targetSource) sources.push({ manifest: m, targetSource: edge.targetSource });
   }
   for (const edges of graph.scopedImportEdges?.values() ?? []) {
     for (const edge of edges) {
       const manifest = edge.member;
-      imports.push({ manifest, targetModule: edge.targetModuleName });
+      imports.push({ manifest, targetModule: edge.targetModule });
       sources.push({ manifest, targetSource: edge.targetSource });
     }
   }
@@ -67530,8 +68225,8 @@ function forwardReExports(graph, result) {
     if (inputs) manifest.metadata.hostPathInputs = inputs;
   }
 }
-function flattenLoadedModule(mod) {
-  return collectModuleManifests(mod);
+function flattenLoadedModule(mod, identity) {
+  return collectModuleManifests(mod, identity);
 }
 
 // ../../analyzer/nodejs/src/node-identity.ts
@@ -67640,7 +68335,7 @@ var SCHEMA_VALUES = [
 ];
 var SCHEMA_LISTS2 = ["oneOf", "anyOf", "allOf", "items"];
 var SHAPE = `The annotation is { variables?, secrets?, ports?, needs?, status? }: each block a JSON Pointer from the resource root to the map that feeds that block of the child application, and status { ports } a JSON Pointer from the kind's status: root to the field reporting the child's resolved ports.`;
-var quoted = (names) => names.map((name2) => `'${name2}'`).join(", ");
+var quoted = (names2) => names2.map((name2) => `'${name2}'`).join(", ");
 function declaresProperty(schema4, keys) {
   let node = schema4;
   for (const key3 of keys) {
@@ -67654,7 +68349,7 @@ function declaresProperty(schema4, keys) {
 function applicationSourceAnnotationProblems(kind, schema4, at2 = ["schema"], status) {
   const problems = [];
   const render2 = (path) => path.reduce(
-    (out, segment2) => typeof segment2 === "number" ? `${out}[${segment2}]` : out === "" ? segment2 : `${out}.${segment2}`,
+    (out, segment2) => typeof segment2 === "number" ? `${out}[${segment2}]` : appendConcreteKey(out, segment2),
     ""
   );
   const refuse4 = (path, detail) => {
@@ -68202,14 +68897,15 @@ function buildKernelGlobalsIndex(declarations, resources, functions, analysisOnl
   const blocksOf = (doc, decided2) => overlays ? overlays.blocks(doc, decided2) : globalsBlocks(narrowedGlobals(doc, decided2));
   const modules = declarations.moduleDocuments();
   const entryDoc = modules.find((m) => m.kind === "Telo.Application") ?? modules.find((m) => m.kind === "Telo.Library");
-  const entryDecided = narrowing?.(entryDoc?.metadata?.name);
+  const entryModule = moduleIdentityOfDocument(entryDoc);
+  const entryDecided = narrowing?.(entryModule);
   const entrySchema = globalsSchema(
     blocksOf(entryDoc, entryDecided),
     narrowedNeeds(
       buildResourcesSchema(
         declarations,
         resources,
-        entryDoc?.metadata?.name,
+        entryModule,
         functions,
         analysisOnly
       ),
@@ -68217,7 +68913,7 @@ function buildKernelGlobalsIndex(declarations, resources, functions, analysisOnl
     )
   );
   const openResources = { type: "object", additionalProperties: true };
-  const byModule = /* @__PURE__ */ new Map();
+  const byModule = /* @__PURE__ */ new WeakMap();
   const byScope = /* @__PURE__ */ new Map();
   const withScope = (site) => {
     const key3 = scopeSiteKey(site);
@@ -68283,11 +68979,13 @@ function buildKernelGlobalsIndex(declarations, resources, functions, analysisOnl
         return site ? withScope(site) : entrySchema;
       }
       const instance = importPathOf(m);
+      let byStamp = byModule.get(stamped);
+      if (!byStamp) byModule.set(stamped, byStamp = /* @__PURE__ */ new Map());
       const key3 = instance ? `${meta?.module ?? ""}\0${instance.join("/")}` : meta?.module ?? "";
-      const cached = byModule.get(key3);
+      const cached = byStamp.get(key3);
       if (cached) return cached;
       const schema4 = globalsSchema(blocksOf(stamped, narrowing?.(meta?.module, instance)), openResources);
-      byModule.set(key3, schema4);
+      byStamp.set(key3, schema4);
       return schema4;
     }
   };
@@ -68352,8 +69050,8 @@ function narrowedGlobals(doc, decided2) {
 }
 function globalsBlocks(doc) {
   return {
-    variables: buildSchemaMapSchema(moduleInputBlock(doc, "variables")),
-    secrets: buildSchemaMapSchema(moduleInputBlock(doc, "secrets")),
+    variables: buildSchemaMapSchema(moduleInputBlock(doc, "variables"), doc !== void 0),
+    secrets: buildSchemaMapSchema(moduleInputBlock(doc, "secrets"), doc !== void 0),
     ports: buildPortsSchema(doc),
     module: buildModuleSchema(doc)
   };
@@ -68385,11 +69083,11 @@ var ModuleGlobalsOverlays = class {
   inputNode(input, decided2) {
     return this.blocks(input.doc, decided2)[input.block].properties?.[input.name];
   }
-  registerInputs(doc, blocks, names) {
+  registerInputs(doc, blocks, names2) {
     for (const block of ["variables", "secrets"]) {
       const built = blocks[block];
       this.inputBlocks.set(built, { doc, block });
-      for (const name2 of names?.[block] ?? Object.keys(built.properties ?? {})) {
+      for (const name2 of names2?.[block] ?? Object.keys(built.properties ?? {})) {
         const node = built.properties?.[name2];
         if (node && typeof node === "object") this.inputEntries.set(node, { doc, block, name: name2 });
       }
@@ -68537,11 +69235,11 @@ function buildPortsSchema(doc) {
   for (const port of ports) props[port.name] = { type: "integer", ...portValueSchema(port) };
   return { type: "object", properties: props, additionalProperties: false };
 }
-function buildSchemaMapSchema(schemaMap) {
+function buildSchemaMapSchema(schemaMap, declared2) {
   const props = residualEntrySchemaMap(schemaMap);
   for (const name2 of Object.keys(props)) props[name2] = inputValueSchema(schemaMap[name2]);
   if (Object.keys(props).length === 0) {
-    return { type: "object", additionalProperties: true };
+    return declared2 ? { type: "object", properties: {}, additionalProperties: false } : { type: "object", additionalProperties: true };
   }
   return withEntryDocuments(
     liftFragmentDefs({
@@ -68677,7 +69375,7 @@ var metadata_stamps_default = [
   { field: "declaringModule", holds: "the module that declared a re-exported instance" },
   { field: "reExport", holds: "how a re-exported declaration is reached" },
   { field: "importPath", holds: "the imports a library instance is reached through" },
-  { field: "resolvedModuleName", holds: "the name of the library an import resolved to" },
+  { field: "resolvedModule", holds: "the identity of the library an import resolved to" },
   { field: "resolvedNamespace", holds: "the namespace of the library an import resolved to" },
   { field: "resolvedSource", holds: "the source an import resolved to" },
   { field: "sharedLibrary", holds: "that an import's library is shared" },
@@ -69029,10 +69727,10 @@ function expandUnion(manifests, space, conditions, skip, mark = false, unreachab
     if (changed) built.set(fields, []);
     declarations.push({ condition: TRUE, manifest: changed ? fields : doc, holder: doc, at: [], path: [] });
   }
-  const selects = (condition, path, assignment, forcing) => takenAt(space, condition, path, assignment, forcing);
+  const selects2 = (condition, path, assignment, forcing) => takenAt(space, condition, path, assignment, forcing);
   const unforcedTaken = (path, forcing) => space.every(path.filter((step) => !forcing.has(step.sentinel)).map((step) => step.taken));
   const atWitness = (assignment, forcing) => ({
-    select: (o) => selects(o.condition, o.path, assignment, forcing),
+    select: (o) => selects2(o.condition, o.path, assignment, forcing),
     own: (o) => forcing ? unforcedTaken(o.path, forcing) : o.condition
   });
   const byDecider = (decide2) => ({ select: (o) => decide2.taken(o), own: (o) => o.condition });
@@ -69074,6 +69772,7 @@ function expandUnion(manifests, space, conditions, skip, mark = false, unreachab
       taken = space.and(taken, r.taken);
       if (r.present) record[key3] = r.value;
     }
+    carryAuthoredSchemaRef(value2, record);
     return { present: true, value: record, taken };
   };
   const projectWith = (value2, selection) => {
@@ -69172,7 +69871,7 @@ function expandUnion(manifests, space, conditions, skip, mark = false, unreachab
     },
     (mapping) => mapping.from.length === 0 || isPrefix(mapping.to, written2)
   );
-  const at2 = (assignment, forcing) => declarations.filter((d) => selects(d.condition, d.path, assignment, forcing)).map((d) => project(d.manifest, assignment, forcing).value);
+  const at2 = (assignment, forcing) => declarations.filter((d) => selects2(d.condition, d.path, assignment, forcing)).map((d) => project(d.manifest, assignment, forcing).value);
   const carve = (value2, paths, standIn2) => {
     if (paths.length === 0) return value2;
     if (paths.some((path) => path.length === 0)) return standIn2;
@@ -69675,7 +70374,7 @@ function walkTemplateBody(definition, expander) {
     let changed2 = false;
     let spliced = false;
     for (const [key3, field] of Object.entries(value2)) {
-      if (key3 === SPLICE_KEY) {
+      if (key3 === SPLICE_KEY2) {
         const repeats = Array.isArray(field) ? field : [field];
         const expandable = repeats.every(
           (r2) => expansionTagOf(r2) === "for-each" && expander.positionOf(r2) === "splice"
@@ -69721,7 +70420,7 @@ function walkTemplateBody(definition, expander) {
     }
     if (spliced) {
       literalKeys.push({
-        item: { container: to, keys: Object.keys(value2).filter((k) => k !== SPLICE_KEY) },
+        item: { container: to, keys: Object.keys(value2).filter((k) => k !== SPLICE_KEY2) },
         holding: within5
       });
     }
@@ -69870,19 +70569,11 @@ function startsWith(keys, prefix) {
   return prefix.length <= keys.length && prefix.every((key3, i) => keys[i] === key3);
 }
 function pathText(keys) {
-  let out = "";
-  for (const key3 of keys) {
-    if (typeof key3 === "number") out += `[${key3}]`;
-    else out += out.length === 0 ? key3 : `.${key3}`;
-  }
-  return out;
+  return concretePathOf(keys);
 }
 function parseKeys(path) {
-  const keys = [];
-  for (const match of path.matchAll(/(\.\.\.)(?=[.[]|$)|([^.[\]]+)|\[(\d+)\]/g)) {
-    if (match[3] !== void 0) keys.push(Number(match[3]));
-    else keys.push(match[1] ?? match[2]);
-  }
+  const keys = parseConcretePath(path);
+  if (!keys) throw new Error(`'${path}' is not a concrete path`);
   return keys;
 }
 function relocateTemplatePath(path, mappings) {
@@ -69938,7 +70629,7 @@ var SOURCE = "telo-analyzer";
 var STAND_IN = "\0stand-in";
 function readChoices(manifests, documents, scope, consumerReads = [], refused2 = /* @__PURE__ */ new Set()) {
   const roots = new Set(
-    manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name).filter(Boolean)
+    manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m)).filter((m) => !!m)
   );
   const firstRoot = roots.values().next().value;
   const moduleOf22 = (doc) => doc.metadata?.module ?? firstRoot;
@@ -69972,7 +70663,7 @@ function readChoices(manifests, documents, scope, consumerReads = [], refused2 =
     };
   }
   const moduleDocs = /* @__PURE__ */ new Map();
-  for (const m of manifests) if (isModuleKind(m.kind)) moduleDocs.set(m.metadata?.name, m);
+  for (const m of manifests) if (isModuleKind(m.kind)) moduleDocs.set(moduleIdentityOfDocument(m), m);
   const libraryGlobals = /* @__PURE__ */ new Map();
   for (const m of [...manifests, ...documents]) {
     const meta = m.metadata;
@@ -69994,7 +70685,7 @@ function readChoices(manifests, documents, scope, consumerReads = [], refused2 =
   const importerOf = (m) => m.metadata.module ?? firstRoot ?? "";
   const importReaching = (module, path) => {
     const reaching = imports.filter(
-      (m) => m.metadata?.resolvedModuleName === module
+      (m) => m.metadata?.resolvedModule === module
     );
     const shared = reaching.some((m) => m.metadata.sharedLibrary === true);
     const chosen = path && !shared ? reaching.find(
@@ -70500,15 +71191,15 @@ function readChoices(manifests, documents, scope, consumerReads = [], refused2 =
       staticTypes.set(site, celTypeOfValue(decision.value));
       continue;
     }
-    const names2 = scope?.moduleNames(site.holder);
+    const names3 = scope?.moduleNames(site.holder);
     const contextSchema = globals.forResource(site.holder, pathOf(site.keys));
     const analysis = celEngine.analyze(decision.expression.source, {
-      celEnv: loadTimeRootsEnvironment(names2 ? moduleNamesEnvironment(ruleEnv(), names2) : ruleEnv(), contextSchema, site.holder),
+      celEnv: loadTimeRootsEnvironment(names3 ? moduleNamesEnvironment(ruleEnv(), names3) : ruleEnv(), contextSchema, site.holder),
       contextSchema,
       // The roots that exist before boot are declared, so any other name is the
       // engine's unknown identifier rather than an undecidable read.
       rootsDeclared: true,
-      ...names2 ? { moduleNames: names2 } : {}
+      ...names3 ? { moduleNames: names3 } : {}
     });
     staticTypes.set(site, analysis.checkedType);
     let refused3 = false;
@@ -70569,9 +71260,9 @@ function readChoices(manifests, documents, scope, consumerReads = [], refused2 =
       if (open?.binding) reportOpenBinding(open);
     }
   }
-  const names = nameTableDiagnostics(sites, manifests, documents, moduleOf22, isOwn, scope);
-  for (const diagnostic3 of names.diagnostics) diagnostics.push({ diagnostic: diagnostic3 });
-  refusedBranches.push(...names.refusedBranches);
+  const names2 = nameTableDiagnostics(sites, manifests, documents, moduleOf22, isOwn, scope);
+  for (const diagnostic3 of names2.diagnostics) diagnostics.push({ diagnostic: diagnostic3 });
+  refusedBranches.push(...names2.refusedBranches);
   const footprintOf = (site) => {
     const out = /* @__PURE__ */ new Set();
     const visit4 = (resolution) => {
@@ -70824,13 +71515,13 @@ function readChoices(manifests, documents, scope, consumerReads = [], refused2 =
   };
   const narrowing = (assignment) => {
     const memo3 = /* @__PURE__ */ new Map();
-    const cache = /* @__PURE__ */ new Map();
+    const cache2 = /* @__PURE__ */ new Map();
     return (module, path) => {
       const owner = module ?? firstRoot;
       if (!owner) return void 0;
       const key3 = instanceKey3(owner, path);
-      if (!cache.has(key3)) cache.set(key3, decidedInputsOf(owner, path, assignment, memo3));
-      return cache.get(key3);
+      if (!cache2.has(key3)) cache2.set(key3, decidedInputsOf(owner, path, assignment, memo3));
+      return cache2.get(key3);
     };
   };
   const dimensionKeys = new Set(dimensions.map((d) => d.key));
@@ -71125,8 +71816,8 @@ function celTypeOfValue(value2) {
   if (typeof value2 === "number") return Number.isInteger(value2) ? INT : DOUBLE;
   return void 0;
 }
-function isPrimitive(type, ...names) {
-  return type?.kind === "primitive" && names.includes(type.name);
+function isPrimitive(type, ...names2) {
+  return type?.kind === "primitive" && names2.includes(type.name);
 }
 function valueTypeProblem(tag, value2) {
   if (tag === "if") {
@@ -71200,7 +71891,7 @@ function pathOf(keys) {
   let out = "";
   for (const key3 of keys) {
     if (typeof key3 === "number") out += `[${key3}]`;
-    else out += out.length === 0 ? key3 : `.${key3}`;
+    else out = appendConcreteKey(out, key3);
   }
   return out;
 }
@@ -71271,7 +71962,7 @@ function nameTableDiagnostics(sites, manifests, documents, moduleOf22, isOwn, sc
   ].sort((a, b) => lineOf(a) - lineOf(b));
   const byName2 = /* @__PURE__ */ new Map();
   for (const doc of peers) {
-    const key3 = `${isModuleKind(doc.kind) ? doc.metadata?.name : moduleOf22(doc)}\0${nameOf6(doc)}`;
+    const key3 = `${isModuleKind(doc.kind) ? moduleIdentityOfDocument(doc) : moduleOf22(doc)}\0${nameOf6(doc)}`;
     byName2.set(key3, [...byName2.get(key3) ?? [], doc]);
   }
   for (const list6 of byName2.values()) {
@@ -72113,7 +72804,7 @@ function withAnnotationKinds(value2, path, map3) {
   let copy = node === value2 ? void 0 : node;
   for (const key3 of Object.keys(node)) {
     const child = node[key3];
-    const read2 = withAnnotationKinds(child, path ? `${path}.${key3}` : key3, map3);
+    const read2 = withAnnotationKinds(child, appendConcreteKey(path, key3), map3);
     if (read2 !== child) (copy ??= { ...node })[key3] = read2;
   }
   return copy ?? value2;
@@ -72166,11 +72857,12 @@ function resolveSchemaTypeRefs(resources, aliases, aliasesByModule, defs) {
     const ownModule = r.metadata?.module;
     const resolver = moduleAliasScope(r.metadata, aliases, aliasesByModule);
     const resolveAuthority = (authority, typeName3) => authority === "Self" ? ownModule : resolver?.declaringModule(authority, typeName3);
+    const written2 = writtenIdResolver(resolver);
     for (const field of SCHEMA_FIELDS) {
-      canonicalizeInPlace(r[field], resolveAuthority, ownModule, true);
+      canonicalizeInPlace(r[field], resolveAuthority, written2, ownModule, true);
     }
     for (const field of SIGNATURE_FIELDS) {
-      canonicalizeInPlace(r[field], resolveAuthority, ownModule, false);
+      canonicalizeInPlace(r[field], resolveAuthority, written2, ownModule, false);
     }
     if (isModuleKind(r.kind)) {
       const declared2 = ownModule ?? r.metadata?.name;
@@ -72178,7 +72870,7 @@ function resolveSchemaTypeRefs(resources, aliases, aliasesByModule, defs) {
       for (const field of ["variables", "secrets"]) {
         const block = r[field];
         if (!block || typeof block !== "object" || Array.isArray(block)) continue;
-        for (const entry2 of Object.values(block)) canonicalizeInPlace(entry2, authority, declared2, false);
+        for (const entry2 of Object.values(block)) canonicalizeInPlace(entry2, authority, written2, declared2, false);
       }
     }
     if (!defs) continue;
@@ -72199,11 +72891,12 @@ function registeredDefinitionForms(definition, aliases, aliasesByModule, canonic
   const ownModule = metadata?.module;
   const resolver = moduleAliasScope(metadata, aliases, aliasesByModule);
   const resolveAuthority = (authority, typeName3) => authority === "Self" ? ownModule : resolver?.declaringModule(authority, typeName3);
+  const written2 = writtenIdResolver(resolver);
   const kinds = resolver ? withCanonicalAnnotationKinds(definition, resolver) : definition;
   let copy = kinds === definition ? void 0 : { ...kinds };
   for (const field of [...SCHEMA_FIELDS, ...SIGNATURE_FIELDS]) {
     const value2 = kinds[field];
-    const canonical = canonicalTypeRefStrings(value2, resolveAuthority, field !== "schema");
+    const canonical = canonicalTypeRefStrings(value2, resolveAuthority, written2, field !== "schema");
     if (canonical !== value2) (copy ??= { ...definition })[field] = canonical;
   }
   if (canonicalExtends !== void 0 && canonicalExtends !== definition.extends) {
@@ -72213,18 +72906,21 @@ function registeredDefinitionForms(definition, aliases, aliasesByModule, canonic
   if (copy) inheritSchemaPlaces(copy, definition);
   return { kinds, registered: copy ?? definition };
 }
-function canonicalTypeRefStrings(value2, resolveAuthority, shapeRefs) {
+function canonicalTypeRefStrings(value2, resolveAuthority, written2, shapeRefs, markUnchanged = false) {
   if (value2 === null || typeof value2 !== "object") return value2;
   if (isTaggedSentinel(value2)) {
     const target = shapeRefs ? refSentinelTarget2(value2) : void 0;
     if (!target || (target.indexes?.length ?? 0) > 0) return value2;
     const module = resolveAuthority(target.alias ?? "Self", target.name);
-    return module ? { $ref: canonicalTypeSchemaId(module, target.name) } : value2;
+    if (!module) return value2;
+    const minted = { $ref: canonicalTypeSchemaId(module, target.name) };
+    markMintedSchemaRef(minted);
+    return minted;
   }
   if (Array.isArray(value2)) {
     let items;
     value2.forEach((item, index) => {
-      const read2 = canonicalTypeRefStrings(item, resolveAuthority, shapeRefs);
+      const read2 = canonicalTypeRefStrings(item, resolveAuthority, written2, shapeRefs, markUnchanged);
       if (read2 !== item) (items ??= [...value2])[index] = read2;
     });
     return items ?? value2;
@@ -72234,20 +72930,43 @@ function canonicalTypeRefStrings(value2, resolveAuthority, shapeRefs) {
   let copy;
   const ref = value2.$ref;
   if (typeof ref === "string") {
-    const { shape, pointer: pointer2 } = schemaReferenceParts(ref);
-    const parsed2 = parseTeloTypeRef(shape);
-    const module = parsed2 ? resolveAuthority(parsed2.authority, parsed2.typeName) : void 0;
-    if (parsed2 && module) {
-      copy = { ...value2, $ref: `${canonicalTypeSchemaId(module, parsed2.typeName)}${pointer2 === "#" ? "" : pointer2}` };
+    const minted = mintedRef(value2, ref, resolveAuthority, written2);
+    if (minted !== void 0 && (minted !== ref || markUnchanged)) {
+      copy = { ...value2, $ref: minted };
+      if (minted !== ref) recordAuthoredSchemaRef(copy, ref);
+      markMintedSchemaRef(copy);
     }
   }
   for (const [key3, child] of Object.entries(value2)) {
     if (key3 === "$ref") continue;
-    const read2 = canonicalTypeRefStrings(child, resolveAuthority, shapeRefs);
-    if (read2 !== child) (copy ??= { ...value2 })[key3] = read2;
+    const read2 = canonicalTypeRefStrings(child, resolveAuthority, written2, shapeRefs, markUnchanged);
+    if (read2 !== child) {
+      if (!copy) {
+        copy = { ...value2 };
+        carryMintedSchemaRef(value2, copy);
+      }
+      copy[key3] = read2;
+    }
   }
   return copy ?? value2;
 }
+function mintedRef(node, ref, resolveAuthority, written2) {
+  if (holdsMintedSchemaRef(node) || isResolvedReference(node)) return void 0;
+  const { shape, pointer: pointer2 } = schemaReferenceParts(ref);
+  const suffix = pointer2 === "#" ? "" : pointer2;
+  const authored = parseTeloTypeRef(shape);
+  if (authored) {
+    const module2 = resolveAuthority(authored.authority, authored.typeName);
+    return module2 ? `${canonicalTypeSchemaId(module2, authored.typeName)}${suffix}` : void 0;
+  }
+  const canonical = parseCanonicalTypeSchemaId(shape);
+  const module = canonical ? written2(canonical.moduleName) : void 0;
+  return module ? `${canonicalTypeSchemaId(module, canonical.typeName)}${suffix}` : void 0;
+}
+function writtenIdResolver(scope) {
+  return (name2) => writtenModuleIdentity(scope?.writtenModule(name2));
+}
+var NO_SHAPE_SCOPE = { declaringModule: () => void 0, writtenModule: () => void 0 };
 function stampShapeReferences(value2, resolveAuthority, ownModule, namesShape2) {
   if (value2 === null || typeof value2 !== "object") return;
   if (isTaggedSentinel(value2) || value2.__compiled) return;
@@ -72261,16 +72980,20 @@ function stampShapeReferences(value2, resolveAuthority, ownModule, namesShape2) 
     if (Array.isArray(value2.indexes) && value2.indexes.length > 0 || !namesShape2(value2.kind)) return;
     if (parseCanonicalTypeSchemaId(value2.$ref)) return;
     const module = value2.alias === void 0 || value2.alias === "Self" ? ownModule : resolveAuthority(value2.alias, value2.name);
-    if (module) value2.$ref = canonicalTypeSchemaId(module, value2.name);
+    if (module) {
+      value2.$ref = canonicalTypeSchemaId(module, value2.name);
+      markMintedSchemaRef(value2);
+    }
     return;
   }
   for (const child of Object.values(value2)) stampShapeReferences(child, resolveAuthority, ownModule, namesShape2);
 }
-function canonicalShapeSchema(schema4, ownModule, declaringModule4) {
+function canonicalShapeSchema(schema4, ownModule, scope) {
   const copy = plainCopy(schema4);
   canonicalizeInPlace(
     copy,
-    (authority, typeName3) => authority === "Self" ? ownModule : declaringModule4(authority, typeName3),
+    (authority, typeName3) => authority === "Self" ? ownModule : scope.declaringModule(authority, typeName3),
+    writtenIdResolver(scope),
     ownModule,
     false
   );
@@ -72283,29 +73006,31 @@ function plainCopy(value2) {
   if (prototype !== Object.prototype && prototype !== null) return value2;
   const out = {};
   for (const [key3, child] of Object.entries(value2)) out[key3] = plainCopy(child);
+  carryMintedSchemaRef(value2, out);
   return out;
 }
-function canonicalizeInPlace(value2, resolveAuthority, ownModule, isSlotRoot) {
+function canonicalizeInPlace(value2, resolveAuthority, written2, ownModule, isSlotRoot) {
   if (value2 === null || typeof value2 !== "object") return;
   if (Array.isArray(value2)) {
-    for (const item of value2) canonicalizeInPlace(item, resolveAuthority, ownModule, false);
+    for (const item of value2) canonicalizeInPlace(item, resolveAuthority, written2, ownModule, false);
     return;
   }
   const obj = value2;
-  const { shape, pointer: pointer2 } = typeof obj.$ref === "string" ? schemaReferenceParts(obj.$ref) : { shape: void 0, pointer: "#" };
-  const parsed2 = parseTeloTypeRef(shape);
-  if (parsed2) {
-    const module = resolveAuthority(parsed2.authority, parsed2.typeName);
-    if (module) {
-      recordAuthoredSchemaRef(obj, obj.$ref);
-      obj.$ref = `${canonicalTypeSchemaId(module, parsed2.typeName)}${pointer2 === "#" ? "" : pointer2}`;
+  const ref = obj.$ref;
+  const minted = typeof ref === "string" ? mintedRef(obj, ref, resolveAuthority, written2) : void 0;
+  if (minted !== void 0) {
+    if (minted !== ref) {
+      recordAuthoredSchemaRef(obj, ref);
+      obj.$ref = minted;
     }
+    markMintedSchemaRef(obj);
   }
   const named2 = resolvedRefInSchema(obj);
   if (named2) {
     const module = named2.alias === void 0 ? ownModule : resolveAuthority(named2.alias, named2.name);
     if (module) {
       const canonical = canonicalTypeSchemaId(module, named2.name);
+      markMintedSchemaRef(obj);
       if (isSlotRoot) {
         obj.$ref = canonical;
       } else {
@@ -72318,13 +73043,29 @@ function canonicalizeInPlace(value2, resolveAuthority, ownModule, isSlotRoot) {
       }
     }
   }
-  for (const key3 of Object.keys(obj)) canonicalizeInPlace(obj[key3], resolveAuthority, ownModule, false);
+  for (const key3 of Object.keys(obj)) canonicalizeInPlace(obj[key3], resolveAuthority, written2, ownModule, false);
+}
+function withCanonicalBodySchemaIds(entry2, ownModule, scope) {
+  const resolveAuthority = (authority, typeName3) => authority === "Self" ? ownModule : scope?.declaringModule(authority, typeName3);
+  const written2 = writtenIdResolver(scope);
+  let copy;
+  for (const field of [...SCHEMA_FIELDS, ...SIGNATURE_FIELDS]) {
+    const value2 = entry2[field];
+    const canonical = canonicalTypeRefStrings(value2, resolveAuthority, written2, false, true);
+    if (canonical !== value2) (copy ??= { ...entry2 })[field] = canonical;
+  }
+  if (!copy) return entry2;
+  inheritSchemaPlaces(copy, entry2);
+  return copy;
 }
 function withCanonicalRefSentinels(value2, ownModule, resolveModule) {
   const target = refSentinelTarget2(value2);
   if (target) {
     const module = target.alias === void 0 || target.alias === "Self" ? ownModule : resolveModule(target.alias, target.name);
-    return module ? { $ref: canonicalTypeSchemaId(module, target.name) } : value2;
+    if (!module) return value2;
+    const minted = { $ref: canonicalTypeSchemaId(module, target.name) };
+    markMintedSchemaRef(minted);
+    return minted;
   }
   if (Array.isArray(value2)) {
     return value2.map((item) => withCanonicalRefSentinels(item, ownModule, resolveModule));
@@ -72336,6 +73077,7 @@ function withCanonicalRefSentinels(value2, ownModule, resolveModule) {
   for (const [key3, child] of Object.entries(value2)) {
     out[key3] = withCanonicalRefSentinels(child, ownModule, resolveModule);
   }
+  carryMintedSchemaRef(value2, out);
   return out;
 }
 function withCanonicalSignature(manifest, aliases, aliasesByModule) {
@@ -72349,7 +73091,8 @@ function withCanonicalSignature(manifest, aliases, aliasesByModule) {
     if (copy[field] !== void 0) copy[field] = withCanonicalRefSentinels(copy[field], ownModule, resolveModule);
   }
   const resolveAuthority = (authority) => authority === "Self" ? ownModule : resolveModule(authority);
-  for (const field of SIGNATURE_FIELDS) canonicalizeInPlace(copy[field], resolveAuthority, ownModule, false);
+  const written2 = writtenIdResolver(resolver);
+  for (const field of SIGNATURE_FIELDS) canonicalizeInPlace(copy[field], resolveAuthority, written2, ownModule, false);
   return copy;
 }
 function resolvedRefInSchema(obj) {
@@ -72382,15 +73125,20 @@ function quotingIssue(label2, issue, path, suffix = "", from = 0) {
     if (!issue.places) return { message };
     return quotingWritten(message, issue.places.map((text3, i) => ({ text: text3, mark: "`", anywhere: i > 0 })), path);
   }
-  const keys = parseKeys(path);
+  const keys = parseConcretePath(path);
+  if (!keys) return { message: `${label2}${path} ${issue.prose}${suffix}` };
   const place2 = pathText(keys.slice(0, keys.length - (issue.quoteTrail ?? 0)));
   const quote = { before: label2, after: ` ${issue.prose}${suffix}`, place: place2, from, path };
   return { message: renderedText([quote]), quotedPlace: [quote] };
 }
 function quotingPaths(texts, quoted4, path, from = 0) {
   const fromOf = (i) => typeof from === "number" ? from : from[i];
-  const plain = () => ({ message: texts.map((t, i) => `${t}${pathText(parseKeys(quoted4[i] ?? "").slice(fromOf(i)))}`).join("") });
-  if (quoted4.some((q) => pathText(parseKeys(q)) !== q)) return plain();
+  const below2 = (q, i) => {
+    const keys = parseConcretePath(q);
+    return keys ? pathText(keys.slice(fromOf(i))) : q;
+  };
+  const plain = () => ({ message: texts.map((t, i) => `${t}${below2(quoted4[i] ?? "", i)}`).join("") });
+  if (quoted4.some((q) => parseConcretePath(q) === void 0)) return plain();
   const quotes = quoted4.map((q, i) => ({
     before: texts[i],
     after: i === quoted4.length - 1 ? texts[quoted4.length] : "",
@@ -72402,9 +73150,9 @@ function quotingPaths(texts, quoted4, path, from = 0) {
   return { message: renderedText(quotes), quotedPlace: quotes };
 }
 function quotingPath(before, quoted4, after, path) {
-  const keys = parseKeys(quoted4);
-  const under = parseKeys(path);
-  const above = keys.length <= under.length && keys.every((key3, i) => String(key3) === String(under[i]));
+  const keys = parseConcretePath(quoted4);
+  const under = parseConcretePath(path);
+  const above = !!keys && !!under && keys.length <= under.length && keys.every((key3, i) => String(key3) === String(under[i]));
   if (!above) return { message: `${before}${quoted4}${after}` };
   return quotingPaths([before, after], [quoted4], path);
 }
@@ -72496,16 +73244,16 @@ function relocatedRendering(diagnostics, relocate) {
       }));
     })
   );
-  const relocated = relocate(probes2);
-  if (relocated.length !== probes2.length) throw new Error("internal: a relocation added or dropped a diagnostic.");
+  const relocated2 = relocate(probes2);
+  if (relocated2.length !== probes2.length) throw new Error("internal: a relocation added or dropped a diagnostic.");
   const out = [...moved];
   let at2 = 0;
   for (const i of quoted4) {
     const path = pathOf2(moved[i]);
     const quotes = quotedPlacesOf(diagnostics[i]);
     const places2 = quotes.map((q) => {
-      const place2 = pathOf2(relocated[at2]);
-      const root = pathOf2(relocated[at2 + 1]);
+      const place2 = pathOf2(relocated2[at2]);
+      const root = pathOf2(relocated2[at2 + 1]);
       at2 += 2;
       return { q, place: place2, root };
     });
@@ -72521,7 +73269,8 @@ function relocatedRendering(diagnostics, relocate) {
   return out;
 }
 function locatedPlaces(message, written2, path) {
-  const under = parseKeys(path);
+  const under = parseConcretePath(path);
+  if (!under) return void 0;
   const texts = [];
   const places2 = [];
   const from = [];
@@ -72530,9 +73279,9 @@ function locatedPlaces(message, written2, path) {
   let kept = 0;
   for (const w of written2) {
     const mark = w.mark ?? "'";
-    const full = w.relativeTo === void 0 ? w.text : `${w.relativeTo}.${w.text}`;
-    const keys = parseKeys(full);
-    if (pathText(keys) !== full) return void 0;
+    const full = w.relativeTo === void 0 ? w.text : joinConcretePath(w.relativeTo, w.text);
+    const keys = parseConcretePath(full);
+    if (!keys) return void 0;
     if (!w.anywhere && !(keys.length <= under.length && keys.every((key3, i) => String(key3) === String(under[i])))) return void 0;
     const at2 = message.indexOf(`${mark}${w.text}${mark}`, mark === "" ? Math.max(cursor, labelled2) : cursor);
     if (at2 < 0) return void 0;
@@ -72578,6 +73327,10 @@ function schemaRefTarget(ref) {
   const authored = parseTeloTypeRef(shape);
   return authored ? { authority: authored.authority, typeName: authored.typeName } : void 0;
 }
+function writtenCanonicalTarget(ref) {
+  const parsed2 = parseCanonicalTypeSchemaId(schemaReferenceParts(ref).shape);
+  return parsed2 ? { typeName: parsed2.typeName } : void 0;
+}
 function atSchemaPosition(keys) {
   for (let i = 1; i < keys.length; i++) {
     const key3 = keys[i];
@@ -72601,10 +73354,13 @@ function namedShapeReferenceSites(m, rootModules, scope) {
       return;
     }
     const obj = value2;
-    const ref = typeof obj.$ref === "string" && !isResolvedReference(obj) ? authoredSchemaRef(obj) ?? obj.$ref : void 0;
-    const written2 = ref === void 0 ? void 0 : schemaRefTarget(ref);
-    if (written2) out.push({ keys: [...keys, "$ref"], form: "schemaRef", name: written2.typeName, path: `${path}.$ref`, ref });
-    for (const key3 of Object.keys(obj)) walk7(obj[key3], [...keys, key3], `${path}.${key3}`);
+    const authored = authoredSchemaRef(obj);
+    const ref = typeof obj.$ref === "string" && !isResolvedReference(obj) ? authored ?? obj.$ref : void 0;
+    const authority = ref === void 0 ? void 0 : schemaRefTarget(ref);
+    if (authority) out.push({ keys: [...keys, "$ref"], form: "schemaRef", name: authority.typeName, path: `${path}.$ref`, ref });
+    const written2 = ref === void 0 || authority || authored === void 0 && holdsMintedSchemaRef(obj) ? void 0 : writtenCanonicalTarget(ref);
+    if (written2) out.push({ keys: [...keys, "$ref"], form: "writtenId", name: written2.typeName, path: `${path}.$ref`, ref });
+    for (const key3 of Object.keys(obj)) walk7(obj[key3], [...keys, key3], appendConcreteKey(path, key3));
   };
   for (const field of SCHEMA_FIELDS2) walk7(md[field], [field], field);
   if (isCelEnvironmentDoc(m)) walk7(md.context, ["context"], "context");
@@ -72612,7 +73368,7 @@ function namedShapeReferenceSites(m, rootModules, scope) {
     for (const field of ["variables", "secrets"]) {
       const block = md[field];
       if (!block || typeof block !== "object" || Array.isArray(block)) continue;
-      for (const [key3, entry2] of Object.entries(block)) walk7(entry2, [field, key3], `${field}.${key3}`);
+      for (const [key3, entry2] of Object.entries(block)) walk7(entry2, [field, key3], appendConcreteKey(field, key3));
     }
   }
   const refs = (value2, keys, path, form2) => {
@@ -72635,7 +73391,7 @@ function namedShapeReferenceSites(m, rootModules, scope) {
       value2.forEach((item, index) => refs(item, [...keys, index], `${path}[${index}]`, form2));
       return;
     }
-    for (const [key3, child] of Object.entries(value2)) refs(child, [...keys, key3], `${path}.${key3}`, form2);
+    for (const [key3, child] of Object.entries(value2)) refs(child, [...keys, key3], appendConcreteKey(path, key3), form2);
   };
   const signatureRefs = (halves) => {
     if (halves.has("params") && Array.isArray(md.params)) {
@@ -72695,14 +73451,19 @@ function unknownAuthorityMessage(label2, ref, authority) {
   return `${label2}: schema $ref '${ref}' \u2014 '${authority}' is not 'Self' or a Telo.Import in this module. Declare the import or correct the authority.`;
 }
 function undeclaredShapeMessage(label2, ref, module, typeName3) {
-  return `${label2}: schema $ref '${ref}' resolves to module '${module}', which declares no Telo.Type named '${typeName3}'.`;
+  return `${label2}: schema $ref '${ref}' resolves to module '${printedModuleName(module)}', which declares no Telo.Type named '${typeName3}'.`;
+}
+function ambiguousModuleMessage(label2, ref, name2, typeName3, candidates) {
+  const sources = candidates.map((c) => `'${c.source ?? printedModuleName(c.identity)}'`);
+  const listed = sources.length === 2 ? `${sources[0]} and ${sources[1]}` : `${sources.slice(0, -1).join(", ")} and ${sources[sources.length - 1]}`;
+  return `${label2}: schema $ref '${ref}' names the module '${name2}', and ${candidates.length} modules carry that name: ${listed}. Write \`telo://<Alias>/${typeName3}\` through the import of the one you mean.`;
 }
 function signatureShapeNotFoundMessage(at2, source) {
   return `'${at2}' names the shape '${source}' with \`!ref\`, and nothing by that name is declared in scope \u2014 a \`Telo.JsonSchema\` of this module, or one an import lists in its \`exports.resources\`. A shape that resolves to nothing constrains nothing, so every argument would pass. Declare the shape, or correct the name.`;
 }
 function namedShapeReferenceFinding(m, site, value2, scope) {
   const name2 = m.metadata?.name;
-  const ownModule = m.metadata?.module ?? (isModuleKind(m.kind) ? m.metadata?.name : void 0);
+  const ownModule = moduleIdentityOfDocument(m);
   const filePath = m.metadata?.source;
   const resource = { kind: m.kind, name: name2 };
   const label2 = `${printedKindOf(m)}/${name2}`;
@@ -72715,12 +73476,26 @@ function namedShapeReferenceFinding(m, site, value2, scope) {
     data: { resource, filePath, path }
   });
   const moduleScope = moduleAliasScope(m.metadata, scope.aliases, scope.aliasesByModule);
+  const minted = typeof value2 === "string" && site.ref !== void 0 && site.ref !== value2 ? value2 : void 0;
+  if (site.form === "writtenId") {
+    if (typeof value2 !== "string" || minted !== void 0) return void 0;
+    const ref = site.ref ?? value2;
+    const written2 = parseCanonicalTypeSchemaId(schemaReferenceParts(ref).shape);
+    const answer = written2 ? moduleScope.writtenModule(written2.moduleName) : void 0;
+    if (!written2 || !answer || !("ambiguous" in answer)) return void 0;
+    return error(
+      "SCHEMA_TYPE_REF_AMBIGUOUS",
+      ambiguousModuleMessage(label2, ref, written2.moduleName, written2.typeName, answer.ambiguous),
+      site.path
+    );
+  }
   if (site.form === "schemaRef") {
     if (typeof value2 !== "string") return void 0;
     const ref = site.ref ?? value2;
     const parsed2 = schemaRefTarget(ref);
     if (!parsed2) return void 0;
-    const module = parsed2.authority === "Self" ? ownModule : moduleScope.declaringModule(parsed2.authority, parsed2.typeName);
+    const mintedModule = minted === void 0 ? void 0 : parseCanonicalTypeSchemaId(schemaReferenceParts(minted).shape)?.moduleName;
+    const module = mintedModule ?? (parsed2.authority === "Self" ? ownModule : moduleScope.declaringModule(parsed2.authority, parsed2.typeName));
     if (!module) return error("SCHEMA_TYPE_REF_UNKNOWN_ALIAS", unknownAuthorityMessage(label2, ref, parsed2.authority), site.path);
     if (scope.defs.claimsSchemaId(canonicalTypeSchemaId(module, parsed2.typeName))) return void 0;
     const declared2 = scope.inModule(parsed2.typeName, module);
@@ -72784,6 +73559,7 @@ var REFERENCE_CODES = /* @__PURE__ */ new Set([
   "CONTRACT_TYPE_NOT_FOUND",
   "SCHEMA_TYPE_REF_UNRESOLVED",
   "SCHEMA_TYPE_REF_UNKNOWN_ALIAS",
+  "SCHEMA_TYPE_REF_AMBIGUOUS",
   "REFERENCE_KIND_MISMATCH"
 ]);
 function unjudgedSchemaFindings(environments, rootModules, unresolved2) {
@@ -72847,7 +73623,7 @@ function shapeReferenceFinding(place2, node) {
   };
 }
 function declaredInEntry(manifest, rootModules) {
-  if (isModuleKind(manifest.kind)) return rootModules.has(String(manifest.metadata?.name));
+  if (isModuleKind(manifest.kind)) return rootModules.has(moduleIdentityOfDocument(manifest) ?? "");
   const module = manifest.metadata?.module;
   return typeof module !== "string" || rootModules.has(module);
 }
@@ -73047,10 +73823,10 @@ function isCarvedResult(value2) {
 function stepContextOf(stepProperties) {
   return { type: "object", properties: stepProperties, additionalProperties: true, [STEP_RECORD]: true };
 }
-function stepContextOver(steps, names) {
+function stepContextOver(steps, names2) {
   const held2 = steps.properties ?? {};
   const properties = {};
-  for (const name2 of names) properties[name2] = held2[name2] ?? { type: "object", properties: { result: {} } };
+  for (const name2 of names2) properties[name2] = held2[name2] ?? { type: "object", properties: { result: {} } };
   return { ...steps, properties };
 }
 function stepContextAt(steps, path) {
@@ -73280,11 +74056,11 @@ function registerModuleNamespaces(env, moduleNames, callablesThrough) {
 var MODULE_NAMES_ENV_CAPACITY = 64;
 var moduleNamesEnvByBase = /* @__PURE__ */ new WeakMap();
 function moduleNamesEnvironment(base, moduleNames) {
-  const names = celNamespaceNames(moduleNames);
-  if (names.size === 0) return base;
+  const names2 = celNamespaceNames(moduleNames);
+  if (names2.size === 0) return base;
   let byNames = moduleNamesEnvByBase.get(base);
   if (!byNames) moduleNamesEnvByBase.set(base, byNames = /* @__PURE__ */ new Map());
-  const key3 = [...names].sort().join(",");
+  const key3 = [...names2].sort().join(",");
   const cached = byNames.get(key3);
   if (cached) {
     byNames.delete(key3);
@@ -73292,7 +74068,7 @@ function moduleNamesEnvironment(base, moduleNames) {
     return cached;
   }
   const env = base.clone();
-  for (const name2 of names) env.registerNamespace(name2, [], { open: true });
+  for (const name2 of names2) env.registerNamespace(name2, [], { open: true });
   if (byNames.size >= MODULE_NAMES_ENV_CAPACITY) {
     byNames.delete(byNames.keys().next().value);
   }
@@ -73376,12 +74152,12 @@ function registerConfigNamespace(env, block, name2) {
   env.registerVariable(name2, "map");
 }
 function importInputWithheld(importer) {
-  const names = ["resources", ...readApplicationPorts(importer).length > 0 ? [] : ["ports"]];
+  const names2 = ["resources", ...readApplicationPorts(importer).length > 0 ? [] : ["ports"]];
   return {
     schema: {
       type: "object",
       properties: Object.fromEntries(
-        names.map((name2) => [
+        names2.map((name2) => [
           name2,
           {
             [CONTEXT_WITHHELD]: "an import's variables and secrets are configuration, evaluated before any resource exists; pass the value through a variable of the importing module"
@@ -73389,7 +74165,7 @@ function importInputWithheld(importer) {
         ])
       )
     },
-    names: new Set(names)
+    names: new Set(names2)
   };
 }
 function buildImportInputCelEnvironment(baseEnv, moduleManifest, resolver) {
@@ -74181,8 +74957,8 @@ function buildPseudoLocationIndex() {
       var definitions = syntax.pseudoClasses.definitions;
       if (definitions) {
         for (var _a = 0, _b = Object.entries(definitions); _a < _b.length; _a++) {
-          var _c = _b[_a], names = _c[1];
-          for (var _d = 0, names_1 = names; _d < names_1.length; _d++) {
+          var _c = _b[_a], names2 = _c[1];
+          for (var _d = 0, names_1 = names2; _d < names_1.length; _d++) {
             var name_1 = names_1[_d];
             if (!index.pseudoClasses[name_1]) {
               index.pseudoClasses[name_1] = [];
@@ -74209,8 +74985,8 @@ function buildPseudoLocationIndex() {
           }
         } else {
           for (var _f = 0, _g = Object.values(definitions); _f < _g.length; _f++) {
-            var names = _g[_f];
-            for (var _h = 0, names_2 = names; _h < names_2.length; _h++) {
+            var names2 = _g[_f];
+            for (var _h = 0, names_2 = names2; _h < names_2.length; _h++) {
               var name_3 = names_2[_h];
               if (!index.pseudoElements[name_3]) {
                 index.pseudoElements[name_3] = [];
@@ -74225,19 +75001,19 @@ function buildPseudoLocationIndex() {
     }
   }
   for (var _j = 0, _k = Object.entries(cssModules); _j < _k.length; _j++) {
-    var _l = _k[_j], moduleName2 = _l[0], moduleSyntax = _l[1];
+    var _l = _k[_j], moduleName = _l[0], moduleSyntax = _l[1];
     if (moduleSyntax.pseudoClasses && typeof moduleSyntax.pseudoClasses === "object") {
       var definitions = moduleSyntax.pseudoClasses.definitions;
       if (definitions) {
         for (var _m = 0, _o = Object.values(definitions); _m < _o.length; _m++) {
-          var names = _o[_m];
-          for (var _p = 0, names_3 = names; _p < names_3.length; _p++) {
+          var names2 = _o[_m];
+          for (var _p = 0, names_3 = names2; _p < names_3.length; _p++) {
             var name_4 = names_3[_p];
             if (!index.pseudoClasses[name_4]) {
               index.pseudoClasses[name_4] = [];
             }
-            if (!index.pseudoClasses[name_4].includes(moduleName2)) {
-              index.pseudoClasses[name_4].push(moduleName2);
+            if (!index.pseudoClasses[name_4].includes(moduleName)) {
+              index.pseudoClasses[name_4].push(moduleName);
             }
           }
         }
@@ -74252,20 +75028,20 @@ function buildPseudoLocationIndex() {
             if (!index.pseudoElements[name_5]) {
               index.pseudoElements[name_5] = [];
             }
-            if (!index.pseudoElements[name_5].includes(moduleName2)) {
-              index.pseudoElements[name_5].push(moduleName2);
+            if (!index.pseudoElements[name_5].includes(moduleName)) {
+              index.pseudoElements[name_5].push(moduleName);
             }
           }
         } else {
           for (var _r = 0, _s = Object.values(definitions); _r < _s.length; _r++) {
-            var names = _s[_r];
-            for (var _t = 0, names_4 = names; _t < names_4.length; _t++) {
+            var names2 = _s[_r];
+            for (var _t = 0, names_4 = names2; _t < names_4.length; _t++) {
               var name_6 = names_4[_t];
               if (!index.pseudoElements[name_6]) {
                 index.pseudoElements[name_6] = [];
               }
-              if (!index.pseudoElements[name_6].includes(moduleName2)) {
-                index.pseudoElements[name_6].push(moduleName2);
+              if (!index.pseudoElements[name_6].includes(moduleName)) {
+                index.pseudoElements[name_6].push(moduleName);
               }
             }
           }
@@ -75101,7 +75877,7 @@ function withOfListsAsIs(text3) {
 function specProblem(selector, text3) {
   const lower = text3.toLowerCase();
   let cursor = 0;
-  const locate2 = (name2) => {
+  const locate3 = (name2) => {
     const index = lower.indexOf(`:${name2}`, cursor);
     if (index < 0) return 0;
     cursor = index + 1;
@@ -75123,7 +75899,7 @@ function specProblem(selector, text3) {
   const inRule = (rule, inHas) => {
     for (const item of rule.items) {
       if (item.type !== "PseudoClass") continue;
-      const offset = locate2(item.name);
+      const offset = locate3(item.name);
       const argument = item.argument;
       let problem;
       if (item.name === "has") {
@@ -77163,12 +77939,10 @@ function ajvErrorToPath(err) {
   const parts = instancePath.split("/").filter((p) => p !== "");
   let result = "";
   for (const part of parts) {
-    if (/^\d+$/.test(part)) result += `[${part}]`;
-    else result += result ? `.${unescapeSegment(part)}` : unescapeSegment(part);
+    result = /^\d+$/.test(part) ? `${result}[${part}]` : appendConcreteKey(result, unescapeSegment(part));
   }
   if (err.keyword === "required" && err.params?.missingProperty) {
-    const missing = err.params.missingProperty;
-    result += result ? `.${missing}` : missing;
+    result = appendConcreteKey(result, err.params.missingProperty);
   }
   return result;
 }
@@ -77591,25 +78365,20 @@ function navigateJsonPointer(schema4, pointer2) {
   return current2;
 }
 function navigateSchemaToExprPath(schema4, path) {
-  if (!path) return schema4;
+  const keys = parseConcretePath(path);
+  if (!keys) return void 0;
   let current2 = schema4;
-  for (const part of path.split(".")) {
+  for (const key3 of keys) {
     if (!current2 || typeof current2 !== "object") return void 0;
     if (current2.anyOf || current2.oneOf) return current2;
-    const m = part.match(/^([a-zA-Z_][a-zA-Z0-9_]*)((?:\[\d+\])*)$/);
-    if (!m) return void 0;
-    const [, ident, indices] = m;
-    const props = current2.properties;
-    if (!props || !(ident in props)) return void 0;
-    current2 = props[ident];
-    if (!current2) return void 0;
-    const indexCount = (indices.match(/\[/g) ?? []).length;
-    for (let i = 0; i < indexCount; i++) {
-      if (!current2 || typeof current2 !== "object") return void 0;
-      if (current2.anyOf || current2.oneOf) return current2;
+    if (typeof key3 === "number") {
       if (!current2.items) return void 0;
       current2 = current2.items;
+      continue;
     }
+    const props = current2.properties;
+    if (!props || !Object.hasOwn(props, key3)) return void 0;
+    current2 = props[key3];
   }
   return current2;
 }
@@ -78445,11 +79214,11 @@ function isModuleInstanceDeclaration(m) {
   return !isKindDocument2(m) && !isModuleKind(m.kind) && m.kind !== "Telo.Import";
 }
 var NO_REFERRERS = () => [];
-function writtenInList(names, m) {
+function writtenInList(names2, m) {
   const origin2 = m.metadata?.xTeloOrigin;
   if (!origin2?.parentName || !origin2.keysFromParent || origin2.stepTarget) return void 0;
   const module = m.metadata?.module;
-  const parent = names.resolve(origin2.parentName, module, void 0, (d) => d.kind === origin2.parentKind);
+  const parent = names2.resolve(origin2.parentName, module, void 0, (d) => d.kind === origin2.parentKind);
   return parent ? { manifest: parent, path: pathText(origin2.keysFromParent) } : void 0;
 }
 var memo = /* @__PURE__ */ new WeakMap();
@@ -78557,8 +79326,8 @@ function isSchemaObject3(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
 }
 function admits(declared2, type) {
-  const names = Array.isArray(declared2) ? declared2 : [declared2];
-  return names.some((name2) => name2 === type || name2 === "number" && type === "integer");
+  const names2 = Array.isArray(declared2) ? declared2 : [declared2];
+  return names2.some((name2) => name2 === type || name2 === "number" && type === "integer");
 }
 function followed(node, read2, at2 = "") {
   if (typeof node.$ref !== "string") return void 0;
@@ -79265,12 +80034,12 @@ function keyedMapSchema(type, map3, pattern2, valueOf) {
   const fixed = Object.keys(isSchemaNode2(map3.properties) ? map3.properties : {});
   const patterns = Object.keys(isSchemaNode2(map3.patternProperties) ? map3.patternProperties : {});
   const governs = (name2) => !fixed.includes(name2) && (pattern2 === void 0 ? !patterns.some((each) => matchesPattern(each, name2)) : matchesPattern(pattern2, name2));
-  const names = Object.keys(declared2).filter(governs);
-  const properties = Object.fromEntries(names.map((name2) => [name2, valueOf(name2)]));
+  const names2 = Object.keys(declared2).filter(governs);
+  const properties = Object.fromEntries(names2.map((name2) => [name2, valueOf(name2)]));
   if (pattern2 !== void 0) {
     return {
       properties,
-      propertyNames: { anyOf: [{ not: { pattern: pattern2 } }, { enum: [...fixed, ...names] }] }
+      propertyNames: { anyOf: [{ not: { pattern: pattern2 } }, { enum: [...fixed, ...names2] }] }
     };
   }
   return {
@@ -79309,7 +80078,7 @@ function valueSchemaAnnotations(schema4, path = "") {
   if (!isSchemaNode2(schema4)) return [];
   const out = [];
   const seen = /* @__PURE__ */ new Set();
-  const join = (base, key3) => typeof key3 === "number" ? `${base}[${key3}]` : base === "" ? key3 : `${base}.${key3}`;
+  const join = (base, key3) => typeof key3 === "number" ? `${base}[${key3}]` : appendConcreteKey(base, key3);
   const walk7 = (node, at2, levels) => {
     if (seen.has(node)) return;
     seen.add(node);
@@ -79455,7 +80224,7 @@ function valueSchemaSlots(schema4, path = "$", maps = []) {
   }
   if (schema4.properties) {
     for (const [key3, value2] of Object.entries(schema4.properties)) {
-      out.push(...valueSchemaSlots(value2, `${path}.${key3}`, maps));
+      out.push(...valueSchemaSlots(value2, appendConcreteKey(path, key3), maps));
     }
   }
   if (schema4.additionalProperties && typeof schema4.additionalProperties === "object") {
@@ -79479,60 +80248,42 @@ function valueSchemaSlots(schema4, path = "$", maps = []) {
 function keyedMapAt(slot, path, member) {
   if (!("key" in member)) return void 0;
   const tokens = scopeTokens(slot.scope);
-  const segments = concreteSegments(path);
-  if (tokens.length !== segments.length) return void 0;
+  const keys = parseConcretePath(path);
+  if (!tokens || !keys || tokens.length !== keys.length) return void 0;
   const keyed = tokens.length - 1 - member.up;
-  if (keyed < 0 || tokens[keyed] !== "*") return void 0;
-  const map3 = slot.maps[tokens.slice(0, keyed + 1).filter((token) => token === "*").length - 1];
+  const token = tokens[keyed];
+  if (keyed < 0 || typeof token !== "object" || token.wildcard !== "{}") return void 0;
+  const map3 = slot.maps[tokens.slice(0, keyed + 1).filter((t) => typeof t === "object" && t.wildcard === "{}").length - 1];
   if (!map3) return void 0;
-  const mapPath = segments.slice(0, keyed).map((segment2, i) => tokens[i] === "[*]" ? `[${segment2}]` : i === 0 ? segment2 : `.${segment2}`).join("");
-  return { path: mapPath, map: map3 };
+  return { path: concretePathOf(keys.slice(0, keyed)), map: map3 };
 }
 function scopeTokens(scope) {
-  const stripped = scope.startsWith("$.") ? scope.slice(2) : scope === "$" ? "" : scope;
-  if (!stripped) return [];
-  const out = [];
-  for (const part of stripped.split(".")) {
-    if (part.endsWith("[*]")) out.push(part.slice(0, -3), "[*]");
-    else out.push(part);
-  }
-  return out;
+  const path = evalPathOfScope(scope) ?? scope;
+  const fieldPath = evalPathAsFieldPath(path);
+  return fieldPath === void 0 ? void 0 : parseFieldPath(fieldPath);
 }
 function isSingleValueScope(scope) {
-  return !scope.includes("[*]") && !scope.split(".").includes("*");
+  const tokens = scopeTokens(scope);
+  return !!tokens && tokens.every((token) => typeof token !== "object");
 }
 function resolveScopeValues(manifest, scope) {
-  const stripped = scope.startsWith("$.") ? scope.slice(2) : scope;
-  if (!stripped) return [];
+  const tokens = scopeTokens(scope);
+  if (!tokens || tokens.length === 0) return [];
   let frontier = [{ path: "", value: manifest }];
-  for (const segment2 of stripped.split(".")) {
+  for (const token of tokens) {
     const next = [];
-    if (segment2 === "*") {
-      for (const entry2 of frontier) {
-        const map3 = entry2.value;
-        if (!map3 || typeof map3 !== "object" || Array.isArray(map3)) continue;
-        for (const [key3, value2] of Object.entries(map3)) {
-          next.push({ path: entry2.path ? `${entry2.path}.${key3}` : key3, value: value2 });
-        }
-      }
-      frontier = next;
-      if (frontier.length === 0) break;
-      continue;
-    }
-    const wildcard = segment2.endsWith("[*]");
-    const name2 = wildcard ? segment2.slice(0, -3) : segment2;
     for (const entry2 of frontier) {
       const container = entry2.value;
       if (!container || typeof container !== "object") continue;
-      const child = container[name2];
-      if (child === void 0) continue;
-      const childPath2 = entry2.path ? `${entry2.path}.${name2}` : name2;
-      if (!wildcard) {
-        next.push({ path: childPath2, value: child });
-        continue;
+      if (typeof token !== "object") {
+        if (Array.isArray(container)) continue;
+        const child = container[String(token)];
+        if (child !== void 0) next.push({ path: appendConcreteKey(entry2.path, String(token)), value: child });
+      } else if (token.wildcard === "[]") {
+        if (Array.isArray(container)) container.forEach((item, i) => next.push({ path: `${entry2.path}[${i}]`, value: item }));
+      } else if (!Array.isArray(container)) {
+        for (const [key3, value2] of Object.entries(container)) next.push({ path: appendConcreteKey(entry2.path, key3), value: value2 });
       }
-      if (!Array.isArray(child)) continue;
-      child.forEach((item, i) => next.push({ path: `${childPath2}[${i}]`, value: item }));
     }
     frontier = next;
     if (frontier.length === 0) break;
@@ -79540,14 +80291,7 @@ function resolveScopeValues(manifest, scope) {
   return frontier;
 }
 function concreteSegments(path) {
-  const out = [];
-  for (const part of path.split(".")) {
-    const parsed2 = /^([^[\]]*)((?:\[\d+\])*)$/.exec(part);
-    if (!parsed2) return [];
-    if (parsed2[1]) out.push(parsed2[1]);
-    for (const index of parsed2[2].match(/\d+/g) ?? []) out.push(index);
-  }
-  return out;
+  return parseConcretePath(path)?.map(String) ?? [];
 }
 function memberNameAt(manifest, path, member) {
   const segments = concreteSegments(path);
@@ -79650,7 +80394,8 @@ function derivingScope(defSchema, field) {
 }
 function valueDerivedSlot(defSchema, field) {
   const scope = defSchema && derivingScope(defSchema, field);
-  return scope?.startsWith("$.") ? scope.slice(2).split(".") : void 0;
+  const path = scope === void 0 ? void 0 : evalPathOfScope(scope);
+  return path ? parseConcretePath(path)?.map(String) : void 0;
 }
 function namesField(from, field) {
   return (readValueSchemaLocations(from) ?? []).some(
@@ -80558,7 +81303,7 @@ function schemaDefaults(schema4, options = {}) {
       const within5 = fillsHere(child) ? /* @__PURE__ */ new Set([...at2.filling, child.schema]) : at2.filling;
       set2(key3, visit4(held3, child, { filling: within5, holding: at2.holding, keys: [...at2.keys, key3], inPlace: false }));
     };
-    const assign2 = (key3, child) => {
+    const assign3 = (key3, child) => {
       if (!fillsHere(child) || at2.filling.has(child.schema)) return;
       const missing = () => at2.holding ? held2 : read2(child);
       if (out[key3] === void 0) set2(key3, missing());
@@ -80589,7 +81334,7 @@ function schemaDefaults(schema4, options = {}) {
     }
     if (Array.isArray(out)) {
       const positions = tuple(part);
-      positions?.forEach((position, i) => assign2(i, position));
+      positions?.forEach((position, i) => assign3(i, position));
       const additional2 = sub(part.schema.additionalItems, part);
       if (positions && additional2) {
         for (let i = positions.length; i < out.length; i++) member(i, additional2);
@@ -80602,7 +81347,7 @@ function schemaDefaults(schema4, options = {}) {
       return out;
     }
     const properties = ownProperties(part);
-    for (const [key3, child] of properties) assign2(key3, child);
+    for (const [key3, child] of properties) assign3(key3, child);
     const additional = sub(part.schema.additionalProperties, part);
     if (additional) {
       for (const key3 of Object.keys(out)) if (isAdditional(part, key3)) member(key3, additional);
@@ -80951,7 +81696,7 @@ function validateAgainstSchema(data2, schema4) {
     () => compiled2(opaqueSchemaView(data2)) ? finishedValidation([]) : judgedSchemaIssues(ajv, compiled2.errors, data2, schema4)
   );
 }
-function validateAgainstSchemaWithShapes(data2, schema4, shapeOf3) {
+function validateAgainstSchemaWithShapes(data2, schema4, shapeOf4) {
   assertValidationAllowed("a value validated against a schema");
   const reached = /* @__PURE__ */ new Map();
   let unresolved2 = false;
@@ -80962,7 +81707,7 @@ function validateAgainstSchemaWithShapes(data2, schema4, shapeOf3) {
       if (key3 === "$ref" && typeof value2 === "string") {
         const id = value2.split("#")[0];
         if (!parseCanonicalTypeSchemaId(id) || reached.has(id)) continue;
-        const shape = shapeOf3(id);
+        const shape = shapeOf4(id);
         if (!shape) {
           unresolved2 = true;
           continue;
@@ -82063,7 +82808,7 @@ function declaresPathParams(schema4, external) {
   };
   return scan(schema4).found;
 }
-var quoted2 = (names) => names.map((name2) => `'${name2}'`).join(", ");
+var quoted2 = (names2) => names2.map((name2) => `'${name2}'`).join(", ");
 function templateSource(site, resource, host) {
   const field = renderValuePath(site.templatePath);
   if (typeof site.template === "string") {
@@ -82182,9 +82927,9 @@ function walkPathParamsAnnotations(start, resolveRef2, stop) {
     problems.push({ path, ...shape2 ? { shape: shape2 } : {}, inner, reason });
   };
   const shape = `The annotation is { template: <JSON Pointer to the field holding the template>, through?: <field of the declaration a reference there names> }.`;
-  const judge2 = (node, root, holder, path, shapeOf3, inner) => {
+  const judge2 = (node, root, holder, path, shapeOf4, inner) => {
     const raw = node[PATH_PARAMS_FOR_ANNOTATION];
-    const refuse4 = (reason) => report(path, shapeOf3, inner, reason);
+    const refuse4 = (reason) => report(path, shapeOf4, inner, reason);
     if (!isPlainObject17(raw)) {
       refuse4(`as something other than an object. ${shape}`);
       return;
@@ -82227,35 +82972,35 @@ function walkPathParamsAnnotations(start, resolveRef2, stop) {
       refuse4(`with no 'through', but '${template.join("/")}' may hold a reference: name the field of the declaration it names that holds the template.`);
     }
   };
-  const visit4 = (node, root, holder, path, shapeOf3, inner) => {
+  const visit4 = (node, root, holder, path, shapeOf4, inner) => {
     if (!isSchema10(node) || visited.has(node)) return;
     visited.add(node);
-    const step = (key3) => shapeOf3 ? [path, [...inner, ...key3]] : [[...path, ...key3], inner];
-    if (PATH_PARAMS_FOR_ANNOTATION in node && !(start.skipStart && node === start.node)) judge2(node, root, holder, path, shapeOf3, inner);
+    const step = (key3) => shapeOf4 ? [path, [...inner, ...key3]] : [[...path, ...key3], inner];
+    if (PATH_PARAMS_FOR_ANNOTATION in node && !(start.skipStart && node === start.node)) judge2(node, root, holder, path, shapeOf4, inner);
     if (isSchema10(node.properties)) {
       for (const [key3, child] of Object.entries(node.properties)) {
         const [p, i] = step(["properties", key3]);
-        visit4(child, root, { node, name: key3 }, p, shapeOf3, i);
+        visit4(child, root, { node, name: key3 }, p, shapeOf4, i);
       }
     }
     for (const mapKey of ["patternProperties", "$defs", "definitions"]) {
       if (!isSchema10(node[mapKey])) continue;
       for (const [key3, child] of Object.entries(node[mapKey])) {
         const [p, i] = step([mapKey, key3]);
-        visit4(child, root, void 0, p, shapeOf3, i);
+        visit4(child, root, void 0, p, shapeOf4, i);
       }
     }
     for (const single of ["additionalProperties", "items", "then", "else"]) {
       if (isSchema10(node[single])) {
         const [p, i] = step([single]);
-        visit4(node[single], root, void 0, p, shapeOf3, i);
+        visit4(node[single], root, void 0, p, shapeOf4, i);
       }
     }
     for (const union of ["oneOf", "anyOf", "allOf"]) {
       if (Array.isArray(node[union])) {
         node[union].forEach((branch, index) => {
           const [p, i] = step([union, index]);
-          visit4(branch, root, holder, p, shapeOf3, i);
+          visit4(branch, root, holder, p, shapeOf4, i);
         });
       }
     }
@@ -82263,17 +83008,17 @@ function walkPathParamsAnnotations(start, resolveRef2, stop) {
       if (node.$ref.startsWith("#")) {
         const target = resolveRefIn(node, root);
         if (target.schema !== node) {
-          visit4(target.schema, root, holder, path, shapeOf3, inner);
+          visit4(target.schema, root, holder, path, shapeOf4, inner);
         }
       } else {
         const named2 = resolveSchemaReference(node.$ref, root, resolveRef2);
         if (stop?.stops(node.$ref)) {
           stop.met(node.$ref, path);
           if (named2 && PATH_PARAMS_FOR_ANNOTATION in named2.node) {
-            judge2(named2.node, named2.document, holder, path, shapeOf3 ?? shapeName(named2.shape), shapeOf3 ? inner : []);
+            judge2(named2.node, named2.document, holder, path, shapeOf4 ?? shapeName(named2.shape), shapeOf4 ? inner : []);
           }
         } else if (named2) {
-          visit4(named2.node, named2.document, holder, path, shapeOf3 ?? shapeName(named2.shape), shapeOf3 ? inner : []);
+          visit4(named2.node, named2.document, holder, path, shapeOf4 ?? shapeName(named2.shape), shapeOf4 ? inner : []);
         }
       }
     }
@@ -82504,8 +83249,10 @@ function writtenSchemaMap(map3, holder, opts) {
   const known = byModule.get(module);
   if (known) return known;
   const scope = moduleAliasScope(metadata, opts.aliases, opts.aliasesByModule);
-  const declaringModule4 = (alias, name2) => scope?.declaringModule?.(alias, name2);
-  const canonical = canonicalShapeSchema(map3, module, declaringModule4);
+  const canonical = canonicalShapeSchema(map3, module, {
+    declaringModule: (alias, name2) => scope?.declaringModule?.(alias, name2),
+    writtenModule: (name2) => scope?.writtenModule?.(name2)
+  });
   inheritSchemaPlaces(canonical, map3);
   byModule.set(module, canonical);
   return canonical;
@@ -82548,7 +83295,7 @@ function kindIndexOf(declarations) {
     if (prefix === "Self" || prefix === writer) return writer ? canonical.get(`${writer}.${name2}`) : void 0;
     if (prefix === "Telo") return canonical.get(kind);
     const imported = writer ? declarations.names.inModule(prefix, writer) : void 0;
-    const target = imported?.kind === "Telo.Import" ? imported.metadata?.resolvedModuleName : void 0;
+    const target = imported?.kind === "Telo.Import" ? imported.metadata?.resolvedModule : void 0;
     return canonical.get(`${typeof target === "string" ? target : prefix}.${name2}`);
   };
   const types = /* @__PURE__ */ new Map();
@@ -82573,9 +83320,9 @@ function resolveTypeFieldToSchema(value2, declarations, reader, ancestry = /* @_
   if (typeof value2 === "string") {
     if (ancestry.has(value2)) return void 0;
     const isShape = (m) => isTypeKind(m.kind, declarations) && declaredShapeOf(m, declarations) !== void 0;
-    const names = declarations.names;
-    const member = names.scopeMember(value2, scopeReadAt(reader));
-    const typeManifest = member ? isShape(member) ? member : void 0 : names.declarationsOf(value2).find(isShape);
+    const names2 = declarations.names;
+    const member = names2.scopeMember(value2, scopeReadAt(reader));
+    const typeManifest = member ? isShape(member) ? member : void 0 : names2.declarationsOf(value2).find(isShape);
     if (!typeManifest) return void 0;
     return applyExtends(
       declaredShapeOf(typeManifest, declarations),
@@ -82912,7 +83659,7 @@ function readContextFrom(annotation, contextHolder, opts) {
 function getManifestItem(exprPath, scope, manifest) {
   const match = scopeMatchOf(exprPath, scope);
   if (!match || match.itemEnd === 0) return manifest;
-  return navigateConcretePath(manifest, match.prefix.slice(0, match.itemEnd)) ?? manifest;
+  return navigateConcretePath2(manifest, match.prefix.slice(0, match.itemEnd)) ?? manifest;
 }
 var NAMES_NOTHING = { state: "nothing" };
 var holdsNothing = (value2) => value2 === void 0 || value2 === null;
@@ -82991,16 +83738,16 @@ function namesType(declaration, host) {
 function firstDeclarationOf(ref, site) {
   if (!isResolvedReference(ref)) return crossedDeclaration(ref, site.manifestRoot, site.referenceHost);
   if (ref.bound) return boundDeclaration(ref, site.declarations);
-  const names = site.declarations.names;
-  const member = names.scopeMember(ref.name, scopeReadAt(site.manifestRoot, site.sitePath));
+  const names2 = site.declarations.names;
+  const member = names2.scopeMember(ref.name, scopeReadAt(site.manifestRoot, site.sitePath));
   if (member) return member.kind === ref.kind ? member : void 0;
-  return names.declarationsOf(ref.name).find((m) => m.kind === ref.kind) ?? crossedDeclaration(ref, site.manifestRoot, site.referenceHost);
+  return names2.declarationsOf(ref.name).find((m) => m.kind === ref.kind) ?? crossedDeclaration(ref, site.manifestRoot, site.referenceHost);
 }
 function boundDeclaration(ref, declarations) {
   const lookup2 = referenceLookup(ref, void 0, () => void 0);
   if (lookup2?.by !== "bound") return void 0;
-  const names = declarations.names;
-  return lookup2.within ? names.resolve(ref.name, lookup2.module, lookup2.within) : names.inModule(ref.name, lookup2.module, lookup2.importPath);
+  const names2 = declarations.names;
+  return lookup2.within ? names2.resolve(ref.name, lookup2.module, lookup2.within) : names2.inModule(ref.name, lookup2.module, lookup2.importPath);
 }
 function kindSchemaOf(declaration, host) {
   if (typeof declaration.kind !== "string") return void 0;
@@ -83055,7 +83802,7 @@ function refFromOwnReading(node) {
 function getContextHolder(exprPath, scope, manifest) {
   const path = getContextHolderPath(exprPath, scope);
   if (path === void 0) return manifest;
-  const holder = navigateConcretePath(manifest, path);
+  const holder = navigateConcretePath2(manifest, path);
   return holder && typeof holder === "object" && !Array.isArray(holder) ? holder : manifest;
 }
 function getContextHolderPath(exprPath, scope) {
@@ -83065,7 +83812,7 @@ function getContextHolderPath(exprPath, scope) {
   const cut = tail.lastIndexOf(".");
   return match.prefix.slice(0, cut > 0 ? match.itemEnd + cut : match.itemEnd);
 }
-function navigateConcretePath(root, path) {
+function navigateConcretePath2(root, path) {
   let cur = root;
   for (const segment2 of path.match(/[^.[\]]+/g) ?? []) {
     if (cur === null || typeof cur !== "object") return void 0;
@@ -83374,9 +84121,9 @@ function resolveNamedShape(typeField, holder, scope) {
   }
   const name2 = stamped?.typeName ?? named2.name;
   const isShape = (candidate) => !!candidate && isTypeKind(candidate.kind, scope.declarations) && declaredShapeOf(candidate, scope.declarations) !== void 0;
-  const names = scope.declarations.names;
-  const member = names.scopeMember(name2, within5);
-  const declared2 = member ? member : names.declarationsOf(name2).find((candidate) => {
+  const names2 = scope.declarations.names;
+  const member = names2.scopeMember(name2, within5);
+  const declared2 = member ? member : names2.declarationsOf(name2).find((candidate) => {
     const metadata = candidate.metadata;
     return (metadata.module === module || module !== void 0 && metadata.declaringModule === module) && isShape(candidate);
   }) ?? (module !== void 0 ? scope.modules?.libraries?.declaration(module, name2) : void 0);
@@ -83431,7 +84178,7 @@ function withContractDefaults(value2, schema4, resolveRef2, onFill) {
     const properties = s.properties;
     if (properties && isPlainRecord(out)) {
       for (const [key3, child] of Object.entries(properties)) {
-        const at2 = path === "" ? key3 : `${path}.${key3}`;
+        const at2 = appendConcreteKey(path, key3);
         const current2 = out[key3];
         let next = current2;
         if (current2 === void 0) {
@@ -83669,7 +84416,7 @@ function tokensOf(path) {
   return tokens;
 }
 function pathOf3(tokens) {
-  return tokens.map((token, i) => typeof token === "number" ? `[${token}]` : i === 0 ? token : `.${token}`).join("");
+  return concretePathOf(tokens);
 }
 function itemTargetPath(exprPath, scope, root, pointer2) {
   const match = scopeMatchOf(exprPath, scope);
@@ -83804,8 +84551,8 @@ function readSynthesisExpression(raw, where = "the expression") {
       const operand = sub(raw[op], op);
       if ("invalid" in operand) return operand;
       if (!("names" in raw)) return { invalid: `${where}: '${op}' needs 'names'` };
-      const names = readNames(raw.names, `${where}.names`, false);
-      return typeof names === "string" ? { invalid: names } : { expression: { op, operand: operand.expression, names } };
+      const names2 = readNames(raw.names, `${where}.names`, false);
+      return typeof names2 === "string" ? { invalid: names2 } : { expression: { op, operand: operand.expression, names: names2 } };
     }
     case "add": {
       const operand = sub(raw.add, "add");
@@ -84112,25 +84859,25 @@ function restOf2(operands) {
   return unionOf2(operands.filter((o) => o.open).map((o) => o.rest));
 }
 var withRest = (open, rest) => open && rest ? { open, rest } : { open };
-function pick(operand, names) {
-  if (names === void 0) return OPEN3;
+function pick(operand, names2) {
+  if (names2 === void 0) return OPEN3;
   const properties = /* @__PURE__ */ new Map();
-  for (const name2 of names) {
+  for (const name2 of names2) {
     const entry2 = operand.properties.get(name2);
     if (entry2) properties.set(name2, entry2);
     else if (operand.open) properties.set(name2, { schema: operand.rest ?? {}, required: false });
   }
   return { open: false, properties };
 }
-function omit(operand, names) {
-  if (names === void 0) {
+function omit(operand, names2) {
+  if (names2 === void 0) {
     return {
       ...withRest(true, operand.rest),
       properties: new Map([...operand.properties].map(([n, e]) => [n, { ...e, required: false }]))
     };
   }
   const properties = new Map(operand.properties);
-  for (const name2 of names) properties.delete(name2);
+  for (const name2 of names2) properties.delete(name2);
   return { ...withRest(operand.open, operand.rest), properties };
 }
 function merge2(operands) {
@@ -84144,9 +84891,9 @@ function merge2(operands) {
   return { ...withRest(operands.some((o) => o.open), restOf2(operands)), properties };
 }
 function either(operands) {
-  const names = new Set(operands.flatMap((o) => [...o.properties.keys()]));
+  const names2 = new Set(operands.flatMap((o) => [...o.properties.keys()]));
   const properties = /* @__PURE__ */ new Map();
-  for (const name2 of names) {
+  for (const name2 of names2) {
     const entries2 = operands.map((o) => o.properties.get(name2));
     const schemas3 = entries2.flatMap((e, i) => e ? [e.schema] : operands[i].open ? [operands[i].rest] : []);
     properties.set(name2, { schema: unionOf2(schemas3) ?? {}, required: entries2.every((e) => e?.required === true) });
@@ -84424,12 +85171,12 @@ var SchemaSynthesis = class {
         return omit(this.evaluate(expression.operand, at2), this.names(expression.names, at2));
       case "add": {
         const operand = this.evaluate(expression.operand, at2);
-        const names = this.names(expression.name, at2);
-        if (names === void 0) {
+        const names2 = this.names(expression.name, at2);
+        if (names2 === void 0) {
           return { ...withRest(true, unionOf2([expression.schema, ...operand.open ? [operand.rest] : []])), properties: operand.properties };
         }
         const properties = new Map(operand.properties);
-        for (const name2 of names) properties.set(name2, { schema: expression.schema, required: expression.required });
+        for (const name2 of names2) properties.set(name2, { schema: expression.schema, required: expression.required });
         return { ...withRest(operand.open, operand.rest), properties };
       }
       case "stringify":
@@ -84506,9 +85253,9 @@ var SchemaSynthesis = class {
     if (!stack) return OPEN3;
     return this.from({ up: 0, segments: rest }, { declaration, pointer: [], stack, document: {} });
   }
-  names(names, at2) {
-    if ("literal" in names) return names.literal;
-    const target = this.resolve(names.at, at2);
+  names(names2, at2) {
+    if ("literal" in names2) return names2.literal;
+    const target = this.resolve(names2.at, at2);
     if (target.kind !== "place") return void 0;
     const value2 = target.place.value;
     if (value2 === void 0) return [];
@@ -84936,8 +85683,8 @@ var scopeModuleOf = (manifest) => {
 };
 function projectionScopeOf(declarations, resolveDefinition, conditions, modules) {
   const libraries = modules?.libraries;
-  const { names } = declarations;
-  const named2 = (name2, module, kind) => names.declarationsOf(name2).filter(
+  const { names: names2 } = declarations;
+  const named2 = (name2, module, kind) => names2.declarationsOf(name2).filter(
     (candidate) => moduleOf2(candidate) === module && (kind === void 0 || candidate.kind === kind)
   );
   const scope = {
@@ -84962,7 +85709,7 @@ function projectionScopeOf(declarations, resolveDefinition, conditions, modules)
     }
   };
   function declaredIn2(name2, module, trail, within5, importPath) {
-    const member = names.scopeMember(name2, within5);
+    const member = names2.scopeMember(name2, within5);
     if (member) return { manifest: member, trail };
     const own2 = ofInstance(named2(name2, module), importPath);
     if (own2.length > 1) return { ambiguous: true };
@@ -85026,7 +85773,7 @@ function concretePath(segments, containers) {
   let out = "";
   segments.forEach((segment2, index) => {
     if (Array.isArray(containers[index])) out += `[${segment2}]`;
-    else out = out === "" ? segment2 : `${out}.${segment2}`;
+    else out = appendConcreteKey(out, segment2);
   });
   return out;
 }
@@ -85492,25 +86239,32 @@ var DefinitionAncestry = class {
   constructor(kinds) {
     this.kinds = kinds;
   }
-  /** Reverse inheritance index: parent kind → direct child kinds. */
+  /** Subtype index: parent kind → direct child kinds, `extends:` edges only. */
   extendedBy = /* @__PURE__ */ new Map();
+  /** Role → the kinds whose own `capability:` declares it. */
+  declaredBy = /* @__PURE__ */ new Map();
   /** Each kind's {@link EffectiveKind}, until a registration. */
   effectiveKinds = /* @__PURE__ */ new Map();
-  /** Drops every kind's {@link EffectiveKind}: a registration changed what it is built from. */
-  clearEffectiveKinds() {
+  /** Each roster entry's role players, until a registration. */
+  players = /* @__PURE__ */ new Map();
+  /** Each constraint's assignable kinds, until a registration. */
+  assignable = /* @__PURE__ */ new Map();
+  /** Drops every answer derived from the registered set: a registration changed
+   *  what each is built from. */
+  clearDerivedAnswers() {
     this.effectiveKinds.clear();
+    this.players.clear();
+    this.assignable.clear();
   }
-  /** Indexes the edges a definition adds: the role its `capability:` names and the
-   *  kind its `extends:` names. */
+  /** Indexes what a definition adds: the `extends:` edge to its parent, and the
+   *  role its own `capability:` declares. */
   indexDefinition(definition, key3) {
-    if (typeof definition.capability === "string" && definition.capability !== key3 && isCapabilityRole(definition.capability)) {
-      this.addExtendedBy(definition.capability, key3);
-    }
-    if (definition.extends) {
-      this.addExtendedBy(definition.extends, key3);
+    if (definition.extends) addEdge(this.extendedBy, definition.extends, key3);
+    if (typeof definition.capability === "string" && isCapabilityRole(definition.capability)) {
+      addEdge(this.declaredBy, definition.capability, key3);
     }
   }
-  /** The keys of every kind extending `key`, to any depth. */
+  /** The keys of every kind extending `key`, to any depth — its subtypes. */
   descendantKeys(key3) {
     const out = [];
     const queue = [key3];
@@ -85524,14 +86278,6 @@ var DefinitionAncestry = class {
       }
     }
     return out;
-  }
-  addExtendedBy(parent, child) {
-    const children = this.extendedBy.get(parent);
-    if (children) {
-      if (!children.includes(child)) children.push(child);
-    } else {
-      this.extendedBy.set(parent, [child]);
-    }
   }
   /**
    * What the registered kind means along `extends` — the one answer every
@@ -85582,60 +86328,113 @@ var DefinitionAncestry = class {
     const effective = this.effectiveKindOf(definition);
     return effective ? effective.schema : definition.schema;
   }
-  /** The kinds a definition is accepted as DIRECTLY — the same two edges
-   *  `register` feeds into `extendedBy`, read the other way: the role its
-   *  `capability:` names and the kind its `extends:` names. A consumer walking
-   *  these by hand would be a second reading of what an edge IS, and the
-   *  downward index and the upward walk have to agree about that forever. */
-  parentsOf(kind) {
-    const def = this.kinds.defs.get(kind);
-    if (!def) return [];
-    const role = typeof def.capability === "string" && def.capability !== kind && isCapabilityRole(def.capability) ? def.capability : void 0;
-    return [role, def.extends].filter(
-      (parent) => typeof parent === "string" && parent.length > 0
-    );
-  }
-  /** Whether every kind this one descends from is registered.
+  /** Whether every kind on this one's `extends:` chain is registered.
    *
-   *  When it is, what the kind implements is FULLY KNOWN: a target it does not
-   *  reach is one it genuinely does not implement, so a mismatch is a verdict.
+   *  When it is, the kind's place is FULLY KNOWN: a constraint it does not
+   *  reach is one it genuinely does not satisfy, so a mismatch is a verdict.
    *  When a hop is missing — an unimported abstract, an alias the declaring file
    *  could not resolve — a mismatch cannot be told from a missing dependency,
    *  which is the partial context every reference check stays lenient in. */
   ancestryResolved(kind) {
-    const queue = [kind];
     const seen = /* @__PURE__ */ new Set();
-    while (queue.length > 0) {
-      const current2 = queue.shift();
-      if (seen.has(current2)) continue;
+    for (let current2 = kind; current2 !== void 0 && !seen.has(current2); ) {
       seen.add(current2);
-      if (!this.kinds.defs.has(current2)) return false;
-      queue.push(...this.parentsOf(current2));
+      const def = this.kinds.defs.get(current2);
+      if (!def) return false;
+      current2 = typeof def.extends === "string" && def.extends.length > 0 ? def.extends : void 0;
     }
     return true;
   }
-  /** Returns all definitions that transitively extend the given abstract kind,
-   *  or play the role it names, to any depth (equivalent to instanceof in OOP).
-   *  Definitions are included regardless of registration order. */
-  getByExtends(abstractKind) {
-    const result = [];
-    const queue = [abstractKind];
-    const seen = new Set(queue);
-    while (queue.length > 0) {
-      const parent = queue.shift();
-      const children = this.extendedBy.get(parent);
-      if (!children) continue;
-      for (const child of children) {
-        if (seen.has(child)) continue;
-        seen.add(child);
-        const def = this.kinds.defs.get(child);
-        if (def) result.push(def);
-        queue.push(child);
+  /** Every registered kind extending `kind`, to any depth — nominal subtyping. */
+  subtypes(kind) {
+    return this.definitionsOf(this.descendantKeys(kind));
+  }
+  /** The kinds whose role is among the roles under roster entry `entry`: each
+   *  kind declaring one of them, and its subtypes that inherit it. Empty for a
+   *  name outside the roster. */
+  rolePlayers(entry2) {
+    return this.definitionsOf(this.rolePlayerKeys(entry2));
+  }
+  rolePlayerKeys(entry2) {
+    const cached = this.players.get(entry2);
+    if (cached) return cached;
+    const roles = rolesUnder(entry2);
+    const out = /* @__PURE__ */ new Set();
+    for (const role of roles) {
+      for (const declarer of this.declaredBy.get(role) ?? []) {
+        for (const kind of [declarer, ...this.descendantKeys(declarer)]) {
+          const capability = inheritedCapability(this.kinds.defs.get(kind), (k) => this.kinds.defs.get(k));
+          if (capability !== void 0 && roles.includes(capability)) out.add(kind);
+        }
       }
     }
-    return result;
+    const players = [...out];
+    this.players.set(entry2, players);
+    return players;
+  }
+  /** Every registered kind assignable to `constraint` ({@link isAssignable}
+   *  without the leniency), the constraint itself included when it is concrete. */
+  assignableKinds(constraint) {
+    return this.definitionsOf(this.assignableKeys(constraint));
+  }
+  assignableKeys(constraint) {
+    const cached = this.assignable.get(constraint);
+    if (cached) return cached;
+    let out;
+    if (isRosterEntry(constraint)) {
+      out = new Set(this.rolePlayerKeys(constraint));
+      out.delete(constraint);
+    } else {
+      out = new Set(this.descendantKeys(constraint));
+      const target = this.kinds.defs.get(constraint);
+      if (target && target.kind !== "Telo.Abstract") out.add(constraint);
+    }
+    this.assignable.set(constraint, out);
+    return out;
+  }
+  /**
+   * THE acceptance rule: is `candidate` (canonical) accepted where `constraint`
+   * (canonical) is required? Every reader asking it reads this.
+   *
+   * - A roster entry (a role, or `Telo.Executable`): the candidate's role is
+   *   among the roles under it, and the candidate is not the entry itself.
+   * - An ordinary abstract: the abstract is on the candidate's `extends:` chain;
+   *   its own capability plays no part.
+   * - A concrete kind: the candidate is it, or it is on the candidate's chain.
+   *
+   * `isDeclaration` — the candidate is a library's `resources:` stand-in, which
+   * satisfies an abstract slot by identity. Lenient where the analysis cannot
+   * decide: a constraint or a candidate the registry never saw is accepted, and
+   * so is a candidate whose `extends:` chain is unresolved — at a roster entry
+   * only while no capability was found on its resolved part, since a declared
+   * capability is a verdict even with a missing parent.
+   */
+  isAssignable(candidate, constraint, isDeclaration2 = false) {
+    const target = this.kinds.defs.get(constraint);
+    if (!target) return true;
+    if (candidate === constraint) return target.kind !== "Telo.Abstract" || isDeclaration2;
+    if (this.assignableKeys(constraint).has(candidate)) return true;
+    if (!this.kinds.defs.has(candidate)) return true;
+    if (this.ancestryResolved(candidate)) return false;
+    return !isRosterEntry(constraint) || this.effectiveKind(candidate)?.capability === void 0;
+  }
+  definitionsOf(keys) {
+    const out = [];
+    for (const key3 of keys) {
+      const def = this.kinds.defs.get(key3);
+      if (def) out.push(def);
+    }
+    return out;
   }
 };
+function addEdge(index, from, to) {
+  const entries2 = index.get(from);
+  if (entries2) {
+    if (!entries2.includes(to)) entries2.push(to);
+  } else {
+    index.set(from, [to]);
+  }
+}
 
 // ../../analyzer/nodejs/src/definition-kind-map.ts
 function registryKeyOf(definition) {
@@ -85744,9 +86543,9 @@ var DefinitionKindMap = class {
    *
    *  @param namespace  The module's `metadata.namespace`, or null when it declares none.
    *  @param moduleName The module's `metadata.name` (e.g. "pipeline", "web-server"). */
-  registerModuleIdentity(namespace, moduleName2) {
-    if (!namespace || moduleName2 === "Telo") return;
-    this.identityMap.set(`${namespace}/${moduleName2}`, moduleName2);
+  registerModuleIdentity(namespace, moduleName) {
+    if (!namespace || moduleName === "Telo") return;
+    this.identityMap.set(`${namespace}/${moduleName}`, moduleName);
   }
   /** Registers an evaluation environment under its canonical name. */
   registerEnvironment(environment2) {
@@ -85776,8 +86575,8 @@ var DefinitionKindMap = class {
    * than here, where the parent may not be registered yet. `registered` and
    * `ajvHolds` ask the schema store whether the id is taken there.
    */
-  claimKindSchemaId(moduleName2, typeName3, key3, registered, ajvHolds) {
-    const id = canonicalTypeSchemaId(moduleName2, typeName3);
+  claimKindSchemaId(moduleName, typeName3, key3, registered, ajvHolds) {
+    const id = canonicalTypeSchemaId(moduleName, typeName3);
     this.definitionSchemaIds.add(id);
     if (this.kindIdByKey.get(key3) === id && this.pendingKindIds.has(id)) return;
     if (registered(id)) return;
@@ -85806,9 +86605,9 @@ var DefinitionKindMap = class {
     const hash = xTeloRef.indexOf("#");
     if (hash === -1) return xTeloRef;
     if (hash === xTeloRef.length - 1) return void 0;
-    const moduleName2 = this.identityMap.get(xTeloRef.slice(0, hash));
-    if (!moduleName2) return void 0;
-    return `${moduleName2}.${xTeloRef.slice(hash + 1)}`;
+    const moduleName = this.identityMap.get(xTeloRef.slice(0, hash));
+    if (!moduleName) return void 0;
+    return `${moduleName}.${xTeloRef.slice(hash + 1)}`;
   }
   resolve(kind) {
     return this.defs.get(kind);
@@ -87215,7 +88014,7 @@ var DefinitionRegistry = class {
   add(definition, trustedSchema) {
     const { name: name2, module: mod } = definition.metadata;
     const key3 = this.kindMap.store(definition);
-    this.ancestry.clearEffectiveKinds();
+    this.ancestry.clearDerivedAnswers();
     this.reach.clearReaches();
     this.ancestry.indexDefinition(definition, key3);
     this.kindMap.registerBuiltinIdentity(definition);
@@ -87231,9 +88030,22 @@ var DefinitionRegistry = class {
       );
     }
   }
-  registerModuleIdentity(namespace, moduleName2) {
-    this.kindMap.registerModuleIdentity(namespace, moduleName2);
+  registerModuleIdentity(namespace, moduleName) {
+    this.kindMap.registerModuleIdentity(namespace, moduleName);
   }
+  /** Records the name the module identity `identity` carries (`module-identity.ts`). */
+  registerModuleName(identity, name2) {
+    this.moduleNames.set(identity, name2);
+  }
+  /** The name reader: the name module identity `identity` carries — the
+   *  identity itself when the registry recorded none, which no other module of
+   *  its graph shares. */
+  moduleNameOf(identity) {
+    return this.moduleNames.get(identity) ?? identity;
+  }
+  moduleNames = /* @__PURE__ */ new Map();
+  /** What a written canonical id names from each module of a registered graph. */
+  writtenModules = new WrittenModules();
   registerEnvironment(environment2) {
     this.kindMap.registerEnvironment(environment2);
   }
@@ -87372,14 +88184,20 @@ var DefinitionRegistry = class {
   resolveSchemaFromNode(schemaFrom, ownerScope) {
     return this.reach.resolveSchemaFromNode(schemaFrom, ownerScope);
   }
-  parentsOf(kind) {
-    return this.ancestry.parentsOf(kind);
-  }
   ancestryResolved(kind) {
     return this.ancestry.ancestryResolved(kind);
   }
-  getByExtends(abstractKind) {
-    return this.ancestry.getByExtends(abstractKind);
+  subtypes(kind) {
+    return this.ancestry.subtypes(kind);
+  }
+  rolePlayers(entry2) {
+    return this.ancestry.rolePlayers(entry2);
+  }
+  assignableKinds(constraint) {
+    return this.ancestry.assignableKinds(constraint);
+  }
+  isAssignable(candidate, constraint, isDeclaration2 = false) {
+    return this.ancestry.isAssignable(candidate, constraint, isDeclaration2);
   }
   kinds() {
     return this.kindMap.kinds();
@@ -87657,13 +88475,13 @@ function foldedNamedShapeReads(declarations) {
 }
 function shapeIndex(declarations) {
   const byId = /* @__PURE__ */ new Map();
-  const modulesByName2 = /* @__PURE__ */ new Map();
+  const modulesByName = /* @__PURE__ */ new Map();
   for (const declaration of declarations) {
     const id = canonicalTypeSchemaId(declaration.module, declaration.name);
     if (byId.has(id)) continue;
     byId.set(id, declaration);
-    let modules = modulesByName2.get(declaration.name);
-    if (!modules) modulesByName2.set(declaration.name, modules = /* @__PURE__ */ new Set());
+    let modules = modulesByName.get(declaration.name);
+    if (!modules) modulesByName.set(declaration.name, modules = /* @__PURE__ */ new Set());
     modules.add(declaration.module);
   }
   const parentId = (parent, ownModule) => {
@@ -87672,7 +88490,7 @@ function shapeIndex(declarations) {
     if (dot !== -1) return canonicalTypeSchemaId(parent.slice(0, dot), parent.slice(dot + 1));
     const own2 = canonicalTypeSchemaId(ownModule, parent);
     if (byId.has(own2)) return own2;
-    const modules = modulesByName2.get(parent);
+    const modules = modulesByName.get(parent);
     return modules?.size === 1 ? canonicalTypeSchemaId([...modules][0], parent) : void 0;
   };
   return { byId, parentId };
@@ -87714,7 +88532,7 @@ function configuredNamedShapes(declarations, scope, libraries) {
           declaringModule4
         ),
         module,
-        declaringModule4
+        moduleScope
       )
     });
   }
@@ -88313,11 +89131,11 @@ var ModuleFunctionIndex = class {
       const own2 = receiver === SELF_ALIAS || ownNames.has(receiver);
       const source = own2 ? module : moduleAliasScope(caller.metadata, this.scope.aliases, this.scope.aliasesByModule).moduleForAlias(receiver);
       const byName2 = source === void 0 ? void 0 : (own2 ? this.declared : this.exported).get(source);
-      const names = [];
+      const names2 = [];
       for (const name2 of this.namesThrough(caller, receiver)) {
-        if ((byName2?.get(name2) ?? []).some((each) => this.mayBeFunction(each.manifest))) names.push(name2);
+        if ((byName2?.get(name2) ?? []).some((each) => this.mayBeFunction(each.manifest))) names2.push(name2);
       }
-      this.callableNames.set(key3, known = names);
+      this.callableNames.set(key3, known = names2);
     }
     return known;
   }
@@ -88720,10 +89538,10 @@ function choiceScopeOf(set2, registry, related = [], needTable) {
   const aliasesByModule = ctx.aliasesByModule ?? /* @__PURE__ */ new Map();
   const rootModules = /* @__PURE__ */ new Set();
   for (const m of manifests) {
-    if (isModuleKind(m.kind) && typeof m.metadata?.name === "string") rootModules.add(m.metadata.name);
+    if (isModuleKind(m.kind) && moduleIdentityOfDocument(m) !== void 0) rootModules.add(moduleIdentityOfDocument(m));
   }
-  let names;
-  const callNames = () => names ??= moduleCallNamesByModule(manifests);
+  let names2;
+  const callNames = () => names2 ??= moduleCallNamesByModule(manifests);
   let functions;
   const calls = () => functions ??= new ModuleFunctionIndex(plainCallables(listRequests(manifests)), {
     defs,
@@ -88738,7 +89556,7 @@ function choiceScopeOf(set2, registry, related = [], needTable) {
   });
   const moduleDocs = /* @__PURE__ */ new Map();
   for (const m of manifests) {
-    if (isModuleKind(m.kind) && typeof m.metadata?.name === "string") moduleDocs.set(m.metadata.name, m);
+    if (isModuleKind(m.kind) && moduleIdentityOfDocument(m) !== void 0) moduleDocs.set(moduleIdentityOfDocument(m), m);
   }
   const fieldsOf2 = (shape) => shape?.fields ?? {};
   const byPath = /* @__PURE__ */ new Map();
@@ -88884,7 +89702,7 @@ function manifestNameFindings(manifest, resolveDef, rootModules) {
           manifest,
           name: name2,
           filePath: metadata?.source,
-          path: `${field}.${key3}`
+          path: appendConcreteKey(field, key3)
         });
       }
     }
@@ -89067,10 +89885,10 @@ function stepGuardsAt(manifest, schema4, path, errorFields) {
         nextAt = `${stepAt}.cases.${name2}`;
         consumed = 3;
       } else {
-        const names = Object.keys(cases);
-        if (subject !== void 0 && names.length > 0) {
+        const names2 = Object.keys(cases);
+        if (subject !== void 0 && names2.length > 0) {
           guards.push({
-            condition: `(${subject}) in [${names.map((name2) => JSON.stringify(name2)).join(", ")}]`,
+            condition: `(${subject}) in [${names2.map((name2) => JSON.stringify(name2)).join(", ")}]`,
             holds: false,
             switchSubject: subject,
             at: `${stepAt}.switch`,
@@ -89084,7 +89902,7 @@ function stepGuardsAt(manifest, schema4, path, errorFields) {
     } else if ((key3 === "try" || key3 === "catch" || key3 === "finally") && "try" in step) {
       guard(step.when, true, `${stepAt}.when`, [step.try, step.catch, step.finally]);
       next = step[key3];
-      nextAt = `${stepAt}.${key3}`;
+      nextAt = appendConcreteKey(stepAt, key3);
     } else {
       break;
     }
@@ -89104,7 +89922,7 @@ function stepGuardsAt(manifest, schema4, path, errorFields) {
   };
 }
 function stepNamesIn(lists) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   const pending = [...lists];
   while (pending.length > 0) {
     const list6 = pending.pop();
@@ -89112,8 +89930,8 @@ function stepNamesIn(lists) {
     for (const step of list6) {
       if (!isRecord5(step)) continue;
       const emitted = emittedStepIdentity(step);
-      if (emitted && "repeat" in emitted) names.add(emitted.repeat);
-      else if (typeof step.name === "string") names.add(step.name);
+      if (emitted && "repeat" in emitted) names2.add(emitted.repeat);
+      else if (typeof step.name === "string") names2.add(step.name);
       pending.push(step.then, step.else, step.do, step.default, step.try, step.catch, step.finally);
       if (Array.isArray(step.elseif)) {
         for (const entry2 of step.elseif) if (isRecord5(entry2)) pending.push(entry2.then);
@@ -89121,7 +89939,7 @@ function stepNamesIn(lists) {
       if (isRecord5(step.cases)) pending.push(...Object.values(step.cases));
     }
   }
-  return names;
+  return names2;
 }
 function celSource(value2) {
   return isTaggedSentinel(value2) && value2.engine === "cel" ? value2.source : void 0;
@@ -89135,6 +89953,113 @@ function pathTokens(path) {
     tokens.push(match[1] !== void 0 ? Number(match[1]) : match[2]);
   }
   return tokens;
+}
+
+// ../../analyzer/nodejs/src/step-run-order.ts
+var BRANCH_FIELDS = /* @__PURE__ */ new Set([
+  "then",
+  "else",
+  "elseif",
+  "do",
+  "cases",
+  "default",
+  "try",
+  "catch",
+  "finally"
+]);
+var TRY_ORDER = ["try", "catch", "finally"];
+var CONDITION_FIELDS = ["if", "while", "when"];
+function unrunStepReads(manifest, schema4, path, expressions) {
+  const site = parseConcretePath(path);
+  const field = site?.[0];
+  if (!site || typeof field !== "string" || !schema4 || !isSharedStepBody(schema4.properties?.[field])) return [];
+  const read2 = /* @__PURE__ */ new Set();
+  const tested = testedByConditions(manifest, site);
+  for (const expression of expressions) {
+    for (const each of rootMemberReads(expression, "steps")) {
+      const [first] = each.steps;
+      if (!first || typeof first.key !== "string") continue;
+      if (each.presence || first.optional) tested.add(first.key);
+      else read2.add(first.key);
+    }
+  }
+  if (read2.size === 0) return [];
+  const body2 = stepRecordBodies(manifest, schema4).find((each) => each.field === field);
+  const producers2 = /* @__PURE__ */ new Map();
+  for (const entry2 of body2?.entries ?? []) {
+    if (entry2.form === "none") continue;
+    const named2 = producers2.get(entry2.name);
+    if (named2) named2.push(entry2);
+    else producers2.set(entry2.name, [entry2]);
+  }
+  const out = [];
+  for (const name2 of read2) {
+    const named2 = producers2.get(name2);
+    if (!named2 || tested.has(name2)) continue;
+    const reasons = [];
+    for (const producer of named2) {
+      const reason2 = unrunReason(parseConcretePath(producer.stepPath), site);
+      if (reason2 === void 0 || reason2 === "self" && producer.repeatKey !== void 0) break;
+      reasons.push(reason2);
+    }
+    if (reasons.length < named2.length) continue;
+    const reason = ["self", "loop-condition", "later"].find((each) => reasons.includes(each));
+    out.push({ name: name2, reason: reason ?? "excluded-branch" });
+  }
+  return out;
+}
+function unrunReason(step, site) {
+  let at2 = 0;
+  while (at2 < step.length && step[at2] === site[at2]) at2++;
+  if (at2 === step.length) return "self";
+  for (let i = 1; i < at2; i++) if (step[i] === "do" && typeof step[i - 1] === "number") return void 0;
+  const ran = step[at2];
+  const reading3 = site[at2];
+  const before = site[at2 - 1];
+  if (typeof ran === "number" && typeof reading3 === "number") {
+    if (before === "elseif") return "excluded-branch";
+    return ran < reading3 ? void 0 : "later";
+  }
+  const tryRan = TRY_ORDER.indexOf(ran);
+  const tryReading = TRY_ORDER.indexOf(reading3);
+  if (tryRan >= 0 && tryReading >= 0) return tryRan < tryReading ? void 0 : "later";
+  if (typeof before === "number" && !BRANCH_FIELDS.has(reading3)) {
+    return reading3 === "while" && ran === "do" ? "loop-condition" : "later";
+  }
+  return "excluded-branch";
+}
+function testedByConditions(manifest, site) {
+  const tested = /* @__PURE__ */ new Set();
+  let node = manifest;
+  for (const key3 of site) {
+    node = node?.[key3];
+    if (!node || typeof node !== "object") break;
+    if (typeof key3 !== "number") continue;
+    for (const field of CONDITION_FIELDS) {
+      const condition = node[field];
+      if (!isTaggedSentinel(condition) || condition.engine !== "cel") continue;
+      const tree = parseCelSource(condition.source)?.root;
+      if (!tree) continue;
+      for (const each of rootMemberReads(tree, "steps")) {
+        const key4 = each.steps[0]?.key;
+        if (each.presence && typeof key4 === "string") tested.add(key4);
+      }
+    }
+  }
+  return tested;
+}
+function unrunStepReadMessage({ name: name2, reason }) {
+  const guard = `guard the read with has(steps.${name2})`;
+  switch (reason) {
+    case "later":
+      return `'steps.${name2}' has no value here: step '${name2}' runs after this point. Move '${name2}' above the step that reads it.`;
+    case "self":
+      return `'steps.${name2}' has no value here: step '${name2}' has not run while its own fields are evaluated. Add an earlier step named '${name2}', or ${guard}.`;
+    case "loop-condition":
+      return `'steps.${name2}' has no value here: the while: condition is tested before the first turn, when step '${name2}' has not run. Add an earlier step named '${name2}', or ${guard}.`;
+    case "excluded-branch":
+      return `'steps.${name2}' has no value here: step '${name2}' is in a branch that never runs before this point.`;
+  }
 }
 
 // ../../analyzer/nodejs/src/cel-bindings.ts
@@ -89182,13 +90107,13 @@ function collectRefs(value2, out, moduleNames) {
   }
 }
 function bindingDependencies(bindings, moduleNames) {
-  const names = new Set(Object.keys(bindings));
+  const names2 = new Set(Object.keys(bindings));
   const deps = /* @__PURE__ */ new Map();
   for (const [name2, value2] of Object.entries(bindings)) {
     const refs = /* @__PURE__ */ new Set();
     collectRefs(value2, refs, moduleNames);
     const own2 = /* @__PURE__ */ new Set();
-    for (const ref of refs) if (names.has(ref)) own2.add(ref);
+    for (const ref of refs) if (names2.has(ref)) own2.add(ref);
     deps.set(name2, own2);
   }
   return deps;
@@ -89488,7 +90413,7 @@ function plainFormSchema(schema4) {
   return plain;
 }
 var UNSPELLED_REFERENCE = "reference";
-function unspelledValueType(schema4, shapeOf3, options = {}, seen = /* @__PURE__ */ new Set()) {
+function unspelledValueType(schema4, shapeOf4, options = {}, seen = /* @__PURE__ */ new Set()) {
   if (!isSchema14(schema4) || seen.has(schema4)) return void 0;
   seen.add(schema4);
   if (options.references && schema4["x-telo-ref"] !== void 0) return UNSPELLED_REFERENCE;
@@ -89499,14 +90424,14 @@ function unspelledValueType(schema4, shapeOf3, options = {}, seen = /* @__PURE__
     return spelled ? void 0 : readValueTypeSlot(schema4)?.name ?? entry2.name;
   }
   if (typeof schema4.$ref === "string" && !schema4.$ref.startsWith("#")) {
-    const found = unspelledValueType(shapeOf3(schema4.$ref), shapeOf3, options, seen);
+    const found = unspelledValueType(shapeOf4(schema4.$ref), shapeOf4, options, seen);
     if (found) return found;
   }
   for (const [key3, value2] of Object.entries(schema4)) {
     if (DATA3.has(key3) || key3.startsWith("x-")) continue;
     const children = SCHEMA_MAPS3.has(key3) && isSchema14(value2) ? Object.values(value2) : Array.isArray(value2) ? value2 : [value2];
     for (const child of children) {
-      const found = unspelledValueType(child, shapeOf3, options, seen);
+      const found = unspelledValueType(child, shapeOf4, options, seen);
       if (found) return found;
     }
   }
@@ -89568,49 +90493,49 @@ var loopBindingNames = /* @__PURE__ */ new WeakMap();
 function delegatedLoopBindings(context) {
   return context && typeof context === "object" ? loopBindingNames.get(context) ?? [] : [];
 }
-function delegatedContext(context, environment2, variables, shapeOf3, loops) {
+function delegatedContext(context, environment2, variables, shapeOf4, loops) {
   const properties = {};
   for (const [name2, schema4] of Object.entries(environment2.shape?.context ?? {})) {
-    properties[name2] = inlineNamedShapes(schema4, shapeOf3);
+    properties[name2] = inlineNamedShapes(schema4, shapeOf4);
   }
   for (const [name2, schema4] of Object.entries(context.properties ?? {})) {
     if (DELEGATED_WITHHELD_NAMES.has(name2)) continue;
     properties[name2] = schema4 && typeof schema4 === "object" ? plainFormSchema(schema4) : schema4;
   }
   const loopNames = Object.keys(loops ?? {}).filter((name2) => !DELEGATED_WITHHELD_NAMES.has(name2));
-  for (const name2 of loopNames) properties[name2] = delegatedNode(loops[name2], environment2.name, shapeOf3, LOOP_BINDING);
+  for (const name2 of loopNames) properties[name2] = delegatedNode(loops[name2], environment2.name, shapeOf4, LOOP_BINDING);
   for (const name2 of KERNEL_ROOTS) {
     properties[name2] = {
       [CONTEXT_WITHHELD]: `the expression is evaluated ${named(environment2.name)}, and the kernel's own state never leaves it. Read a value the field's bindings hold, or a variable`
     };
   }
-  properties.variables = delegatedVariables(variables, environment2.name, shapeOf3);
+  properties.variables = delegatedVariables(variables, environment2.name, shapeOf4);
   const out = { ...context, properties };
   if (loopNames.length > 0) loopBindingNames.set(out, loopNames);
   return out;
 }
-function delegatedVariables(variables, environment2, shapeOf3) {
+function delegatedVariables(variables, environment2, shapeOf4) {
   const entries2 = variables?.properties;
   if (!variables || !entries2 || typeof entries2 !== "object") return variables ?? { type: "object", properties: {}, additionalProperties: false };
   return {
     ...variables,
     properties: Object.fromEntries(
-      Object.entries(entries2).map(([name2, schema4]) => [name2, delegatedNode(schema4, environment2, shapeOf3, VARIABLE)])
+      Object.entries(entries2).map(([name2, schema4]) => [name2, delegatedNode(schema4, environment2, shapeOf4, VARIABLE)])
     )
   };
 }
-function delegatedNode(schema4, environment2, shapeOf3, written2) {
+function delegatedNode(schema4, environment2, shapeOf4, written2) {
   if (!schema4 || typeof schema4 !== "object") return schema4;
-  const node = inlineNamedShapes(schema4, shapeOf3);
+  const node = inlineNamedShapes(schema4, shapeOf4);
   const options = { references: written2.references };
-  const type = unspelledValueType(node, shapeOf3, options);
+  const type = unspelledValueType(node, shapeOf4, options);
   if (type === void 0) return node;
   const { properties, ...own2 } = node;
-  if (properties && typeof properties === "object" && unspelledValueType(own2, shapeOf3, options) === void 0) {
+  if (properties && typeof properties === "object" && unspelledValueType(own2, shapeOf4, options) === void 0) {
     return {
       ...node,
       properties: Object.fromEntries(
-        Object.entries(properties).map(([name2, child]) => [name2, delegatedNode(child, environment2, shapeOf3, written2)])
+        Object.entries(properties).map(([name2, child]) => [name2, delegatedNode(child, environment2, shapeOf4, written2)])
       )
     };
   }
@@ -89654,9 +90579,8 @@ function clockRootSchema() {
   return clockSchema ??= manifestFragment("Clock");
 }
 function clockInScope(mode, sites, path) {
-  if (mode === "runtime") return true;
-  if (mode !== void 0 && mode !== null) return false;
-  return path !== void 0 && (sites?.steps ?? []).some((scope) => pathMatchesScope(path, scope));
+  const judged2 = mode === void 0 && sites && path !== void 0 ? celEvalModeAt(sites, path) : mode;
+  return judged2 === "runtime";
 }
 function createdPerScopeRun(manifest) {
   return declaringScopeOf(manifest) !== void 0;
@@ -89677,15 +90601,9 @@ function chainReadsTimeVarying(chain, context) {
 }
 
 // ../../analyzer/nodejs/src/executable-capability.ts
-function capabilityExtendsExecutable(capability, defs) {
-  let current2 = capability;
-  const seen = /* @__PURE__ */ new Set();
-  while (current2 && !seen.has(current2)) {
-    if (current2 === "Telo.Executable") return true;
-    seen.add(current2);
-    current2 = defs.resolve(current2)?.extends;
-  }
-  return false;
+var EXECUTABLE = "Telo.Executable";
+function isExecutableCapability(capability) {
+  return capability === EXECUTABLE || rolesUnder(EXECUTABLE).includes(capability);
 }
 
 // ../../analyzer/nodejs/src/caught-member.ts
@@ -89849,10 +90767,10 @@ function buildStepContextSchema(manifest, defSchema, declarations, defs, aliases
       produce(name2, { dispatch: () => dispatchResult(invoke, stepPath2) });
       continue;
     }
-    produce(name2, { value: s[valueField], at: `${stepPath2}.${valueField}` });
+    produce(name2, { value: s[valueField], at: appendConcreteKey(stepPath2, valueField) });
   }
   function dispatchResult(invoke, stepPath2) {
-    const invokedKind = invoke.kind;
+    const invokedKind = typeof invoke.kind === "string" ? invoke.kind : void 0;
     const invokedName = invoke.name;
     const invokedAlias = invoke.alias;
     const within5 = scopeReadAt(manifest, `${stepPath2}.${invokeField}`);
@@ -89947,7 +90865,7 @@ function callArgumentSites(definition, defs, shapes) {
   if (!definition) return void 0;
   const effective = defs.effectiveKindOf(definition);
   const capability = effective ? effective.capability : definition.capability;
-  if (capability === void 0 || !capabilityExtendsExecutable(capability, defs)) return void 0;
+  if (capability === void 0 || !isExecutableCapability(capability)) return void 0;
   return kindCelEvalSites(definition, defs, shapes);
 }
 function collectErrorContextScopes(defSchema) {
@@ -90282,7 +91200,7 @@ var CelScopeResolver = class _CelScopeResolver {
     for (const { body: holder, path } of referring) {
       const scope = sub.bodyScopes.find((b) => b.prefix === holder.prefix);
       if (!scope) continue;
-      const full = `${scope.prefix}.${path}`;
+      const full = joinConcretePath(scope.prefix, path);
       const regions = contextChainAt(
         [
           ...sub.kindContexts,
@@ -90353,7 +91271,13 @@ var CelScopeResolver = class _CelScopeResolver {
       const definition2 = defs.resolve(declaringScope?.resolveKind(kind) ?? kind) ?? defs.resolve(kind);
       return definition2 ? defs.effectiveSchemaOf(definition2) : void 0;
     };
-    this.bodyScopes = templateBodies(m, defs, aliases, scopes).map((template) => {
+    this.bodyScopes = templateBodies(m, defs, aliases, scopes).map((written2) => {
+      const manifest = withCanonicalBodySchemaIds(
+        written2.manifest,
+        declaringModule4,
+        declaringScope && "declaringModule" in declaringScope ? declaringScope : void 0
+      );
+      const template = manifest === written2.manifest ? written2 : { ...written2, manifest };
       const inputType = template.manifest.inputType;
       const body2 = inputType === void 0 ? template : {
         ...template,
@@ -90553,6 +91477,17 @@ var CelScopeResolver = class _CelScopeResolver {
     }
     return out;
   }
+  /** The reads of `steps` in `expressions`, written at `path`, that no execution
+   *  order of the step body holding it satisfies. */
+  unrunStepReadsAt(source, path, expressions) {
+    const inBody = this.bodyScopes.length > 0 ? bodyForPath(this.bodyScopes, path) : void 0;
+    return unrunStepReads(
+      inBody ? inBody.manifest : source,
+      inBody ? inBody.schema : this.authorSchema,
+      inBody ? pathBelowBody(path, inBody.prefix) : path,
+      expressions
+    );
+  }
   /**
    * The step guards enclosing `site` as assumptions: each condition with whether
    * it held, and the chains that may denote another value at the site — what
@@ -90567,11 +91502,10 @@ var CelScopeResolver = class _CelScopeResolver {
     const walk7 = stepGuardsAt(
       inBody ? inBody.manifest : m,
       inBody ? inBody.schema : this.authorSchema,
-      inBody ? site.path.slice(inBody.prefix.length + 1) : site.path,
+      inBody ? pathBelowBody(site.path, inBody.prefix) : site.path,
       new Set((inBody ? inBody.errorScopes : this.errorScopes).keys())
     );
     if (!walk7 || walk7.guards.length === 0) return void 0;
-    const prefix = inBody ? `${inBody.prefix}.` : "";
     const loopsAtSite = this.inputs.loopBindingsAt?.(m, site.path);
     const out = [];
     for (const guard of walk7.guards) {
@@ -90581,7 +91515,7 @@ var CelScopeResolver = class _CelScopeResolver {
       }
       const rebound = [...guard.rebound];
       if (loopsAtSite) {
-        const atGuard = this.inputs.loopBindingsAt?.(m, `${prefix}${guard.at}`);
+        const atGuard = this.inputs.loopBindingsAt?.(m, inBody ? joinConcretePath(inBody.prefix, guard.at) : guard.at);
         for (const [name2, binding] of Object.entries(loopsAtSite)) {
           if (atGuard?.[name2] !== binding) rebound.push(name2);
         }
@@ -90600,7 +91534,7 @@ var CelScopeResolver = class _CelScopeResolver {
    *  supplies where one is registered under that name. */
   delegationAt(path) {
     const body2 = this.bodyScopes.length > 0 ? bodyForPath(this.bodyScopes, path) : void 0;
-    const name2 = body2 ? delegatedSiteAt(body2.sites, path.slice(body2.prefix.length + 1))?.environment : delegatedSiteAt(this.kindSites, path)?.environment;
+    const name2 = body2 ? delegatedSiteAt(body2.sites, pathBelowBody(path, body2.prefix))?.environment : delegatedSiteAt(this.kindSites, path)?.environment;
     return { name: name2, shape: name2 === void 0 ? void 0 : this.inputs.defs.environment(name2) };
   }
   /** The resolver every environment of this analysis reads its bindings
@@ -90616,8 +91550,8 @@ var CelScopeResolver = class _CelScopeResolver {
         const module = parseCanonicalTypeSchemaId(id)?.moduleName;
         if (module === void 0) return plain ? plainFormSchema(schema4) : schema4;
         const scope = scopes.rootModules.has(module) ? aliases : scopes.aliasesByModule.get(module);
-        const declaringModule4 = (alias, name2) => scope && "declaringModule" in scope ? scope.declaringModule(alias, name2) : void 0;
-        const canonical = canonicalShapeSchema(schema4, module, declaringModule4);
+        const shapeScope = scope && "declaringModule" in scope ? scope : NO_SHAPE_SCOPE;
+        const canonical = canonicalShapeSchema(schema4, module, shapeScope);
         return plain ? plainFormSchema(canonical) : canonical;
       });
       known.set(shapes, resolver);
@@ -90636,14 +91570,14 @@ var CelScopeResolver = class _CelScopeResolver {
     let matched = delegated ? site.contextSchema ?? { type: "object", properties: {}, additionalProperties: true } : site.contextSchema ?? this.invocationContext;
     const declaredInnermost = matched;
     const inBody = this.bodyScopes.length > 0 ? bodyForPath(this.bodyScopes, path) : void 0;
-    const perCall = !parameterScope && !delegated && (inBody ? clockInScope(celEvalModeAt(inBody.sites, path.slice(inBody.prefix.length + 1))) : clockInScope(site.mode, this.kindSites, path) || site.mode === "compile" && createdPerScopeRun(m));
+    const perCall = !parameterScope && !delegated && (inBody ? clockInScope(celEvalModeAt(inBody.sites, pathBelowBody(path, inBody.prefix))) : clockInScope(site.mode, this.kindSites, path) || site.mode === "compile" && createdPerScopeRun(m));
     const stepContext = parameterScope || delegated ? void 0 : inBody ? inBody.stepContext : this.stepContext;
     const errorScopes = parameterScope || delegated ? /* @__PURE__ */ new Map() : inBody ? inBody.errorScopes : this.errorScopes;
     if (stepContext) {
       const base = matched ?? { type: "object", properties: {}, additionalProperties: true };
       const declaredInputs = inBody ? inBody.inputsSchema : this.inputsSchema;
       const argumentSites = inBody ? inBody.argumentSites : this.argumentSites;
-      const localPath2 = inBody ? path.slice(inBody.prefix.length + 1) : path;
+      const localPath2 = inBody ? pathBelowBody(path, inBody.prefix) : path;
       const argumentsBound = argumentSites !== void 0 && celEvalModeAt(argumentSites, localPath2) !== "compile";
       matched = {
         ...base,
@@ -90695,7 +91629,7 @@ var CelScopeResolver = class _CelScopeResolver {
     }
     const { defs, aliases, scopes, declarations, kernelGlobals } = this.inputs;
     const body2 = inBody;
-    const localPath = body2 ? path.slice(body2.prefix.length + 1) : path;
+    const localPath = body2 ? pathBelowBody(path, body2.prefix) : path;
     const rootManifest = body2 ? body2.manifest : m;
     const rootForResolver = body2 ? rootManifest : manifestRootForResolver(
       m,
@@ -90704,7 +91638,7 @@ var CelScopeResolver = class _CelScopeResolver {
       declarations,
       scopes
     );
-    const localScopeOf = (scope) => body2 && scope?.startsWith(`${body2.scopePrefix}.`) ? `$.${scope.slice(body2.scopePrefix.length + 1)}` : body2 ? void 0 : scope;
+    const localScopeOf = (scope) => body2 ? scope === void 0 ? void 0 : scopeBelowBody(scope, body2.scopePrefix) : scope;
     const resolveRegion = (schema4, scope) => {
       const localScope = localScopeOf(scope);
       const own2 = body2 && this.selfSchema && schema4.properties?.self ? { ...schema4, properties: { ...schema4.properties, self: this.selfSchema } } : schema4;
@@ -90902,7 +91836,7 @@ var CelScopeResolver = class _CelScopeResolver {
     const inBody = this.bodyScopes.length > 0 ? bodyForPath(this.bodyScopes, path) : void 0;
     const stepContext = inBody ? inBody.stepContext : this.stepContext;
     if (!stepContext) return void 0;
-    return this.stepsAt(stepContext, inBody ? path.slice(inBody.prefix.length + 1) : path, inBody);
+    return this.stepsAt(stepContext, inBody ? pathBelowBody(path, inBody.prefix) : path, inBody);
   }
   /** A computed producer's fact, judged once in the environment of its own
    *  site: what its tag's engine types it as, and what its plain chain
@@ -90921,7 +91855,7 @@ var CelScopeResolver = class _CelScopeResolver {
         (ctx) => body2 ? { ...ctx, scope: `${body2.scopePrefix}${ctx.scope.slice(1)}` } : ctx
       );
       const innermost = regions[regions.length - 1];
-      const path = body2 ? `${body2.prefix}.${producer.at}` : producer.at;
+      const path = body2 ? joinConcretePath(body2.prefix, producer.at) : producer.at;
       const scope = this.scopeFor({
         source: this.current,
         path,
@@ -91000,19 +91934,18 @@ var CelScopeResolver = class _CelScopeResolver {
     const pointer2 = readRelativePointer(pointed);
     if (!pointer2) return void 0;
     const m = site.source;
-    const prefix = body2 ? `${body2.prefix}.` : "";
-    const localPath = body2 ? site.path.slice(prefix.length) : site.path;
-    const localScope = body2 ? scope.startsWith(`${body2.scopePrefix}.`) ? `$.${scope.slice(body2.scopePrefix.length + 1)}` : void 0 : scope;
+    const localPath = body2 ? pathBelowBody(site.path, body2.prefix) : site.path;
+    const localScope = body2 ? scopeBelowBody(scope, body2.scopePrefix) : scope;
     const root = body2 ? body2.manifest : m;
     if (!localScope) return void 0;
     const target = itemTargetPath(localPath, localScope, root, pointer2);
     if (target === void 0) return void 0;
-    const written2 = navigateConcretePath(root, target);
+    const written2 = navigateConcretePath2(root, target);
     const chain = plainChainSource(written2);
     const mode = celEvalModeAt(body2 ? body2.sites : this.kindSites, target) ?? void 0;
     const computed = chain === void 0 && mode === "delegated" && isTaggedSentinel(written2) && written2.engine === CEL_ENGINE ? written2.source.trim() : void 0;
     if (chain === void 0 && computed === void 0) return void 0;
-    const full = `${prefix}${target}`;
+    const full = body2 ? joinConcretePath(body2.prefix, target) : target;
     if (this.itemsInProgress.has(full)) return void 0;
     const regions = contextChainAt(body2 ? body2.contexts : this.kindContexts, target).map(
       (ctx) => body2 ? { ...ctx, scope: `${body2.scopePrefix}${ctx.scope.slice(1)}` } : ctx
@@ -91121,6 +92054,39 @@ function withClock(context) {
   return { ...context, properties: { ...properties, [CLOCK_ROOT]: clockRootSchema() } };
 }
 
+// ../../analyzer/nodejs/src/document-kind-refusal.ts
+function documentKindRefusals(manifests, positions) {
+  const errors = [];
+  manifests.forEach((manifest, documentIndex) => {
+    if (!writesNonTextKind(manifest)) return;
+    const kind = manifest.kind;
+    const range = positions[documentIndex]?.positionIndex.get("kind");
+    errors.push({
+      documentIndex,
+      code: "SCHEMA_VIOLATION",
+      message: `${KIND_AS_TEXT}; this document's kind is ${describeValue2(kind)}, so the document is not loaded.`,
+      path: "kind",
+      ...range ? { range } : {}
+    });
+    manifests[documentIndex] = null;
+  });
+  return errors;
+}
+var KIND_AS_TEXT = "'kind' must be the name of a kind, such as 'Telo.Definition' or '<Alias>.<Kind>', written as text";
+function writesNonTextKind(value2) {
+  if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return false;
+  const kind = value2.kind;
+  return kind !== void 0 && kind !== null && typeof kind !== "string" && !isExpansionSentinel(kind);
+}
+function scopeEntryKindProblem(kind) {
+  return `${KIND_AS_TEXT}; it is ${describeValue2(kind)}, so the scope entry declares nothing.`;
+}
+function describeValue2(value2) {
+  if (Array.isArray(value2)) return "a list";
+  if (typeof value2 === "object") return "a mapping or a tagged value";
+  return `the ${typeof value2} ${JSON.stringify(value2)}`;
+}
+
 // ../../analyzer/nodejs/src/manifest-visitor.ts
 var NESTED_REF_ENTRY = { refs: [], uses: [], isArray: false };
 function walkRefValues(value2, path, cb, authored) {
@@ -91143,7 +92109,7 @@ function walkRefValues(value2, path, cb, authored) {
     return;
   }
   for (const [k, v] of Object.entries(obj)) {
-    walkRefValues(v, path ? `${path}.${k}` : k, cb, authored);
+    walkRefValues(v, appendConcreteKey(path, k), cb, authored);
   }
 }
 function moduleScopes(options) {
@@ -91171,6 +92137,7 @@ function visitManifest(resources, registry, visitor, options = {}) {
       if (wantsRefs || wantsScope) {
         const scopeRefEntries = [];
         const declarations = [];
+        const scopeKindEntries = [];
         for (const site of sites) {
           if (site.scopes.length === 0) continue;
           const items = Array.isArray(site.data) ? site.data : [site.data];
@@ -91184,12 +92151,16 @@ function visitManifest(resources, registry, visitor, options = {}) {
               });
               return;
             }
+            if (writesNonTextKind(v)) {
+              scopeKindEntries.push({ path: declarationPath, kind: v.kind });
+              return;
+            }
             declarations.push({ manifest: v, path: declarationPath });
           });
         }
         scopes = declaredScopes(sites);
         if (wantsScope) {
-          visitor.onScope({ source: r, holder, scopes, declarations, scopeRefEntries });
+          visitor.onScope({ source: r, holder, scopes, declarations, scopeRefEntries, scopeKindEntries });
         }
         if (wantsRefs) {
           for (const reached of sites) {
@@ -91242,7 +92213,7 @@ function visitManifest(resources, registry, visitor, options = {}) {
         });
       };
       for (const [key3, value2] of Object.entries(r)) {
-        walkRefValues(value2, key3, emitNested, options.authoredReferenceForms === true);
+        walkRefValues(value2, appendConcreteKey("", key3), emitNested, options.authoredReferenceForms === true);
       }
     }
     if (wantsCel) {
@@ -91303,20 +92274,20 @@ function readArgumentMapDefault(property) {
 }
 function stepArgumentMapOf(itemSchema, root, itemLocation) {
   const candidates = [];
-  const enter3 = (raw, location2) => {
+  const enter4 = (raw, location2) => {
     const ref = raw.$ref;
     const node = resolveLocalRef2(raw, root) ?? raw;
     const at2 = typeof ref === "string" ? ref.startsWith("#/") ? ref.slice(2).split("/").join(".") : void 0 : location2;
     candidates.push({ node, location: at2 });
     return { node, at: at2 };
   };
-  const base = enter3(itemSchema, itemLocation);
+  const base = enter4(itemSchema, itemLocation);
   for (const key3 of ["oneOf", "anyOf", "allOf"]) {
     const variants = base.node[key3];
     if (!Array.isArray(variants)) continue;
     variants.forEach((variant, i) => {
       if (variant && typeof variant === "object") {
-        enter3(variant, base.at === void 0 ? void 0 : `${base.at}.${key3}[${i}]`);
+        enter4(variant, base.at === void 0 ? void 0 : `${base.at}.${key3}[${i}]`);
       }
     });
   }
@@ -91543,7 +92514,7 @@ function walkSchema(node, path, visited, claimedBranches, onSlot) {
   }
   for (const [key3, value2] of Object.entries(obj)) {
     if (key3 === "x-telo-ref" || key3 === "examples" || key3 === "default") continue;
-    walkSchema(value2, path ? `${path}.${key3}` : key3, visited, claimedBranches, onSlot);
+    walkSchema(value2, appendConcreteKey(path, key3), visited, claimedBranches, onSlot);
   }
 }
 var REST_INPUTS_CODE = "X_TELO_REF_INVALID_REST_INPUTS";
@@ -91670,23 +92641,19 @@ function canonicalKindOf(definition) {
   return module ? `${module}.${name2}` : name2;
 }
 function kindIsA(kind, ancestor, resolve2) {
-  const seen = /* @__PURE__ */ new Set();
-  const queue = [kind];
-  while (queue.length > 0) {
-    const current2 = queue.shift();
-    if (current2 === ancestor) return true;
-    if (seen.has(current2)) continue;
-    seen.add(current2);
-    const definition = resolve2(current2);
-    if (!definition) continue;
-    const { extends: parent, capability } = definition;
-    if (typeof parent === "string") {
-      const resolved2 = resolve2(parent, definition);
-      queue.push(resolved2 ? canonicalKindOf(resolved2) : parent);
-    }
-    if (typeof capability === "string" && capability !== current2) queue.push(capability);
+  if (kind === ancestor) return true;
+  const definition = resolve2(kind);
+  if (!definition) return false;
+  if (isRosterEntry(ancestor)) {
+    const capability = inheritedCapability(definition, resolve2);
+    return capability !== void 0 && rolesUnder(ancestor).includes(capability);
   }
-  return false;
+  return [definition, ...ancestorChain(definition, resolve2)].some((current2) => {
+    const written2 = current2.extends;
+    if (typeof written2 !== "string") return false;
+    const parent = resolve2(written2, current2);
+    return (parent ? canonicalKindOf(parent) : written2) === ancestor;
+  });
 }
 function coReferrerSlotKinds(definition, pointer2, resolve2) {
   const path = pointerToPath(pointer2);
@@ -91882,18 +92849,17 @@ var ROOT_INSTANCE = "";
 function moduleInstanceTreeOfSet(manifests) {
   const rootModules = /* @__PURE__ */ new Set();
   for (const m of manifests) {
-    if ((m.kind === "Telo.Application" || m.kind === "Telo.Library") && typeof m.metadata?.name === "string") {
-      rootModules.add(m.metadata.name);
-    }
+    const identity = moduleIdentityOfDocument(m);
+    if ((m.kind === "Telo.Application" || m.kind === "Telo.Library") && identity !== void 0) rootModules.add(identity);
   }
   const ownerOf2 = (module) => typeof module !== "string" || rootModules.has(module) ? ROOT_INSTANCE : module;
   const importsBy = /* @__PURE__ */ new Map();
   const shared = /* @__PURE__ */ new Set();
   const add = (meta, module, holders, field) => {
-    if (typeof meta.name !== "string" || typeof meta.resolvedModuleName !== "string") return;
+    if (typeof meta.name !== "string" || typeof meta.resolvedModule !== "string") return;
     const imp = {
       alias: meta.name,
-      target: meta.resolvedModuleName,
+      target: meta.resolvedModule,
       ...typeof meta.resolvedSource === "string" ? { source: meta.resolvedSource } : {},
       ...holders ? { holders } : {},
       ...meta.sharedLibrary === true ? { shared: true } : {},
@@ -91922,7 +92888,7 @@ function moduleInstanceTreeOfSet(manifests) {
     aliasOf: (imp) => imp.alias,
     holdersOf: (imp) => imp.holders ?? [],
     isShared: (module) => shared.has(module),
-    nameOf: (module) => module
+    nameOf: (module) => printedModuleName(module)
   });
   return { tree, rootModules };
 }
@@ -92020,17 +92986,9 @@ function isPlainRefValue(value2) {
 var buildObserver;
 function classifyStep(step, itemSchema, rootSchema) {
   if (!itemSchema) return {};
-  const branches = Array.isArray(itemSchema.oneOf) ? itemSchema.oneOf : [];
-  let variant;
-  let variantLabel;
-  for (const raw of branches) {
-    const branch = resolveLocalRef(raw, rootSchema);
-    const required = Array.isArray(branch?.required) ? branch.required : [];
-    if (required.length === 0 || !required.every((key3) => step[key3] !== void 0)) continue;
-    variant = [...required].sort().join("+");
-    if (typeof branch?.title === "string") variantLabel = branch.title;
-    break;
-  }
+  const matched = matchedVariant(step, itemSchema, rootSchema);
+  const variant = matched?.variant;
+  const variantLabel = matched?.label;
   let predicate;
   let predicateField;
   for (const [key3, propSchema] of propertySchemas(itemSchema)) {
@@ -92048,6 +93006,51 @@ function classifyStep(step, itemSchema, rootSchema) {
     ...variantLabel ? { variantLabel } : {},
     ...predicate ? { predicate, predicateField } : {}
   };
+}
+function matchedVariant(step, itemSchema, rootSchema) {
+  const branches = [
+    ...Array.isArray(itemSchema.oneOf) ? itemSchema.oneOf : [],
+    ...Array.isArray(itemSchema.anyOf) ? itemSchema.anyOf : []
+  ];
+  for (const raw of branches) {
+    const branch = resolveLocalRef(raw, rootSchema);
+    const required = Array.isArray(branch?.required) ? branch.required : [];
+    if (!branch || required.length === 0 || !required.every((key3) => step[key3] !== void 0)) continue;
+    return {
+      variant: [...required].sort().join("+"),
+      ...typeof branch.title === "string" ? { label: branch.title } : {},
+      schema: branch
+    };
+  }
+  return void 0;
+}
+function stepBranches(step, path, itemSchema, rootSchema) {
+  const matched = itemSchema ? matchedVariant(step, itemSchema, rootSchema) : void 0;
+  if (!matched) return [];
+  const out = [];
+  const add = (at2, value2) => {
+    out.push({ path: at2, empty: !Array.isArray(value2) || value2.length === 0 });
+  };
+  const read2 = (holder, schema4, at2) => {
+    for (const [key3, propSchema] of propertySchemas(schema4)) {
+      const role = topologyRoleOf(propSchema);
+      const value2 = holder[key3];
+      if (role === "branch") add(appendConcreteKey(at2, key3), value2);
+      else if (role === "case-map" && value2 && typeof value2 === "object" && !Array.isArray(value2)) {
+        for (const [caseKey, arr] of Object.entries(value2)) {
+          if (Array.isArray(arr)) add(appendConcreteKey(appendConcreteKey(at2, key3), caseKey), arr);
+        }
+      } else if (role === "branch-list" && Array.isArray(value2)) {
+        const entrySchema = resolveLocalRef(propSchema.items, rootSchema);
+        if (!entrySchema) continue;
+        value2.forEach((entry2, i) => {
+          if (entry2 && typeof entry2 === "object") read2(entry2, entrySchema, `${appendConcreteKey(at2, key3)}[${i}]`);
+        });
+      }
+    }
+  };
+  read2(step, matched.schema, path);
+  return out;
 }
 function expressionSource2(value2) {
   if (typeof value2 === "string") return value2;
@@ -92067,7 +93070,7 @@ function stepSlotsAt(path, step, walk7) {
     const inline = written2 !== null && typeof written2 === "object" && !Array.isArray(written2) && isInlineDeclaration(written2);
     refSlots.push({
       key: key3,
-      path: `${path}.${key3}`,
+      path: appendConcreteKey(path, key3),
       kinds: slot.kinds,
       uses: possibleUses(slot),
       ...inline ? { inline: true } : {}
@@ -92084,8 +93087,8 @@ function stepSlotsAt(path, step, walk7) {
     const { use, unresolved: unresolved2, unresolvedReason, useBy } = resolveUseAtSite(entry2, step, key3, schemaDefault);
     places2.push({
       step: path,
-      path: `${path}.${key3}`,
-      slot: `${walk7.slotPrefix}.${key3}`,
+      path: appendConcreteKey(path, key3),
+      slot: appendConcreteKey(walk7.slotPrefix, key3),
       toName: targetName,
       written: written2,
       kinds: slot.kinds,
@@ -92105,7 +93108,7 @@ function walkSteps(steps, arrayPath, parent, walk7) {
       walkSteps(data2, path, stepPath2, walk7);
     } else if (role === "case-map" && data2 && typeof data2 === "object" && !Array.isArray(data2)) {
       for (const [caseKey, arr] of Object.entries(data2)) {
-        if (Array.isArray(arr)) walkSteps(arr, `${path}.${caseKey}`, stepPath2, walk7);
+        if (Array.isArray(arr)) walkSteps(arr, appendConcreteKey(path, caseKey), stepPath2, walk7);
       }
     } else if (role === "branch-list" && Array.isArray(data2)) {
       const entrySchema = resolveLocalRef(itemsSchema, walk7.rootSchema);
@@ -92119,7 +93122,7 @@ function walkSteps(steps, arrayPath, parent, walk7) {
             entry2[subKey],
             subRole,
             subSchema.items,
-            `${path}[${i}].${subKey}`,
+            appendConcreteKey(`${path}[${i}]`, subKey),
             stepPath2
           );
         }
@@ -92134,6 +93137,7 @@ function walkSteps(steps, arrayPath, parent, walk7) {
     const path = `${arrayPath}[${index}]`;
     const { variant, variantLabel, predicate, predicateField } = classifyStep(value2, walk7.itemSchema, walk7.rootSchema);
     const { refSlots, places: places2 } = stepSlotsAt(path, value2, walk7);
+    const branches = stepBranches(value2, path, walk7.itemSchema, walk7.rootSchema);
     walk7.steps.push({
       path,
       array: arrayPath,
@@ -92144,14 +93148,15 @@ function walkSteps(steps, arrayPath, parent, walk7) {
       ...variantLabel ? { variantLabel } : {},
       ...predicate ? { predicate, predicateField } : {},
       ...parent ? { parent } : {},
-      ...refSlots.length > 0 ? { refSlots } : {}
+      ...refSlots.length > 0 ? { refSlots } : {},
+      ...branches.length > 0 ? { branches } : {}
     });
     walk7.places.push(...places2);
     if (!walk7.itemSchema) return;
     for (const [key3, propSchema] of propertySchemas(walk7.itemSchema)) {
       const role = topologyRoleOf(propSchema);
       if (!role) continue;
-      dispatchRole(value2[key3], role, propSchema.items, `${path}.${key3}`, path);
+      dispatchRole(value2[key3], role, propSchema.items, appendConcreteKey(path, key3), path);
     }
   });
 }
@@ -92179,10 +93184,11 @@ function stepsOf(manifest, registry, options) {
     if (!isStepSlot(propSchema)) continue;
     const value2 = manifest[key3];
     if (!Array.isArray(value2)) continue;
-    walkSteps(value2, key3, void 0, {
+    const list6 = appendConcreteKey("", key3);
+    walkSteps(value2, list6, void 0, {
       rootSchema: schema4,
       itemSchema: resolveLocalRef(propSchema.items, schema4),
-      slotPrefix: `${key3}[]`,
+      slotPrefix: `${list6}[]`,
       steps,
       places: places2
     });
@@ -92324,10 +93330,10 @@ function isGraphDeclaration(manifest) {
   return !!manifest.metadata?.name && !!manifest.kind && !isKindDocumentOrImport(manifest) && !isScopeMemberDeclaration(manifest);
 }
 function linkReference(linking, place2, writer, module, within5, form2) {
-  const { names, reading: reading3 } = linking;
+  const { names: names2, reading: reading3 } = linking;
   const answering = {
-    resolve: (name2, fromModule, inScope) => names.locate(name2, fromModule, inScope)?.declaration,
-    inModule: (name2, inModule, importPath) => names.inModule(name2, inModule, importPath)
+    resolve: (name2, fromModule, inScope) => names2.locate(name2, fromModule, inScope)?.declaration,
+    inModule: (name2, inModule, importPath) => names2.inModule(name2, inModule, importPath)
   };
   const written2 = place2.written;
   const reference = refSentinelTarget2(written2) ?? (isResolvedReference(written2) ? written2 : void 0);
@@ -92337,7 +93343,7 @@ function linkReference(linking, place2, writer, module, within5, form2) {
     if (to === void 0) return void 0;
     const name2 = reading3.nameOf(to);
     if (name2 === void 0) return to;
-    return reExportedOwner(reading3.manifestOf(to), names.declarationsOf(name2), reading3.manifestOf) ?? to;
+    return reExportedOwner(reading3.manifestOf(to), names2.declarationsOf(name2), reading3.manifestOf) ?? to;
   };
   const linked = (to, found2) => {
     const owner = owned3(to);
@@ -92346,15 +93352,15 @@ function linkReference(linking, place2, writer, module, within5, form2) {
   if (lookup2?.by === "bound") return { ...linked(answerLookup(lookup2, answering)), bound: true };
   const instanceThrough = () => {
     if (lookup2?.by !== "imported") return void 0;
-    const declared2 = names.declarationsOf(lookup2.name).filter((d) => reading3.moduleOf(d) === lookup2.module);
+    const declared2 = names2.declarationsOf(lookup2.name).filter((d) => reading3.moduleOf(d) === lookup2.module);
     if (declared2.length === 0) return void 0;
     if (declared2.length === 1) return declared2[0];
     return answerLookup(lookup2, answering);
   };
   if (form2 === "step") {
-    return linked(instanceThrough() ?? names.locate(place2.toName, module, within5)?.declaration);
+    return linked(instanceThrough() ?? names2.locate(place2.toName, module, within5)?.declaration);
   }
-  const found = names.locate(place2.toName, module, within5);
+  const found = names2.locate(place2.toName, module, within5);
   if (form2 === "member") return linked(found?.declaration, found);
   const ownInstance = () => {
     const path = importPathOf(writer);
@@ -92363,7 +93369,7 @@ function linkReference(linking, place2, writer, module, within5, form2) {
     if (!path || declaration === void 0 || reading3.scoped(declaration) || reading3.moduleOf(declaration) !== own2) {
       return void 0;
     }
-    return names.inModule(reading3.nameOf(declaration), own2, path);
+    return names2.inModule(reading3.nameOf(declaration), own2, path);
   };
   return linked(instanceThrough() ?? ownInstance() ?? found?.declaration, found);
 }
@@ -92391,9 +93397,9 @@ function buildCallGraph(resources, registry, options = {}) {
     nodes.set(node.id, node);
   }
   const topLevel2 = [...nodes.values()];
-  const names = new ScopedNameResolver(topLevel2, NODE_READING);
+  const names2 = new ScopedNameResolver(topLevel2, NODE_READING);
   const linking = {
-    names,
+    names: names2,
     reading: {
       nameOf: (node) => node.name,
       moduleOf: (node) => declaringModule(node.manifest),
@@ -92425,6 +93431,7 @@ function buildCallGraph(resources, registry, options = {}) {
       }
       if (fact.parent !== void 0) step.parent = `${node.id}#${fact.parent}`;
       if (fact.refSlots) step.refSlots = [...fact.refSlots];
+      if (fact.branches) step.branches = [...fact.branches];
       nodes.set(step.id, step);
       collected.push(step);
     }
@@ -92459,7 +93466,7 @@ function buildCallGraph(resources, registry, options = {}) {
       if (!key3.startsWith(`${ownerId}\0`) || boundEdges.has(edge)) continue;
       const within5 = scopeSiteAtPath(holder, scopes, edge.path);
       if (within5) edge.within = within5;
-      const found = names.locate(edge.toName, module, within5);
+      const found = names2.locate(edge.toName, module, within5);
       if (!found?.address.scope) continue;
       edge.to = found.declaration.id;
       edge.scoped = true;
@@ -92487,7 +93494,7 @@ function buildCallGraph(resources, registry, options = {}) {
         members2.push(node);
         declared2.push({ node, site, references });
       }
-      names.declareScope(site, members2);
+      names2.declareScope(site, members2);
     }
     for (const { node, site, references } of declared2) {
       for (const place2 of references.places) {
@@ -92562,8 +93569,8 @@ function buildCallGraph(resources, registry, options = {}) {
   const callNames = moduleCallNamesByModule(resources);
   const rootModules = /* @__PURE__ */ new Set();
   for (const manifest of resources) {
-    const name2 = manifest.metadata?.name;
-    if (isModuleKind(manifest.kind) && typeof name2 === "string") rootModules.add(name2);
+    const identity = isModuleKind(manifest.kind) ? moduleIdentityOfDocument(manifest) : void 0;
+    if (identity !== void 0) rootModules.add(identity);
   }
   const moduleKeyOf = (manifest) => {
     const key3 = declaringModuleKey(manifest);
@@ -92594,7 +93601,7 @@ function buildCallGraph(resources, registry, options = {}) {
         moduleCall: true
       };
       const callee = own2 ? callees.inModule(toName, module) : void 0;
-      const target = callee && (reExportedOwner(callee.manifest, names.declarationsOf(callee.name), (n) => n.manifest) ?? callee);
+      const target = callee && (reExportedOwner(callee.manifest, names2.declarationsOf(callee.name), (n) => n.manifest) ?? callee);
       if (target) edge.to = target.id;
       edges.push(edge);
     }
@@ -92634,8 +93641,8 @@ function buildCallGraph(resources, registry, options = {}) {
     // declaration that name has — and, where a flattened set has several, the
     // first in declaration order. A caller that must tell two apart holds a
     // node id, which carries the module.
-    resource: (kind, name2) => nodes.get(resourceId(kind, name2)) ?? names.declarationsOf(name2).find((n) => n.kind === kind),
-    resourceByName: (name2, fromModule) => names.resolve(name2, fromModule),
+    resource: (kind, name2) => nodes.get(resourceId(kind, name2)) ?? names2.declarationsOf(name2).find((n) => n.kind === kind),
+    resourceByName: (name2, fromModule) => names2.resolve(name2, fromModule),
     steps: (ownerId) => stepsByOwner.get(ownerId) ?? [],
     controlEdges: () => edges.filter(reachesTarget),
     lifetimeDomainOf: (id) => domainsOf().domainOf(id)
@@ -92738,7 +93745,7 @@ function lifetimeDomains(resources, nodes, libraries) {
     return keyed.sort((a, b) => a.rank - b.rank || a.index - b.index).map(({ node }) => node);
   };
   const domain = /* @__PURE__ */ new Map();
-  const assign2 = (instance, inherited) => {
+  const assign3 = (instance, inherited) => {
     const via = instance.via;
     const own2 = via?.shared ? void 0 : instance.holders.length > 0 ? {
       key: pathKey2(instance.module, instance.path),
@@ -92748,9 +93755,9 @@ function lifetimeDomains(resources, nodes, libraries) {
       ...via.source !== void 0 ? { source: via.source } : {}
     } : inherited;
     domain.set(instance, own2);
-    for (const child of instance.imports) assign2(child, own2);
+    for (const child of instance.imports) assign3(child, own2);
   };
-  assign2(tree, void 0);
+  assign3(tree, void 0);
   const coInstances = /* @__PURE__ */ new Map();
   const instanceOf = (instance) => {
     const known = coInstances.get(instance);
@@ -92976,13 +93983,13 @@ function templateTargetProblems(definition, capability, nearest, capabilityOf, w
     });
   }
   const entries2 = Array.isArray(definition.resources) ? definition.resources : [];
-  const names = [];
+  const names2 = [];
   let anyDynamic = false;
   for (const entry2 of entries2) {
     const metadata = entry2?.metadata;
     if (metadata?.xTeloOrigin) continue;
     const name2 = metadata?.name;
-    if (typeof name2 === "string") names.push(name2);
+    if (typeof name2 === "string") names2.push(name2);
     else if (name2 !== void 0) anyDynamic = true;
   }
   raw.forEach((item, index) => {
@@ -93009,8 +94016,8 @@ function templateTargetProblems(definition, capability, nearest, capabilityOf, w
       return;
     }
     const name2 = localRefName(item);
-    if (names.includes(name2) || anyDynamic) return;
-    const listed = (written2 ?? names).filter((each) => each !== name2);
+    if (names2.includes(name2) || anyDynamic) return;
+    const listed = (written2 ?? names2).filter((each) => each !== name2);
     const suggestion = nearest?.(name2, listed);
     problems.push({
       code: "TEMPLATE_TARGET_UNKNOWN",
@@ -93146,18 +94153,18 @@ function observedEntriesReached(definition, registry, options) {
   if (Array.isArray(written2.targets)) {
     written2.targets.forEach((item, index) => {
       if (plainTargets.has(index)) return;
-      const names = /* @__PURE__ */ new Set();
-      namesWithin(item, names);
-      for (const name2 of names) reach(name2);
+      const names2 = /* @__PURE__ */ new Set();
+      namesWithin(item, names2);
+      for (const name2 of names2) reach(name2);
     });
   }
   while (queue.length > 0) {
     const name2 = queue.pop();
     const construct = constructs.get(name2);
     if (construct !== void 0) {
-      const names = /* @__PURE__ */ new Set();
-      namesWithin(construct, names);
-      for (const found of names) reach(found);
+      const names2 = /* @__PURE__ */ new Set();
+      namesWithin(construct, names2);
+      for (const found of names2) reach(found);
       continue;
     }
     const entry2 = entries2.get(name2);
@@ -93277,44 +94284,9 @@ function bodyResourcesFor(defs, aliases, scopes, familiesOf = () => void 0, mayH
   });
 }
 
-// ../../analyzer/nodejs/src/manifest-path.ts
-function navigateConcretePath2(root, path) {
-  let current2 = root;
-  for (const segment2 of path.split(".")) {
-    if (!segment2) continue;
-    const match = segment2.match(/^([^[]*)((?:\[\d+\])*)$/);
-    if (!match) return void 0;
-    if (match[1]) {
-      if (current2 === null || typeof current2 !== "object") return void 0;
-      current2 = current2[match[1]];
-    }
-    for (const index of match[2].matchAll(/\[(\d+)\]/g)) {
-      if (!Array.isArray(current2)) return void 0;
-      current2 = current2[Number(index[1])];
-    }
-  }
-  return current2;
-}
-function assignConcretePath(root, path, value2) {
-  const keys = [];
-  for (const segment2 of path.split(".")) {
-    const match = segment2.match(/^([^[]*)((?:\[\d+\])*)$/);
-    if (!match) throw new Error(`manifest path '${path}' is not a concrete path`);
-    if (match[1]) keys.push(match[1]);
-    for (const index of match[2].matchAll(/\[(\d+)\]/g)) keys.push(Number(index[1]));
-  }
-  const last = keys.pop();
-  let container = root;
-  for (const key3 of keys) container = container?.[key3];
-  if (last === void 0 || container === null || typeof container !== "object") {
-    throw new Error(`manifest path '${path}' addresses no value in the resource`);
-  }
-  setOwnProperty(container, last, value2);
-}
-
 // ../../analyzer/nodejs/src/cel-scope-query.ts
 function joinPath2(base, segment2) {
-  return base ? `${base}.${segment2}` : segment2;
+  return appendConcreteKey(base, segment2);
 }
 var CelScopeQuery = class {
   constructor(declarations, ctx, moduleCallNames3, celEnv) {
@@ -93322,7 +94294,8 @@ var CelScopeQuery = class {
     const { defs, aliases, aliasesByModule, libraries } = ctx;
     const rootModules = /* @__PURE__ */ new Set();
     for (const m of declarations.moduleDocuments()) {
-      if (m.metadata?.name) rootModules.add(m.metadata.name);
+      const identity = moduleIdentityOfDocument(m);
+      if (identity) rootModules.add(identity);
     }
     const scopes = { aliasesByModule, rootModules, libraries };
     const observed = [...observedDeclarations(declarations, defs, aliases, scopes)];
@@ -93459,7 +94432,7 @@ var CelScopeQuery = class {
         joinPath2(joinPath2(joinPath2(base, "schema"), "properties"), parts[i])
       ];
       const hit = candidates.find(
-        (candidate) => navigateConcretePath2(origin2.manifest, candidate) !== void 0
+        (candidate) => navigateConcretePath(origin2.manifest, candidate) !== void 0
       );
       if (!hit) return void 0;
       base = hit;
@@ -93480,7 +94453,7 @@ var CelScopeQuery = class {
     const from = annotated["x-telo-context-from"];
     if (typeof from === "string") {
       const holderPath = (matchedScope ? getContextHolderPath(sitePath, matchedScope) : void 0) ?? "";
-      const holder = holderPath ? navigateConcretePath2(root, holderPath) : root;
+      const holder = holderPath ? navigateConcretePath(root, holderPath) : root;
       if (!holder || typeof holder !== "object") return void 0;
       const reading3 = readContextFrom(from, holder, {
         contextHolderAt: { root, path: holderPath },
@@ -93595,9 +94568,9 @@ var CelScopeQuery = class {
   }
 };
 function commonVariant(variants) {
-  const names = Object.keys(variants[0].bindings);
+  const names2 = Object.keys(variants[0].bindings);
   const bindings = {};
-  for (const name2 of names) bindings[name2] = commonShape(variants.map((v) => v.bindings[name2]));
+  for (const name2 of names2) bindings[name2] = commonShape(variants.map((v) => v.bindings[name2]));
   return { bindings, referrers: variants.flatMap((v) => v.referrers) };
 }
 function commonShape(shapes) {
@@ -94029,7 +95002,7 @@ function bodyDeclarationRequests(requests, siblings, module) {
     const below2 = base.declarationsOf(name2);
     return sibling ? [sibling, ...below2.filter((d) => MANIFEST_READING.moduleOf(d) !== module)] : below2;
   };
-  const names = {
+  const names2 = {
     declarationsOf,
     scopeMember: (name2, within5) => base.scopeMember(name2, within5),
     inModule: (name2, inModule, importPath) => inModule === module && byName2.has(name2) ? byName2.get(name2) : base.inModule(name2, inModule, importPath),
@@ -94046,7 +95019,7 @@ function bodyDeclarationRequests(requests, siblings, module) {
     }
   };
   return {
-    names,
+    names: names2,
     kindDocuments: () => requests.kindDocuments(),
     moduleDocuments: () => requests.moduleDocuments(),
     published: () => requests.published(),
@@ -94076,9 +95049,9 @@ function slotRestInputs(site) {
   return site.refs.length > 0 && siteRefEntry(site).restInputs === "data" ? { slotPath: site.path } : void 0;
 }
 function holderPassedNames(holder) {
-  const names = holderInputNames(holder);
-  for (const { member } of holder.fed) if (!names.includes(member)) names.push(member);
-  return names;
+  const names2 = holderInputNames(holder);
+  for (const { member } of holder.fed) if (!names2.includes(member)) names2.push(member);
+  return names2;
 }
 function contractScopeOf(ctx) {
   return analyzerContractScope(
@@ -94152,7 +95125,7 @@ function slotCallSites(manifest, sites, ctx) {
     if (inputsPath === void 0) continue;
     const invoke = site.data;
     if (!invoke || typeof invoke !== "object" || Array.isArray(invoke)) continue;
-    const values = navigateConcretePath2(manifest, inputsPath);
+    const values = navigateConcretePath(manifest, inputsPath);
     const completed = slotCompleted(site, manifest);
     const holder = slotHolderInputs(site);
     const restInputs = slotRestInputs(site);
@@ -94176,7 +95149,7 @@ function slotCompletedWhenPath(site) {
 }
 function slotCompleted(site, manifest) {
   const path = slotCompletedWhenPath(site);
-  return path !== void 0 && navigateConcretePath2(manifest, path) === true ? true : void 0;
+  return path !== void 0 && navigateConcretePath(manifest, path) === true ? true : void 0;
 }
 function slotArgumentMapDefault(site) {
   for (const ref of site.refs) {
@@ -94225,11 +95198,12 @@ function templateCallSite(manifest, ctx) {
     const definition2 = scope.resolveIn(target.kind, module);
     const aliases = moduleAliasScope(manifest.metadata, ctx.aliases, ctx.aliasesByModule);
     const siblings = bodyEntryDeclarations(manifest, module);
-    const entry2 = target.entry && {
-      ...target.entry,
-      metadata: { ...target.entry.metadata, module },
+    const written2 = target.entry && withCanonicalBodySchemaIds(target.entry, module, aliases);
+    const entry2 = written2 && {
+      ...written2,
+      metadata: { ...written2.metadata, module },
       inputType: withCanonicalRefSentinels(
-        target.entry.inputType,
+        written2.inputType,
         module,
         (alias, name2) => aliases?.declaringModule(alias, name2)
       )
@@ -94300,7 +95274,7 @@ function valueSchemaSites(manifest, defSchema, ctx) {
         const keyed = keyedMapAt(slot, path, member);
         if (keyed && !keyedMaps.has(keyed.path)) {
           keyedMaps.add(keyed.path);
-          const map3 = navigateConcretePath2(manifest, keyed.path);
+          const map3 = navigateConcretePath(manifest, keyed.path);
           const keys = keyedMapSchema(type, keyed.map.node, keyed.map.pattern, () => ({}));
           if (keys && isWrittenMap(map3)) out.push({ path: keyed.path, value: map3, schema: keys, from: label2 });
         }
@@ -94481,10 +95455,10 @@ function serializableSites(kindSchema, resource, external) {
   walk7(kindSchema, kindSchema, resource, []);
   return sites;
 }
-function serializableProblems(kindSchema, resource, shapeOf3, external) {
+function serializableProblems(kindSchema, resource, shapeOf4, external) {
   const problems = [];
   for (const site of serializableSites(kindSchema, resource, external)) {
-    const shape = shapeOf3(site.value);
+    const shape = shapeOf4(site.value);
     if (!shape) continue;
     const live = site.mode === "multipart" ? liveValueIn(shape, external, (member, holder) => holder === shape && isMultipartFileMember(member)) : liveValueIn(shape, external);
     if (!live) continue;
@@ -94830,14 +95804,14 @@ function withoutKeys(values, keys) {
 }
 function holderInputIssues(site, holder, contract, targetLabel2, ask) {
   const out = [];
-  const names = holderPassedNames(holder);
+  const names2 = holderPassedNames(holder);
   if (!site.omitted) {
     for (const key3 of Object.keys(site.values)) {
-      if (!names.includes(key3)) continue;
+      if (!names2.includes(key3)) continue;
       const fed = holder.fed.find(({ member }) => member === key3);
       const by = fed ? `the slot at '${holder.slotPath}', from the output of '${fed.from}'` : `the slot at '${holder.slotPath}' itself`;
       out.push({
-        path: `${site.path}.${key3}`,
+        path: appendConcreteKey(site.path, key3),
         targetLabel: targetLabel2,
         whole: true,
         message: `'${key3}' is passed to ${targetLabel2} by ${by}, so the 'inputs:' map may not write it \u2014 the call would carry it twice. Remove it from the map.`
@@ -95144,9 +96118,10 @@ function cloneForMutation(value2) {
   for (const key3 of Object.keys(value2)) {
     out[key3] = cloneForMutation(value2[key3]);
   }
+  carryAuthoredSchemaRef(value2, out);
   return inheritSchemaPlace(out, value2);
 }
-var joinPath4 = (prefix, rest) => !prefix ? rest : rest.startsWith("[") ? `${prefix}${rest}` : `${prefix}.${rest}`;
+var joinPath4 = (prefix, rest) => !prefix ? rest : joinConcretePath(prefix, rest);
 function bodyPlaceBeneath(current2, keys) {
   return current2 && { ...current2, keys: [...current2.keys ?? [], ...keys] };
 }
@@ -95644,7 +96619,7 @@ function entryImports(manifests, rootModules) {
   for (const { member, top, path } of scopedImportMembers(manifests)) {
     const topMeta = top.metadata;
     const meta = member.metadata;
-    if (!isEntry2(topMeta?.module) || typeof meta.name !== "string" || !meta.resolvedModuleName) continue;
+    if (!isEntry2(topMeta?.module) || typeof meta.name !== "string" || !meta.resolvedModule) continue;
     out.push({
       manifest: member,
       anchor: {
@@ -95707,8 +96682,8 @@ function reachedInstances(manifests, rootModules, entries2) {
 function importEdgeOf(m) {
   if (m.kind !== "Telo.Import") return void 0;
   const meta = m.metadata;
-  if (typeof meta?.name !== "string" || !meta.resolvedModuleName) return void 0;
-  return { manifest: m, alias: meta.name, target: meta.resolvedModuleName, ...meta.resolvedSource ? { source: meta.resolvedSource } : {} };
+  if (typeof meta?.name !== "string" || !meta.resolvedModule) return void 0;
+  return { manifest: m, alias: meta.name, target: meta.resolvedModule, ...meta.resolvedSource ? { source: meta.resolvedSource } : {} };
 }
 var ownerOf = (m) => m.metadata?.module;
 function topLevelImportEdges(manifests) {
@@ -95733,7 +96708,7 @@ function importAnchoredDiagnostic(code, module, via, message, written2) {
     severity: DiagnosticSeverity2.Error,
     code,
     source: SOURCE4,
-    message: `Imported library '${module}', reached through import '${via.alias}': ${message}`,
+    message: `Imported library '${printedModuleName(module)}', reached through import '${via.alias}': ${message}`,
     data: {
       filePath: via.filePath,
       path: via.path,
@@ -95842,9 +96817,9 @@ function readLibrary(docs, scope) {
     }
     return seen;
   };
-  const idsOf = (names) => {
+  const idsOf = (names2) => {
     const out = [];
-    for (const name2 of names) {
+    for (const name2 of names2) {
       const node = graph.resourceByName(name2, docs.module);
       if (node) out.push(node.id);
     }
@@ -95994,11 +96969,11 @@ function resolveRefSentinels(resources, aliases, aliasesByModule, resolution, de
 function resolveReferences(resources, aliases, aliasesByModule, resolution, defs) {
   const moduleOf22 = (r) => r.metadata?.module;
   const isForeign2 = isForwardedDeclaration;
-  const { local: names, exported: exportedBy, declared: declaredBy } = resolution;
+  const { local: names2, exported: exportedBy, declared: declaredBy } = resolution;
   const resolveTarget = (target, at2) => {
     const { alias, name: name2, indexes } = target;
     if (alias === void 0 || alias === "Self") {
-      const t = names.locate(name2, at2.module, at2.within);
+      const t = names2.locate(name2, at2.module, at2.within);
       return t.status === "resolved" ? resolvedReference(t.declaration.kind, name2, void 0, indexes) : void 0;
     }
     const scoped = scopedImportAt(alias, at2);
@@ -96007,7 +96982,7 @@ function resolveReferences(resources, aliases, aliasesByModule, resolution, defs
   };
   const scopedImportAt = (alias, at2) => {
     if (!at2.within) return void 0;
-    const t = names.locate(alias, at2.module, at2.within);
+    const t = names2.locate(alias, at2.module, at2.within);
     return t.status === "resolved" && t.address.scope && isScopedImport(t.declaration) ? t.declaration : void 0;
   };
   const resolveScopedExport = (member, alias, name2, writer) => {
@@ -96047,7 +97022,7 @@ function resolveReferences(resources, aliases, aliasesByModule, resolution, defs
   const holderAt = (address, resource) => {
     const scopes = defs ? declaredScopes(defs.referenceSites(resource, aliases, aliasesByModule)) : [];
     for (const scope of scopes) {
-      names.declareScope({ holder: address, field: scope.path }, scopeMembers(scope));
+      names2.declareScope({ holder: address, field: scope.path }, scopeMembers(scope));
     }
     return { address, scopes };
   };
@@ -96146,10 +97121,9 @@ function nestedAddress(holder, keys, declaration) {
   if (scope && typeof name2 === "string") {
     return scopeAddress({ holder: holder.address, field: scope.path }, name2);
   }
-  const place2 = keys.map((key3) => typeof key3 === "number" ? `[${key3}]` : `.${key3}`).join("");
   return scopeAddress(
     scopeSiteAt(holder.address, holder.scopes, keys) ?? holder.address.module,
-    `${holder.address.member}${place2}`
+    joinConcretePath(holder.address.member, concretePathOf(keys))
   );
 }
 
@@ -96169,8 +97143,8 @@ function resourceInputBinding(manifests, lookup2, aliases, aliasesByModule) {
   for (const m of manifests) {
     if (m.kind !== "Telo.Import") continue;
     const meta = m.metadata;
-    if (typeof meta.resolvedModuleName !== "string") continue;
-    const module = meta.resolvedModuleName;
+    if (typeof meta.resolvedModule !== "string") continue;
+    const module = meta.resolvedModule;
     const list6 = importsOf2.get(module);
     if (list6) list6.push(m);
     else importsOf2.set(module, [m]);
@@ -96193,7 +97167,7 @@ function resourceInputBinding(manifests, lookup2, aliases, aliasesByModule) {
     if (seen.has(visit4)) return void 0;
     const within5 = /* @__PURE__ */ new Set([...seen, visit4]);
     const reaching = importPath?.at(-1);
-    const shared = reaching === module;
+    const shared = (importsOf2.get(module) ?? []).some((m) => m.metadata.sharedLibrary === true);
     const candidates = (importsOf2.get(module) ?? []).filter(
       (m) => shared || reaching === void 0 || m.metadata?.name === reaching
     );
@@ -96290,7 +97264,7 @@ function syntheticOrigins(manifests) {
       let accumPath = path;
       let root = data2.resource;
       while (origin2) {
-        accumPath = accumPath ? `${origin2.pathFromParent}.${accumPath}` : origin2.pathFromParent;
+        accumPath = joinConcretePath(origin2.pathFromParent, accumPath);
         root = { kind: origin2.parentKind, name: origin2.parentName };
         current2 = named2().get(origin2.parentName);
         origin2 = readOrigin(current2);
@@ -96369,7 +97343,7 @@ function formatSegments(segments) {
   let out = "";
   for (const segment2 of segments) {
     if (typeof segment2 === "number") out += `[${segment2}]`;
-    else out += out ? `.${segment2}` : segment2;
+    else out = appendConcreteKey(out, segment2);
   }
   return out;
 }
@@ -97387,7 +98361,7 @@ function accessorFields(resource, sites) {
     const prototype = Object.getPrototypeOf(node);
     if (prototype !== Object.prototype && prototype !== null) return;
     for (const [key3, child] of Object.entries(node)) {
-      walk7(child, path === "" ? key3 : `${path}.${key3}`, [...keys, key3]);
+      walk7(child, appendConcreteKey(path, key3), [...keys, key3]);
     }
   };
   walk7(resource, "", []);
@@ -97440,7 +98414,7 @@ function accessorProblems(field, resolvedEarlier = () => false) {
     const prototype = Object.getPrototypeOf(node);
     if (prototype !== Object.prototype && prototype !== null) return;
     for (const [key3, child] of Object.entries(node)) {
-      walk7(child, `${at2}.${key3}`);
+      walk7(child, appendConcreteKey(at2, key3));
     }
   };
   walk7(value2, path);
@@ -97542,7 +98516,7 @@ function delegatedFields(resource, sites) {
     if (tagOf2(node)) return;
     if (Array.isArray(node)) node.forEach((item, index) => walk7(item, `${path}[${index}]`, [...keys, index]));
     else if (isPlainObject21(node)) {
-      for (const [key3, child] of Object.entries(node)) walk7(child, path === "" ? key3 : `${path}.${key3}`, [...keys, key3]);
+      for (const [key3, child] of Object.entries(node)) walk7(child, appendConcreteKey(path, key3), [...keys, key3]);
     }
   };
   walk7(resource, "", []);
@@ -97584,7 +98558,7 @@ function delegatedBindingOf(value2, path, writing = {}) {
     if (!holdsExpression2(node)) return { value: node };
     if (Array.isArray(node)) return { list: node.map((item, index) => bind(item, `${at2}[${index}]`)) };
     const map3 = {};
-    for (const [key3, child] of Object.entries(node)) setOwnProperty(map3, key3, bind(child, `${at2}.${key3}`));
+    for (const [key3, child] of Object.entries(node)) setOwnProperty(map3, key3, bind(child, appendConcreteKey(at2, key3)));
     return { map: map3 };
   };
   return bind(value2, path);
@@ -97664,7 +98638,7 @@ var RuleDeclarationViews = class {
       if (path !== "" && isInlineDeclaration(node)) return this.view(node, module, writer);
       let copy;
       for (const [key3, child] of Object.entries(node)) {
-        const read2 = walk7(child, path === "" ? key3 : `${path}.${key3}`);
+        const read2 = walk7(child, appendConcreteKey(path, key3));
         if (read2 !== child) (copy ??= { ...node })[key3] = read2;
       }
       return copy ?? node;
@@ -97685,7 +98659,7 @@ var moduleOf4 = (declaration) => {
   const module = declaration.metadata?.module;
   return typeof module === "string" ? module : void 0;
 };
-var joinPath5 = (prefix, path) => prefix === "" ? path : path.startsWith("[") ? `${prefix}${path}` : `${prefix}.${path}`;
+var joinPath5 = (prefix, path) => prefix === "" ? path : joinConcretePath(prefix, path);
 var usesOf = (uses) => uses === void 0 || uses.length === 0 ? ["call"] : uses;
 function walkReachable(manifest, kind, spec, env) {
   const root = env.view(manifest);
@@ -97827,45 +98801,31 @@ function referenceValueOf(value2) {
   return void 0;
 }
 function pathSegments(path) {
-  const out = [];
-  for (const segment2 of path.split(".")) {
-    const parsed2 = /^([^[\]]*)((?:\[\d+\])*)$/.exec(segment2);
-    if (!parsed2) return [segment2];
-    if (parsed2[1] !== "") out.push(parsed2[1]);
-    for (const index of parsed2[2].match(/\d+/g) ?? []) out.push(index);
-  }
-  return out;
+  const keys = parseConcretePath(path);
+  if (!keys) throw new Error(`'${path}' is not a concrete path`);
+  return keys.map(String);
 }
 function entryBoundary(concrete, shape) {
-  const c = concrete.split(".");
-  const s = shape.split(".");
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === "{}" || s[i].endsWith("[]")) return c.slice(0, i + 1).join(".");
-  }
-  return concrete;
+  const keys = parseConcretePath(concrete);
+  const segments = parseFieldPath(shape);
+  if (!keys || !segments) return concrete;
+  const at2 = segments.findIndex((segment2) => typeof segment2 === "object");
+  return at2 === -1 ? concrete : concretePathOf(keys.slice(0, at2 + 1));
 }
 function navigatePath2(value2, path) {
-  if (path === "") return value2;
+  const keys = parseConcretePath(path);
+  if (!keys) return void 0;
   let current2 = value2;
-  for (const segment2 of path.split(".")) {
-    const parsed2 = /^([^[\]]*)((?:\[\d+\])*)$/.exec(segment2);
-    if (!parsed2) return void 0;
-    const [, key3, indices] = parsed2;
-    if (key3 !== "") {
-      if (!isObject19(current2)) return void 0;
-      current2 = current2[key3];
-    }
-    for (const index of indices.match(/\d+/g) ?? []) {
-      if (!Array.isArray(current2)) return void 0;
-      current2 = current2[Number(index)];
-    }
+  for (const key3 of keys) {
+    if (typeof key3 === "number" ? !Array.isArray(current2) : !isObject19(current2)) return void 0;
+    current2 = current2[key3];
     if (current2 === void 0) return void 0;
   }
   return current2;
 }
 function entryShapeOf(shapes, collectionPath, isArray) {
-  const wanted = isArray ? `${collectionPath}[]` : `${collectionPath}.{}`;
-  return shapes.some((shape) => shape === wanted || shape.startsWith(`${wanted}.`)) ? wanted : void 0;
+  const wanted = fieldPathOf([...parseFieldPath(collectionPath) ?? [], { wildcard: isArray ? "[]" : "{}" }]);
+  return shapes.some((shape) => shape === wanted || concretePathBelow(shape, wanted) !== void 0) ? wanted : void 0;
 }
 var isModulePath = (value2) => !!value2 && typeof value2 === "object" && value2.engine === MODULE_PATH_ENGINE;
 function resolveEntry(value2, at2, resolver) {
@@ -97878,7 +98838,7 @@ function resolveEntry(value2, at2, resolver) {
   if (!isObject19(value2)) return { ok: true, value: value2 };
   const out = {};
   for (const [key3, child] of Object.entries(value2)) {
-    const site = resolver.siteAt(`${at2}.${key3}`);
+    const site = resolver.siteAt(appendConcreteKey(at2, key3));
     if (!site) {
       out[key3] = child;
       continue;
@@ -97888,7 +98848,7 @@ function resolveEntry(value2, at2, resolver) {
       out[key3] = isInlineDeclaration(child) ? resolver.inline(child) : child;
       continue;
     }
-    const resolved2 = resolveReference2(reference, site, `${at2}.${key3}`, resolver);
+    const resolved2 = resolveReference2(reference, site, appendConcreteKey(at2, key3), resolver);
     if (!resolved2.ok) return resolved2;
     out[key3] = resolved2.value;
   }
@@ -98152,7 +99112,7 @@ var PeerBinder = class {
     for (const [path, site] of sites) {
       const reference = referenceValueOf(navigatePath2(written2, path));
       if (!reference) continue;
-      const resolved2 = resolveReference2(reference, site, `${name2}.${path}`, resolver);
+      const resolved2 = resolveReference2(reference, site, joinConcretePath(appendConcreteKey("", name2), path), resolver);
       if (!resolved2.ok) return resolved2;
       value2 = replaceAt(value2, pathSegments(path), resolved2.value);
     }
@@ -98216,7 +99176,7 @@ var PeerBinder = class {
     const values = [];
     const resolver = this.resolver(referrer, (path) => sites.get(path));
     for (let i = 0; i < items.length; i++) {
-      const at2 = Array.isArray(raw) ? `${collectionPath}[${keys[i]}]` : `${collectionPath}.${keys[i]}`;
+      const at2 = Array.isArray(raw) ? `${collectionPath}[${keys[i]}]` : appendConcreteKey(collectionPath, keys[i]);
       const resolved2 = resolveEntry(items[i], at2, resolver);
       if (!resolved2.ok) return resolved2;
       values.push(resolved2.value);
@@ -98231,10 +99191,9 @@ var PeerBinder = class {
       const match = /^\[(\d+)\]/.exec(slotPath.slice(collectionPath.length));
       return match ? match[1] : void 0;
     }
-    if (!slotPath.startsWith(`${collectionPath}.`)) return void 0;
-    const rest = slotPath.slice(collectionPath.length + 1);
-    const dot = rest.indexOf(".");
-    return dot === -1 ? rest : rest.slice(0, dot);
+    const rest = concretePathBelow(slotPath, collectionPath);
+    const key3 = rest === void 0 ? void 0 : parseConcretePath(rest)?.[0];
+    return typeof key3 === "string" ? key3 : void 0;
   }
 };
 function bindingFailureReason(failure) {
@@ -98254,7 +99213,7 @@ function bindingFailureReason(failure) {
   }
 }
 function analyzerPeerBinder(registry, aliases, requests, slotAccepts, viewOf2, writing, reach, kindOf4) {
-  const names = requests.names;
+  const names2 = requests.names;
   const reading3 = namedShapeReading(requests);
   const effective = (declaration) => declaration && reading3(declaration);
   const declarationOf2 = (ref, from) => {
@@ -98263,9 +99222,9 @@ function analyzerPeerBinder(registry, aliases, requests, slotAccepts, viewOf2, w
     const lookup2 = referenceLookup(ref, void 0, () => void 0);
     if (lookup2?.by === "bound") {
       const { module, importPath, within: within5 } = lookup2;
-      if (within5) return effective(names.resolve(ref.name, module, within5));
+      if (within5) return effective(names2.resolve(ref.name, module, within5));
       return effective(
-        module !== void 0 && writing?.isDependency(module) ? writing.declaredIn(module, ref.name, importPath) : names.inModule(ref.name, module, importPath)
+        module !== void 0 && writing?.isDependency(module) ? writing.declaredIn(module, ref.name, importPath) : names2.inModule(ref.name, module, importPath)
       );
     }
     if (writing && typeof writerModule === "string" && writing.isDependency(writerModule)) {
@@ -98273,10 +99232,10 @@ function analyzerPeerBinder(registry, aliases, requests, slotAccepts, viewOf2, w
     }
     if (ref.alias && ref.alias !== "Self") {
       const module = aliases.moduleForAlias(ref.alias);
-      return module ? effective(names.inModule(ref.name, module, importPathThrough(from?.referrer, ref.alias))) : void 0;
+      return module ? effective(names2.inModule(ref.name, module, importPathThrough(from?.referrer, ref.alias))) : void 0;
     }
     return effective(
-      names.resolve(
+      names2.resolve(
         ref.name,
         from?.referrer.metadata?.module,
         from && scopeReadAt(from.referrer, from.path)
@@ -98289,7 +99248,7 @@ function analyzerPeerBinder(registry, aliases, requests, slotAccepts, viewOf2, w
       return target === void 0 ? void 0 : scope.declaredIn(target, ref.name, importPathThrough(writer, ref.alias));
     }
     const within5 = scopeReadAt(writer, path);
-    return (within5 && names.scopeMember(ref.name, within5)) ?? scope.declaredIn(module, ref.name, importPathOf(writer));
+    return (within5 && names2.scopeMember(ref.name, within5)) ?? scope.declaredIn(module, ref.name, importPathOf(writer));
   };
   const refSlotsOf = (kind) => registry.declaredReachOf({ kind }, aliases)?.references.map((reference) => reference.path);
   const refSitesOf = (manifest, kind) => {
@@ -98325,18 +99284,16 @@ function analyzerPeerBinder(registry, aliases, requests, slotAccepts, viewOf2, w
     ...kindOf4 ? { kindOf: kindOf4 } : {}
   });
 }
-function analyzerWritingModules(rootModules, aliasesByModule, names, libraries) {
+function analyzerWritingModules(rootModules, aliasesByModule, names2, libraries) {
   return {
     isDependency: (module) => !rootModules.has(module),
     moduleForAlias: (module, alias) => aliasesByModule.get(module)?.moduleForAlias(alias),
-    declaredIn: (module, name2, instance) => names.inModule(name2, module, instance) ?? libraries?.declaration(module, name2)
+    declaredIn: (module, name2, instance) => names2.inModule(name2, module, instance) ?? libraries?.declaration(module, name2)
   };
 }
 function analyzerPeersTarget(registry) {
   return (referrerKind, pointer2) => {
-    const implementations = registry.getByExtends(referrerKind).map(
-      (d) => d.metadata.module ? `${d.metadata.module}.${d.metadata.name}` : String(d.metadata.name)
-    );
+    const implementations = implementationsOf(registry, referrerKind);
     const candidates = [referrerKind, ...implementations];
     const path = pointerToPath(pointer2);
     let sawSchema = false;
@@ -98351,7 +99308,9 @@ function analyzerPeersTarget(registry) {
       const declared2 = registry.declaredReachOf({ kind });
       if (!declared2) continue;
       for (const { path: fieldPath } of declared2.references) {
-        if (fieldPath === `${path}[]` || fieldPath.startsWith(`${path}[].`) || fieldPath === `${path}.{}` || fieldPath.startsWith(`${path}.{}.`)) {
+        if ([fieldPathOf([...parseFieldPath(path) ?? [], { wildcard: "[]" }]), fieldPathOf([...parseFieldPath(path) ?? [], { wildcard: "{}" }])].some(
+          (entry2) => fieldPath === entry2 || concretePathBelow(fieldPath, entry2) !== void 0
+        )) {
           return "ok";
         }
       }
@@ -98364,9 +99323,7 @@ function analyzerPeersTarget(registry) {
 }
 function analyzerReferrerSlot(registry) {
   return (referrerKind, pointer2) => {
-    const implementations = registry.getByExtends(referrerKind).map(
-      (d) => d.metadata.module ? `${d.metadata.module}.${d.metadata.name}` : String(d.metadata.name)
-    );
+    const implementations = implementationsOf(registry, referrerKind);
     const path = pointerToPath(pointer2);
     let sawSchema = false;
     for (const kind of [referrerKind, ...implementations]) {
@@ -98383,9 +99340,7 @@ function analyzerReferrerSlot(registry) {
 }
 function analyzerReferrerDeclares(registry, shapes) {
   return (referrerKind, pointer2) => {
-    const implementations = registry.getByExtends(referrerKind).map(
-      (d) => d.metadata.module ? `${d.metadata.module}.${d.metadata.name}` : String(d.metadata.name)
-    );
+    const implementations = implementationsOf(registry, referrerKind);
     let sawSchema = false;
     let unknown = false;
     const kindSchemas2 = analyzerKindSchemas(registry);
@@ -98408,15 +99363,15 @@ function analyzerReferrerDeclares(registry, shapes) {
 }
 function analyzerKindSchemas(registry) {
   return (kind) => {
-    const kinds = [
-      kind,
-      ...registry.getByExtends(kind).map((d) => d.metadata.module ? `${d.metadata.module}.${d.metadata.name}` : String(d.metadata.name))
-    ];
+    const kinds = [kind, ...implementationsOf(registry, kind)];
     return kinds.flatMap((k) => {
       const schema4 = registry.effectiveSchema(k);
       return schema4 && typeof schema4 === "object" ? [{ schema: schema4, module: registry.resolve(k)?.metadata?.module }] : [];
     });
   };
+}
+function implementationsOf(registry, kind) {
+  return registry.assignableKinds(kind).map((d) => d.metadata.module ? `${d.metadata.module}.${d.metadata.name}` : String(d.metadata.name)).filter((each) => each !== kind);
 }
 
 // ../../analyzer/nodejs/src/template-self-forward.ts
@@ -98525,7 +99480,7 @@ function formatPath(segments) {
   let out = "";
   for (const segment2 of segments) {
     if (typeof segment2 === "number") out += `[${segment2}]`;
-    else out += out ? `.${segment2}` : segment2;
+    else out = appendConcreteKey(out, segment2);
   }
   return out;
 }
@@ -98652,14 +99607,14 @@ function forwardPointOf(places2, path) {
   return match;
 }
 var ONE_CONFIGURATION = new ConditionSpace([]);
-function buildTemplateForwardViews(manifests, names, declarations, registry, aliases, scopes, bodyOf, bindingOf3, shapes) {
+function buildTemplateForwardViews(manifests, names2, declarations, registry, aliases, scopes, bodyOf, bindingOf3, shapes) {
   const union = expandUnion([], ONE_CONFIGURATION, /* @__PURE__ */ new Map());
   const taken = /* @__PURE__ */ new Set();
   for (const m of manifests) if (typeof m.metadata?.name === "string") taken.add(m.metadata.name);
   const built = buildForwardViews({
     union,
     consumers: manifests.map((manifest) => ({ condition: TRUE, manifest, holder: manifest, at: [], path: [] })),
-    crossing: resolvedCrossing(names, declarations, registry, aliases, scopes.aliasesByModule),
+    crossing: resolvedCrossing(names2, declarations, registry, aliases, scopes.aliasesByModule),
     registry,
     aliases,
     scopes,
@@ -98803,7 +99758,7 @@ function placedViews(entries2) {
   }
   return views;
 }
-function resolvedCrossing(names, declarations, registry, aliases, aliasesByModule) {
+function resolvedCrossing(names2, declarations, registry, aliases, aliasesByModule) {
   const siteSets = /* @__PURE__ */ new WeakMap();
   return {
     read: namedShapeReading(declarations),
@@ -98824,7 +99779,7 @@ function resolvedCrossing(names, declarations, registry, aliases, aliasesByModul
       const scope = moduleAliasScope(holder.metadata, aliases, aliasesByModule);
       const declaration = declarationOf(
         resolveReferenceOutcome(
-          names,
+          names2,
           reference,
           moduleOf5(holder),
           (alias) => scope?.moduleForAlias(alias),
@@ -98969,8 +99924,12 @@ function forwardedEntries(holder, runner, input, expanded) {
   const canonicalInRunner = (kind) => runnerScope?.resolveKind(kind) ?? kind;
   const body2 = expanded ?? runner;
   const bodyScope = moduleAliasScope(body2.metadata, aliases, scopes.aliasesByModule);
+  const definingModule = body2.metadata?.module;
   const out = [];
-  const entries2 = bodyEntriesOf(body2, union.space);
+  const entries2 = bodyEntriesOf(body2, union.space).map((entry2) => ({
+    ...entry2,
+    manifest: withCanonicalBodySchemaIds(entry2.manifest, definingModule, bodyScope)
+  }));
   const siblingNames = new Set(
     entries2.flatMap((entry2) => typeof entry2.manifest.metadata?.name === "string" ? [entry2.manifest.metadata.name] : [])
   );
@@ -99090,6 +100049,7 @@ function instantiatedEntry(entry2, kind, siblingNames, canonicalKind, union) {
         record[key3] = copy(field, [...keys, key3], (v) => record[key3] = v);
       }
       if (typeof record.kind === "string") record.kind = canonicalKind(record.kind);
+      carryAuthoredSchemaRef(value2, record);
       union.hold(record);
       return record;
     }
@@ -99780,7 +100740,7 @@ function throughViews(views, tracked, read2) {
       }
     });
   }
-  const relocated = relocatedRendering(
+  const relocated2 = relocatedRendering(
     found.map((each) => each.diagnostic),
     (list6) => list6.map((d) => {
       const entry2 = views.entryAbout(d, read2);
@@ -99798,7 +100758,7 @@ function throughViews(views, tracked, read2) {
       };
     })
   );
-  const moved = relocated.map((d, i) => {
+  const moved = relocated2.map((d, i) => {
     const { entry: entry2, link } = links[i];
     return {
       diagnostic: forwardedMessage(d, entry2, entry2.rootPlaces ? { ...link, to: projectedPlace(link.to, entry2.rootPlaces) } : link),
@@ -99961,6 +100921,12 @@ function resolveRange(d, positions) {
   return ZERO_RANGE;
 }
 function parentPaths(path) {
+  const keys = parseConcretePath(path);
+  if (keys) {
+    const parents = [];
+    for (let end = keys.length; end > 0; end--) parents.push(concretePathOf(keys.slice(0, end)));
+    return parents;
+  }
   const out = [];
   let cur = path;
   while (cur.length > 0) {
@@ -100819,7 +101785,7 @@ function callableSlotVerdict(referent, label2, targetKinds, ctx) {
   const from = (index, reasons) => {
     const target = targets[index];
     if (!target) return { satisfied: false, reasons };
-    const targetName = `${target.metadata?.module}.${target.metadata?.name}`;
+    const targetName = canonicalKindName(`${target.metadata?.module}.${target.metadata?.name}`);
     const required = {
       params: readParams(analyzedTwin(ctx, signatureDeclarer(target, ctx.resolveDef, "params"))),
       returns: readReturns(
@@ -100865,8 +101831,8 @@ function duplicateNameDiagnostics(resources, isForeign2, moduleOf22, order) {
   const diagnostics = [];
   const moduleDocNames = /* @__PURE__ */ new Set();
   for (const r of resources) {
-    if (isModuleKind(r.kind) && typeof r.metadata?.name === "string") {
-      moduleDocNames.add(r.metadata.name);
+    if (isModuleKind(r.kind) && moduleIdentityOfDocument(r) !== void 0) {
+      moduleDocNames.add(moduleIdentityOfDocument(r));
     }
   }
   const stampedModules = /* @__PURE__ */ new Set();
@@ -100882,21 +101848,22 @@ function duplicateNameDiagnostics(resources, isForeign2, moduleOf22, order) {
     if (injectedNeedOf(r)) continue;
     const name2 = r.metadata.name;
     const member = scopeMemberOf(r);
-    const module = isModuleKind(r.kind) ? stampedModules.has(name2) ? name2 : "" : moduleOf22(r) ?? "";
+    const identity = isModuleKind(r.kind) ? moduleIdentityOfDocument(r) : void 0;
+    const module = isModuleKind(r.kind) ? identity !== void 0 && stampedModules.has(identity) ? identity : "" : moduleOf22(r) ?? "";
     if (module !== "" && moduleDocNames.size > 0 && !moduleDocNames.has(module)) continue;
     const scope = member ? scopeSiteKey(member.site) : module;
     const meta = r.metadata;
     const fingerprint = `${r.kind} ${name2} ${meta.source} ${meta.sourceLine}`;
     if (seen.has(fingerprint)) continue;
     seen.add(fingerprint);
-    let names = byScope.get(scope);
-    if (!names) byScope.set(scope, names = /* @__PURE__ */ new Map());
-    const existing = names.get(name2);
+    let names2 = byScope.get(scope);
+    if (!names2) byScope.set(scope, names2 = /* @__PURE__ */ new Map());
+    const existing = names2.get(name2);
     if (existing) existing.push(r);
-    else names.set(name2, [r]);
+    else names2.set(name2, [r]);
   }
-  for (const names of byScope.values()) {
-    for (const [name2, list6] of names) {
+  for (const names2 of byScope.values()) {
+    for (const [name2, list6] of names2) {
       if (list6.length <= 1) continue;
       const [first, ...rest] = order ? order.sortBy(list6, (a, b) => order.compareDeclarations(a, b)) : list6;
       for (const dup of rest) {
@@ -100925,19 +101892,16 @@ function duplicateNameDiagnostic(dup, first, name2) {
   };
 }
 function kindSatisfies(resolved2, targetKind, registry, isDeclaration2 = false) {
-  const canonical = registry.resolveRef(targetKind) ?? targetKind;
-  const targetDef = registry.resolve(canonical);
-  if (!targetDef) return true;
-  if ((targetDef.kind !== "Telo.Abstract" || isDeclaration2) && resolved2 === canonical) return true;
-  const subtypes = registry.getByExtends(canonical);
-  if (subtypes.some((d) => `${d.metadata.module}.${d.metadata.name}` === resolved2)) return true;
-  if (!registry.resolve(resolved2)) return true;
-  return !registry.ancestryResolved(resolved2);
+  return registry.isAssignable(resolved2, registry.resolveRef(targetKind) ?? targetKind, isDeclaration2);
+}
+function takenCapabilities(entry2, quote) {
+  const roles = rolesUnder(entry2).map(quote);
+  return roles.length <= 1 ? roles[0] ?? "" : `${roles.slice(0, -1).join(", ")} or ${roles[roles.length - 1]}`;
 }
 function valuePhrase(branch) {
   if ("const" in branch) return `the value ${JSON.stringify(branch.const)}`;
   if (Array.isArray(branch.enum)) return `one of ${branch.enum.map((v) => JSON.stringify(v)).join(", ")}`;
-  const names = {
+  const names2 = {
     string: "a string",
     integer: "an integer",
     number: "a number",
@@ -100949,14 +101913,20 @@ function valuePhrase(branch) {
   const types = (Array.isArray(branch.type) ? branch.type : [branch.type]).filter(
     (type) => typeof type === "string"
   );
-  return types.length > 0 ? types.map((type) => names[type] ?? type).join(" or ") : "a value";
+  return types.length > 0 ? types.map((type) => names2[type] ?? type).join(" or ") : "a value";
 }
 function acceptedAtSlot(entry2, inline, registry, scope) {
   const kinds = entry2.refs.map((ref) => {
     const canonical = registry.resolveRef(ref) ?? ref;
-    return { written: printKind(canonical, scope), abstract: registry.resolve(canonical)?.kind === "Telo.Abstract" };
+    return {
+      canonical,
+      written: printKind(canonical, scope),
+      abstract: registry.resolve(canonical)?.kind === "Telo.Abstract"
+    };
   });
-  const ofKinds = kinds.map((k) => k.abstract ? `a kind extending ${k.written}` : `kind ${k.written} or one extending it`).join(", or ");
+  const ofKinds = kinds.map(
+    (k) => isRosterEntry(k.canonical) ? `a kind whose capability is ${takenCapabilities(k.canonical, (role) => role)}` : k.abstract ? `a kind extending ${k.written}` : `kind ${k.written} or one extending it`
+  ).join(", or ");
   const parts = /* @__PURE__ */ new Set();
   for (const branch of entry2.valueBranches ?? []) {
     const value2 = valuePhrase(branch);
@@ -100982,14 +101952,24 @@ function checkKind(kind, entry2, registry, aliases, isDeclaration2, reader, refe
     const targetDef = registry.resolve(targetKind);
     if (!targetDef) return [];
     if (!unknownAlias && kindSatisfies(resolved2, targetKind, registry, isDeclaration2)) return [];
-    const subtypes = registry.getByExtends(targetKind);
+    const capability = inheritedCapability(registry.resolve(resolved2), (k) => registry.resolve(k));
+    const ownRole = capability ? ` (capability '${capability}')` : "";
+    if (isRosterEntry(targetKind)) {
+      const target = quoteKind(targetKind, reader);
+      errors.push(
+        `${referentKind}${ownRole} does not implement ${target} \u2014 ${target} takes a kind whose capability is ` + takenCapabilities(targetKind, (role) => quoteKind(role, reader))
+      );
+      continue;
+    }
+    const subtypes = registry.assignableKinds(targetKind).filter(
+      (d) => `${d.metadata.module}.${d.metadata.name}` !== targetKind
+    );
     const subtypeKinds = new Set(subtypes.map((d) => `${d.metadata.module}.${d.metadata.name}`));
     if (targetDef.kind === "Telo.Abstract") {
       const concrete = subtypes.filter((d) => d.kind !== "Telo.Abstract").map((d) => spell2(`${d.metadata.module}.${d.metadata.name}`));
       const options = concrete.length > 0 ? concrete : [...subtypeKinds].map(spell2);
-      const capability = inheritedCapability(registry.resolve(resolved2), (k) => registry.resolve(k));
       errors.push(
-        `${referentKind}${capability ? ` (capability '${capability}')` : ""} does not implement ${quoteKind(targetKind, reader)}` + (options.length > 0 ? ` (known implementations: ${options.join(", ")})` : "")
+        `${referentKind}${ownRole} does not implement ${quoteKind(targetKind, reader)}` + (options.length > 0 ? ` (known implementations: ${options.join(", ")})` : "")
       );
     } else {
       const options = subtypeKinds.size > 0 ? ` or a subtype (${[...subtypeKinds].map(spell2).join(", ")})` : "";
@@ -101013,8 +101993,8 @@ function callableSlotContextOf(resources, registry, aliases, aliasesByModule, sh
       if (!functions) {
         const rootModules = /* @__PURE__ */ new Set();
         for (const r of resources) {
-          if (isModuleKind(r.kind) && typeof r.metadata?.name === "string") {
-            rootModules.add(r.metadata.name);
+          if (isModuleKind(r.kind) && moduleIdentityOfDocument(r) !== void 0) {
+            rootModules.add(moduleIdentityOfDocument(r));
           }
         }
         functions = new ModuleFunctionIndex(plainCallables(listRequests(resources)), {
@@ -101071,7 +102051,7 @@ function validateReferences(resources, context, shared, duplicatesJudged = false
     targets.push(r);
   }
   if (!duplicatesJudged) diagnostics.push(...duplicateNameDiagnostics(resources, isForeign2, moduleOf22, order));
-  const names = new ScopedNameResolver(targets, MANIFEST_READING);
+  const names2 = new ScopedNameResolver(targets, MANIFEST_READING);
   const callableSlotContext = callableSlotContextOf(resources, registry, aliases, aliasesByModule, shared);
   let computedRefSlotPaths = /* @__PURE__ */ new Set();
   const readComputedRefSlots = (r, definition) => {
@@ -101079,7 +102059,7 @@ function validateReferences(resources, context, shared, duplicatesJudged = false
   };
   const declaredBy = manifestNames(resources);
   const boundIn = {
-    resolve: (name2, module, within5) => names.resolve(name2, module, within5),
+    resolve: (name2, module, within5) => names2.resolve(name2, module, within5),
     inModule: (name2, module, importPath) => declaredBy.inModule(name2, module, importPath)
   };
   const siteScope = {
@@ -101088,7 +102068,7 @@ function validateReferences(resources, context, shared, duplicatesJudged = false
     aliasesByModule,
     moduleLoaded,
     exportedIn: (name2, module, importPath) => exportedBy.inModule(name2, module, importPath),
-    resolveLocal: (name2, module, within5) => names.resolve(name2, module, within5),
+    resolveLocal: (name2, module, within5) => names2.resolve(name2, module, within5),
     boundIn,
     callableSlots: callableSlotContext
   };
@@ -101104,10 +102084,11 @@ function validateReferences(resources, context, shared, duplicatesJudged = false
         const r = e.source;
         if (e.holder) {
           for (const scope of e.scopes) {
-            names.declareScope({ holder: e.holder, field: scope.path }, scopeMembers(scope));
+            names2.declareScope({ holder: e.holder, field: scope.path }, scopeMembers(scope));
           }
         }
         diagnostics.push(...scopeEntryDiagnostics(r, e.scopeRefEntries));
+        diagnostics.push(...scopeEntryKindDiagnostics(r, e.scopeKindEntries));
       }
     },
     { aliases, aliasesByModule, skip: isKindDocument2, expand: true }
@@ -101126,7 +102107,7 @@ function validateReferences(resources, context, shared, duplicatesJudged = false
       if (typeof ref.name !== "string") return void 0;
       const scope = moduleAliasScope(r.metadata, aliases, aliasesByModule);
       return resolveReference(
-        { resolve: (name2, module, within5) => names.resolve(name2, module, within5), inModule: (name2, module, importPath) => exportedBy.inModule(name2, module, importPath) },
+        { resolve: (name2, module, within5) => names2.resolve(name2, module, within5), inModule: (name2, module, importPath) => exportedBy.inModule(name2, module, importPath) },
         ref,
         moduleOf22(r),
         (alias) => scope.moduleForAlias(alias),
@@ -101174,7 +102155,7 @@ function loadedModulesOf(resources) {
   const loaded = /* @__PURE__ */ new Set();
   for (const r of resources) {
     if (r.kind === "Telo.Import") {
-      const m = r.metadata?.resolvedModuleName;
+      const m = r.metadata?.resolvedModule;
       if (typeof m === "string") loaded.add(m);
       continue;
     }
@@ -101206,7 +102187,7 @@ function referenceSiteDiagnostics(r, site, computed, scope) {
       return [
         found(
           "UNRESOLVED_REFERENCE",
-          `${resourceLabel}: reference at '${concretePath3}' \u2192 '${refName2}' is not exported by module '${module ?? aliasPrefix}' (add it to exports.resources)`
+          `${resourceLabel}: reference at '${concretePath3}' \u2192 '${refName2}' is not exported by module '${module === void 0 ? aliasPrefix : printedModuleName(module)}' (add it to exports.resources)`
         )
       ];
     }
@@ -101237,7 +102218,15 @@ function referenceObjectDiagnostics(r, site, computed, scope, refVal, found, kin
   const { registry, aliases, aliasesByModule } = scope;
   const resourceLabel = `${printedKindOf(r)}/${r.metadata.name}`;
   const { concretePath: concretePath3, entry: entry2, within: within5 } = site;
-  if (isInlineDeclaration(refVal)) return [];
+  if (isInlineDeclaration(refVal)) {
+    if (acceptsInline(r.kind, entry2)) return [];
+    return [
+      found(
+        "INVALID_REFERENCE",
+        `${resourceLabel}: '${concretePath3}' holds an inline declaration of ${refVal.kind}, but this slot only names a resource \u2014 declare it as its own resource and reference it with !ref <name>.`
+      )
+    ];
+  }
   if (typeof refVal.kind !== "string" && ("invoke" in refVal || "ref" in refVal || carriesDeclaredBranchKeys(refVal, entry2.valueBranches))) {
     return [];
   }
@@ -101294,6 +102283,24 @@ function scopeEntryDiagnostics(r, entries2) {
         code: "SCOPE_ENTRY_NOT_INLINE",
         source: SOURCE6,
         message: `${resourceLabel}: scope entry at '${concretePath3}' is a reference (\`!ref ${refName2}\`), but a scope declares inline resource definitions (a \`kind:\` with its config). Declare the resource inline under '${scopeField}:', or reference an outer resource from a sibling field such as 'targets:'.`,
+        data: { resource: resourceData, filePath, path: concretePath3 }
+      },
+      concretePath3
+    );
+  });
+}
+function scopeEntryKindDiagnostics(r, entries2) {
+  const resourceLabel = `${printedKindOf(r)}/${r.metadata.name}`;
+  const resourceData = { kind: r.kind, name: r.metadata.name };
+  const filePath = r.metadata?.source;
+  return entries2.map(({ path: entryPath, kind }) => {
+    const concretePath3 = `${entryPath}.kind`;
+    return withQuotedPath(
+      {
+        severity: DiagnosticSeverity2.Error,
+        code: "SCHEMA_VIOLATION",
+        source: SOURCE6,
+        message: `${resourceLabel}: at '${concretePath3}', ${scopeEntryKindProblem(kind)}`,
         data: { resource: resourceData, filePath, path: concretePath3 }
       },
       concretePath3
@@ -101410,7 +102417,7 @@ function schemaFromSiteDiagnostics(r, e, registry, ctx) {
                 resource: resourceData,
                 filePath,
                 // An index-first sub-path (`[0].content`) joins with no dot.
-                path: !issue.path ? site.path : issue.path.startsWith("[") ? `${site.path}${issue.path}` : `${site.path}.${issue.path}`
+                path: !issue.path ? site.path : issue.path.startsWith("[") ? `${site.path}${issue.path}` : joinConcretePath(site.path, issue.path)
               }
             },
             site.path
@@ -101590,7 +102597,7 @@ function reachEnvOf(door, isDependency) {
     isKindOf: (candidate, ancestor) => {
       if (candidate === ancestor) return true;
       let below2 = descendants.get(ancestor);
-      if (!below2) descendants.set(ancestor, below2 = new Set(defs.getByExtends(ancestor).map(kindOf)));
+      if (!below2) descendants.set(ancestor, below2 = new Set(defs.assignableKinds(ancestor).map(kindOf)));
       return below2.has(candidate);
     },
     isDependency,
@@ -101620,9 +102627,9 @@ var kindOf = (definition) => {
   return module ? `${module}.${definition.metadata?.name}` : String(definition.metadata?.name);
 };
 function coReferrerGroups(door, declarer, ruleDef) {
-  let cache = coReferrerGroupsOf.get(door.requests);
-  if (!cache) coReferrerGroupsOf.set(door.requests, cache = /* @__PURE__ */ new Map());
-  const groups2 = cache;
+  let cache2 = coReferrerGroupsOf.get(door.requests);
+  if (!cache2) coReferrerGroupsOf.set(door.requests, cache2 = /* @__PURE__ */ new Map());
+  const groups2 = cache2;
   const declaring5 = kindOf(declarer);
   const judged2 = /* @__PURE__ */ new Map();
   const judgedAs = (m, rule) => {
@@ -101655,9 +102662,9 @@ function coReferrerGroups(door, declarer, ruleDef) {
 var coDeclaredGroupsOf = /* @__PURE__ */ new WeakMap();
 var declarationKeyOf2 = (m) => declarationAddress(m)?.key ?? JSON.stringify([m.metadata?.module, m.metadata?.name]);
 function coDeclaredGroups(door, declarer, ruleDef) {
-  let cache = coDeclaredGroupsOf.get(door.requests);
-  if (!cache) coDeclaredGroupsOf.set(door.requests, cache = /* @__PURE__ */ new Map());
-  const groups2 = cache;
+  let cache2 = coDeclaredGroupsOf.get(door.requests);
+  if (!cache2) coDeclaredGroupsOf.set(door.requests, cache2 = /* @__PURE__ */ new Map());
+  const groups2 = cache2;
   const declaring5 = kindOf(declarer);
   return (rule, self) => {
     const module = self.metadata?.module;
@@ -102169,13 +103176,13 @@ var DECLARATION_POSITIONS = /* @__PURE__ */ new Set([
   "scope-member"
 ]);
 var SOURCE8 = "telo-analyzer";
-var SPLICE = SPLICE_KEY;
+var SPLICE = SPLICE_KEY2;
 function readExpansionSites(manifests, documents, registry, aliases, aliasesByModule, everyDocument = false) {
   const sites = [];
   const refused2 = [];
   const diagnostics = [];
   const rootModules = new Set(
-    manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+    manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
   );
   const isOwn = (m) => {
     if (everyDocument) return true;
@@ -102535,7 +103542,7 @@ var Walker = class {
     return out;
   }
 };
-var LOADER_IMPORT_FIELDS = /* @__PURE__ */ new Set(["kind", "metadata", "source", "integrity", SPLICE_KEY]);
+var LOADER_IMPORT_FIELDS = /* @__PURE__ */ new Set(["kind", "metadata", "source", "integrity", SPLICE_KEY2]);
 var TEMPLATE_BODY_FIELDS3 = /* @__PURE__ */ new Set([
   "targets",
   "invoke",
@@ -102655,7 +103662,7 @@ function pathOf5(keys) {
   let out = "";
   for (const key3 of keys) {
     if (typeof key3 === "number") out += `[${key3}]`;
-    else out += out.length === 0 ? key3 : `.${key3}`;
+    else out = appendConcreteKey(out, key3);
   }
   return out;
 }
@@ -102913,7 +103920,7 @@ function createConsumerExpander(env) {
                   resolved: {
                     kind: "open",
                     at: { holder, keys },
-                    reason: `it crosses into a declaration of module '${crossed.module ?? "<entry>"}', whose configuration is not this one's to decide`
+                    reason: `it crosses into a declaration of module '${crossed.module === void 0 ? "<entry>" : printedModuleName(crossed.module)}', whose configuration is not this one's to decide`
                   },
                   holding: h
                 });
@@ -103174,7 +104181,7 @@ function createConsumerExpander(env) {
       }
       return out;
     };
-    const locate2 = (instance) => {
+    const locate3 = (instance) => {
       const element = instance[instance.length - 1]?.element;
       return element ? located.get(element) : void 0;
     };
@@ -103316,16 +104323,16 @@ function createConsumerExpander(env) {
     const expansion = assembleTemplateBody(raw);
     if (lift) {
       for (const duplicate of heldDuplicateSplicedKeys(raw, space, holds3, lift.holds !== void 0)) {
-        const at2 = locate2(duplicate.instance);
+        const at2 = locate3(duplicate.instance);
         if (!at2) continue;
         refuse4("REPEAT_KEY_DUPLICATE", at2, duplicateKeyText(duplicate.key), false, duplicate.holding);
       }
       if (env.judgesTargets(runner)) {
         records.targets.push({ consumer, runner, definition: expansion.definition, refusals: refusedWhere });
       }
-      return { consumer, runner, expansion, refused: refusals > 0, locate: locate2 };
+      return { consumer, runner, expansion, refused: refusals > 0, locate: locate3 };
     }
-    for (const d of duplicateSplicedKeys(expansion, locate2)) {
+    for (const d of duplicateSplicedKeys(expansion, locate3)) {
       refusals++;
       records.diagnostics.push(d);
     }
@@ -103334,11 +104341,11 @@ function createConsumerExpander(env) {
         report(problem.code, { holder: consumer, keys: [] }, problem.text);
       }
     }
-    return { consumer, runner, expansion, refused: refusals > 0, locate: locate2 };
+    return { consumer, runner, expansion, refused: refusals > 0, locate: locate3 };
   };
   return { records, expand: expand4, binding };
 }
-function duplicateSplicedKeys(expansion, locate2) {
+function duplicateSplicedKeys(expansion, locate3) {
   const out = [];
   const seen = /* @__PURE__ */ new Map();
   for (const spliced of expansion.splicedKeys) {
@@ -103349,7 +104356,7 @@ function duplicateSplicedKeys(expansion, locate2) {
       keys.add(spliced.key);
       continue;
     }
-    const at2 = locate2(spliced.instance);
+    const at2 = locate3(spliced.instance);
     if (!at2) continue;
     const meta = at2.holder.metadata;
     out.push({
@@ -103733,7 +104740,7 @@ function readTemplateDefinitions(inputs) {
   const refused2 = [];
   const rootModules = /* @__PURE__ */ new Set();
   for (const m of manifests) {
-    if (isModuleKind(m.kind) && typeof m.metadata?.name === "string") rootModules.add(m.metadata.name);
+    if (isModuleKind(m.kind) && moduleIdentityOfDocument(m) !== void 0) rootModules.add(moduleIdentityOfDocument(m));
   }
   const globals = buildKernelGlobalsIndex(
     listRequests(manifests),
@@ -103825,7 +104832,7 @@ function readTemplateDefinitions(inputs) {
     const refuse4 = (keys) => refused2.push({ holder: definition, path: pathText(keys) });
     const moduleNames = moduleCallNamesOf(callNames, definition);
     const moduleDoc3 = manifests.find(
-      (m) => (m.kind === "Telo.Application" || m.kind === "Telo.Library") && (metadata?.module === void 0 || m.metadata?.name === metadata.module)
+      (m) => (m.kind === "Telo.Application" || m.kind === "Telo.Library") && (metadata?.module === void 0 || moduleIdentityOfDocument(m) === metadata.module)
     );
     const moduleMetadata = moduleDoc3?.metadata ?? {};
     const live = sites.filter((site) => site.refusal === void 0);
@@ -103874,7 +104881,7 @@ function readTemplateDefinitions(inputs) {
       if (!isTaggedSentinel(body2.key) && !isCompiledValue(body2.key)) {
         if (typeof body2.key !== "string") {
           refuse4(keys);
-          report("REPEAT_KEY_INVALID", keys, `The 'key:' of '!for-each' is ${describeValue2(body2.key)}; a splice's key is a string, or a '!cel' expression typing to one.`);
+          report("REPEAT_KEY_INVALID", keys, `The 'key:' of '!for-each' is ${describeValue3(body2.key)}; a splice's key is a string, or a '!cel' expression typing to one.`);
         }
         continue;
       }
@@ -104115,7 +105122,7 @@ function readTemplateDefinitions(inputs) {
       };
       if (!path) {
         return invalid(
-          source === void 0 ? `is ${describeValue2(written2)}, written in the template` : chain !== void 0 && /^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$/.test(chain) ? `'${chain}' reads neither 'self' nor the 'value' of an enclosing loop's binding` : `'${chain}' is not a bare path`
+          source === void 0 ? `is ${describeValue3(written2)}, written in the template` : chain !== void 0 && /^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$/.test(chain) ? `'${chain}' reads neither 'self' nor the 'value' of an enclosing loop's binding` : `'${chain}' is not a bare path`
         );
       }
       for (const segment2 of path.segments) {
@@ -104180,10 +105187,11 @@ function readTemplateDefinitions(inputs) {
       const entryDefinition = registry.resolve(scope?.resolveKind(entry2.kind) ?? entry2.kind) ?? registry.resolve(entry2.kind);
       const schema4 = entryDefinition ? registry.effectiveSchemaOf(entryDefinition) : void 0;
       if (!schema4) return false;
-      const local = keys.slice(2).filter((k) => typeof k === "string").join(".");
+      const local = keys.slice(2).find((k) => typeof k === "string");
       for (const context of extractContextsFromSchema(schema4, registry.shapeLookup)) {
-        const at2 = context.scope.replace(/^\$\.?/, "").replace(/\[\*\]/g, "");
-        if (!local.startsWith(at2.split(".")[0] ?? "")) continue;
+        const scopePath = evalPathAsFieldPath(evalPathOfScope(context.scope) ?? "");
+        const first = scopePath === void 0 ? void 0 : parseFieldPath(scopePath)?.[0];
+        if (typeof first === "string" && local !== first) continue;
         if (Object.hasOwn(context.schema.properties ?? {}, name2)) return true;
       }
       const sites2 = findBindingSites(schema4, registry.shapeLookup);
@@ -104827,7 +105835,7 @@ function celSourceOf2(value2) {
   if (isCompiledValue(value2)) return typeof value2.source === "string" ? value2.source : void 0;
   return void 0;
 }
-function describeValue2(value2) {
+function describeValue3(value2) {
   if (value2 === void 0) return "missing";
   if (value2 === null) return "null";
   if (Array.isArray(value2)) return "a literal list";
@@ -104950,7 +105958,7 @@ function readTemplateConsumers(inputs) {
   const consumerModules = inputs.consumerModules ?? rootModules;
   const scopes = { aliasesByModule, rootModules };
   const resolveDef = moduleScopedDefResolver(registry, aliases, scopes);
-  const { names } = inputs;
+  const { names: names2 } = inputs;
   const expansions = /* @__PURE__ */ new Map();
   const sitesByRunner = /* @__PURE__ */ new Map();
   const expander = createConsumerExpander({
@@ -104970,7 +105978,7 @@ function readTemplateConsumers(inputs) {
       }
       const scope = moduleAliasScope(at2.holder.metadata, aliases, aliasesByModule);
       const declaration = declarationOf(resolveReferenceOutcome(
-        names,
+        names2,
         reference,
         module,
         (alias) => scope?.moduleForAlias(alias),
@@ -105042,7 +106050,7 @@ var DeclarationCrossing = class {
     this.scope = scope;
     const roots = /* @__PURE__ */ new Set();
     for (const m of manifests) {
-      if (isModuleKind(m.kind) && typeof m.metadata?.name === "string" && !isForwardedDeclaration(m)) roots.add(m.metadata.name);
+      if (isModuleKind(m.kind) && moduleIdentityOfDocument(m) !== void 0 && !isForwardedDeclaration(m)) roots.add(moduleIdentityOfDocument(m));
       const module = m.metadata?.module;
       if (typeof module === "string" && importPathOf(m) !== void 0) this.instanced.add(module);
     }
@@ -105418,7 +106426,7 @@ function writtenValueOf(value2, path, context = {}) {
   }
   const entries2 = {};
   for (const [key3, child] of Object.entries(value2)) {
-    const written2 = writtenValueOf(child, path ? `${path}.${key3}` : key3, context);
+    const written2 = writtenValueOf(child, appendConcreteKey(path, key3), context);
     if (written2 !== void 0) entries2[key3] = written2;
   }
   return writtenMap(entries2);
@@ -105560,6 +106568,508 @@ function providingSlots(rootSchema) {
   return found;
 }
 
+// ../../analyzer/nodejs/src/write-site.ts
+var MAX_FILL_DEPTH = 8;
+var MAX_CANDIDATES = 32;
+function writeSiteMembers(resource, path, standIn2, judge2, before, named2 = []) {
+  return judgedWrite(resource, path, () => [{ value: standIn2, members: [] }], judge2, before, named2);
+}
+function newEntrySites(resource, path, judge2, before, options = {}) {
+  const site = locate(resource, path, judge2);
+  if (!site) return [];
+  const lookup2 = judge2.namedShape;
+  const formsAt = (at2, entryPath) => {
+    let forms = options.forms?.get(at2.schema);
+    if (!forms) {
+      forms = itemForms(at2, lookup2, options.reference);
+      options.forms?.set(at2.schema, forms);
+    }
+    return forms.map((form2) => namedEntry(form2, entryPath, options.name));
+  };
+  const accepted = /* @__PURE__ */ new Map();
+  let tried = 0;
+  for (const candidate of compose(site.childAt, site.tokens, site.from, site.firstPath, formsAt, lookup2, [])) {
+    const { form: form2, unfilled } = candidate.entry;
+    if (accepted.has(form2.index)) continue;
+    if (++tried > MAX_CANDIDATES) break;
+    if (judge2.issues) {
+      const written2 = withValueAt(resource, site.tokens.slice(0, site.from), candidate.value);
+      if (introducesIssues(judge2, written2, site.anchor, before, unfilled)) continue;
+    }
+    const entry2 = candidate.members.find((member) => member.path === path);
+    if (!entry2) continue;
+    accepted.set(form2.index, {
+      path,
+      members: candidate.members,
+      value: entry2.value,
+      ...form2.variant !== void 0 ? { variant: form2.variant } : {},
+      ...form2.title !== void 0 ? { title: form2.title } : {},
+      unfilled
+    });
+  }
+  return [...accepted.entries()].sort(([a], [b]) => a - b).map(([, entry2]) => entry2);
+}
+var DECLARATION_STAND_IN = "newDeclarationStandIn";
+function newDeclarationMembers(kind, schema4, judge2) {
+  const lookup2 = judge2.namedShape;
+  const defaults = schemaDefaults(schema4, { ...lookup2 ? { external: lookup2 } : {} });
+  const root = enter2(schema4, schema4, lookup2);
+  const holder = {};
+  const unwritten = [];
+  composeMembers(root, "", [], [holder], holder, unwritten, defaults, lookup2, 0, /* @__PURE__ */ new Set([root.schema]), true);
+  const declaration = (members3) => ({
+    kind,
+    metadata: { name: DECLARATION_STAND_IN },
+    ...members3
+  });
+  const before = judge2.issues(declaration({}));
+  if (!before) return {};
+  const known = new Set(before.map(issueKey));
+  const members2 = { ...holder };
+  for (let rounds = Object.keys(members2).length; rounds >= 0; rounds--) {
+    if (Object.keys(members2).length === 0) return {};
+    const after = judge2.issues(declaration(members2));
+    if (!after) return {};
+    const counted = after.filter(
+      (issue) => !known.has(issueKey(issue)) && !unwritten.some((path) => isWithin(issue.path, path))
+    );
+    if (counted.length === 0) return members2;
+    for (const issue of counted) {
+      const key3 = Object.keys(members2).find((name2) => isWithin(issue.path, appendConcreteKey("", name2)));
+      if (key3 === void 0) return {};
+      delete members2[key3];
+      unwritten.push(appendConcreteKey("", key3));
+    }
+  }
+  return {};
+}
+function composeMembers(at2, path, keys, values, holder, unwritten, defaults, lookup2, depth, chain, declarationRoot = false) {
+  const properties = collectProperties(at2.schema);
+  for (const key3 of orderedRequired(at2.schema, properties)) {
+    if (declarationRoot && (key3 === "kind" || key3 === "metadata")) continue;
+    const memberPath = appendConcreteKey(path, key3);
+    const memberKeys = [...keys, key3];
+    const member = properties[key3] ?? undeclaredKeySchema(at2.schema, key3);
+    const value2 = member ? memberValue(member, at2.root, memberPath, memberKeys, values, unwritten, defaults, lookup2, depth, chain) : void 0;
+    if (value2) holder[key3] = value2.value;
+    else unwritten.push(memberPath);
+  }
+}
+function memberValue(member, root, path, keys, values, unwritten, defaults, lookup2, depth, chain) {
+  const entered = enter2(member, root, lookup2);
+  const node = entered.schema;
+  const either2 = (read2) => read2(member) ?? read2(node);
+  if (either2((schema4) => schema4["x-telo-ref"]) !== void 0) return void 0;
+  if (either2((schema4) => schema4["x-telo-eval"] === "accessor" ? true : void 0) === true) return void 0;
+  if (defaults.missingAt(keys, [], values) !== void 0) return void 0;
+  const pinned = pinnedValueOf(member) ?? pinnedValueOf(node);
+  if (pinned) return pinned;
+  if (unionOf3(node)) return void 0;
+  const shape = shapeOf3(node);
+  if (shape === "array") {
+    const minItems = typeof node.minItems === "number" ? node.minItems : 0;
+    return minItems > 0 ? void 0 : { value: [] };
+  }
+  if (shape !== "object" || depth > MAX_FILL_DEPTH || chain.has(node)) return void 0;
+  const value2 = {};
+  composeMembers(entered, path, keys, [...values, value2], value2, unwritten, defaults, lookup2, depth + 1, new Set(chain).add(node));
+  return { value: value2 };
+}
+function pinnedValueOf(schema4) {
+  if ("const" in schema4) return { value: structuredClone(schema4.const) };
+  if (Array.isArray(schema4.enum) && schema4.enum.length === 1) return { value: structuredClone(schema4.enum[0]) };
+  return void 0;
+}
+function locate(resource, path, judge2) {
+  const tokens = parsePath2(path);
+  if (!tokens) return void 0;
+  const lookup2 = judge2.namedShape;
+  let at2 = enter2(judge2.schema, judge2.schema, lookup2);
+  let existing = resource;
+  let concrete = "";
+  let i = 0;
+  for (; i < tokens.length; i++) {
+    const token = tokens[i];
+    if ("key" in token) {
+      if (!isRecord6(existing) || isTaggedSentinel(existing)) return void 0;
+      if (existing[token.key] === void 0) break;
+      const child = propertySchemaOf(at2, token.key, existing, lookup2);
+      if (!child) return void 0;
+      at2 = child;
+      existing = existing[token.key];
+      concrete = appendConcreteKey(concrete, token.key);
+    } else {
+      if (!Array.isArray(existing)) return void 0;
+      if (token.index > existing.length) return void 0;
+      if (token.index === existing.length) break;
+      const items = itemSchemaOf(at2, lookup2);
+      if (!items) return void 0;
+      at2 = items;
+      existing = existing[token.index];
+      concrete = `${concrete}[${token.index}]`;
+    }
+  }
+  if (i === tokens.length) return void 0;
+  const anchor = concrete;
+  const first = tokens[i];
+  const firstPath = "key" in first ? appendConcreteKey(anchor, first.key) : `${anchor}[${first.index}]`;
+  const childAt = "key" in first ? propertySchemaOf(at2, first.key, existing, lookup2) : itemSchemaOf(at2, lookup2);
+  if (!childAt) return void 0;
+  return { tokens, from: i + 1, anchor, firstPath, container: at2, childAt };
+}
+function judgedWrite(resource, path, valuesAt, judge2, before, named2) {
+  const site = locate(resource, path, judge2);
+  if (!site) return void 0;
+  const lookup2 = judge2.namedShape;
+  const { tokens, from, anchor, childAt } = site;
+  const constrained = !judge2.issues || constrainsBeyondFill(site.container, childAt, tokens, from, lookup2);
+  let tried = 0;
+  for (const candidate of compose(childAt, tokens, from, site.firstPath, valuesAt, lookup2, named2)) {
+    if (++tried > MAX_CANDIDATES) return void 0;
+    if (!judge2.issues || !constrained && candidate.members.length === 0) return candidate.members;
+    const written2 = withValueAt(resource, tokens.slice(0, from), candidate.value);
+    if (introducesIssues(judge2, written2, anchor, before)) continue;
+    return candidate.members;
+  }
+  return void 0;
+}
+function issueKeysOf(judge2, resource) {
+  const issues = judge2.issues?.(resource);
+  return issues ? new Set(issues.map(issueKey)) : void 0;
+}
+function fillValue(schema4, root, lookup2, depth = 0, chain = /* @__PURE__ */ new Set()) {
+  if (schema4["x-telo-ref"] !== void 0) return void 0;
+  const pinned = singleValueOf(schema4);
+  if (pinned) return pinned;
+  const { schema: node, root: at2 } = enter2(schema4, root, lookup2);
+  if (node["x-telo-ref"] !== void 0) return void 0;
+  if (chain.has(node) || depth > MAX_FILL_DEPTH) return void 0;
+  const own2 = singleValueOf(node);
+  if (own2) return own2;
+  if (node.oneOf !== void 0 || node.anyOf !== void 0) return void 0;
+  const shape = shapeOf3(node);
+  if (shape === "array") {
+    const minItems = typeof node.minItems === "number" ? node.minItems : 0;
+    return minItems > 0 ? void 0 : { value: [] };
+  }
+  if (shape !== "object") return void 0;
+  const inner = new Set(chain).add(node);
+  const properties = collectProperties(node);
+  const value2 = {};
+  for (const key3 of orderedRequired(node, properties)) {
+    const member = properties[key3] ?? undeclaredKeySchema(node, key3);
+    const filled2 = member ? fillValue(member, at2, lookup2, depth + 1, inner) : void 0;
+    if (!filled2) return void 0;
+    value2[key3] = filled2.value;
+  }
+  return { value: value2 };
+}
+function singleValueOf(schema4) {
+  if ("const" in schema4) return { value: structuredClone(schema4.const) };
+  if (Array.isArray(schema4.enum) && schema4.enum.length === 1) return { value: structuredClone(schema4.enum[0]) };
+  if ("default" in schema4) return { value: structuredClone(schema4.default) };
+  return void 0;
+}
+function* compose(at2, tokens, from, path, valuesAt, lookup2, named2) {
+  if (from === tokens.length) {
+    yield* valuesAt(at2, path);
+    return;
+  }
+  const token = tokens[from];
+  if ("index" in token) {
+    if (token.index !== 0) return;
+    const items = itemSchemaOf(at2, lookup2);
+    if (!items) return;
+    for (const item of compose(items, tokens, from + 1, `${path}[0]`, valuesAt, lookup2, named2)) {
+      yield { ...item, value: [item.value] };
+    }
+    return;
+  }
+  const key3 = token.key;
+  const childPath2 = appendConcreteKey(path, key3);
+  const branches = declaringBranches(at2, key3, lookup2);
+  for (const branch of branches) {
+    const properties = collectProperties(branch.schema);
+    const child = properties[key3] ?? undeclaredKeySchema(branch.schema, key3);
+    if (!child && branch.schema.additionalProperties === false) continue;
+    const filled2 = /* @__PURE__ */ new Map();
+    let fillable = true;
+    for (const required of orderedRequired(branch.schema, properties)) {
+      if (required === key3) continue;
+      const member = properties[required] ?? undeclaredKeySchema(branch.schema, required);
+      const value2 = member ? fillValue(member, branch.root, lookup2) : void 0;
+      if (!value2) {
+        fillable = false;
+        break;
+      }
+      filled2.set(required, value2.value);
+    }
+    if (!fillable) continue;
+    for (const member of named2) {
+      const below2 = concretePathBelow(member.path, path);
+      const keys = below2 === void 0 || below2 === "" ? void 0 : parseConcretePath(below2);
+      const own2 = keys?.length === 1 && typeof keys[0] === "string" ? keys[0] : void 0;
+      if (own2 === void 0 || own2 === key3) continue;
+      if (!properties[own2] && !undeclaredKeySchema(branch.schema, own2)) fillable = false;
+      else filled2.set(own2, member.value);
+    }
+    if (!fillable) continue;
+    const childAt = child ? enter2(child, branch.root, lookup2) : { schema: {}, root: branch.root };
+    for (const inner of compose(childAt, tokens, from + 1, childPath2, valuesAt, lookup2, named2)) {
+      const value2 = {};
+      const members2 = [];
+      for (const name2 of [...Object.keys(properties), ...filled2.keys()]) {
+        if (name2 in value2) continue;
+        if (name2 === key3) {
+          value2[key3] = inner.value;
+          members2.push(...inner.members);
+        } else if (filled2.has(name2)) {
+          value2[name2] = filled2.get(name2);
+          members2.push({ path: appendConcreteKey(path, name2), value: filled2.get(name2) });
+        }
+      }
+      if (!(key3 in value2)) {
+        value2[key3] = inner.value;
+        members2.push(...inner.members);
+      }
+      if (branch.index !== void 0 && !selects(at2, value2, branch.index, lookup2)) continue;
+      yield { ...inner, value: value2, members: members2 };
+    }
+  }
+}
+function itemForms(at2, lookup2, reference) {
+  const union = unionOf3(at2.schema);
+  if (!union) {
+    const form2 = formOf(at2.schema, at2.root, lookup2);
+    return form2 ? [{ index: 0, ...form2 }] : [];
+  }
+  const base = { ...at2.schema };
+  delete base[union.key];
+  const entered = union.branches.map((raw) => isRecord6(raw) ? enter2(raw, at2.root, lookup2) : void 0);
+  const requiredOf = (index) => {
+    const required = entered[index]?.schema.required;
+    return Array.isArray(required) ? required.filter((key3) => typeof key3 === "string") : [];
+  };
+  const forms = [];
+  union.branches.forEach((raw, index) => {
+    const branch = entered[index];
+    if (!isRecord6(raw) || !branch) return;
+    if (reference !== void 0 && at2.schema["x-telo-ref"] !== void 0 && (fittingUnionBranches({ ...at2.schema, [union.key]: [raw] }, reference, at2.root ?? {}, lookup2)?.length ?? 0) > 0) {
+      return;
+    }
+    const form2 = formOf(mergedOverBase(base, branch.schema), branch.root, lookup2);
+    if (!form2) return;
+    const carried2 = (key3) => isRecord6(form2.value) && form2.value[key3] !== void 0;
+    let reads = -1;
+    for (let other = 0; other < union.branches.length && reads === -1; other++) {
+      const keys = requiredOf(other);
+      if (keys.length > 0 && keys.every(carried2)) reads = other;
+    }
+    const required = requiredOf(index);
+    if (reads !== (required.length > 0 ? index : -1)) return;
+    const title = typeof raw.title === "string" ? raw.title : typeof branch.schema.title === "string" ? branch.schema.title : void 0;
+    forms.push({
+      index,
+      ...form2,
+      ...required.length > 0 ? { variant: [...required].sort().join("+") } : {},
+      ...title !== void 0 ? { title } : {}
+    });
+  });
+  return forms;
+}
+function formOf(schema4, root, lookup2) {
+  const { schema: node, root: at2 } = enter2(schema4, root, lookup2);
+  const filled2 = fillValue(schema4, root, lookup2);
+  if (filled2) return { value: filled2.value, unfilled: [], schema: node };
+  if (node["x-telo-ref"] !== void 0 || unionOf3(node) || shapeOf3(node) !== "object") return void 0;
+  const properties = collectProperties(node);
+  const value2 = {};
+  const unfilled = [];
+  for (const key3 of orderedRequired(node, properties)) {
+    const member = properties[key3] ?? undeclaredKeySchema(node, key3);
+    const one = member ? fillValue(member, at2, lookup2) : void 0;
+    value2[key3] = one ? one.value : null;
+    if (!one) unfilled.push(key3);
+  }
+  return { value: value2, unfilled, schema: node };
+}
+function namedEntry(form2, path, name2) {
+  let value2 = form2.value;
+  let unfilled = form2.unfilled;
+  if (name2 && isRecord6(value2) && (collectProperties(form2.schema)[name2.key] || undeclaredKeySchema(form2.schema, name2.key))) {
+    const named2 = { [name2.key]: name2.value };
+    for (const [key3, member] of Object.entries(value2)) if (key3 !== name2.key) named2[key3] = member;
+    value2 = named2;
+    unfilled = unfilled.filter((key3) => key3 !== name2.key);
+  }
+  return {
+    value: value2,
+    members: [{ path, value: value2 }],
+    entry: { form: form2, unfilled: unfilled.map((key3) => appendConcreteKey(path, key3)) }
+  };
+}
+function declaringBranches(at2, key3, lookup2) {
+  const union = unionOf3(at2.schema);
+  if (!union) return [at2];
+  const base = { ...at2.schema };
+  delete base[union.key];
+  const out = [];
+  union.branches.forEach((raw, index) => {
+    if (!isRecord6(raw)) return;
+    const entered = enter2(raw, at2.root, lookup2);
+    const merged3 = mergedOverBase(base, entered.schema);
+    const properties = collectProperties(merged3);
+    if (!(key3 in properties) && merged3.additionalProperties === false) return;
+    if (!(key3 in properties) && !undeclaredKeySchema(merged3, key3)) return;
+    out.push({ schema: merged3, root: entered.root, index });
+  });
+  return out;
+}
+function selects(at2, value2, index, lookup2) {
+  const union = unionOf3(at2.schema);
+  const fitting = union.branches.flatMap(
+    (branch, i) => (fittingUnionBranches({ ...at2.schema, [union.key]: [branch] }, value2, at2.root ?? {}, lookup2)?.length ?? 0) > 0 ? [i] : []
+  );
+  return fitting.length === 1 && fitting[0] === index;
+}
+function propertySchemaOf(at2, key3, written2, lookup2) {
+  let node = at2.schema;
+  const union = unionOf3(node);
+  if (union) {
+    const fits2 = fittingUnionBranches(node, written2, at2.root ?? {}, lookup2);
+    if (fits2?.length === 1) node = fits2[0];
+  }
+  const child = collectProperties(node)[key3] ?? undeclaredKeySchema(node, key3);
+  if (child) return enter2(child, at2.root, lookup2);
+  return node.additionalProperties === false ? void 0 : { schema: {}, root: at2.root };
+}
+function itemSchemaOf(at2, lookup2) {
+  const items = at2.schema.items;
+  if (isRecord6(items)) return enter2(items, at2.root, lookup2);
+  return at2.schema.items === false ? void 0 : { schema: {}, root: at2.root };
+}
+function enter2(schema4, root, lookup2) {
+  const followed4 = followSchemaReferences(schema4, root, lookup2);
+  return { schema: followed4.node, root: followed4.document };
+}
+function unionOf3(schema4) {
+  const key3 = schema4.oneOf !== void 0 ? "oneOf" : schema4.anyOf !== void 0 ? "anyOf" : void 0;
+  if (!key3 || !Array.isArray(schema4[key3]) || schema4[key3].length === 0) return void 0;
+  return { key: key3, branches: schema4[key3] };
+}
+function mergedOverBase(base, branch) {
+  if (base.type === void 0 && base.properties === void 0 && base.required === void 0) return branch;
+  const required = [...base.required ?? [], ...branch.required ?? []];
+  return {
+    ...base,
+    ...branch,
+    properties: { ...base.properties ?? {}, ...branch.properties ?? {} },
+    ...required.length > 0 ? { required: [...new Set(required)] } : {}
+  };
+}
+function orderedRequired(schema4, properties) {
+  const required = new Set(Array.isArray(schema4.required) ? schema4.required : []);
+  for (const part of Array.isArray(schema4.allOf) ? schema4.allOf : []) {
+    if (isRecord6(part) && Array.isArray(part.required)) for (const name2 of part.required) required.add(name2);
+  }
+  return [...Object.keys(properties).filter((name2) => required.has(name2)), ...[...required].filter((name2) => !(name2 in properties))];
+}
+function shapeOf3(schema4) {
+  if (schema4.type === "array") return "array";
+  if (schema4.type === "object") return "object";
+  if (schema4.type !== void 0) return void 0;
+  if (schema4.items !== void 0) return "array";
+  if (schema4.properties !== void 0 || schema4.required !== void 0) return "object";
+  return void 0;
+}
+var FILL_DECIDED_KEYWORDS = /* @__PURE__ */ new Set([
+  "type",
+  "properties",
+  "items",
+  "required",
+  "additionalProperties",
+  "title",
+  "description",
+  "default",
+  "examples",
+  "readOnly",
+  "writeOnly",
+  "deprecated",
+  "$comment",
+  "$defs",
+  "definitions",
+  "$id",
+  "$schema"
+]);
+function constrainsBeyondFill(container, created, tokens, from, lookup2) {
+  if (constrains(container.schema)) return true;
+  let at2 = created;
+  for (let i = from; i < tokens.length; i++) {
+    if (constrains(at2.schema)) return true;
+    const token = tokens[i];
+    const type = at2.schema.type;
+    if (type !== void 0 && type !== ("key" in token ? "object" : "array")) return true;
+    if ("key" in token) {
+      const child = collectProperties(at2.schema)[token.key] ?? undeclaredKeySchema(at2.schema, token.key);
+      if (!child) return true;
+      at2 = enter2(child, at2.root, lookup2);
+    } else {
+      at2 = itemSchemaOf(at2, lookup2);
+      if (!at2) return true;
+    }
+  }
+  return constrains(at2.schema) || at2.schema.type !== void 0 && at2.schema.type !== "object";
+}
+function constrains(schema4) {
+  return Object.keys(schema4).some((key3) => !FILL_DECIDED_KEYWORDS.has(key3) && !key3.startsWith("x-"));
+}
+function introducesIssues(judge2, written2, anchor, before, unfilled = []) {
+  const after = judge2.issues(written2);
+  const known = before();
+  if (!after || !known) return true;
+  return after.some(
+    (issue) => isWithin(issue.path, anchor) && !known.has(issueKey(issue)) && !unfilled.some((path) => isWithin(issue.path, path))
+  );
+}
+function issueKey(issue) {
+  return `${issue.path}\0${issue.message}`;
+}
+function isWithin(path, anchor) {
+  return anchor === "" || path === anchor || path.startsWith(`${anchor}.`) || path.startsWith(`${anchor}[`);
+}
+function withValueAt(resource, tokens, value2) {
+  const set2 = (holder, at2) => {
+    const token = tokens[at2];
+    const last = at2 === tokens.length - 1;
+    if ("key" in token) {
+      const copy2 = { ...holder };
+      copy2[token.key] = last ? value2 : set2(copy2[token.key], at2 + 1);
+      return copy2;
+    }
+    const copy = [...holder];
+    copy[token.index] = last ? value2 : set2(copy[token.index], at2 + 1);
+    return copy;
+  };
+  return set2(resource, 0);
+}
+function writtenValueAt(resource, path) {
+  const tokens = parsePath2(path);
+  if (!tokens) return void 0;
+  let value2 = resource;
+  for (const token of tokens) {
+    if ("key" in token) value2 = isRecord6(value2) ? value2[token.key] : void 0;
+    else value2 = Array.isArray(value2) ? value2[token.index] : void 0;
+    if (value2 === void 0) return void 0;
+  }
+  return value2;
+}
+function parsePath2(path) {
+  return parseConcretePath(path)?.map((key3) => typeof key3 === "number" ? { index: key3 } : { key: key3 });
+}
+function isRecord6(value2) {
+  return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
+}
+
 // ../../analyzer/nodejs/src/module-graph.ts
 var FLOW_USES = /* @__PURE__ */ new Set([
   "call",
@@ -105652,32 +107162,40 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
   const regions = [];
   const byId = /* @__PURE__ */ new Map();
   const rowIdByPath = /* @__PURE__ */ new Map();
-  const inlineEdgeSeeds = /* @__PURE__ */ new Map();
+  const inlineEdgeSeeds = [];
+  const writtenInline = /* @__PURE__ */ new Map();
+  const inlineSitesByBox = /* @__PURE__ */ new Map();
+  const inlineNodeAt = /* @__PURE__ */ new Map();
   const add = (node) => {
     nodes.push(node);
     byId.set(node.id, node);
     return node;
   };
   let root;
+  const rootDispatch = options.root ? options.templateRoot?.dispatch : void 0;
   if (options.root) {
     const name2 = options.root.metadata?.name ?? "";
     const module = moduleOf8(options.root);
+    const display = options.templateRoot?.display;
     root = add({
       id: resourceId(options.root.kind, name2),
       kind: options.root.kind,
       name: name2,
       ownership: "root",
       ...module ? { module } : {},
+      ...display ? { display } : {},
       ports: [],
       rows: [],
       // What the module root lists depends on what KIND of root it is. An
       // Application's boot targets are an ordered list it always has, empty or
       // not — but `targets:` is FORBIDDEN on a `Telo.Library`, so stamping it
       // unconditionally drew a library an affordance for a field it may not
-      // have. A library's lists are its public surface instead.
-      rowArrays: isApplicationRoot(options.root) ? [{ field: "targets", kind: "target" }] : [
-        { field: "exports.kinds", kind: "export" },
-        { field: "exports.resources", kind: "export" }
+      // have. A library's lists are its public surface instead, and a template
+      // body dispatching through one slot has that slot and no list.
+      rowArrays: rootDispatch ? [] : isApplicationRoot(options.root) ? [{ field: "targets", kind: "target" }] : [
+        { field: "exports.kinds", kind: "export", names: "kind" },
+        { field: "exports.resources", kind: "export", names: "resource" },
+        { field: "exports.browser", kind: "export" }
       ],
       root: true
     });
@@ -105806,39 +107324,140 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     return paths;
   };
   const callGraphIdOf = (nodeId2) => callGraphIdByNode.get(nodeId2) ?? nodeId2;
+  const stepSources = /* @__PURE__ */ new Map();
+  const stepsOfNode = (node) => {
+    let found = stepSources.get(node.id);
+    if (!found) {
+      found = callGraph.steps(callGraphIdOf(node.id)).map((step) => ({ ...step, key: step.id, parentKey: step.parent }));
+      stepSources.set(node.id, found);
+    }
+    return found;
+  };
+  const manifestOfNode = (node) => node.root ? options.root : writtenInline.get(node.id)?.manifest ?? manifestById.get(node.id);
   for (const node of nodes) {
     const manifest = node.root ? options.root : manifestById.get(node.id);
     if (!manifest) continue;
     const definition = deps.definition(node.kind, node.module);
     const schema4 = kindSchemaOf2(deps, definition);
-    node.rows = node.root ? isApplicationRoot(manifest) ? targetRows(node, manifest, rowIdByPath) : exportRows(node, manifest, rowIdByPath) : [
-      ...stepRows(node, callGraph, callGraphIdOf(node.id), rowIdByPath),
+    if (node.root) {
+      node.rows = rootDispatch ? [dispatchRow(node, manifest, rootDispatch, rowIdByPath)] : isApplicationRoot(manifest) ? listRows(node, manifest, "targets", "target", schema4, rowIdByPath) : exportRows(node, manifest, rowIdByPath);
+      continue;
+    }
+    node.rowArrays = declaredRowArrays(schema4);
+    const minter = new IdMinter();
+    node.rows = [
+      ...withReferenceRows(
+        stepRows(node, stepsOfNode(node), rowIdByPath, minter),
+        node.rowArrays.filter((array) => array.kind === "step").flatMap(
+          (array) => listRows(node, manifest, array.field, "step", schema4, rowIdByPath, minter, isWrittenReference)
+        )
+      ),
       ...entryRows(node, manifest, schema4, rowIdByPath, () => refSitePathsOf(node.id, manifest))
     ];
-    if (!node.root) node.rowArrays = declaredRowArrays(schema4);
   }
+  const entryForms = /* @__PURE__ */ new WeakMap();
   for (const node of nodes) {
     const manifest = node.root ? options.root : manifestById.get(node.id);
     if (!manifest) continue;
     const rowArrays = new Set(node.rowArrays.map((a) => a.field));
-    node.ports = buildPorts(manifest, deps, rowArrays);
+    const schema4 = kindSchemaOf2(deps, deps.definition(node.kind, node.module));
+    node.ports = node.root && rootDispatch ? [] : buildPorts(manifest, deps, rowArrays, schema4, stepsOfNode(node));
+    stateEntrySites(node, manifest, deps, schema4, entryForms, stepsOfNode(node));
+    if (node.root && options.templateRoot) {
+      for (const port of node.ports) if (port.slot === "targets[]") port.acceptsInline = true;
+    }
     const throws2 = deps.throwsOf?.(manifest);
     if (throws2 && (throws2.codes.length > 0 || throws2.unbounded)) node.throws = throws2;
-    node.rows = weaveInlineRows(
-      node,
-      manifest,
-      callGraph,
-      callGraphIdOf(node.id),
-      deps,
-      rowIdByPath,
-      inlineEdgeSeeds,
-      options.forwardsOf !== void 0 && node.ownership !== "enclosing"
-    );
+  }
+  for (const node of nodes) {
+    const owner = node.ownership === "inline" ? node.owner : void 0;
+    const manifest = owner ? manifestById.get(node.id) : void 0;
+    const origin2 = manifest && originOf(manifest);
+    if (!owner || !origin2) continue;
+    const keys = origin2.keysFromParent ?? parseConcretePath(origin2.pathFromParent);
+    if (!keys) throw new Error(`'${origin2.pathFromParent}' is not a concrete path`);
+    const site = concretePathOf(keys);
+    inlineNodeAt.set(`${owner}\0${site}`, node.id);
+    const slot = byId.get(owner)?.ports.flatMap((port) => port.slots).find((s) => s.path === site);
+    if (!slot) continue;
+    delete slot.target;
+    slot.inline = true;
+    slot.targetNode = node.id;
+  }
+  const forwarding = options.forwardsOf !== void 0;
+  const declareInline = (holder, holderManifest, box, prefix) => {
+    const sites = inlineSitesOf(holder, holderManifest, stepsOfNode(holder), deps, rowIdByPath);
+    const minter = new IdMinter();
+    for (const site of sites) {
+      const value2 = site.value;
+      const kind = value2.kind;
+      const at2 = joinPath6(prefix, site.path);
+      const written2 = value2.metadata?.name;
+      const id = site.row ? inlineIdUnderRow(site.row, site.path) : site.port.array ? minter.mint(`${holder.id}#inline:${site.port.slot}/${typeof written2 === "string" ? written2 : arrayIndexKey(site.path)}`) : `${holder.id}#inline:${site.path}`;
+      const view = inlineDeclarationView(value2, holder.module);
+      const definition = deps.definition(kind, holder.module);
+      const schema4 = kindSchemaOf2(deps, definition);
+      const node = add({
+        id,
+        kind,
+        name: typeof written2 === "string" ? written2 : "",
+        ownership: "inline",
+        owner: holder.id,
+        ownerSite: site.path,
+        ports: [],
+        rows: [],
+        rowArrays: declaredRowArrays(schema4)
+      });
+      const capability = definition && (deps.effectiveKind?.(definition) ?? definition).capability;
+      if (capability) node.capability = capability;
+      const canonical = canonicalKindOf3(definition);
+      if (canonical && canonical !== kind) node.canonicalKind = canonical;
+      if (!definition) node.unknownKind = true;
+      if (holder.module) node.module = holder.module;
+      if (holder.external) node.external = true;
+      if (holder.alias) node.alias = holder.alias;
+      writtenInline.set(id, { manifest: view, box: box.id, path: at2 });
+      inlineNodeAt.set(`${holder.id}\0${site.path}`, id);
+      const boxSites = inlineSitesByBox.get(box.id) ?? [];
+      boxSites.push({ path: at2, node: id });
+      inlineSitesByBox.set(box.id, boxSites);
+      regions.push({ id: `${holder.id}#inline:${site.path}`, kind: "inline", owner: holder.id, site: site.path, members: [id] });
+      const slot = holder.ports.flatMap((port) => port.slots).find((s) => s.path === site.path);
+      if (slot) slot.targetNode = id;
+      const declared2 = deps.declarationSteps(view);
+      stepSources.set(id, declared2.steps.map((step) => ({ ...step, key: step.path, parentKey: step.parent })));
+      const rowMinter = new IdMinter();
+      node.rows = [
+        ...withReferenceRows(
+          stepRows(node, stepsOfNode(node), rowIdByPath, rowMinter),
+          node.rowArrays.filter((array) => array.kind === "step").flatMap((array) => listRows(node, view, array.field, "step", schema4, rowIdByPath, rowMinter, isWrittenReference))
+        ),
+        ...entryRows(node, view, schema4, rowIdByPath, () => new Set(deps.refSites(view).map((s) => s.path)))
+      ];
+      node.ports = buildPorts(view, deps, new Set(node.rowArrays.map((a) => a.field)), schema4, stepsOfNode(node));
+      stateEntrySites(node, view, deps, schema4, entryForms, stepsOfNode(node));
+      const throws2 = deps.throwsOf?.(view);
+      if (throws2 && (throws2.codes.length > 0 || throws2.unbounded)) node.throws = throws2;
+      inlineEdgeSeeds.push(
+        ...inlineReferences(node, view, stepsOfNode(node), declared2.places, deps, forwarding).map((seed) => ({
+          ...seed,
+          box: box.id,
+          at: joinPath6(at2, seed.path),
+          ...rowOf(node, seed.path, rowIdByPath)
+        }))
+      );
+      declareInline(node, view, box, at2);
+    }
+  };
+  for (const node of [...nodes]) {
+    if (node.ownership === "enclosing") continue;
+    const manifest = manifestOfNode(node);
+    if (manifest) declareInline(node, manifest, node, "");
   }
   const rowsByOwner = rowsByOwnerOf(rowIdByPath);
   const byQualifiedName = /* @__PURE__ */ new Map();
   for (const node of nodes) {
-    if (!node.module) continue;
+    if (!node.module || writtenInline.has(node.id)) continue;
     for (const alias of deps.aliasesForModule(node.module)) {
       const key3 = `${alias}.${node.name}`;
       if (!byQualifiedName.has(key3)) byQualifiedName.set(key3, node.id);
@@ -105872,6 +107491,7 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
       projectedId
     );
     if (!projected) continue;
+    if (root && rootDispatch && projected.from === root.id) continue;
     if (edge.moduleCall) {
       projected.slot = "cel";
       projected.call = edge.toName;
@@ -105897,8 +107517,8 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     return address;
   };
   const declaringSite = (node) => node.ownership === "scoped" && node.owner !== void 0 ? { holder: addressOfNode(node.owner), field: node.ownerSite ?? "" } : void 0;
-  const names = new ScopedNameResolver(
-    nodes.filter((node) => !node.root),
+  const names2 = new ScopedNameResolver(
+    nodes.filter((node) => !node.root && !writtenInline.has(node.id)),
     { nameOf: (node) => node.name, moduleOf: (node) => node.module, scopeOf: declaringSite }
   );
   const scopesOf = (id) => [...scopeRegionsByOwner.get(id) ?? []].map(([field, regions2]) => ({ field, regions: regions2 }));
@@ -105907,7 +107527,7 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     const keys = path === void 0 ? [] : keysOf(path);
     const region = from ? scopesOf(from.id).find((scope) => scope.regions.some((r) => keysUnder(keys, r))) : void 0;
     const within5 = region ? { holder: addressOfNode(from.id), field: region.field } : from && declaringSite(from);
-    return names.resolve(name2, from?.module, within5)?.id;
+    return names2.resolve(name2, from?.module, within5)?.id;
   };
   const holders = /* @__PURE__ */ new Map();
   const resolveRead = (name2, from, manifest, path) => {
@@ -105916,7 +107536,7 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     if (scopes.length > 0 && !holder) holders.set(manifest, holder = deps.celScopeHolder(manifest));
     const scope = holder ? celScopeAt(holder, scopes, path) : void 0;
     const member = scope ? scopedByOwner.get(from.id)?.get(scope.field)?.find((id) => byId.get(id)?.name === name2) : void 0;
-    return member ?? names.resolve(name2, from.module)?.id;
+    return member ?? names2.resolve(name2, from.module)?.id;
   };
   const memberManifests = new Set(
     nodes.filter((node) => node.ownership === "scoped").map((node) => manifestById.get(node.id))
@@ -105938,24 +107558,22 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     return id;
   };
   const coReferrerCalls = [];
-  for (const [from, list6] of inlineEdgeSeeds) {
-    const fromNode = byId.get(from);
-    for (const seed of list6) {
-      const to = seed.forward ? forwardTarget(seed.forward) : resolveName(seed.toName, fromNode, seed.path) ?? byQualifiedName.get(seed.toName);
-      const edge = {
-        id: `${from}\0${seed.path}`,
-        from,
-        toName: seed.toName,
-        class: edgeClassOf(seed.uses),
-        use: seed.uses,
-        slot: seed.slot,
-        path: seed.path,
-        row: seed.rowId
-      };
-      if (to) edge.to = to;
-      edges.push(edge);
-      if (to && seed.callsCoReferrers) coReferrerCalls.push({ edge, call: seed.callsCoReferrers });
-    }
+  for (const seed of inlineEdgeSeeds) {
+    const to = seed.forward ? forwardTarget(seed.forward) : resolveName(seed.toName, byId.get(seed.box), seed.at) ?? byQualifiedName.get(seed.toName);
+    const edge = {
+      id: `${seed.from}\0${seed.slot}\0${seed.path}`,
+      from: seed.from,
+      toName: seed.toName,
+      class: edgeClassOf(seed.uses),
+      use: seed.uses,
+      slot: seed.slot,
+      path: seed.path,
+      ...seed.row ? { row: seed.row } : {},
+      ...seed.inputs !== void 0 ? { inputs: seed.inputs } : {}
+    };
+    if (to) edge.to = to;
+    edges.push(edge);
+    if (to && seed.callsCoReferrers) coReferrerCalls.push({ edge, call: seed.callsCoReferrers });
   }
   if (coReferrerCalls.length > 0) edges.push(...inlineCoReferrerEdges(coReferrerCalls, nodes, edges, deps));
   if (options.forwardsOf !== void 0) {
@@ -105993,7 +107611,8 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
         (value2) => memberManifests.has(value2),
         rowIdByPath,
         rowsByOwner,
-        moduleCallNamesOf(moduleCallNames3, manifest)
+        moduleCallNamesOf(moduleCallNames3, manifest),
+        (path) => innermostInlineSite(inlineSitesByBox.get(node.id), path)?.node ?? ""
       )
     );
   }
@@ -106002,28 +107621,42 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
       ...exportEdges(
         root,
         options.root,
-        (name2, fromModule) => names.resolve(name2, fromModule)?.id,
+        (name2, fromModule) => names2.resolve(name2, fromModule)?.id,
         byQualifiedName,
         rowIdByPath
       )
     );
   }
+  if (root && rootDispatch) {
+    const edge = dispatchEdge(
+      root,
+      options.root,
+      rootDispatch,
+      (name2) => names2.resolve(name2, root.module)?.id ?? byQualifiedName.get(name2)
+    );
+    if (edge) edges.push(edge);
+  }
   for (const node of nodes) {
+    const manifest = manifestOfNode(node);
+    const stepsAccept = !!manifest && (node.root && options.templateRoot ? true : deps.stepTargetsAcceptInline(manifest));
     const stepSlots = /* @__PURE__ */ new Map();
     const stepSites2 = /* @__PURE__ */ new Map();
-    for (const step of callGraph.steps(callGraphIdOf(node.id))) {
-      const first = step.refSlots?.[0];
+    for (const step of stepsOfNode(node)) {
+      const own2 = step.variant === void 0 ? void 0 : new Set(step.variant.split("+"));
+      const slots = own2 ? step.refSlots?.filter((slot) => own2.has(slot.key)) : step.refSlots;
+      const first = slots?.[0];
       if (first) {
         stepSlots.set(step.path, {
           path: first.path,
           refs: first.kinds,
-          ...first.inline ? { inline: true } : {}
+          ...first.inline || inlineNodeAt.has(`${node.id}\0${first.path}`) ? { inline: true } : {},
+          acceptsInline: stepsAccept
         });
       }
-      if (step.refSlots?.length) {
+      if (slots?.length) {
         stepSites2.set(
           step.path,
-          step.refSlots.map((slot) => ({ path: slot.path, refs: slot.kinds }))
+          slots.map((slot) => ({ path: slot.path, refs: slot.kinds, acceptsInline: stepsAccept }))
         );
       }
     }
@@ -106036,17 +107669,18 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
         const slot = stepSlots.get(row.path);
         if (slot) {
           row.dispatch = withAlternatives(slot, stepSites2.get(row.path) ?? []);
+          continue;
         }
-        continue;
       }
-      if (row.kind === "target") {
+      if (row.kind === "target" || row.kind === "step" && !row.parent) {
         const port2 = node.ports.find((p) => p.slot === `${row.array}[]`);
         if (port2) {
           row.dispatch = withAlternatives(
             {
               path: row.path,
               refs: port2.refs,
-              ...inlineAt.has(row.path) ? { inline: true } : {}
+              ...inlineAt.has(row.path) ? { inline: true } : {},
+              acceptsInline: port2.acceptsInline
             },
             // A boot target IS a step, and the step walk is what sees the sites
             // the entry's own grammar declares — the bare reference the port
@@ -106059,14 +107693,31 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
       if (row.kind !== "entry") continue;
       const port = rowOwnedPorts.find((p) => containerArrayOf(p.slot) === row.array);
       if (port) {
-        const path = `${row.path}.${port.slot.slice(port.slot.indexOf("[].") + 3)}`;
+        const path = `${row.path}${port.slot.slice(port.slot.indexOf("[]") + 2)}`;
         row.dispatch = {
           path,
           refs: port.refs,
-          ...inlineAt.has(path) ? { inline: true } : {}
+          ...inlineAt.has(path) ? { inline: true } : {},
+          acceptsInline: port.acceptsInline
         };
       }
     }
+    for (const row of node.rows) {
+      if (!row.dispatch?.inline) continue;
+      const declared2 = inlineNodeAt.get(`${node.id}\0${row.dispatch.path}`);
+      if (declared2) row.targetNode = declared2;
+    }
+  }
+  for (const edge of edges) {
+    const site = innermostInlineSite(inlineSitesByBox.get(edge.from), edge.path);
+    if (!site) continue;
+    const path = concretePathBelow(edge.path, site.path);
+    edge.id = `${site.node}${edge.id.slice(edge.from.length).replace(`\0${edge.path}`, `\0${path}`)}`;
+    edge.from = site.node;
+    edge.path = path;
+    const row = rowIdByPath.get(`${site.node}\0${path}`) ?? rowAt(rowsByOwner, site.node, path);
+    if (row) edge.row = row;
+    else delete edge.row;
   }
   const kept = edges.filter((edge) => byId.get(edge.from)?.ownership !== "enclosing");
   edges.length = 0;
@@ -106077,7 +107728,7 @@ function buildModuleGraph(resources, callGraph, deps, options = {}) {
     const row = edge.row ? rowById.get(edge.row) : void 0;
     if (!row) continue;
     if (edge.to && row.targetNode === void 0) row.targetNode = edge.to;
-    if (row.target === void 0) row.target = edge.toName;
+    if (row.target === void 0 && !row.dispatch?.inline) row.target = edge.toName;
     if (edge.inputs !== void 0 && row.inputs === void 0) {
       row.inputs = `${row.path}${edge.inputs.replace(/\//g, ".")}`;
     }
@@ -106147,34 +107798,35 @@ function projectResource(id, manifest, deps, options) {
   }
   return node;
 }
-function stepRows(node, callGraph, callGraphId, rowIdByPath) {
-  const steps = callGraph.steps(callGraphId);
+function stepRows(node, steps, rowIdByPath, minter) {
   if (steps.length === 0) return [];
-  const minter = new IdMinter();
-  const idByStepPath = /* @__PURE__ */ new Map();
+  const idByStep = /* @__PURE__ */ new Map();
+  const depthByStep = /* @__PURE__ */ new Map();
   const rows = [];
   for (const step of steps) {
-    const parentId = step.parent ? idByStepPath.get(step.parent) : void 0;
+    const parentId = step.parentKey !== void 0 ? idByStep.get(step.parentKey) : void 0;
+    const depth = step.parentKey !== void 0 ? (depthByStep.get(step.parentKey) ?? 0) + 1 : 0;
     const anchor = parentId ? `${parentId}/` : `${node.id}#step:`;
     const key3 = step.name ?? step.emitted ?? `@${contentKey(step.step)}`;
     const id = minter.mint(`${anchor}${key3}`);
-    idByStepPath.set(step.id, id);
+    idByStep.set(step.key, id);
+    depthByStep.set(step.key, depth);
     rowIdByPath.set(`${node.id}\0${step.path}`, id);
-    const row = {
+    rows.push({
       id,
       kind: "step",
       path: step.path,
       array: step.array,
       index: step.index,
-      depth: depthOf(step, callGraph, callGraphId),
+      depth,
       ...step.name !== void 0 ? { name: step.name } : {},
       ...step.emitted !== void 0 ? { emitted: step.emitted } : {},
       ...step.variant !== void 0 ? { variant: step.variant } : {},
       ...step.variantLabel !== void 0 ? { variantLabel: step.variantLabel } : {},
       ...step.predicate !== void 0 ? { predicate: step.predicate, predicateField: step.predicateField } : {},
+      ...step.branches ? { branches: step.branches.map((b) => ({ ...b })) } : {},
       ...parentId ? { parent: parentId } : {}
-    };
-    rows.push(row);
+    });
   }
   return rows;
 }
@@ -106189,125 +107841,107 @@ function withAlternatives(primary, sites) {
   }
   return alternatives.length > 0 ? { ...primary, alternatives } : primary;
 }
-function inlineRows(node, site, host, deps, rowIdByPath, out, forwarding) {
-  const kind = site.value.kind;
-  const declared2 = deps.definition(kind, node.module);
-  const id = `${host.rowId}/${lastPathSegment(site.path)}`;
-  const row = {
-    id,
-    kind: "inline",
-    path: site.path,
-    array: host.array,
-    index: 0,
-    depth: host.depth + 1,
-    parent: host.rowId,
-    declares: kind,
-    ...declared2 ? {} : { unknownKind: true }
-  };
-  out.rows.push(row);
-  rowIdByPath.set(`${node.id}\0${site.path}`, id);
-  const asManifest = { ...site.value, metadata: { name: id } };
-  const declarationSites2 = deps.refSites(asManifest);
-  const declarationPositions = forwarding ? deps.refPositions(asManifest) : [];
-  for (const field of deps.refFields(asManifest)) {
-    const reference = (entryPath, target, forward) => {
-      const path = `${site.path}.${entryPath}`;
-      const refId = `${id}/${lastPathSegment(entryPath)}`;
-      out.rows.push({
-        id: refId,
-        kind: "reference",
-        name: lastPathSegment(field.path),
-        path,
-        array: host.array,
-        index: 0,
-        depth: row.depth + 1,
-        parent: id,
-        target
-      });
-      rowIdByPath.set(`${node.id}\0${path}`, refId);
-      out.edges.push({
-        rowId: refId,
-        toName: target,
-        // The slot the OWNER declares, so the branch this edge leaves is the
-        // host's own property — what decides whether it is drawn at all.
-        slot: `${host.slot}.${field.path}`,
-        path,
-        // The DECLARED kind's own slot, exactly as a port's is — `use` is a
-        // property of the slot, and the slot belongs to the kind written here
-        // rather than to the resource hosting it.
-        uses: field.uses,
-        ...forward ? { forward } : {},
-        ...field.callsCoReferrers && !forward ? { callsCoReferrers: field.callsCoReferrers } : {}
-      });
-    };
-    for (const entry2 of sitesOf(declarationSites2, field.path)) {
-      if (isInlineDeclaration3(entry2.value)) {
-        inlineRows(
-          node,
-          { path: `${site.path}.${entry2.path}`, value: entry2.value },
-          { rowId: id, array: host.array, depth: row.depth, slot: `${host.slot}.${field.path}` },
-          deps,
-          rowIdByPath,
-          out,
-          forwarding
-        );
-        continue;
-      }
-      const target = refName(entry2.value);
-      if (target !== void 0) reference(entry2.path, target);
-    }
-    if (!forwarding) continue;
-    for (const forward of forwardsAt(declarationPositions, field.path)) {
-      reference(forward.path, `self.${forward.self.join(".")}`, forward.self);
-    }
-  }
+function inlineDeclarationView(value2, module) {
+  const { name: _written, ...metadata } = value2.metadata ?? {};
+  return { ...value2, metadata: { ...metadata, ...module ? { module } : {} } };
 }
-function weaveInlineRows(node, manifest, callGraph, callGraphId, deps, rowIdByPath, seeds, forwarding) {
-  const ownRows = rowsByOwnerOf(rowIdByPath).get(node.id) ?? [];
+function inlineSitesOf(holder, manifest, steps, deps, rowIdByPath) {
+  const rowById = new Map(holder.rows.map((row) => [row.id, row]));
+  const ownRows = /* @__PURE__ */ new Map([[holder.id, holder.rows]]);
   const sites = /* @__PURE__ */ new Map();
-  const record = (rowId, path, value2, slot) => {
-    if (!rowId || sites.has(path) || !isInlineDeclaration3(value2)) return;
-    sites.set(path, { rowId, path, value: value2, slot });
-  };
-  for (const step of callGraph.steps(callGraphId)) {
-    for (const site of (step.refSlots ?? []).filter((slot) => slot.inline)) {
-      const rowId = rowIdByPath.get(`${node.id}\0${step.path}`);
-      if (!rowId) continue;
-      record(rowId, site.path, step.step[site.key], `${step.array}[].${site.key}`);
+  for (const step of steps) {
+    for (const slot of step.refSlots ?? []) {
+      const value2 = step.step[slot.key];
+      if (!slot.inline || sites.has(slot.path) || !isInlineDeclaration3(value2)) continue;
+      const row = rowById.get(rowIdByPath.get(`${holder.id}\0${step.path}`) ?? "");
+      if (row) sites.set(slot.path, { path: slot.path, value: value2, row });
     }
   }
-  let manifestSites;
-  for (const port of node.ports) {
+  let filled2;
+  for (const port of holder.ports) {
     if (!port.slots.some((slot) => slot.inline)) continue;
-    for (const entry2 of sitesOf(manifestSites ??= deps.refSites(manifest), port.slot)) {
-      const rowId = rowIdByPath.get(`${node.id}\0${entry2.path}`) ?? rowAt(/* @__PURE__ */ new Map([[node.id, ownRows]]), node.id, entry2.path);
-      if (!rowId) continue;
-      record(rowId, entry2.path, entry2.value, port.slot);
+    for (const entry2 of sitesOf(filled2 ??= deps.refSites(manifest), port.slot)) {
+      if (sites.has(entry2.path) || !isInlineDeclaration3(entry2.value)) continue;
+      const row = rowById.get(rowIdByPath.get(`${holder.id}\0${entry2.path}`) ?? rowAt(ownRows, holder.id, entry2.path) ?? "");
+      sites.set(entry2.path, { path: entry2.path, value: entry2.value, ...row ? { row } : { port } });
     }
   }
-  if (sites.size === 0) return node.rows;
-  const byRow = /* @__PURE__ */ new Map();
-  for (const site of sites.values()) {
-    byRow.set(site.rowId, [...byRow.get(site.rowId) ?? [], site]);
+  return [...sites.values()];
+}
+function inlineIdUnderRow(row, path) {
+  const key3 = path === row.path ? "" : path.slice(row.path.length).replace(/^\./, "");
+  return key3 ? `${row.id}/${key3}` : `${row.id}#inline`;
+}
+function arrayIndexKey(path) {
+  return [...path.matchAll(/\[(\d+)\]/g)].map((m) => m[1]).join(".");
+}
+function joinPath6(prefix, path) {
+  return joinConcretePath(prefix, path);
+}
+function innermostInlineSite(sites, path) {
+  let best;
+  for (const site of sites ?? []) {
+    if (path !== site.path && concretePathBelow(path, site.path) !== void 0 && (!best || site.path.length > best.path.length)) best = site;
   }
+  return best;
+}
+function rowOf(node, path, rowIdByPath) {
+  const row = rowIdByPath.get(`${node.id}\0${path}`) ?? rowAt(/* @__PURE__ */ new Map([[node.id, node.rows]]), node.id, path);
+  return row ? { row } : {};
+}
+function inlineReferences(node, view, steps, places2, deps, forwarding) {
   const out = [];
-  for (const row of node.rows) {
-    out.push(row);
-    for (const site of byRow.get(row.id) ?? []) {
-      const collected = { rows: [], edges: [] };
-      inlineRows(
-        node,
-        { path: site.path, value: site.value },
-        { rowId: row.id, array: row.array, depth: row.depth, slot: site.slot },
-        deps,
-        rowIdByPath,
-        collected,
-        forwarding
-      );
-      out.push(...collected.rows);
-      if (collected.edges.length > 0) {
-        seeds.set(node.id, [...seeds.get(node.id) ?? [], ...collected.edges]);
-      }
+  const sites = deps.refSites(view);
+  const positions = forwarding ? deps.refPositions(view) : [];
+  for (const field of deps.refFields(view)) {
+    for (const entry2 of sitesOf(sites, field.path)) {
+      if (isInlineDeclaration3(entry2.value)) continue;
+      const target = refName(entry2.value);
+      if (target === void 0) continue;
+      out.push({
+        from: node.id,
+        toName: target,
+        slot: field.path,
+        path: entry2.path,
+        uses: field.uses,
+        ...field.callsCoReferrers ? { callsCoReferrers: field.callsCoReferrers } : {}
+      });
+    }
+    for (const forward of forwardsAt(positions, field.path)) {
+      out.push({
+        from: node.id,
+        toName: `self.${forward.self.join(".")}`,
+        slot: field.path,
+        path: forward.path,
+        uses: field.uses,
+        forward: forward.self
+      });
+    }
+  }
+  for (const place2 of places2) {
+    out.push({
+      from: node.id,
+      toName: place2.toName,
+      slot: place2.slot,
+      path: place2.path,
+      uses: place2.use,
+      ...place2.inputs !== void 0 ? { inputs: place2.inputs } : {},
+      ...place2.callsCoReferrers ? { callsCoReferrers: place2.callsCoReferrers } : {}
+    });
+  }
+  if (!forwarding) return out;
+  for (const step of steps) {
+    for (const slot of step.refSlots ?? []) {
+      const self = selfForwardPath(step.step[slot.key]);
+      if (!self) continue;
+      out.push({
+        from: node.id,
+        toName: `self.${self.join(".")}`,
+        slot: appendConcreteKey(`${appendConcreteKey("", topFieldOf(step.array))}[]`, slot.key),
+        path: slot.path,
+        uses: slot.uses,
+        forward: self
+      });
     }
   }
   return out;
@@ -106334,7 +107968,7 @@ function forwardSitesOf(manifest, callGraph, callGraphId, deps) {
     for (const slot of step.refSlots ?? []) {
       const self = selfForwardPath(step.step[slot.key]);
       if (!self || byPath.has(slot.path)) continue;
-      const fieldPath = `${topFieldOf(step.array)}[].${slot.key}`;
+      const fieldPath = appendConcreteKey(`${appendConcreteKey("", topFieldOf(step.array))}[]`, slot.key);
       byPath.set(slot.path, {
         path: slot.path,
         self,
@@ -106345,38 +107979,25 @@ function forwardSitesOf(manifest, callGraph, callGraphId, deps) {
   }
   return [...byPath.values()];
 }
-function lastPathSegment(path) {
-  const last = path.split(".").pop() ?? path;
-  return last.replace(/\[\d+\]$/, "").replace(/\[\]$|\{\}$/, "");
-}
-function depthOf(step, callGraph, ownerId) {
-  let depth = 0;
-  let current2 = step;
-  const byId = new Map(callGraph.steps(ownerId).map((s) => [s.id, s]));
-  while (current2?.parent) {
-    depth++;
-    current2 = byId.get(current2.parent);
-  }
-  return depth;
-}
 function entryRows(node, manifest, schema4, rowIdByPath, refSites) {
   const rows = [];
   for (const spec of entryListSpecsOf(schema4)) {
     const value2 = manifest[spec.field];
     if (!Array.isArray(value2)) continue;
+    const list6 = appendConcreteKey("", spec.field);
     const minter = new IdMinter();
     const repeats = /* @__PURE__ */ new Map();
     value2.forEach((item, index) => {
       const entry2 = item ?? {};
       const repeat = repeatOf(item);
       if (repeat) {
-        const at2 = `${spec.field}[${index}]`;
+        const at2 = `${list6}[${index}]`;
         const id2 = minter.mint(`${node.id}#repeat:${spec.field}/${repeatKey(repeat, repeats)}`);
         rowIdByPath.set(`${node.id}\0${at2}`, id2);
-        rows.push({ id: id2, kind: "repeat", path: at2, array: spec.field, index, depth: 0, repeat });
+        rows.push({ id: id2, kind: "repeat", path: at2, array: list6, index, depth: 0, repeat });
         return;
       }
-      const path = `${spec.field}[${index}]`;
+      const path = `${list6}[${index}]`;
       const match = spec.matchers.length > 0 ? matchOf(entry2, spec.matchers, path, { isReferenceSite: (at2) => refSites().has(at2) }) : {};
       const key3 = Object.keys(match).length > 0 ? contentKey(match) : contentKey(entry2);
       const id = minter.mint(`${node.id}#entry:${spec.field}/${key3}`);
@@ -106391,7 +108012,7 @@ function entryRows(node, manifest, schema4, rowIdByPath, refSites) {
         id,
         kind: "entry",
         path,
-        array: spec.field,
+        array: list6,
         index,
         depth: 0,
         ...Object.keys(match).length > 0 ? { match } : {},
@@ -106407,7 +108028,7 @@ function matchOf(record, matchers, at2, context) {
   for (const field of matchers) {
     const value2 = record[field];
     if (value2 === void 0 || value2 === null) continue;
-    const path = at2 ? `${at2}.${field}` : field;
+    const path = appendConcreteKey(at2, field);
     if (Array.isArray(value2)) {
       out[field] = value2.flatMap((item, index) => {
         const element = matchElementOf(item, `${path}[${index}]`, context);
@@ -106424,7 +108045,7 @@ function matchElementOf(value2, path, context) {
   if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return void 0;
   const out = {};
   for (const [key3, child] of Object.entries(value2)) {
-    readMatchLeaves(out, key3, child, `${path}.${key3}`, context, 2);
+    readMatchLeaves(out, key3, child, appendConcreteKey(path, key3), context, 2);
   }
   return Object.keys(out).length > 0 ? writtenMap(out) : void 0;
 }
@@ -106437,7 +108058,7 @@ function readMatchLeaves(out, key3, value2, path, context, level) {
   }
   if (level > 2 || typeof value2 !== "object" || Array.isArray(value2)) return;
   for (const [childKey, child] of Object.entries(value2)) {
-    readMatchLeaves(out, childKey, child, `${path}.${childKey}`, context, level + 1);
+    readMatchLeaves(out, childKey, child, appendConcreteKey(path, childKey), context, level + 1);
   }
 }
 function readGraphMatch(manifest, schema4, row, context) {
@@ -106455,9 +108076,9 @@ function readGraphMatch(manifest, schema4, row, context) {
 }
 function declaredRowArrays(schema4) {
   const out = [];
-  for (const spec of entryListSpecsOf(schema4)) out.push({ field: spec.field, kind: "entry" });
+  for (const spec of entryListSpecsOf(schema4)) out.push({ field: appendConcreteKey("", spec.field), kind: "entry" });
   for (const [key3, propSchema] of propertySchemas(schema4 ?? {})) {
-    if (isStepSlot(propSchema)) out.push({ field: key3, kind: "step" });
+    if (isStepSlot(propSchema)) out.push({ field: appendConcreteKey("", key3), kind: "step" });
   }
   return out;
 }
@@ -106490,43 +108111,122 @@ function exportRows(node, manifest, rowIdByPath) {
       });
     });
   }
+  if (Array.isArray(exports.browser)) {
+    exports.browser.forEach((entry2, index) => {
+      const written2 = entry2?.specifier;
+      const specifier = typeof written2 === "string" && written2.trim() !== "" ? written2.trim() : void 0;
+      const array = "exports.browser";
+      const path = `${array}[${index}]`;
+      const id = minter.mint(`${node.id}#export:browser/${specifier ?? `@${contentKey(entry2)}`}`);
+      rowIdByPath.set(`${node.id}\0${path}`, id);
+      rows.push({
+        id,
+        kind: "export",
+        ...specifier !== void 0 ? { name: specifier } : {},
+        path,
+        array,
+        index,
+        depth: 0
+      });
+    });
+  }
   return rows;
 }
-function targetRows(node, manifest, rowIdByPath) {
-  const targets = manifest.targets;
-  if (!Array.isArray(targets)) return [];
-  const minter = new IdMinter();
+function listRows(node, manifest, field, kind, schema4, rowIdByPath, minter = new IdMinter(), only) {
+  const entries2 = navigateConcretePath(manifest, field);
+  if (!Array.isArray(entries2)) return [];
+  const [listKey, ...below2] = parseConcretePath(field) ?? [];
+  const listSchema = schema4 && below2.length === 0 ? propertySchemas(schema4).find(([key3]) => key3 === listKey)?.[1] : void 0;
+  const itemSchema = schema4 ? resolveLocalRef(listSchema?.items, schema4) : void 0;
+  const anchor = kind === "target" ? "target" : "step";
   const repeats = /* @__PURE__ */ new Map();
-  return targets.map((entry2, index) => {
+  const rows = [];
+  entries2.forEach((entry2, index) => {
+    if (only && !only(entry2)) return;
     const record = entry2 ?? {};
+    const path = `${field}[${index}]`;
     const repeat = repeatOf(entry2);
     if (repeat) {
-      const path2 = `targets[${index}]`;
-      const id2 = minter.mint(`${node.id}#repeat:targets/${repeatKey(repeat, repeats)}`);
-      rowIdByPath.set(`${node.id}\0${path2}`, id2);
-      return { id: id2, kind: "repeat", path: path2, array: "targets", index, depth: 0, repeat };
+      const id2 = minter.mint(`${node.id}#repeat:${field}/${repeatKey(repeat, repeats)}`);
+      rowIdByPath.set(`${node.id}\0${path}`, id2);
+      rows.push({ id: id2, kind: "repeat", path, array: field, index, depth: 0, repeat });
+      return;
     }
     const target = refName(entry2) ?? refName(record.ref) ?? refName(record.invoke) ?? void 0;
     const name2 = typeof record.name === "string" ? record.name : void 0;
     const key3 = name2 ?? target ?? `@${contentKey(entry2)}`;
-    const path = `targets[${index}]`;
-    const id = minter.mint(`${node.id}#target:${key3}`);
+    const id = minter.mint(`${node.id}#${anchor}:${key3}`);
     rowIdByPath.set(`${node.id}\0${path}`, id);
-    return {
+    const classified = itemSchema && schema4 ? classifyStep(
+      isRefSentinel(entry2) ? { ...resolvedReference("", target ?? "") } : record,
+      itemSchema,
+      schema4
+    ) : {};
+    rows.push({
       id,
-      kind: "target",
+      kind,
       path,
-      array: "targets",
+      array: field,
       index,
       depth: 0,
       ...name2 !== void 0 ? { name: name2 } : {},
       ...target !== void 0 ? { target } : {},
-      // A boot target's shapes carry no branch titles, so there is no variant
-      // to report — but a GATED one is the same fact a step's `when:` is, and
-      // a target drawn without its guard says it always runs.
+      ...classified.variant !== void 0 ? { variant: classified.variant } : {},
+      ...classified.variantLabel !== void 0 ? { variantLabel: classified.variantLabel } : {},
+      // A GATED target is the same fact a step's `when:` is, and a target drawn
+      // without its guard says it always runs.
       ...guardOf(record) !== void 0 ? { predicate: guardOf(record), predicateField: "when" } : {}
-    };
+    });
   });
+  return rows;
+}
+function isWrittenReference(entry2) {
+  return isRefSentinel(entry2) || isResolvedReference(entry2);
+}
+function withReferenceRows(steps, references) {
+  if (references.length === 0) return steps;
+  const out = [...steps];
+  for (const reference of references) {
+    const at2 = out.findIndex(
+      (row) => row.array === reference.array && !row.parent && row.index > reference.index
+    );
+    if (at2 === -1) out.push(reference);
+    else out.splice(at2, 0, reference);
+  }
+  return out;
+}
+function dispatchRow(node, manifest, field, rowIdByPath) {
+  const target = refName(manifest[field]);
+  const id = `${node.id}#dispatch:${field}`;
+  rowIdByPath.set(`${node.id}\0${field}`, id);
+  return {
+    id,
+    kind: "reference",
+    name: field,
+    path: field,
+    array: field,
+    index: 0,
+    depth: 0,
+    ...target !== void 0 ? { target } : {},
+    // A dispatch target is a reference to an entry, never a declaration.
+    dispatch: { path: field, refs: [], acceptsInline: false }
+  };
+}
+function dispatchEdge(root, manifest, field, resolve2) {
+  const toName = refName(manifest[field]);
+  if (toName === void 0) return void 0;
+  const to = resolve2(toName);
+  return {
+    id: `${root.id}\0dispatch\0${field}`,
+    from: root.id,
+    ...to ? { to } : {},
+    toName,
+    class: "flow",
+    use: ["call"],
+    slot: field,
+    path: field,
+    row: `${root.id}#dispatch:${field}`
+  };
 }
 function guardOf(entry2) {
   const written2 = entry2.when;
@@ -106540,42 +108240,180 @@ function guardOf(entry2) {
 function sitesOf(sites, fieldPath) {
   return sites.filter((site) => site.fieldPath === fieldPath);
 }
-function buildPorts(manifest, deps, rowArrays) {
+function buildPorts(manifest, deps, rowArrays, schema4, steps) {
   const fields = deps.refFields(manifest);
   const filled2 = deps.refSites(manifest);
+  const judgeSite = writeSiteJudgement(manifest, deps, schema4);
   const arrayRefBases = new Set(
     fields.filter((f2) => isArrayOfRefs(f2.path)).map((f2) => arrayBaseOf(f2.path))
   );
+  const slotsPerArray = /* @__PURE__ */ new Map();
+  for (const field of fields) {
+    const array = objectArrayOf(field.path);
+    if (array !== void 0) slotsPerArray.set(array, (slotsPerArray.get(array) ?? 0) + 1);
+  }
   const ports = [];
   for (const field of fields) {
-    if ([...arrayRefBases].some((base) => field.path.startsWith(`${base}[].`))) continue;
+    if ([...arrayRefBases].some((base) => itemMemberOf(field.path, base) !== void 0)) continue;
     const uses = field.uses;
     const slots = [];
     for (const { value: value2, path } of sitesOf(filled2, field.path)) {
+      if (!field.path.endsWith("[]") && isOtherBranchValue(value2)) continue;
       const target = refName(value2);
       const slot = { path };
       if (target !== void 0) slot.target = target;
       else if (isInlineDeclaration3(value2)) slot.inline = true;
       slots.push(slot);
     }
-    if (slots.length === 0 && !field.path.includes("[]") && !field.path.includes("{}")) {
-      slots.push({ path: field.path });
+    const otherBranch = slots.length === 0 && writtenAsOtherBranch(field.path, manifest);
+    if (slots.length === 0 && !otherBranch && !field.path.includes("[]") && !field.path.includes("{}")) {
+      const members2 = judgeSite(field.path, field.refs);
+      if (members2) slots.push({ path: field.path, ...members2.length > 0 ? { members: members2 } : {} });
     }
-    const append = appendPathFor(field.path, manifest);
-    if (slots.length === 0 && !append) continue;
+    const appendAt = otherBranch ? void 0 : appendPathFor(field.path, manifest);
+    const addMembers = appendAt === void 0 ? void 0 : judgeSite(appendAt, field.refs);
+    const append = addMembers ? appendAt : void 0;
+    const alternatives = [];
+    if (appendAt !== void 0 && isArrayOfRefs(field.path)) {
+      const base = arrayBaseOf(field.path);
+      for (const hidden of fields) {
+        const suffix = itemMemberOf(hidden.path, base);
+        if (suffix === void 0 || suffix.includes("[]") || suffix.includes("{}")) continue;
+        const path = `${appendAt}${suffix}`;
+        const members2 = judgeSite(path, hidden.refs);
+        if (members2) alternatives.push({ path, refs: hidden.refs, ...members2.length > 0 ? { members: members2 } : {} });
+      }
+    }
+    if (slots.length === 0 && !append && alternatives.length === 0) continue;
+    const array = objectArrayOf(field.path);
+    if (slots.length === 0 && array !== void 0 && !rowArrays.has(array) && (slotsPerArray.get(array) ?? 0) > 1) {
+      continue;
+    }
     const port = {
       slot: field.path,
       refs: field.refs,
       capabilities: field.capabilities,
       array: field.isArray,
       class: edgeClassOf(uses),
-      slots
+      slots,
+      acceptsInline: field.acceptsInline
     };
     if (append) port.addPath = append;
+    if (append && addMembers && addMembers.length > 0) port.addMembers = addMembers;
+    if (alternatives.length > 0) port.addAlternatives = alternatives;
     if (rowArrays.has(containerArrayOf(field.path))) port.rowOwned = true;
     ports.push(port);
   }
+  ports.push(...stepListPorts(manifest, deps, steps, ports, judgeSite));
   return ports;
+}
+function stepListPorts(manifest, deps, steps, covered, judgeSite) {
+  const declared2 = deps.stepListSlots?.(manifest) ?? [];
+  if (declared2.length === 0) return [];
+  const acceptsInline2 = deps.stepTargetsAcceptInline(manifest);
+  const name2 = freshStepName(new Set(steps.flatMap((step) => step.name !== void 0 ? [step.name] : [])));
+  const ports = [];
+  for (const { field, nameField, slots } of declared2) {
+    const fieldPath = appendConcreteKey("", field);
+    if (covered.some((port) => port.slot === `${fieldPath}[]` || itemMemberOf(port.slot, fieldPath) !== void 0)) continue;
+    const lists = /* @__PURE__ */ new Set([fieldPath]);
+    for (const step of steps) {
+      for (const branch of step.branches ?? []) if (branch.path.startsWith(`${fieldPath}[`)) lists.add(branch.path);
+    }
+    for (const list6 of lists) {
+      const written2 = writtenValueAt(manifest, list6);
+      const entry2 = `${list6}[${Array.isArray(written2) ? written2.length : 0}]`;
+      for (const slot of slots) {
+        const addPath = appendConcreteKey(entry2, slot.key);
+        const members2 = judgeSite(addPath, slot.refs, nameField ? [{ path: appendConcreteKey(entry2, nameField), value: name2 }] : []);
+        if (!members2) continue;
+        ports.push({
+          slot: appendConcreteKey(`${list6}[]`, slot.key),
+          refs: slot.refs,
+          capabilities: slot.capabilities,
+          array: true,
+          class: edgeClassOf(slot.uses),
+          slots: [],
+          addPath,
+          ...members2.length > 0 ? { addMembers: members2 } : {},
+          rowOwned: true,
+          acceptsInline: acceptsInline2
+        });
+      }
+    }
+  }
+  return ports;
+}
+var STAND_IN_NAME = "writeSiteStandIn";
+function writeSiteJudgement(manifest, deps, schema4) {
+  if (!schema4) return (path, refs, named2) => [...named2 ?? []];
+  const { judge: judge2, beforeKeys } = siteJudgeOf(manifest, deps, schema4);
+  return (path, refs, named2) => writeSiteMembers(
+    manifest,
+    path,
+    resolvedReference(refs[0] ?? "", STAND_IN_NAME),
+    judge2,
+    beforeKeys,
+    named2
+  );
+}
+function stateEntrySites(node, manifest, deps, schema4, forms, steps) {
+  const judged2 = schema4 ? siteJudgeOf(manifest, deps, schema4) : void 0;
+  const resource = manifest;
+  const name2 = freshStepName(new Set(steps.flatMap((step) => step.name !== void 0 ? [step.name] : [])));
+  const entriesOf4 = (list6, top) => {
+    const written2 = writtenValueAt(resource, list6);
+    if (!judged2 || !schema4 || written2 !== void 0 && !Array.isArray(written2)) return [];
+    const listSchema = top === void 0 ? void 0 : propertySchemas(schema4).find(([key3]) => key3 === top)?.[1];
+    const itemSchema = resolveLocalRef(listSchema?.items, schema4);
+    const nameField = readStepSlot(listSchema)?.name;
+    const path = `${list6}[${Array.isArray(written2) ? written2.length : 0}]`;
+    return newEntrySites(resource, path, judged2.judge, judged2.beforeKeys, {
+      ...nameField ? { name: { key: nameField, value: name2 } } : {},
+      reference: resolvedReference("", STAND_IN_NAME),
+      forms
+    }).flatMap((entry2) => {
+      const read2 = itemSchema && entry2.value !== null && typeof entry2.value === "object" && !Array.isArray(entry2.value) ? classifyStep(entry2.value, itemSchema, schema4) : void 0;
+      if (read2?.variant !== void 0 && read2.variant !== entry2.variant) return [];
+      const variant = read2 ? read2.variant : entry2.variant;
+      const variantLabel = read2?.variantLabel ?? entry2.title;
+      return [
+        {
+          path: entry2.path,
+          members: entry2.members,
+          ...variant !== void 0 ? { variant } : {},
+          ...variant !== void 0 && variantLabel !== void 0 ? { variantLabel } : {},
+          unfilled: entry2.unfilled
+        }
+      ];
+    });
+  };
+  for (const array of node.rowArrays) {
+    const [top, ...below2] = parseConcretePath(array.field) ?? [];
+    array.addEntries = entriesOf4(array.field, below2.length === 0 && typeof top === "string" ? top : void 0);
+  }
+  for (const row of node.rows) {
+    if (!row.branches) continue;
+    const top = parseConcretePath(row.path)?.[0];
+    for (const branch of row.branches) branch.addEntries = entriesOf4(branch.path, typeof top === "string" ? top : void 0);
+  }
+}
+function siteJudgeOf(manifest, deps, schema4) {
+  const writeJudge = deps.writeJudge;
+  const judge2 = {
+    schema: schema4,
+    ...writeJudge ? {
+      namedShape: (id) => writeJudge.namedShape(id),
+      issues: (resource) => writeJudge.issues(resource)
+    } : {}
+  };
+  let before;
+  return { judge: judge2, beforeKeys: () => (before ??= { keys: issueKeysOf(judge2, manifest) }).keys };
+}
+function objectArrayOf(path) {
+  const marker = path.indexOf("[]");
+  if (marker === -1 || path.endsWith("[]") || path.slice(0, marker).includes("{}")) return void 0;
+  return path.slice(0, marker);
 }
 function isArrayOfRefs(path) {
   return path.endsWith("[]") && !path.slice(0, -2).match(/\[\]|\{\}/);
@@ -106584,17 +108422,44 @@ function arrayBaseOf(path) {
   return path.slice(0, -2);
 }
 function appendPathFor(path, manifest) {
-  const marker = path.indexOf("[]");
-  if (marker === -1) return void 0;
-  const array = path.slice(0, marker);
-  const suffix = path.slice(marker + 2);
-  if (array.includes("{}") || suffix.includes("[]") || suffix.includes("{}")) return void 0;
-  const existing = manifest[array];
-  return `${array}[${Array.isArray(existing) ? existing.length : 0}]${suffix}`;
+  const segments = parseFieldPath(path);
+  const marker = segments?.findIndex((segment2) => typeof segment2 === "object" && segment2.wildcard === "[]") ?? -1;
+  if (!segments || marker === -1) return void 0;
+  if (segments.some((segment2, i) => i !== marker && typeof segment2 === "object")) return void 0;
+  let existing = manifest;
+  for (const key3 of segments.slice(0, marker)) existing = isPlainRecord2(existing) ? existing[key3] : void 0;
+  return `${path.slice(0, path.indexOf("[]"))}[${Array.isArray(existing) ? existing.length : 0}]${path.slice(path.indexOf("[]") + 2)}`;
+}
+function itemMemberOf(path, base) {
+  const below2 = concretePathBelow(path, `${base}[]`);
+  return below2 === void 0 || below2 === "" || below2.startsWith("[]") ? void 0 : path.slice(base.length + 2);
+}
+function writtenAsOtherBranch(path, manifest) {
+  const segments = parseFieldPath(path);
+  if (!segments) return false;
+  let value2 = manifest;
+  for (let i = 0; i < segments.length; i++) {
+    const segment2 = segments[i];
+    if (typeof segment2 !== "string") return false;
+    if (!isPlainRecord2(value2)) return true;
+    value2 = value2[segment2];
+    if (value2 === void 0) return false;
+    const next = segments[i + 1];
+    if (typeof next === "object") return next.wildcard === "[]" ? !Array.isArray(value2) : !isPlainRecord2(value2);
+    if (i === segments.length - 1) return isOtherBranchValue(value2);
+  }
+  return false;
+}
+function isOtherBranchValue(value2) {
+  return Array.isArray(value2) || value2 !== null && typeof value2 !== "object";
+}
+function isPlainRecord2(value2) {
+  return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
 function containerArrayOf(path) {
-  const marker = path.indexOf("[]");
-  return marker === -1 ? path : path.slice(0, marker);
+  const segments = parseFieldPath(path);
+  const marker = segments?.findIndex((segment2) => typeof segment2 === "object" && segment2.wildcard === "[]") ?? -1;
+  return marker === -1 ? path : fieldPathOf(segments.slice(0, marker));
 }
 function triggerMatchOf(edge, labels) {
   if (!labels || !edge.use.some(isTriggerUse)) return void 0;
@@ -106721,15 +108586,32 @@ function buildKindPlane(resources, nodes, deps, options) {
       own: !!options.entryModule && module === options.entryModule
     };
     if (module) kind.module = module;
-    if (typeof record.capability === "string") kind.capability = record.capability;
+    const capability = deps.effectiveKind?.(deps.definition(id, module) ?? declared2)?.capability ?? record.capability;
+    if (typeof capability === "string") kind.capability = capability;
     if (extendsName) kind.extendsName = extendsName;
     if (parent && parentName) kind.extendsId = parentModule ? `${parentModule}.${parentName}` : parentName;
     if (kind.own) kind.exported = exportedKinds.has(name2);
     out.push(kind);
   }
+  for (const definition of declarableBuiltinKinds()) {
+    const name2 = definition.metadata.name;
+    const id = `Telo.${name2}`;
+    const capability = definition.capability;
+    out.push({
+      id,
+      name: name2,
+      module: "Telo",
+      abstract: false,
+      ...typeof capability === "string" ? { capability } : {},
+      instances: instancesByKind.get(id) ?? [],
+      template: false,
+      own: false,
+      builtin: true
+    });
+  }
   return out;
 }
-function templateModule(definition, moduleDoc3, moduleResources = []) {
+function templateModule(definition, moduleDoc3, moduleResources = [], capability) {
   const record = definition;
   const metadata = definition.metadata ?? {};
   const module = typeof metadata.module === "string" ? metadata.module : void 0;
@@ -106755,13 +108637,21 @@ function templateModule(definition, moduleDoc3, moduleResources = []) {
     });
   }
   const targets = Array.isArray(record.targets) ? record.targets : record.run !== void 0 && record.run !== null ? [record.run] : [];
-  const moduleName2 = moduleDoc3?.metadata?.name ?? module ?? metadata.name;
+  const dispatch = dispatchFieldOfDefinition(record, capability);
+  const moduleName = moduleDoc3?.metadata?.name ?? module ?? metadata.name;
   const imports = moduleDoc3?.imports;
+  const templateRoot = {
+    display: {
+      kind: definition.kind,
+      name: typeof metadata.name === "string" ? metadata.name : ""
+    },
+    ...dispatch ? { dispatch } : {}
+  };
   const root = {
     kind: "Telo.Application",
-    metadata: { name: moduleName2, ...source ? { source } : {} },
+    metadata: { name: moduleName, ...source ? { source } : {} },
     ...imports !== void 0 ? { imports } : {},
-    targets
+    ...dispatch ? { [dispatch]: record[dispatch] } : { targets }
   };
   const entryNames = new Set(resources.map((r) => r.metadata.name));
   const referenced2 = /* @__PURE__ */ new Set();
@@ -106783,9 +108673,18 @@ function templateModule(definition, moduleDoc3, moduleResources = []) {
     options: {
       root,
       ...module ? { entryModule: module } : {},
-      forwardsOf: module ? `${module}.${kindName}` : kindName
+      forwardsOf: module ? `${module}.${kindName}` : kindName,
+      templateRoot
     }
   };
+}
+function dispatchFieldOfDefinition(record, capability) {
+  for (const field of ["invoke", "provide"]) {
+    if (record[field] !== void 0 && record[field] !== null) return field;
+  }
+  if (Array.isArray(record.targets) || record.run !== void 0 && record.run !== null) return void 0;
+  const declared2 = capability ?? (typeof record.capability === "string" ? record.capability : void 0);
+  return declared2 === "Telo.Invocable" ? "invoke" : declared2 === "Telo.Provider" ? "provide" : void 0;
 }
 function leafDeclaration(value2) {
   if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return void 0;
@@ -106874,7 +108773,7 @@ function exportEdges(root, manifest, resolveName, byQualifiedName, rowIdByPath) 
   });
   return out;
 }
-function dataEdges(node, manifest, resolveRead, isMember, rowIdByPath, rowsByOwner, moduleNames) {
+function dataEdges(node, manifest, resolveRead, isMember, rowIdByPath, rowsByOwner, moduleNames, readerOf2) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   walkOwnCelExpressions(manifest, "", (source, path, engine) => {
@@ -106884,7 +108783,7 @@ function dataEdges(node, manifest, resolveRead, isMember, rowIdByPath, rowsByOwn
       const to = resolveRead(targetName, path);
       if (!to || to === node.id) continue;
       const read2 = chain.join(".");
-      const key3 = `${to}\0${read2}`;
+      const key3 = `${readerOf2(path)}\0${to}\0${read2}`;
       if (seen.has(key3)) continue;
       seen.add(key3);
       const edge = {
@@ -107078,7 +108977,7 @@ function annotationProblems(name2, node, at2, field, properties) {
   }
   for (const key3 of Object.keys(raw)) {
     if (key3 !== "slot" && key3 !== "codes") {
-      problem(`${at2}.${key3}`, `\`${RETRY_FOR_ANNOTATION}\` has no key '${key3}' \u2014 only 'slot' and 'codes'.`);
+      problem(appendConcreteKey(at2, key3), `\`${RETRY_FOR_ANNOTATION}\` has no key '${key3}' \u2014 only 'slot' and 'codes'.`);
     }
   }
   if (node["x-telo-fragment"] !== RETRY_POLICY_FRAGMENT) {
@@ -107122,7 +109021,7 @@ function annotationProblems(name2, node, at2, field, properties) {
         }
         for (const key3 of Object.keys(meta)) {
           if (key3 !== "description" && key3 !== "data") {
-            problem(`${where}.${key3}`, `describes code '${code}' with '${key3}' \u2014 only 'description' and 'data'.`);
+            problem(appendConcreteKey(where, key3), `describes code '${code}' with '${key3}' \u2014 only 'description' and 'data'.`);
           }
         }
         if (meta.data !== void 0 && !isObject20(meta.data)) {
@@ -107363,7 +109262,7 @@ function walkSchemaData(schema4, data2, path, keys, returns, catches, codeChains
   if (schema4.properties && typeof data2 === "object" && data2 !== null && !Array.isArray(data2)) {
     const dataObj = data2;
     for (const [key3, propSchema] of Object.entries(schema4.properties)) {
-      const nextPath = path ? `${path}.${key3}` : key3;
+      const nextPath = appendConcreteKey(path, key3);
       const nextKeys = [...keys, key3];
       const child = dataObj[key3];
       const outcome = propSchema["x-telo-outcome-list"];
@@ -107629,7 +109528,7 @@ function forEachRetriedDispatch(manifest, definition, ctx, visit4) {
         return;
       }
       for (const key3 of ["try", "catch", "finally", "then", "else", "do", "default"]) {
-        if (Array.isArray(step[key3])) walk7(step[key3], invokeField, `${at2}.${key3}`, origin2);
+        if (Array.isArray(step[key3])) walk7(step[key3], invokeField, appendConcreteKey(at2, key3), origin2);
       }
       if (Array.isArray(step.elseif)) {
         step.elseif.forEach((branch, b) => {
@@ -107884,7 +109783,7 @@ function raiseSites(schema4, data2) {
         if (!isObject22(child) || value2[key3] === void 0) continue;
         const codes = readRaises(child);
         if (codes) out.push({ holder: path, codes });
-        walk7(child, value2[key3], path ? `${path}.${key3}` : key3);
+        walk7(child, value2[key3], appendConcreteKey(path, key3));
       }
     }
   };
@@ -108127,7 +110026,7 @@ var CatchLadder = class {
           ownPath: arrayPath,
           scopeResolver: this.scopeResolverOf(anchor),
           handler: isScope ? void 0 : siblingData[catchesFor],
-          ...isScope ? {} : { handlerPath: parentPath ? `${parentPath}.${catchesFor}` : catchesFor },
+          ...isScope ? {} : { handlerPath: joinConcretePath(parentPath, catchesFor) },
           isScope,
           raises
         };
@@ -108410,10 +110309,10 @@ var CatchLadder = class {
     const open = /* @__PURE__ */ new Set();
     const exported = /* @__PURE__ */ new Map();
     for (const doc of this.declarations.moduleDocuments()) {
-      const names = doc.exports?.resources;
-      const module = doc.metadata?.name;
-      if (!Array.isArray(names) || !module) continue;
-      exported.set(module, new Set(names.filter((n) => typeof n === "string" && !n.includes("."))));
+      const names2 = doc.exports?.resources;
+      const module = moduleIdentityOfDocument(doc);
+      if (!Array.isArray(names2) || !module) continue;
+      exported.set(module, new Set(names2.filter((n) => typeof n === "string" && !n.includes("."))));
     }
     const visit4 = (manifest) => {
       if (open.has(manifest)) return;
@@ -108987,7 +110886,7 @@ function readNativeEntries(ownerJson) {
           kind: "invalid",
           index,
           origin: at2,
-          path: `${at2}.${key3}`,
+          path: appendConcreteKey(at2, key3),
           message: `${at2}: '${key3}' must not be empty.`
         });
       }
@@ -109086,7 +110985,7 @@ function readModuleSources(ownerJson, options = {}) {
   }
   const producers2 = /* @__PURE__ */ new Map();
   for (const [name2, raw] of Object.entries(declared2)) {
-    const at2 = `sources.${name2}`;
+    const at2 = appendConcreteKey("sources", name2);
     const label2 = `source '${name2}'`;
     if (!isObject23(raw)) {
       problem("SHAPE", at2, `${label2}: expected an object.`);
@@ -109115,7 +111014,7 @@ function readModuleSources(ownerJson, options = {}) {
     }
     for (const key3 of ["version", "url"]) {
       if (raw[key3].trim() === "") {
-        problem("SOURCE_INVALID", `${at2}.${key3}`, `${label2}: '${key3}' must not be empty.`);
+        problem("SOURCE_INVALID", appendConcreteKey(at2, key3), `${label2}: '${key3}' must not be empty.`);
         valid = false;
       }
     }
@@ -109191,7 +111090,7 @@ function readModuleSources(ownerJson, options = {}) {
     const links = [];
     const pathOfKey = /* @__PURE__ */ new Map();
     for (const key3 of Object.keys(rawEntries)) {
-      const entryAt = `${at2}.entries.${key3}`;
+      const entryAt = appendConcreteKey(`${at2}.entries`, key3);
       const verdict = normalizeNativePath(key3.trim());
       if (!("path" in verdict)) {
         problem("SOURCE_ENTRY_INVALID", entryAt, `${label2} entry '${key3}': ${verdict.detail}`);
@@ -109211,7 +111110,7 @@ function readModuleSources(ownerJson, options = {}) {
       pathOfKey.set(key3, verdict.path);
     }
     for (const [key3, value2] of Object.entries(rawEntries)) {
-      const entryAt = `${at2}.entries.${key3}`;
+      const entryAt = appendConcreteKey(`${at2}.entries`, key3);
       const entryLabel2 = `${label2} entry '${key3}'`;
       const path = pathOfKey.get(key3);
       if (path === void 0) continue;
@@ -109240,7 +111139,7 @@ function readModuleSources(ownerJson, options = {}) {
       const blank = strings3.filter((k) => value2[k].trim() === "");
       if (blank.length > 0) {
         for (const k of blank) {
-          problem("SOURCE_ENTRY_INVALID", `${entryAt}.${k}`, `${entryLabel2}: '${k}' must not be empty.`);
+          problem("SOURCE_ENTRY_INVALID", appendConcreteKey(entryAt, k), `${entryLabel2}: '${k}' must not be empty.`);
         }
         valid = false;
         continue;
@@ -109281,7 +111180,7 @@ function readModuleSources(ownerJson, options = {}) {
     const linkTargets = /* @__PURE__ */ new Map();
     for (const link of links) {
       const resolved2 = resolveLinkTarget(link.path, link.target);
-      const targetAt = `${at2}.entries.${link.key}.target`;
+      const targetAt = `${appendConcreteKey(`${at2}.entries`, link.key)}.target`;
       if (resolved2 === link.path) {
         problem(
           "SOURCE_LINK_CYCLE",
@@ -109313,7 +111212,7 @@ function readModuleSources(ownerJson, options = {}) {
         }
         problem(
           "SOURCE_LINK_CYCLE",
-          `${at2}.entries.${link.key}.target`,
+          `${appendConcreteKey(`${at2}.entries`, link.key)}.target`,
           `${label2} entry '${link.key}': the link never reaches a file \u2014 it cycles through ${chain.map((p) => `'${p}'`).join(" \u2192 ")} \u2192 '${next}'. A link chain must end at a file entry.`
         );
         valid = false;
@@ -109325,7 +111224,7 @@ function readModuleSources(ownerJson, options = {}) {
       if (other !== void 0) {
         problem(
           "SOURCE_ENTRY_DUPLICATE",
-          `${at2}.entries.${entry2.key}`,
+          appendConcreteKey(`${at2}.entries`, entry2.key),
           `${label2} entry '${entry2.key}': path '${entry2.path}' is also produced by source '${other.source}'. Each staged file has exactly one source.`
         );
         valid = false;
@@ -109336,7 +111235,7 @@ function readModuleSources(ownerJson, options = {}) {
         if (relation === void 0) continue;
         problem(
           "SOURCE_ENTRY_NESTED",
-          `${at2}.entries.${entry2.key}`,
+          appendConcreteKey(`${at2}.entries`, entry2.key),
           `${label2} entry '${entry2.key}': path '${entry2.path}' ${relation}, and source '${producer.source}' entry '${producer.key}' produces '${path}'. A staged path cannot be both a file and a directory \u2014 give each entry its own path.`
         );
         valid = false;
@@ -109521,6 +111420,38 @@ function validateIncludePlacement(manifests) {
 }
 
 // ../../analyzer/nodejs/src/sources/source-failure.ts
+var ManifestSourceFailure = class extends Error {
+  sourceFailure;
+  location;
+  status;
+  askedOf;
+  constructor(sourceFailure, location, options = {}) {
+    super(
+      sourceFailureSentence({ sourceFailure, location, status: options.status, askedOf: options.askedOf }),
+      options.cause === void 0 ? void 0 : { cause: options.cause }
+    );
+    this.name = "ManifestSourceFailure";
+    this.sourceFailure = sourceFailure;
+    this.location = location;
+    if (options.status !== void 0) this.status = options.status;
+    if (options.askedOf !== void 0) this.askedOf = options.askedOf;
+  }
+};
+function sourceFailureSentence(failure) {
+  const loc = failure.askedOf?.length ? `${failure.location} (asked of ${failure.askedOf.join(", then ")})` : failure.location;
+  switch (failure.sourceFailure) {
+    case "not-found":
+      return `nothing exists at ${loc}.`;
+    case "not-a-module":
+      return `${loc} is not a module: it holds no telo.yaml.`;
+    case "unreadable":
+      return `${loc} exists but cannot be read.`;
+    case "refused":
+      return `the host refused the request for ${loc} (HTTP ${failure.status ?? "error"}).`;
+    case "unreachable":
+      return `${loc} cannot be reached: no connection to its host could be made.`;
+  }
+}
 function sourceFailureOf(error) {
   if (!(error instanceof Error)) return void 0;
   const kind = error.sourceFailure;
@@ -109673,7 +111604,7 @@ function walkSentinels(value2, path, cb) {
     return;
   }
   if (value2 !== null && typeof value2 === "object" && !value2.__compiled) {
-    for (const [k, v] of Object.entries(value2)) walkSentinels(v, path ? `${path}.${k}` : k, cb);
+    for (const [k, v] of Object.entries(value2)) walkSentinels(v, appendConcreteKey(path, k), cb);
   }
 }
 function stagedEntry(staged, relative) {
@@ -110255,23 +112186,23 @@ var SECRET_SEED_HOST_VALUE = "TELO_HOST_SECRET_SEED";
 function isGeneratedSecretType(type) {
   return type === GENERATED_SECRET_KEY_TYPE || type === GENERATED_PASSWORD_TYPE;
 }
-var isRecord6 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+var isRecord7 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
 var KEY_ENCODINGS = ["base64url", "base64url-padded", "base64", "hex"];
 function generatedKeyParameters(parameters) {
-  if (!isRecord6(parameters)) return void 0;
+  if (!isRecord7(parameters)) return void 0;
   const { bytes: bytes3, encoding } = parameters;
   if (typeof bytes3 !== "number" || !Number.isInteger(bytes3)) return void 0;
   if (!KEY_ENCODINGS.includes(encoding)) return void 0;
   return { bytes: bytes3, encoding };
 }
 function generatedCharacterRules(parameters) {
-  if (!isRecord6(parameters)) return void 0;
+  if (!isRecord7(parameters)) return void 0;
   const { length, characterSets } = parameters;
   if (typeof length !== "number" || !Number.isInteger(length)) return void 0;
   if (!Array.isArray(characterSets)) return void 0;
   const sets = [];
   for (const set2 of characterSets) {
-    if (!isRecord6(set2) || typeof set2.characters !== "string") return void 0;
+    if (!isRecord7(set2) || typeof set2.characters !== "string") return void 0;
     const minimum = set2.minimum ?? 0;
     if (typeof minimum !== "number" || !Number.isInteger(minimum)) return void 0;
     sets.push({ characters: set2.characters, minimum });
@@ -110417,11 +112348,14 @@ var ONE_CONFIGURATION2 = {
 function sourceOf2(m) {
   return m?.metadata?.source;
 }
-function list4(names) {
-  const all = [...names];
+function list4(names2) {
+  const all = [...names2];
   return all.length > 0 ? all.join(", ") : "(none)";
 }
 function resolveNeedTable(graph) {
+  return graph.kindScopes ? withKindScopes(graph.kindScopes, () => resolveNeedTableIn(graph)) : resolveNeedTableIn(graph);
+}
+function resolveNeedTableIn(graph) {
   const logic = graph.logic ?? ONE_CONFIGURATION2;
   const problems = [];
   const problem = (module, code, message, at2) => {
@@ -110431,7 +112365,7 @@ function resolveNeedTable(graph) {
     problems.push({
       code,
       runtimeCode: runtimeCodeOf(code),
-      module: module.name,
+      module: module.identity,
       message,
       filePath: sourceOf2(manifest),
       resource: at2.resource ?? {
@@ -110448,7 +112382,8 @@ function resolveNeedTable(graph) {
     if (module.checked) checkModule(graph, module, problem, logic);
   }
   checkConstraintsVerified(graph, problem, logic);
-  const { entries: entries2, environment: environment2, applications, applicationSites } = walkTree2(graph);
+  const { entries: entries2, environment: environment2, applications, applicationSites, collisions } = walkTree2(graph);
+  checkPathCollisions(graph, collisions, problem);
   const root = graph.modules.get(graph.root);
   checkLibraryAddressNeeds(graph, problem);
   if (root?.application) {
@@ -110740,7 +112675,7 @@ function checkModule(graph, module, report, logic) {
 function anchoredAt(imp, report) {
   const anchor = imp.anchor;
   if (!anchor) return report;
-  return (module, code, message, at2) => report(module, code, message, { ...at2, manifest: anchor.manifest, resource: anchor.resource, path: `${anchor.path}.${at2.path}` });
+  return (module, code, message, at2) => report(module, code, message, { ...at2, manifest: anchor.manifest, resource: anchor.resource, path: joinConcretePath(anchor.path, at2.path) });
 }
 function heldBy(held2, report, logic) {
   if (held2 === void 0) return report;
@@ -110761,7 +112696,7 @@ function checkParameters(module, need, shape, report) {
   if (need.parameters === void 0 && !module.application && isPortNeedType(need.type)) return;
   let tagRefused = false;
   for (const { at: at2, sentinel } of taggedParameters(need.parameters, "")) {
-    const where = at2 ? `${path}.${at2}` : path;
+    const where = joinConcretePath(path, at2);
     if (!isModulePathSentinel(sentinel)) {
       report(
         module,
@@ -110836,14 +112771,14 @@ function checkParameters(module, need, shape, report) {
       module,
       "NEED_PARAMETERS_INVALID",
       `Need '${need.name}': parameters do not satisfy need type ${quotedNeedType(need)} \u2014 ${issue.path ? `at '${issue.path}': ` : ""}${issue.message}.`,
-      { path: issue.path ? `${path}.${issue.path}` : path }
+      { path: joinConcretePath(path, issue.path) }
     );
     return;
   }
   if (!need.type || !isGeneratedSecretType(need.type)) return;
   for (const refusal of generatedParameterRefusals(need.type, needParametersWithDefaults(shape, need.parameters))) {
     report(module, "NEED_PARAMETERS_INVALID", `Need '${need.name}': ${refusal.message}.`, {
-      path: `${path}.${refusal.path}`
+      path: joinConcretePath(path, refusal.path)
     });
   }
 }
@@ -110854,7 +112789,7 @@ function taggedParameters(value2, at2, out = []) {
     value2.forEach((item, i) => taggedParameters(item, `${at2}[${i}]`, out));
   } else if (value2 !== null && typeof value2 === "object") {
     for (const [key3, item] of Object.entries(value2)) {
-      taggedParameters(item, at2 ? `${at2}.${key3}` : key3, out);
+      taggedParameters(item, appendConcreteKey(at2, key3), out);
     }
   }
   return out;
@@ -110933,7 +112868,7 @@ function checkEnvBindings(module, need, shape, report) {
       module,
       "NEED_FIELD_UNDECLARED",
       `Need '${need.name}': 'env:' binds field '${field}', which need type ${quotedNeedType(need)} does not declare. Fields: ${list4(Object.keys(shape.fields))}.`,
-      { path: `${path}.${field}` }
+      { path: appendConcreteKey(path, field) }
     );
   }
   const unbound = shape.required.filter((field) => field in shape.fields && !(field in need.env));
@@ -111008,7 +112943,7 @@ function fieldsFindingsHeld(keys, shape, subject, type, at2, logic, shown) {
     out.push({
       code: "NEED_FIELD_UNDECLARED",
       message: `${subject}: field '${key3}' is not declared by need type ${shown}. Fields: ${list4(Object.keys(shape.fields))}.`,
-      path: `${at2}.${key3}`,
+      path: appendConcreteKey(at2, key3),
       held: held2
     });
   }
@@ -111040,7 +112975,7 @@ function fieldSupplyFindings(fields, shape, subject, type, path, parameters, hos
       if (standIns.has("")) continue;
       const outcome2 = validateAgainstSchema(value2, schema4);
       if (!outcome2.finished) {
-        out.push({ code: SCHEMA_NESTING_EXCEEDED, message: schemaNestingExceededMessage(subject, `field '${field}'`, outcome2), path: `${path}.${field}` });
+        out.push({ code: SCHEMA_NESTING_EXCEEDED, message: schemaNestingExceededMessage(subject, `field '${field}'`, outcome2), path: appendConcreteKey(path, field) });
         continue;
       }
       const [issue2] = outcome2.issues;
@@ -111048,7 +112983,7 @@ function fieldSupplyFindings(fields, shape, subject, type, path, parameters, hos
       out.push({
         code: valueTypeRefusalCode(issue2) ?? "SCHEMA_VIOLATION",
         message: `${subject}: field '${field}' ${issue2.message.replace(/^\/\s*/, "")}.`,
-        path: `${path}.${field}`
+        path: appendConcreteKey(path, field)
       });
       continue;
     }
@@ -111059,14 +112994,14 @@ function fieldSupplyFindings(fields, shape, subject, type, path, parameters, hos
         contains: hostContainsAt(schema4)
       });
       if (mismatch) {
-        out.push({ code: mismatch.code, message: `${hostPathSubject} field '${field}' ${mismatch.text}`, path: `${path}.${field}` });
+        out.push({ code: mismatch.code, message: `${hostPathSubject} field '${field}' ${mismatch.text}`, path: appendConcreteKey(path, field) });
       }
       continue;
     }
     if (findDynamicLeaf(written2)) continue;
     const outcome = validateAgainstSchema(written2, schema4);
     if (!outcome.finished) {
-      out.push({ code: SCHEMA_NESTING_EXCEEDED, message: schemaNestingExceededMessage(subject, `field '${field}'`, outcome), path: `${path}.${field}` });
+      out.push({ code: SCHEMA_NESTING_EXCEEDED, message: schemaNestingExceededMessage(subject, `field '${field}'`, outcome), path: appendConcreteKey(path, field) });
       continue;
     }
     const [issue] = outcome.issues;
@@ -111074,7 +113009,7 @@ function fieldSupplyFindings(fields, shape, subject, type, path, parameters, hos
     out.push({
       code: "SCHEMA_VIOLATION",
       message: `${subject}: field '${field}' does not match need type ${shown} \u2014 ${issue.message.replace(/^\/\s*/, "")}.`,
-      path: `${path}.${field}`
+      path: appendConcreteKey(path, field)
     });
   }
   return out;
@@ -111090,7 +113025,7 @@ function generatedValueFindings(fields, shape, subject, type, path, parameters, 
     out.push({
       code: "NEED_VALUE_INVALID",
       message: `${subject} (type ${shown}): ${describe10(field)} ${rule}.`,
-      path: `${path}.${field}`
+      path: appendConcreteKey(path, field)
     });
   }
   return out;
@@ -111490,8 +113425,74 @@ function walkTree2(graph) {
     applicationSites,
     entries: entries2,
     environment: entries2.filter((entry2) => entry2.supply === "environment"),
-    applications
+    applications,
+    collisions: pathCollisions(graph, tree, entries2)
   };
+}
+function pathCollisions(graph, tree, entries2) {
+  const sharedTop = (instance) => {
+    let at2 = instance;
+    while (at2 && at2.path.length > 1) at2 = at2.importer;
+    return at2 && at2.path.length === 1 && graph.modules.get(at2.module)?.shared === true ? at2 : void 0;
+  };
+  const spelled = /* @__PURE__ */ new Map();
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  const spell2 = (path, what, instance) => {
+    const top = sharedTop(instance);
+    if (!top) return;
+    const key3 = `${what}\0${path.join(".")}`;
+    const first = spelled.get(key3);
+    if (!first) {
+      spelled.set(key3, { instance, top });
+      return;
+    }
+    if (first.top.module === top.module) return;
+    const reported = `${key3}\0${instance.module}`;
+    if (seen.has(reported)) return;
+    seen.add(reported);
+    out.push({ path, what, first: first.instance, later: instance });
+  };
+  const instances = instancesOf(tree);
+  const instanceAt = /* @__PURE__ */ new Map();
+  for (const instance of instances) {
+    const key3 = instance.path.join(".");
+    instanceAt.set(key3, [...instanceAt.get(key3) ?? [], instance]);
+  }
+  for (const entry2 of entries2) {
+    if (entry2.supply !== "environment" && entry2.supply !== "importer") continue;
+    const owners = instanceAt.get(entry2.path.slice(0, -1).join(".")) ?? [];
+    const owner = owners.find((instance) => instance.module === entry2.declaredBy);
+    if (owner) spell2(entry2.path, "need", owner);
+  }
+  for (const instance of instances) {
+    for (const place2 of graph.modules.get(instance.module)?.applications ?? []) {
+      spell2([...instance.path, ...place2], "application", instance);
+    }
+  }
+  return out;
+}
+function checkPathCollisions(graph, collisions, report) {
+  for (const { path, what, first, later } of collisions) {
+    const importer = later.importer ? graph.modules.get(later.importer.module) : void 0;
+    const imp = later.via;
+    if (!importer || !imp) continue;
+    const firstModule = graph.modules.get(first.module);
+    const laterModule = graph.modules.get(later.module);
+    const sourceText2 = (module) => sourceOf2(module.doc) ?? module.key;
+    const spelledAs = what === "need" ? `need path '${path.join(".")}': one value would be read for both. Supply the need whole at an import of one of them ('needs: { ${path[path.length - 1]}: !ref <a need or fulfilment> }'), so it is read where it is supplied.` : `application path '${path.join(".")}': both child applications would keep their state in 'apps/${path.join(".")}'. Only one of them can run in this application: remove the import that reaches one of them, or give one of them another \`metadata.name\`.`;
+    report(
+      importer,
+      "NEED_PATH_COLLISION",
+      `Library '${laterModule.name}' (${sourceText2(laterModule)}) and library '${firstModule.name}' (${sourceText2(firstModule)}) are two 'lifecycle: shared' libraries of one name, so both spell ${spelledAs}`,
+      {
+        manifest: imp.anchor?.manifest ?? imp.manifest,
+        resource: imp.anchor?.resource ?? { kind: "Telo.Import", name: imp.alias },
+        path: imp.anchor?.path ?? "",
+        ...imp.held !== void 0 ? { held: imp.held } : {}
+      }
+    );
+  }
 }
 function importerFields(graph, need) {
   const shape = need.type ? graph.needType(need.type) : void 0;
@@ -111535,13 +113536,24 @@ function needGraphScopeOf(registry, entryModule) {
       const { definitions } = registry._context();
       const definition = registry.resolveDefinition(kind);
       return definition ? readApplicationSourceSlot(definitions?.effectiveSchemaOf(definition)) !== void 0 : false;
+    },
+    // Read when a message is spelled, so a scope outlives a re-registration.
+    kindScopes: {
+      get aliases() {
+        return registry._context().aliases ?? new AliasResolver();
+      },
+      get aliasesByModule() {
+        return registry._context().aliasesByModule ?? /* @__PURE__ */ new Map();
+      },
+      rootModules: new Set(entryModule === void 0 ? [] : [entryModule]),
+      moduleNameOf: (identity) => registry.moduleNameOf(identity)
     }
   };
 }
-function ownedBy(m, name2) {
+function ownedBy(m, identity) {
   const meta = m.metadata;
-  if (isModuleKind(m.kind)) return meta?.name === name2;
-  return meta?.module === name2 && !meta.forwardedExport && !meta.forwardedInternal && !meta.forwardedShape;
+  if (isModuleKind(m.kind)) return moduleIdentityOfDocument(m) === identity;
+  return meta?.module === identity && !meta.forwardedExport && !meta.forwardedInternal && !meta.forwardedShape;
 }
 function expandedImport(expanded, module, alias) {
   return expanded.find(
@@ -111551,8 +113563,9 @@ function expandedImport(expanded, module, alias) {
 function moduleUnit(key3, manifests, scope, targetOf) {
   const doc = manifests.find((m) => isModuleKind(m.kind));
   const name2 = doc?.metadata?.name;
-  if (!doc || typeof name2 !== "string") return void 0;
-  const resolve2 = (kind) => scope.resolveKind(name2, kind);
+  const identity = moduleIdentityOfDocument(doc);
+  if (!doc || typeof name2 !== "string" || identity === void 0) return void 0;
+  const resolve2 = (kind) => scope.resolveKind(identity, kind);
   const otherNames = /* @__PURE__ */ new Map();
   otherNames.set(name2, `this module's own name`);
   const declarations = [];
@@ -111610,6 +113623,7 @@ function moduleUnit(key3, manifests, scope, targetOf) {
   });
   return {
     key: key3,
+    identity,
     name: name2,
     doc,
     application: doc.kind === "Telo.Application",
@@ -111675,7 +113689,7 @@ function referencesOf(declarations, bodies, resolve2, sitesOf3, needsFeedOf) {
     const feed = needsFeedOf(type);
     const holder = manifest.metadata?.name;
     for (const site of sitesOf3(view)) {
-      const at2 = prefix ? `${prefix}.${site.path}` : site.path;
+      const at2 = joinConcretePath(prefix, site.path);
       const nested3 = (value2, path) => {
         if (!isInlineDeclaration(value2)) return;
         const inline = value2;
@@ -111742,11 +113756,12 @@ function needGraphFromLoadedGraph(graph, scope, reading3 = {}) {
     }
   }
   const expanded = reading3.expanded;
+  const identities2 = moduleIdentitiesOf(graph);
   for (const [source, mod] of graph.modules) {
     if (!reached.has(source)) continue;
-    const written2 = flattenLoadedModule(mod);
-    const rootName = source === graph.rootSource ? written2.find((m) => isModuleKind(m.kind))?.metadata?.name : void 0;
-    const documents = expanded && typeof rootName === "string" ? expanded.filter((m) => ownedBy(m, rootName)) : written2;
+    const written2 = flattenLoadedModule(mod, identities2.identityOf(source));
+    const rootModule = source === graph.rootSource ? identities2.identityOf(source) : void 0;
+    const documents = expanded && rootModule !== void 0 ? expanded.filter((m) => ownedBy(m, rootModule)) : written2;
     const unit = moduleUnit(source, documents, scope, (imp, alias) => {
       const owner = sourceOf2(imp);
       return owner ? graph.importEdges.get(owner)?.get(alias)?.targetSource : void 0;
@@ -111755,7 +113770,7 @@ function needGraphFromLoadedGraph(graph, scope, reading3 = {}) {
     unit.imports = unit.imports.flatMap((imp) => {
       const needs = imp.manifest.needs;
       if (!needsWriteChoice(needs)) return [imp];
-      const taken = expanded && !imp.holders?.length ? expandedImport(expanded, unit.name, imp.alias) : void 0;
+      const taken = expanded && !imp.holders?.length ? expandedImport(expanded, unit.identity, imp.alias) : void 0;
       const readings3 = taken ? [readSuppliedNeeds(taken)] : suppliedNeedReadings(needs);
       return [
         { ...imp, reading: "written" },
@@ -111767,7 +113782,7 @@ function needGraphFromLoadedGraph(graph, scope, reading3 = {}) {
   const typeModules = /* @__PURE__ */ new Map();
   for (const unit of modules.values()) {
     for (const doc of unit.needTypes) {
-      const type = `${unit.name}.${doc.metadata?.name}`;
+      const type = `${unit.identity}.${doc.metadata?.name}`;
       if (!typeModules.has(type)) typeModules.set(type, unit.key);
     }
   }
@@ -111776,7 +113791,8 @@ function needGraphFromLoadedGraph(graph, scope, reading3 = {}) {
     modules,
     needType: scope.needType,
     isKind: scope.isKind,
-    needTypeModule: (type) => typeModules.get(type)
+    needTypeModule: (type) => typeModules.get(type),
+    ...scope.kindScopes ? { kindScopes: scope.kindScopes } : {}
   };
 }
 function needGraphFromManifests(manifests, rootModules, scope, libraries = [], scopedImportsOf2, libraryImportsOf) {
@@ -111789,13 +113805,13 @@ function needGraphFromManifests(manifests, rootModules, scope, libraries = [], s
   }
   const targetOfImport = (imp) => {
     const meta = imp.metadata;
-    return meta.resolvedSource ?? meta.resolvedModuleName;
+    return meta.resolvedSource ?? meta.resolvedModule;
   };
   let root;
   for (const doc of manifests) {
     if (!isModuleKind(doc.kind)) continue;
-    const name2 = doc.metadata?.name;
-    if (typeof name2 !== "string" || rootModules.size > 0 && !rootModules.has(name2)) continue;
+    const name2 = moduleIdentityOfDocument(doc);
+    if (name2 === void 0 || rootModules.size > 0 && !rootModules.has(name2)) continue;
     const own2 = manifests.filter(
       (m) => m === doc || m.metadata?.module === name2 && !m.metadata.forwardedExport && !m.metadata.forwardedInternal && !m.metadata.forwardedShape
     );
@@ -111815,34 +113831,35 @@ function needGraphFromManifests(manifests, rootModules, scope, libraries = [], s
       { ...own2, supplied: readSuppliedNeeds(flat), reading: "walked" }
     ];
   });
-  const documentsOf2 = (target, moduleName2) => libraries.find((l) => l.sourceId === target) ?? (moduleName2 !== void 0 ? libraries.find((l) => l.module === moduleName2) : void 0);
+  const documentsOf2 = (target, moduleName) => libraries.find((l) => l.sourceId === target) ?? (moduleName !== void 0 ? libraries.find((l) => l.module === moduleName) : void 0);
   const pending = [...modules.values()];
   while (pending.length > 0) {
     const unit = pending.shift();
     for (const imp of unit.imports) {
       if (!imp.target || modules.has(imp.target)) continue;
       const meta = imp.manifest.metadata;
-      const targetName = meta.resolvedModuleName ?? imp.target;
-      const documents = documentsOf2(imp.target, meta.resolvedModuleName);
+      const targetModule = meta.resolvedModule ?? imp.target;
+      const documents = documentsOf2(imp.target, meta.resolvedModule);
       const whole = documents ? moduleUnit(imp.target, documents.manifests, scope, (libImport, alias) => {
         const flat = flatImports.get(`${documents.module}\0${alias}`);
         return flat ? targetOfImport(flat) : targetOfImport(libImport);
       }) : void 0;
       if (whole) {
-        whole.imports = whole.imports.flatMap((own2) => readLibraryImport(whole.name, own2) ?? [own2]);
+        whole.imports = whole.imports.flatMap((own2) => readLibraryImport(whole.identity, own2) ?? [own2]);
         modules.set(imp.target, whole);
         pending.push(whole);
         continue;
       }
       modules.set(imp.target, {
         key: imp.target,
-        name: targetName,
+        identity: targetModule,
+        name: printedModuleName(targetModule),
         application: false,
         shared: meta.sharedLibrary === true,
         needs: Object.entries(meta.requiredNeeds ?? {}).map(([name2, need]) => ({
           name: name2,
           kind: need.kind,
-          type: scope.resolveKind(targetName, need.kind),
+          type: scope.resolveKind(targetModule, need.kind),
           optional: need.optional === true,
           declaresEnv: false,
           ...need.parameters !== void 0 ? { parameters: need.parameters } : {},
@@ -112251,7 +114268,7 @@ function everyOptionOf(value2) {
       continue;
     }
     const present5 = field.options.filter((option) => option.present);
-    if (present5.length > 0 && present5.every((option) => isPlainRecord2(option.value))) {
+    if (present5.length > 0 && present5.every((option) => isPlainRecord3(option.value))) {
       fixed[key3] = everyOptionOf(field);
       continue;
     }
@@ -112266,7 +114283,7 @@ function everyOptionOf(value2) {
   }
   return variants.length === 1 ? variants[0] : { anyOf: variants };
 }
-function isPlainRecord2(value2) {
+function isPlainRecord3(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
 }
 
@@ -112845,11 +114862,11 @@ var KeyParts = class {
     return id;
   }
   outcomeAt(lookup2, witness) {
-    const { names } = this.input;
+    const { names: names2 } = this.input;
     if (lookup2.locate) {
-      return names.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness).outcome;
+      return names2.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness).outcome;
     }
-    return names.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness).outcome;
+    return names2.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness).outcome;
   }
   normalize(declaration, projection, template, witness) {
     const { defs, aliases, aliasesByModule } = this.input;
@@ -112863,12 +114880,12 @@ var KeyParts = class {
       (definition, entry2, keys) => template && templateKeyOf(definition) === templateKeyOf(written2) ? emittedInlineName(template.variant.expansion, ["resources", entry2, ...keys]) : void 0
     );
     const { list: list6, collected } = normalized;
-    const depthOf2 = /* @__PURE__ */ new Map();
+    const depthOf = /* @__PURE__ */ new Map();
     list6.forEach((m, i) => {
       const name2 = m.metadata?.name;
       const parent = m.metadata?.xTeloOrigin?.parentName;
-      const depth = i === 0 ? 0 : (depthOf2.get(parent ?? "") ?? 0) + 1;
-      depthOf2.set(name2, depth);
+      const depth = i === 0 ? 0 : (depthOf.get(parent ?? "") ?? 0) + 1;
+      depthOf.set(name2, depth);
       ranks.set(m, [0, depth, root, i]);
     });
     const members2 = collected.analysed.map((member) => member.declaration);
@@ -113004,16 +115021,16 @@ var KeyParts = class {
   /** The resolution `!ref` stamps are taken from at `witness`, recording each
    *  lookup and whether its outcome is the same at every witness. */
   recordingResolution(witness, lookups2) {
-    const { names } = this.input;
+    const { names: names2 } = this.input;
     const population = (p) => ({
       locate: (name2, fromModule, within5, accept) => {
-        const { outcome } = names.locateAt(p, name2, fromModule, within5, witness);
-        lookups2.push({ population: p, name: name2, locate: { fromModule, within: within5 }, outcome, fixed: names.locateFixed(p, name2, within5) });
+        const { outcome } = names2.locateAt(p, name2, fromModule, within5, witness);
+        lookups2.push({ population: p, name: name2, locate: { fromModule, within: within5 }, outcome, fixed: names2.locateFixed(p, name2, within5) });
         return accept && outcome.status !== "unresolved" && !accept(outcome.declaration) ? UNRESOLVED : outcome;
       },
       inModule: (name2, module, importPath) => {
-        const { outcome } = names.inModuleAt(p, name2, module, importPath, witness);
-        lookups2.push({ population: p, name: name2, inModule: { module, importPath }, outcome, fixed: names.inModuleFixed(p, name2, module) });
+        const { outcome } = names2.inModuleAt(p, name2, module, importPath, witness);
+        lookups2.push({ population: p, name: name2, inModule: { module, importPath }, outcome, fixed: names2.inModuleFixed(p, name2, module) });
         return outcome;
       },
       declareScope: () => {
@@ -113252,7 +115269,7 @@ function doorReferrers(defs, options) {
     referrerIndexes.set(shared, index);
     return index;
   };
-  return (layers, names, m) => {
+  return (layers, names2, m) => {
     const name2 = m.metadata?.name;
     if (typeof name2 !== "string") return [];
     const index = indexOf4(layers.shared);
@@ -113285,7 +115302,7 @@ function doorReferrers(defs, options) {
       same.sort((a, b) => analysisOrder(a, b) || tieOf(a) - tieOf(b));
       return same.slice(0, same.indexOf(declaration));
     };
-    const linking = doorLinking(names, options);
+    const linking = doorLinking(names2, options);
     const target = nodeIdFor(m);
     const out = [];
     const regrouped = /* @__PURE__ */ new Map();
@@ -113304,11 +115321,11 @@ function doorReferrers(defs, options) {
     return out;
   };
 }
-function doorLinking(names, options) {
+function doorLinking(names2, options) {
   const moduleOf22 = (d) => d.metadata?.module;
   const declarationsOf = (name2) => {
     const seen = /* @__PURE__ */ new Set();
-    return names.declarationsOf(name2).filter((d) => {
+    return names2.declarationsOf(name2).filter((d) => {
       if (!isGraphDeclaration(d)) return false;
       const id = nodeIdFor(d);
       if (seen.has(id)) return false;
@@ -113319,7 +115336,7 @@ function doorLinking(names, options) {
   return {
     names: {
       locate: (name2, fromModule, within5) => {
-        const member = names.scopeMember(name2, within5);
+        const member = names2.scopeMember(name2, within5);
         if (member !== void 0) return { declaration: member, address: scopeAddress(within5, name2) };
         const declaration = resolveScopedName(declarationsOf(name2), moduleOf22, fromModule);
         return declaration === void 0 ? void 0 : { declaration, address: scopeAddress(moduleOf22(declaration), name2) };
@@ -113344,13 +115361,13 @@ function doorLinking(names, options) {
   };
 }
 function doorRequests(layers, scope, referrers, moduleDocumentsVary, moduleDocuments, analysisOnly, derivedShapes, derivedShapeReader2, forwards) {
-  const names = doorNames(layers, scope);
+  const names2 = doorNames(layers, scope);
   let kinds;
   let all;
   let derivedOf;
   const whole = () => all ??= everything(layers);
   const requests = {
-    names,
+    names: names2,
     kindDocuments: () => {
       if (kinds) return kinds;
       const shared = sharedKindDocuments(layers.shared);
@@ -113374,7 +115391,7 @@ function doorRequests(layers, scope, referrers, moduleDocumentsVary, moduleDocum
       if (!(identity !== void 0 && scope.coverage.referrers.has(identity)) && !coversEverything(scope)) {
         throw new DoorRefusal(scope.site, `for the declarations referencing '${String(m.metadata?.name)}'`);
       }
-      const found = [...referrers(layers, names, m)];
+      const found = [...referrers(layers, names2, m)];
       if (!forwards) return found;
       const same = (a, b) => a.manifest === b.manifest && a.path === b.path;
       const written2 = writtenInOf(m, forwards);
@@ -113391,7 +115408,7 @@ function doorRequests(layers, scope, referrers, moduleDocumentsVary, moduleDocum
       for (const d of scope.union.declarations) {
         const name2 = d.manifest.metadata?.name;
         if (typeof name2 !== "string" || moduleOfManifest2(d.manifest) !== module || !isModuleInstanceDeclaration(d.manifest)) continue;
-        guardName(scope, name2, `for the declarations of module '${module}', among them the one named`);
+        guardName(scope, name2, `for the declarations of module '${printedModuleName(module)}', among them the one named`);
       }
       return whole().filter((m) => moduleOfManifest2(m) === module && isModuleInstanceDeclaration(m) && !analysisOnly(m));
     },
@@ -113502,7 +115519,7 @@ function requirementDimensionsOf(choices, needTable) {
 }
 function inputRequirements(manifests, choices, needTable, libraries) {
   const root = manifests.find((m) => m.kind === "Telo.Application");
-  const rootName = root?.metadata?.name;
+  const rootName = moduleIdentityOfDocument(root);
   const ownNeeds = readNeeds(root);
   const callNames = moduleCallNamesByModule(manifests);
   const dimensions = requirementDimensionsOf(choices, needTable);
@@ -113613,7 +115630,7 @@ function importTarget2(importDoc, context) {
   )?.metadata;
   const bySource = context.libraries.find((d) => d.sourceId === stamped?.resolvedSource);
   if (bySource) return bySource;
-  const named2 = context.libraries.filter((d) => d.module === stamped?.resolvedModuleName);
+  const named2 = context.libraries.filter((d) => d.module === stamped?.resolvedModule);
   return named2.length === 1 ? named2[0] : void 0;
 }
 function importRequirements(imports, space, keys, ownNeeds, keyOf2, context) {
@@ -113710,7 +115727,7 @@ function libraryRequirement(documents, context) {
   const choices = readChoices(declarations, sentinels);
   const libraryDoc = all.find((m) => m.kind === "Telo.Library");
   const declared2 = readNeeds(libraryDoc);
-  const libraryName = libraryDoc?.metadata?.name;
+  const libraryName = moduleIdentityOfDocument(libraryDoc);
   const nestedKey = (path, field, member) => `${path.rooted ? "/" : ""}${needDimensionKey(path.segments, field, member)}`;
   const ownSpace = new ConditionSpace(choices.dimensions);
   const ownKeys = new Set(choices.dimensions.map((d) => d.key));
@@ -113804,7 +115821,7 @@ function reportedDimensions(dimensions) {
     ...member !== void 0 ? { member } : {}
   }));
 }
-function conditionedReads(documents, choices, space, moduleName2, callNames, keep) {
+function conditionedReads(documents, choices, space, moduleName, callNames, keep) {
   const union = expandUnion(documents, space, choices.branchConditions(space));
   const declarations = union.declarations.filter(
     (d) => d.condition !== FALSE && !isStandInDeclaration(d.manifest) && keep(d.manifest)
@@ -113814,11 +115831,11 @@ function conditionedReads(documents, choices, space, moduleName2, callNames, kee
   const scopedImports = [];
   const imports = [];
   const add = (map3, name2, condition) => map3.set(name2, space.or(map3.get(name2) ?? FALSE, condition));
-  const instantiated = instantiatedKinds(declarations, moduleName2, space);
+  const instantiated = instantiatedKinds(declarations, moduleName, space);
   for (const { manifest: m, condition: declared2 } of declarations) {
     const condition = isKindDocument2(m) ? instantiated.get(m.metadata?.name) ?? FALSE : declared2;
     if (condition === FALSE) continue;
-    const names = moduleCallNamesOf(callNames, m);
+    const names2 = moduleCallNamesOf(callNames, m);
     const outcomes = /* @__PURE__ */ new Map();
     const decide2 = (guard) => {
       if (!outcomes.has(guard)) outcomes.set(guard, choices.valueOutcomes(m, guard, space));
@@ -113840,7 +115857,7 @@ function conditionedReads(documents, choices, space, moduleName2, callNames, kee
     } : void 0;
     walkConditionedExpressions(space, m, condition, (source, engine, held2) => {
       for (const expression of celExpressionsOf(engine, source)) {
-        const parsed2 = parseCelSource(expression, names);
+        const parsed2 = parseCelSource(expression, names2);
         if (!parsed2) continue;
         visitReads2(
           space,
@@ -113919,12 +115936,12 @@ function walkConditionedExpressions(space, value2, condition, found, branches) {
   }
   for (const key3 in value2) walk7(value2[key3], condition);
 }
-function instantiatedKinds(declarations, moduleName2, space) {
+function instantiatedKinds(declarations, moduleName, space) {
   const own2 = (kind) => {
     if (typeof kind !== "string") return void 0;
     const dot = kind.indexOf(".");
     const prefix = kind.slice(0, dot);
-    return dot > 0 && (prefix === "Self" || prefix === moduleName2) ? kind.slice(dot + 1) : void 0;
+    return dot > 0 && (prefix === "Self" || prefix === moduleName) ? kind.slice(dot + 1) : void 0;
   };
   const kinds = /* @__PURE__ */ new Map();
   for (const { manifest } of declarations) if (isKindDocument2(manifest)) kinds.set(manifest.metadata?.name, manifest);
@@ -114054,7 +116071,7 @@ function collectRefs3(space, value2, condition, found, moduleDoc3, key3) {
 
 // ../../analyzer/nodejs/src/application-contract.ts
 var BINDING_KEYS = /* @__PURE__ */ new Set(["description", "default", "env", "arg"]);
-function isRecord7(value2) {
+function isRecord8(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
 }
 function inputOf(block, name2, entry2, requirements) {
@@ -114071,7 +116088,7 @@ function requirementOf(requirements, block, name2) {
   return requirements.inputs.find((input) => input.block === block && input.name === name2);
 }
 function readApplicationContract(moduleDoc3, requirements) {
-  if (!isRecord7(moduleDoc3) || moduleDoc3.kind !== "Telo.Application") return null;
+  if (!isRecord8(moduleDoc3) || moduleDoc3.kind !== "Telo.Application") return null;
   const { bindings } = readApplicationArguments(moduleDoc3);
   const bindingOf3 = (name2) => bindings.find((binding) => binding.block === "variables" && binding.name === name2);
   return {
@@ -114533,7 +116550,7 @@ function importNodeOf(imports, manifest, alias, aliases, aliasesByModule) {
   return imports.get(moduleAliasScope(manifest.metadata, aliases, aliasesByModule))?.get(alias);
 }
 function addResourceInputEdges(imports, nodes, deps) {
-  const names = new ScopedNameResolver(nodes, KEYED_NODE_READING);
+  const names2 = new ScopedNameResolver(nodes, KEYED_NODE_READING);
   for (const byAlias of imports.values()) {
     for (const key3 of byAlias.values()) {
       const manifest = nodes.get(key3).manifest;
@@ -114544,7 +116561,7 @@ function addResourceInputEdges(imports, nodes, deps) {
       const set2 = deps.get(key3);
       const fromModule = declaringModuleOf(manifest);
       for (const targetName of targets) {
-        const target = names.resolve(targetName, fromModule)?.[0];
+        const target = names2.resolve(targetName, fromModule)?.[0];
         if (target && target !== key3) set2.add(target);
       }
     }
@@ -114577,7 +116594,7 @@ function needSupplyTargets(supplied) {
   return out;
 }
 function addStartupStatusReadEdges(nodes, deps, registry, aliases, aliasesByModule, imports) {
-  const names = new ScopedNameResolver(
+  const names2 = new ScopedNameResolver(
     [...nodes].filter(([, node]) => node.kind !== "Telo.Import"),
     KEYED_NODE_READING
   );
@@ -114596,7 +116613,7 @@ function addStartupStatusReadEdges(nodes, deps, registry, aliases, aliasesByModu
         if (importKey !== void 0 && importKey !== key3) deps.get(key3).add(importKey);
         continue;
       }
-      const target = names.resolve(read2.name, fromModule);
+      const target = names2.resolve(read2.name, fromModule);
       if (target) deps.get(key3).add(target[0]);
     }
   }
@@ -114719,7 +116736,7 @@ function writtenEntries(m, scope, startable) {
 function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
   const { aliases, aliasesByModule, rootModules, app } = scope;
   const { logic } = side2;
-  const appModule = app ? moduleOf9(app) ?? app.metadata?.name : [...rootModules][0] ?? "";
+  const appModule = app ? moduleIdentityOfDocument(app) : [...rootModules][0] ?? "";
   const startable = startableReader(scope);
   const declarations = /* @__PURE__ */ new Map();
   const libraries = /* @__PURE__ */ new Map();
@@ -114777,8 +116794,8 @@ function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
       const target = resolveAlias(root, alias, name3);
       if (!target) continue;
       const id = idOf(target.instance, target.name);
-      const names2 = rootNames.get(id) ?? [];
-      if (!names2.includes(`${alias}.${name3}`)) rootNames.set(id, [...names2, `${alias}.${name3}`]);
+      const names3 = rootNames.get(id) ?? [];
+      if (!names3.includes(`${alias}.${name3}`)) rootNames.set(id, [...names3, `${alias}.${name3}`]);
       const declaration = scope.declarationOf(alias, name3);
       if (declaration !== void 0) rootInstances.set(scope.ownerOf(declaration), target);
     }
@@ -114944,17 +116961,17 @@ function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
   for (const { to, held: held2 } of side2.ungated) reach(to, held2);
   const instances = [];
   const seenInstances = /* @__PURE__ */ new Set();
-  const enter3 = (from, names2, depth) => {
-    for (const alias of names2) {
+  const enter4 = (from, names3, depth) => {
+    for (const alias of names3) {
       const instance = instanceOf(from, alias);
       const library = instance && libraries.get(instance.module);
       if (!instance || !library || instance.module === from.module || seenInstances.has(instance.key)) continue;
       seenInstances.add(instance.key);
       instances.push(instance);
-      if (depth < MAX_EXPORT_HOPS) enter3(instance, library.aliases, depth + 1);
+      if (depth < MAX_EXPORT_HOPS) enter4(instance, library.aliases, depth + 1);
     }
   };
-  enter3(root, rootAliases, 0);
+  enter4(root, rootAliases, 0);
   for (const instance of instances) {
     for (const m of declarations.get(instance.module)?.values() ?? []) {
       for (const entry2 of asStarts(m, written2(m).ungated)) {
@@ -114968,7 +116985,7 @@ function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
     if (logic.isFalse(naming.held)) return;
     (namedBy2.get(id) ?? namedBy2.set(id, []).get(id)).push(naming);
   };
-  const names = (instance, declaration, target, label2, held2) => {
+  const names2 = (instance, declaration, target, label2, held2) => {
     for (const entry2 of startsOf(instance, declaration)) {
       const at2 = logic.and(held2, entry2.held);
       if (logic.isFalse(at2)) continue;
@@ -114986,7 +117003,7 @@ function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
     }
   };
   for (const { declaration, held: held2 } of side2.startables) {
-    names(root, declaration, nodeIdFor(declaration), declaration.metadata?.name, held2);
+    names2(root, declaration, nodeIdFor(declaration), declaration.metadata?.name, held2);
   }
   for (const [id, labels] of rootNames) {
     const [key3, module, declared2] = id.split("\0");
@@ -114995,7 +117012,7 @@ function walkBootGraph(scope, side2, writtenRead = /* @__PURE__ */ new Map()) {
     const label2 = labels[0];
     const dot = label2.indexOf(".");
     const target = scope.declarationOf(label2.slice(0, dot), label2.slice(dot + 1));
-    if (target !== void 0) names({ module, key: key3 }, declaration, target, label2, logic.TRUE);
+    if (target !== void 0) names2({ module, key: key3 }, declaration, target, label2, logic.TRUE);
   }
   return { started, duplicates, namedBy: namedBy2 };
 }
@@ -115009,9 +117026,9 @@ function graphDeclarationOf(graph, id) {
 function readBootTargets(input, ownerOf2) {
   const { rootModules, graph } = input;
   const root = input.manifests.find(
-    (m) => (m.kind === "Telo.Application" || m.kind === "Telo.Library") && rootModules.has(moduleOf9(m) ?? m.metadata?.name)
+    (m) => (m.kind === "Telo.Application" || m.kind === "Telo.Library") && rootModules.has(moduleIdentityOfDocument(m))
   );
-  const rootModule = root ? moduleOf9(root) ?? root.metadata?.name : void 0;
+  const rootModule = root ? moduleIdentityOfDocument(root) : void 0;
   const startable = startableReader(input);
   const inEntry = (m) => {
     const module = moduleOf9(m);
@@ -115106,10 +117123,10 @@ function targetItems(targets, space, base) {
   return out;
 }
 function liftedBootGraphs(inputs) {
-  const { union, graph, names, application, rootModules } = inputs;
+  const { union, graph, names: names2, application, rootModules } = inputs;
   const { space } = union;
   const app = application?.manifest;
-  const module = app ? moduleOf9(app) ?? app.metadata?.name : [...rootModules][0] ?? "";
+  const module = app ? moduleIdentityOfDocument(app) : [...rootModules][0] ?? "";
   const byManifest = new Map(union.declarations.map((d) => [d.manifest, d]));
   const unionFrame = (declaration, keys) => ({
     declaration: declaration.manifest,
@@ -115191,7 +117208,7 @@ function liftedBootGraphs(inputs) {
     scope,
     side2(
       graph.conditionWorld(),
-      (name2) => names.inModule("declaredNodes", name2, module).flatMap((found) => {
+      (name2) => names2.inModule("declaredNodes", name2, module).flatMap((found) => {
         const declaration = resolved2(found);
         return declaration && found.condition !== FALSE ? [{ declaration, held: found.condition }] : [];
       })
@@ -115207,7 +117224,7 @@ function liftedBootGraphs(inputs) {
         found = walkBootGraph(
           scope,
           side2(graph.witnessWorld(witness), (name2) => {
-            const declaration = resolved2(names.inModuleAt("declaredNodes", name2, module, void 0, witness));
+            const declaration = resolved2(names2.inModuleAt("declaredNodes", name2, module, void 0, witness));
             return declaration ? [{ declaration, held: true }] : [];
           }),
           writtenRead
@@ -115263,8 +117280,8 @@ function reExportOwners(graph) {
 }
 
 // ../../analyzer/nodejs/src/outline.ts
-var OUTLINE_VERSION = 1;
-var BODY_ROWS = /* @__PURE__ */ new Set(["step", "entry", "inline", "reference"]);
+var OUTLINE_VERSION = 2;
+var BODY_ROWS = /* @__PURE__ */ new Set(["step", "entry"]);
 function buildOutline(sources) {
   const { graph, root } = sources;
   const manifestOf = manifestIndex(sources);
@@ -115313,6 +117330,7 @@ function buildOutline(sources) {
   for (const node of graph.nodes) {
     if (node.root || node.external || touched.has(node.id)) continue;
     if (node.ownership === "injected" || node.ownership === "forwarded" || node.ownership === "enclosing") continue;
+    if (node.ownership === "inline" && node.owner) continue;
     unreached.push({ id: node.id, name: node.name, kind: node.kind });
   }
   const metadata = root?.metadata ?? {};
@@ -115344,6 +117362,17 @@ function manifestIndex(sources) {
     if (ids.has(id) && !out.has(id)) out.set(id, manifest);
   }
   if (sources.graph.root && sources.root) out.set(sources.graph.root.id, sources.root);
+  const inlineOf = (node) => {
+    if (!node) return void 0;
+    const known = out.get(node.id);
+    if (known || node.ownership !== "inline" || !node.owner || node.ownerSite === void 0) return known;
+    const value2 = valueAt11(inlineOf(sources.graph.nodeById(node.owner)), node.ownerSite);
+    if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return void 0;
+    const view = inlineDeclarationView(value2, node.module);
+    out.set(node.id, view);
+    return view;
+  };
+  for (const node of sources.graph.nodes) inlineOf(node);
   return out;
 }
 function rootsOf(sources, application) {
@@ -115402,12 +117431,13 @@ function outlineResource(node, manifest, sources, valueOf, matchOf2) {
     id: node.id,
     name: node.name,
     kind: node.kind,
-    ...node.canonicalKind ? { canonicalKind: node.canonicalKind } : {},
-    ...node.module ? { module: node.module } : {},
+    ...node.canonicalKind ? { canonicalKind: canonicalKindName(node.canonicalKind, sources.moduleName) } : {},
+    ...node.module ? { module: sources.moduleName(node.module) } : {},
     ...node.external ? { external: true } : {},
     ...node.alias ? { alias: node.alias } : {},
     ...node.ownership === "injected" ? { injected: true } : {},
     ...node.owner ? { owner: node.owner } : {},
+    ...node.ownerSite !== void 0 && node.ownership === "inline" ? { ownerSite: node.ownerSite } : {},
     ...node.capability ? { capability: node.capability } : {},
     rows: [],
     edges: []
@@ -115434,6 +117464,7 @@ function outlineResource(node, manifest, sources, valueOf, matchOf2) {
     const branch = parent && row.array.startsWith(`${parent.path}.`) ? row.array.slice(parent.path.length + 1) : void 0;
     const predicate = row.kind === "step" ? predicateOf(row, manifest, valueOf) : void 0;
     const match = row.match ? matchOf2(node, manifest, row) : void 0;
+    const declared2 = row.dispatch?.inline && row.targetNode ? graph.nodeById(row.targetNode) : void 0;
     out.rows.push({
       id: row.id,
       kind: row.kind,
@@ -115444,7 +117475,7 @@ function outlineResource(node, manifest, sources, valueOf, matchOf2) {
       ...row.variant !== void 0 ? { variant: row.variant } : {},
       ...predicate !== void 0 ? { predicateField: row.predicateField, predicate } : {},
       ...match ? { match } : {},
-      ...row.declares !== void 0 ? { declares: row.declares } : {},
+      ...declared2 ? { declaration: declared2.id, declares: declared2.kind } : {},
       edges: edges.filter((e) => e.row === row.id).map((e) => outlineEdge(e, row, manifest, valueOf, e.match ? matchOf2(node, manifest, void 0) : void 0))
     });
   }
@@ -115586,7 +117617,7 @@ function inputsOf(sources, application, manifestOf, rootId) {
       });
     }
     for (const entry2 of sources.needs?.environment ?? []) {
-      const input = needInput(entry2, readBy);
+      const input = needInput(entry2, readBy, sources.moduleName);
       const requirement = requirements.inputs.find((i) => i.block === "needs" && i.name === input.name);
       out.push({
         ...input,
@@ -115622,11 +117653,11 @@ function inputsOf(sources, application, manifestOf, rootId) {
     });
   }
   for (const entry2 of sources.needs?.entries ?? []) {
-    if (entry2.supply === "importer") out.push(needInput(entry2, readBy));
+    if (entry2.supply === "importer") out.push(needInput(entry2, readBy, sources.moduleName));
   }
   return out;
 }
-function needInput(entry2, readBy) {
+function needInput(entry2, readBy, moduleName) {
   const fields = {};
   if (entry2.supply === "environment") {
     for (const [field, info] of Object.entries(entry2.fields)) {
@@ -115641,7 +117672,7 @@ function needInput(entry2, readBy) {
     block: "needs",
     name: entry2.path.join("."),
     fields,
-    type: entry2.need.type ?? entry2.need.kind,
+    type: entry2.need.type === void 0 ? entry2.need.kind : canonicalKindName(entry2.need.type, moduleName),
     required: !entry2.need.optional,
     readBy: entry2.path.length === 1 ? readBy(`resources\0${entry2.path[0]}`) : []
   };
@@ -115668,9 +117699,9 @@ function readsOf(sources, manifestOf, rootId) {
     const manifest = node.root ? sources.root : manifestOf.get(node.id);
     if (!manifest) continue;
     const resource = node.root ? rootId ?? node.id : node.id;
-    const names = moduleCallNamesOf(callNames, manifest);
+    const names2 = moduleCallNamesOf(callNames, manifest);
     walkCelExpressions(manifest, "", (source, path, engine) => {
-      for (const chain of celExpressionsOf(engine, source).flatMap((x) => accessChains(x, names))) {
+      for (const chain of celExpressionsOf(engine, source).flatMap((x) => accessChains(x, names2))) {
         if (chain.length < 2) continue;
         if (!["variables", "secrets", "ports", "resources"].includes(chain[0])) continue;
         const key3 = `${chain[0]}\0${chain[1]}`;
@@ -115788,7 +117819,7 @@ var ManifestAnalysis = class {
     this.configurationView = configurationView;
     const rootModules = /* @__PURE__ */ new Set();
     for (const m of manifests) {
-      if (isModuleKind(m.kind) && m.metadata?.name) rootModules.add(m.metadata.name);
+      if (isModuleKind(m.kind) && moduleIdentityOfDocument(m)) rootModules.add(moduleIdentityOfDocument(m));
     }
     this.scopes = { aliasesByModule: ctx.aliasesByModule, rootModules, libraries: ctx.libraries };
   }
@@ -115956,7 +117987,7 @@ var ManifestAnalysis = class {
     return graph;
   }
   /**
-   * What the module does, as the `outlineVersion: 1` document: its inputs and
+   * What the module does, as the `outlineVersion: 2` document: its inputs and
    * what reads them, its boot sequence, its entry points with what each can
    * throw and which `catches:` entry renders it, the resources the module
    * reaches and the ones nothing reaches.
@@ -115976,6 +118007,7 @@ var ManifestAnalysis = class {
       callGraph: this.callGraph,
       started: this.started,
       definition: (kind, module) => deps.definition(kind, module),
+      moduleName: (identity) => this.ctx.defs.moduleNameOf(identity),
       ladder: this.catchLadder,
       needs: this.needs?.table,
       requirements: this.applicationRequirements,
@@ -116158,11 +118190,11 @@ var ManifestAnalysis = class {
    */
   resolveRef(ref) {
     if (!ref.name) return void 0;
-    const names = manifestNames(this.manifests);
+    const names2 = manifestNames(this.manifests);
     const lookup2 = referenceLookup({ name: ref.name, ...ref.bound ? { bound: ref.bound } : {} }, void 0, () => void 0);
-    if (lookup2?.by === "bound") return answerLookup(lookup2, names);
+    if (lookup2?.by === "bound") return answerLookup(lookup2, names2);
     const targetModule = ref.alias ? this.ctx.aliases.moduleForAlias?.(ref.alias) : void 0;
-    return (targetModule ? names.inModule(ref.name, targetModule, importPathThrough(void 0, ref.alias)) : void 0) ?? names.resolve(ref.name, void 0) ?? (ref.kind ? names.resolve(ref.name, void 0, void 0, (m) => m.kind === ref.kind) : void 0);
+    return (targetModule ? names2.inModule(ref.name, targetModule, importPathThrough(void 0, ref.alias)) : void 0) ?? names2.resolve(ref.name, void 0) ?? (ref.kind ? names2.resolve(ref.name, void 0, void 0, (m) => m.kind === ref.kind) : void 0);
   }
   definitionFor(kind) {
     const canonical = this.ctx.aliases.resolveKind(kind);
@@ -116176,7 +118208,7 @@ function isInstantiableDefinition(def) {
 }
 function userFacingImplementationsOf(kind, scope, defs) {
   const out = /* @__PURE__ */ new Set();
-  for (const def of defs.getByExtends(kind)) {
+  for (const def of defs.assignableKinds(kind)) {
     if (!isInstantiableDefinition(def)) continue;
     const module = def.metadata?.module;
     const name2 = def.metadata?.name;
@@ -116186,7 +118218,7 @@ function userFacingImplementationsOf(kind, scope, defs) {
   return [...out].sort();
 }
 function abstractKindMessage(quotedKind, implementations) {
-  const hint = implementations.length ? `instantiate a concrete implementation: ${implementations.join(", ")}` : "no concrete implementations are registered \u2014 import a module that provides one";
+  const hint = implementations.length ? `instantiate a concrete implementation: ${implementations.map((kind) => canonicalKindName(kind)).join(", ")}` : "no concrete implementations are registered \u2014 import a module that provides one";
   return `Kind ${quotedKind} is abstract and cannot be instantiated directly; ${hint}.`;
 }
 
@@ -116204,9 +118236,9 @@ function computeValidUserFacingKinds(aliases, defs) {
     if (!isInstantiableDefinition(def)) continue;
     const dot = kind.indexOf(".");
     if (dot === -1) continue;
-    const moduleName2 = kind.slice(0, dot);
+    const moduleName = kind.slice(0, dot);
     const typeName3 = kind.slice(dot + 1);
-    for (const alias of aliases.aliasesFor(moduleName2)) {
+    for (const alias of aliases.aliasesFor(moduleName)) {
       out.add(`${alias}.${typeName3}`);
     }
   }
@@ -116234,6 +118266,18 @@ function computeSuggestKind(badKind, aliases, defs) {
   return best;
 }
 
+// ../../analyzer/nodejs/src/validation-schema.ts
+var validationSchemas = /* @__PURE__ */ new WeakMap();
+function validationSchemaOf(author) {
+  let known = validationSchemas.get(author);
+  if (!known) {
+    const admitted = author.additionalProperties === false ? { ...author, properties: { kind: { type: "string" }, metadata: { type: "object" }, ...author.properties } } : author;
+    known = admitted !== author && isFrozenSchema(author) ? frozenSchemaCopy(admitted) : admitted;
+    validationSchemas.set(author, known);
+  }
+  return known;
+}
+
 // ../../analyzer/nodejs/src/analysis-registry.ts
 var NO_DECLARATIONS2 = listRequests([]);
 var TELO_BUILTIN_MODULE = "Telo";
@@ -116246,6 +118290,10 @@ var AnalysisRegistry = class _AnalysisRegistry {
   /** Each definition's governed eval sites, as the last analysis left the
    *  definition — read on every editor question, so walked once per analysis. */
   governedSites = /* @__PURE__ */ new WeakMap();
+  /** The schema issues of each resource a module graph's write sites were
+   *  judged with, by validation schema and resource content — kept across
+   *  graph rebuilds, since a rebuild judges mostly unchanged resources. */
+  writeJudgements = /* @__PURE__ */ new WeakMap();
   /** Set on a {@link forConfiguration} view: the named shapes it reads. */
   configuredShapes;
   /** Set on a {@link forConfiguration} view: the shapes it holds that the
@@ -116256,6 +118304,7 @@ var AnalysisRegistry = class _AnalysisRegistry {
     this.ownShapes = ownShapes;
     this.defs = scope?.defs ?? new DefinitionRegistry();
     this.aliases = scope?.aliases ?? new AliasResolver();
+    this.aliases.bindWrittenModules(this.defs.writtenModules.answer);
     this.aliasesByModule = scope?.aliasesByModule ?? /* @__PURE__ */ new Map();
     this.views = scope?.views ?? /* @__PURE__ */ new Map();
     this.libraries = scope?.libraries ?? {};
@@ -116269,12 +118318,13 @@ var AnalysisRegistry = class _AnalysisRegistry {
    * whatever the pass registers lands in the one shared index.
    *
    * A module that has no table yet gets one seeded with the names every module
-   * resolves without an import — `Telo`, `Self` and its own name.
+   * resolves without an import — `Telo`, `Self` and its own name, each naming
+   * its identity.
    *
-   * Tables are keyed by module name, so the entry's own name is refused: its
-   * scope is the top-level table, and a table under its name would be read for
-   * every one of its resources in place of that. A library sharing the entry's
-   * name needs a registry of its own.
+   * Tables are keyed by module identity (`module-identity.ts`), so the entry's
+   * own identity is refused: its scope is the top-level table, and a table
+   * under it would be read for every one of its resources in place of that. A
+   * library sharing the entry's name has an identity of its own.
    */
   forModule(module) {
     const cached = this.views.get(module);
@@ -116290,8 +118340,10 @@ var AnalysisRegistry = class _AnalysisRegistry {
       table2.registerUngatedAlias(TELO_BUILTIN_MODULE, TELO_BUILTIN_MODULE);
       this.aliasesByModule.set(module, table2);
     }
+    table2.bindWrittenModules(this.defs.writtenModules.answer);
     if (!table2.hasAlias("Self")) table2.registerUngatedAlias("Self", module);
-    if (!table2.hasAlias(module)) table2.registerUngatedAlias(module, module);
+    const name2 = this.moduleNameOf(module);
+    if (!table2.hasAlias(name2)) table2.registerUngatedAlias(name2, module);
     const view = new _AnalysisRegistry({
       defs: this.defs,
       aliases: table2,
@@ -116320,7 +118372,8 @@ var AnalysisRegistry = class _AnalysisRegistry {
   forConfiguration(expanded) {
     const rootModules = /* @__PURE__ */ new Set();
     for (const m of expanded) {
-      if (isModuleKind(m.kind) && typeof m.metadata?.name === "string") rootModules.add(m.metadata.name);
+      const identity = isModuleKind(m.kind) ? moduleIdentityOfDocument(m) : void 0;
+      if (identity !== void 0) rootModules.add(identity);
     }
     const scope = { defs: this.defs, aliases: this.aliases, aliasesByModule: this.aliasesByModule, rootModules };
     let folded;
@@ -116396,7 +118449,7 @@ var AnalysisRegistry = class _AnalysisRegistry {
     const scope = moduleAliasScope(metadata, this.aliases, this.aliasesByModule);
     const owner = metadata.module ?? module ?? this.aliases.moduleForAlias("Self") ?? "";
     const written2 = doc.context;
-    const context = written2 && typeof written2 === "object" ? canonicalShapeSchema(written2, owner, (alias, name2) => scope.declaringModule(alias, name2)) : void 0;
+    const context = written2 && typeof written2 === "object" ? canonicalShapeSchema(written2, owner, scope) : void 0;
     if (context) inheritSchemaPlaces(context, written2);
     const shape = readCelEnvironment(
       context ? { ...doc, context } : doc,
@@ -116426,6 +118479,21 @@ var AnalysisRegistry = class _AnalysisRegistry {
   }
   registerModuleIdentity(namespace, name2) {
     this.defs.registerModuleIdentity(namespace, name2);
+  }
+  /** Every module of `graph` reads a written canonical id through `graph`'s
+   *  modules and imports (`written-schema-id.ts`), unless a graph registered
+   *  before holds it; shared by every view. */
+  registerWrittenModules(graph) {
+    this.defs.writtenModules.register(graph);
+  }
+  /** Records the name the module identity `identity` carries, shared by every view. */
+  registerModuleName(identity, name2) {
+    this.defs.registerModuleName(identity, name2);
+  }
+  /** The name reader: the name module identity `identity` carries, which every
+   *  printed surface shows; never derived from the identity's spelling. */
+  moduleNameOf(identity) {
+    return this.defs.moduleNameOf(identity);
   }
   /** `kinds` is the target's `exports.kinds` gate — only listed kinds resolve, and an
    *  empty list exports nothing. Omit it only for a target declaring no `exports.kinds`
@@ -116495,7 +118563,7 @@ var AnalysisRegistry = class _AnalysisRegistry {
     const module = metadata.module;
     if (typeof module !== "string") return schema4;
     const scope = moduleAliasScope(metadata, this.aliases, this.aliasesByModule);
-    return canonicalShapeSchema(schema4, module, (alias, name2) => scope.declaringModule(alias, name2));
+    return canonicalShapeSchema(schema4, module, scope);
   }
   /** The named shape registered under a canonical `telo:<module>/<Type>` id by
    *  the last analysis, or undefined. */
@@ -116658,18 +118726,16 @@ var AnalysisRegistry = class _AnalysisRegistry {
     }
     return out;
   }
-  /** Like {@link capabilityForRef}, but a capability GROUP — a roster entry that is
-   *  no role, which role abstracts extend, i.e. `Telo.Executable` over Invocable
-   *  and Runnable — expands to the roles beneath it.
+  /** Like {@link capabilityForRef}, but a roster entry that is no role —
+   *  `Telo.Executable` — expands to the roles beneath it, read from the roster.
    *  Classification consumers (the editor's port flavor) match against leaf
    *  capabilities, so without expansion every `Telo.Executable` slot would fall
-   *  out of both classification sets and silently stop rendering — and so would
-   *  slots constrained to the next abstract-of-abstracts. */
+   *  out of both classification sets and silently stop rendering. */
   leafCapabilitiesForRef(xTeloRef) {
     const cap = this.capabilityForRef(xTeloRef);
     if (!cap) return [];
-    const leaves = this.defs.getByExtends(cap).filter((d) => d.kind === "Telo.Abstract").map((d) => `${d.metadata.module}.${d.metadata.name}`).filter((kind) => isCapabilityRole(kind));
-    return leaves.length > 0 ? leaves : [cap];
+    const leaves = rolesUnder(cap);
+    return leaves.length > 0 ? [...leaves] : [cap];
   }
   /**
    * Walks a manifest's annotation sites (refs, scopes, schema-from, CEL) via
@@ -116755,9 +118821,37 @@ var AnalysisRegistry = class _AnalysisRegistry {
             refs: kinds,
             capabilities: this.capabilitiesForRefs(kinds),
             uses: [...new Set(entries2.flatMap((entry2) => possibleUses(refSlotOfEntry(entry2))))],
-            ...callsCoReferrers ? { callsCoReferrers } : {}
+            ...callsCoReferrers ? { callsCoReferrers } : {},
+            acceptsInline: entries2.some((entry2) => acceptsInline(resource.kind, entry2))
           };
         });
+      },
+      // The extraction pass takes a step's declared target unless the holder is
+      // a system kind, whose slots opt in one by one.
+      stepTargetsAcceptInline: (resource) => acceptsInline(resource.kind, {}),
+      stepListSlots: (resource) => {
+        const schema4 = this.defs.effectiveSchemaOf(
+          this.resolveDefinitionIn(resource.kind, resource.metadata?.module)
+        );
+        if (!schema4) return [];
+        return propertySchemas(schema4).flatMap(([field, propSchema]) => {
+          const branch = invokeStepBranchOf(propSchema, schema4);
+          if (!branch) return [];
+          const slots = propertySchemas(branch).flatMap(([key3, slotSchema]) => {
+            const slot = readRefSlot(slotSchema);
+            return slot && slot.kinds.length > 0 ? [{ key: key3, refs: slot.kinds, capabilities: this.capabilitiesForRefs(slot.kinds), uses: possibleUses(slot) }] : [];
+          });
+          const nameField = readStepSlot(propSchema)?.name;
+          return [{ field, ...nameField ? { nameField } : {}, slots }];
+        });
+      },
+      declarationSteps: (declaration) => {
+        const { steps, stepPlaces } = declarationReferences(declaration, this.defs, {
+          aliases: this.aliases,
+          aliasesByModule: this.aliasesByModule,
+          shapes: this.shapeLookup
+        });
+        return { steps, places: stepPlaces };
       },
       refPositions: (resource) => this.referencePositionsOf(resource),
       refSites: (resource) => this.referenceSitesOf(resource).flatMap(
@@ -116765,6 +118859,7 @@ var AnalysisRegistry = class _AnalysisRegistry {
       ),
       definition: (kind, module) => this.resolveDefinitionIn(kind, module),
       effectiveKind: (definition) => this.defs.effectiveKindOf(definition),
+      writeJudge: this.writeJudge,
       celScopeHolder: (resource) => celScopeHolderOf(resource, this.defs, this.aliases, this.aliasesByModule, this.configuredShapes).holder,
       aliasesForModule: (module) => this.aliases.aliasesFor(module),
       throwsOf: (resource) => {
@@ -116796,6 +118891,58 @@ var AnalysisRegistry = class _AnalysisRegistry {
    *  registers its definitions again. */
   dropCompiledValidators() {
     this._context().definitions?.dropCompiledValidators();
+    this.writeJudgements = /* @__PURE__ */ new WeakMap();
+  }
+  /** What a write the module graph or a new declaration makes up is judged
+   *  by: a resource's schema issues against its kind, and the registered shapes. */
+  writeJudge = {
+    issues: (resource) => {
+      const module = resource.metadata?.module;
+      const schema4 = this.defs.effectiveSchemaOf(this.resolveDefinitionIn(resource.kind, module));
+      return schema4 ? this.writeIssues(resource, validationSchemaOf(schema4)) : void 0;
+    },
+    namedShape: (id) => this.defs.schemaForId(id)
+  };
+  /**
+   * The members a new declaration of `kind` is written with beside `kind` and
+   * `metadata` (`newDeclarationMembers`), composed from `schema` — the kind's
+   * author-facing schema, its effective one when absent — and judged as a
+   * module-graph write site is. Undefined for a kind with no schema.
+   */
+  newDeclaration(kind, schema4) {
+    const authored = schema4 ?? this.effectiveKind(kind)?.schema;
+    if (!authored) return void 0;
+    return newDeclarationMembers(kind, authored, {
+      namedShape: this.writeJudge.namedShape,
+      issues: (resource) => this.writeJudge.issues(resource)
+    });
+  }
+  /** The schema issues validating `resource` against `schema` reports, as a
+   *  declaration's own schema check validates it, or undefined when the
+   *  validation cannot finish; memoized by the schema and the resource's
+   *  content. */
+  writeIssues(resource, schema4) {
+    let judged2 = this.writeJudgements.get(schema4);
+    if (!judged2) this.writeJudgements.set(schema4, judged2 = /* @__PURE__ */ new Map());
+    const content = JSON.stringify(
+      resource,
+      (member, value2) => typeof value2 === "bigint" ? `\0bigint:${value2}` : value2
+    );
+    const known = judged2.get(content);
+    if (known) return known.issues;
+    const verdict = judgeComparison(
+      {
+        kind: "value",
+        value: withReferencesRead(resource),
+        schema: schema4,
+        substitute: { decode: true },
+        defaults: "creation"
+      },
+      this.defs
+    );
+    const issues = unfinishedOf(verdict) ? void 0 : issuesOf(verdict);
+    judged2.set(content, { issues });
+    return issues;
   }
   /** {@link effectiveKind} for a definition this registry holds. */
   effectiveKindOf(definition) {
@@ -116827,34 +118974,41 @@ var AnalysisRegistry = class _AnalysisRegistry {
       return this.defs.resolve(kind) ?? (canonical ? this.defs.resolve(canonical) : void 0);
     };
   }
-  /** Canonical kinds (`module.Name`) of every definition that extends the given
-   *  abstract kind — the concrete implementations a caller may instantiate in
-   *  its place. Empty when `kind` is not an abstract or has no implementations. */
+  /** Canonical kinds (`module.Name`) of every instantiable definition
+   *  assignable to the given abstract kind — the concrete implementations a
+   *  caller may instantiate in its place, `kind` itself never among them.
+   *  Empty when it has none. */
   implementationsOf(kind) {
     const defs = this._context().definitions;
     if (!defs) return [];
-    return defs.getByExtends(kind).flatMap((def) => {
+    return defs.assignableKinds(kind).flatMap((def) => {
       if (!isInstantiableDefinition(def)) return [];
       const module = def.metadata?.module;
       const name2 = def.metadata?.name;
-      return module && name2 ? [`${module}.${name2}`] : [];
+      return module && name2 && `${module}.${name2}` !== kind ? [`${module}.${name2}`] : [];
     });
   }
-  /** Canonical kinds of every registered definition that extends `kind`, to any
-   *  depth, abstracts included — what a reference slot of `kind` may hold. */
-  kindsExtending(kind) {
-    return (this._context().definitions?.getByExtends(kind) ?? []).map((def) => {
+  /** Canonical kinds of every registered definition assignable to `kind`,
+   *  abstracts included — what a reference slot of `kind` may hold. */
+  assignableKinds(kind) {
+    return (this._context().definitions?.assignableKinds(kind) ?? []).map((def) => {
       const module = def.metadata?.module;
       return module ? `${module}.${def.metadata?.name}` : String(def.metadata?.name);
     });
+  }
+  /** Whether canonical `candidate` is accepted where canonical `constraint` is
+   *  required — the one acceptance rule (`DefinitionRegistry.isAssignable`),
+   *  which the kernel's zone matching reads too. */
+  isAssignable(candidate, constraint) {
+    return this._context().definitions?.isAssignable(candidate, constraint) ?? true;
   }
   allKinds() {
     return this._context().definitions?.kinds() ?? [];
   }
   /** Returns every import alias that points at `moduleName` (the canonical, kebab-case
    *  module name). Empty when no import declares that target. */
-  aliasesFor(moduleName2) {
-    return this.aliases.aliasesFor(moduleName2);
+  aliasesFor(moduleName) {
+    return this.aliases.aliasesFor(moduleName);
   }
   /** Returns every user-facing kind that is legal in the current scope:
    *  Telo root kinds plus the alias form of each non-abstract imported definition.
@@ -116869,8 +119023,8 @@ var AnalysisRegistry = class _AnalysisRegistry {
     return computeSuggestKind(badKind, this.aliases, this.defs);
   }
   /** Returns the **canonical** (`module.Type`) kinds that satisfy an `x-telo-ref`
-   *  constraint — an abstract target expands to its implementations (via the
-   *  extends / capability index), a concrete target yields just itself.
+   *  constraint — the assignable kinds: a roster entry's role players, an
+   *  abstract's subtypes, a concrete target and its subtypes.
    *  Resolution mirrors `validateReferences.checkKind`. Unlike
    *  {@link userFacingKindsForRef} this is import-independent: it includes
    *  locally-defined kinds (no alias), so callers can test whether an existing
@@ -116883,8 +119037,7 @@ var AnalysisRegistry = class _AnalysisRegistry {
     const targetDef = this.defs.resolve(targetKind);
     if (!targetDef) return void 0;
     const out = /* @__PURE__ */ new Set();
-    if (targetDef.kind !== "Telo.Abstract") out.add(targetKind);
-    for (const def of this.defs.getByExtends(targetKind)) {
+    for (const def of this.defs.assignableKinds(targetKind)) {
       const module = def.metadata?.module;
       if (module && def.metadata?.name) {
         out.add(`${module}.${def.metadata.name}`);
@@ -116894,16 +119047,15 @@ var AnalysisRegistry = class _AnalysisRegistry {
   }
   /** Returns every user-facing (alias-form) kind that satisfies the given
    *  `x-telo-ref` constraint string, canonicalized (e.g. `"Telo.Invocable"`, `"sql.Connection"`).
-   *  Resolution mirrors `validateReferences.checkKind`: abstract targets expand to
-   *  the set of definitions extending them; concrete targets yield just themselves.
+   *  The set is {@link acceptedKindsForRef}'s, the assignable kinds.
    *  Returns `undefined` when the ref can't be resolved (e.g. unregistered identity),
    *  so callers can fall back to the unfiltered kind list.
    *
    *  This is the CREATION question — every "create one here" affordance in the
    *  editor reads it — so an abstract in the accepted set is dropped. The
    *  accepted set is a substitutability answer and legitimately contains
-   *  abstracts (`Telo.Executable` is extended by `Telo.Runnable` and
-   *  `Telo.Invocable`), which is what offered `kind: Telo.Invocable` as
+   *  abstracts (`Telo.Runnable` and `Telo.Invocable` are assignable to
+   *  `Telo.Executable`), which is what offered `kind: Telo.Invocable` as
    *  something to create at every step's `invoke:`. */
   userFacingKindsForRef(xTeloRef) {
     const canonicalKinds = this.acceptedKindsForRef(xTeloRef);
@@ -116913,10 +119065,11 @@ var AnalysisRegistry = class _AnalysisRegistry {
       if (!isInstantiableDefinition(this.defs.resolve(kind))) continue;
       const dot = kind.indexOf(".");
       if (dot === -1) continue;
-      const moduleName2 = kind.slice(0, dot);
+      const moduleName = kind.slice(0, dot);
       const typeName3 = kind.slice(dot + 1);
-      for (const alias of this.aliases.aliasesFor(moduleName2)) {
-        out.add(`${alias}.${typeName3}`);
+      for (const alias of this.aliases.aliasesFor(moduleName)) {
+        const spelled = `${alias}.${typeName3}`;
+        if (this.aliases.resolveKind(spelled) === kind) out.add(spelled);
       }
     }
     return Array.from(out);
@@ -116952,9 +119105,18 @@ function withFrozenSchema(definition) {
   if (!schema4 || typeof schema4 !== "object" || isFrozenSchema(schema4)) return definition;
   return inheritSchemaPlace({ ...definition, schema: frozenSchemaCopy(schema4) }, definition);
 }
+function withReferencesRead(value2) {
+  const target = refSentinelTarget2(value2);
+  if (target) return resolvedReference("", target.name, target.alias, target.indexes);
+  if (Array.isArray(value2)) return value2.map(withReferencesRead);
+  if (value2 === null || typeof value2 !== "object") return value2;
+  const prototype = Object.getPrototypeOf(value2);
+  if (prototype !== Object.prototype && prototype !== null) return value2;
+  return Object.fromEntries(Object.entries(value2).map(([key3, member]) => [key3, withReferencesRead(member)]));
+}
 
 // ../../analyzer/nodejs/src/scoped-import-index.ts
-var isRecord8 = (value2) => {
+var isRecord9 = (value2) => {
   if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return false;
   const proto = Object.getPrototypeOf(value2);
   return proto === Object.prototype || proto === null;
@@ -116975,7 +119137,7 @@ function scopedImportIndex(declarations, scopeFieldsOf3, space) {
         }
         return;
       }
-      if (!isRecord8(value2) || typeof value2.kind !== "string") return;
+      if (!isRecord9(value2) || typeof value2.kind !== "string") return;
       const name3 = value2.metadata?.name;
       if (typeof name3 !== "string") return;
       if (value2.kind === "Telo.Import") {
@@ -117030,7 +119192,7 @@ function scopedImportAliasCollisions(index, importAliases, rootModules) {
             severity: DiagnosticSeverity2.Error,
             code: "DUPLICATE_RESOURCE_NAME",
             source: SOURCE14,
-            message: `Telo.Import/${place2.alias}: the import declared in the \`${place2.field}:\` scope of '${place2.holder}' is named like ${collides} of module '${module}', so \`!ref ${place2.alias}.<name>\` inside that scope would read one and mean the other. Rename the scoped import.`,
+            message: `Telo.Import/${place2.alias}: the import declared in the \`${place2.field}:\` scope of '${place2.holder}' is named like ${collides} of module '${printedModuleName(module)}', so \`!ref ${place2.alias}.<name>\` inside that scope would read one and mean the other. Rename the scoped import.`,
             data: {
               ...typeof meta?.source === "string" ? { filePath: meta.source } : {},
               resource: { kind: written2.root.kind ?? expansionTagLabel(written2.root), name: typeof meta?.name === "string" ? meta.name : "" },
@@ -117392,7 +119554,7 @@ function removedKindReason(moduleDoc3, name2) {
   return void 0;
 }
 function undeclaredKindMessage(kind, module, name2, reason) {
-  return `No Telo.Definition found for kind '${kind}': module '${module}' declares no kind '${name2}'.` + (reason !== void 0 ? ` It was removed: ${reason}` : "");
+  return `No Telo.Definition found for kind '${kind}': module '${printedModuleName(module)}' declares no kind '${name2}'.` + (reason !== void 0 ? ` It was removed: ${reason}` : "");
 }
 
 // ../../analyzer/nodejs/src/own-checks/declaration-kind-findings.ts
@@ -117417,7 +119579,7 @@ function declarationKindFindings(world, m, declared2) {
         severity: DiagnosticSeverity2.Error,
         code: "KIND_NOT_EXPORTED",
         source: SOURCE16,
-        message: `Kind ${quoteKind(`${declared2.module}.${m.kind.slice(m.kind.indexOf(".") + 1)}`, void 0, m.kind)} is not exported by module '${declared2.module}'. Add '${m.kind.slice(m.kind.indexOf(".") + 1)}' to that module's exports.kinds to make it importable. Exported kinds: ${declared2.exported.join(", ") || "(none)"}.`,
+        message: `Kind ${quoteKind(`${declared2.module}.${m.kind.slice(m.kind.indexOf(".") + 1)}`, void 0, m.kind)} is not exported by module '${printedModuleName(declared2.module)}'. Add '${m.kind.slice(m.kind.indexOf(".") + 1)}' to that module's exports.kinds to make it importable. Exported kinds: ${declared2.exported.join(", ") || "(none)"}.`,
         data: { resource, filePath, path: "kind" }
       });
     case "undeclared": {
@@ -117590,7 +119752,7 @@ function scopeOpenedByProblems(definition, capability) {
       }
     }
     for (const [key3, child] of Object.entries(node)) {
-      if (key3 !== "x-telo-scope") scan(child, `${at2}.${key3}`);
+      if (key3 !== "x-telo-scope") scan(child, appendConcreteKey(at2, key3));
     }
   };
   scan(schema4, "schema");
@@ -117832,7 +119994,7 @@ function walkSchema2(node, path, visited, definition, issues) {
   for (const [key3, value2] of Object.entries(obj)) {
     if (key3 === PROVIDES2 || key3 === REQUIRES2 || key3 === VIOLATES2 || key3 === ENLISTS2) continue;
     if (key3 === "examples" || key3 === "default") continue;
-    walkSchema2(value2, path ? `${path}.${key3}` : key3, visited, definition, issues);
+    walkSchema2(value2, appendConcreteKey(path, key3), visited, definition, issues);
   }
 }
 function validateZoneSlotDeclarations(definition) {
@@ -117847,8 +120009,9 @@ function validateZoneSlotDeclarations(definition) {
 var SOURCE17 = "telo-analyzer";
 var TELO_BUILTIN_MODULE2 = "Telo";
 var registrationObserver;
-function libraryAliasTable(tables2, module) {
+function libraryAliasTable(tables2, module, defs) {
   const table2 = new AliasResolver();
+  table2.bindWrittenModules(defs.writtenModules.answer);
   table2.registerUngatedAlias(TELO_BUILTIN_MODULE2, TELO_BUILTIN_MODULE2);
   tables2.set(module, table2);
   return table2;
@@ -117865,7 +120028,8 @@ function registerDefinitions(manifests, registry, moduleDocuments = []) {
   const duplicateAliases = [];
   const rootModules = /* @__PURE__ */ new Set();
   for (const m of plane) {
-    if (isModuleKind(m.kind) && m.metadata?.name) rootModules.add(m.metadata.name);
+    const identity = isModuleKind(m.kind) ? moduleIdentityOfDocument(m) : void 0;
+    if (identity) rootModules.add(identity);
   }
   const libraries = libraryDeclarations(moduleDocuments);
   registry._setLibraries(libraries, moduleDocuments);
@@ -117873,21 +120037,23 @@ function registerDefinitions(manifests, registry, moduleDocuments = []) {
   for (const m of plane) {
     if (isModuleKind(m.kind)) {
       const namespace = m.metadata.namespace ?? null;
-      const moduleName2 = m.metadata.name;
-      if (moduleName2) defs.registerModuleIdentity(namespace, moduleName2);
-      if (moduleName2) {
-        if (rootModules.has(moduleName2)) {
-          aliases.registerUngatedAlias("Self", moduleName2);
-          aliases.registerUngatedAlias(moduleName2, moduleName2);
+      const moduleName = moduleIdentityOfDocument(m);
+      if (moduleName) defs.registerModuleIdentity(namespace, moduleName);
+      if (moduleName) {
+        const written2 = registry.moduleNameOf(moduleName);
+        if (rootModules.has(moduleName)) {
+          aliases.registerUngatedAlias("Self", moduleName);
+          aliases.registerUngatedAlias(written2, moduleName);
         } else {
-          let libResolver = aliasesByModule.get(moduleName2);
+          let libResolver = aliasesByModule.get(moduleName);
           if (!libResolver) {
             libResolver = new AliasResolver();
+            libResolver.bindWrittenModules(defs.writtenModules.answer);
             libResolver.registerUngatedAlias(TELO_BUILTIN_MODULE2, TELO_BUILTIN_MODULE2);
-            aliasesByModule.set(moduleName2, libResolver);
+            aliasesByModule.set(moduleName, libResolver);
           }
-          libResolver.registerUngatedAlias("Self", moduleName2);
-          libResolver.registerUngatedAlias(moduleName2, moduleName2);
+          libResolver.registerUngatedAlias("Self", moduleName);
+          libResolver.registerUngatedAlias(written2, moduleName);
         }
       }
     }
@@ -117897,7 +120063,7 @@ function registerDefinitions(manifests, registry, moduleDocuments = []) {
       const alias = m.metadata.name;
       const source = m.source;
       const exportedKinds = m.metadata?.exportedKinds;
-      const resolvedModuleName = m.metadata.resolvedModuleName;
+      const resolvedModule = m.metadata.resolvedModule;
       const resolvedNamespace = m.metadata.resolvedNamespace;
       const ownModule = m.metadata?.module;
       const ownSource = m.metadata?.source;
@@ -117924,11 +120090,11 @@ function registerDefinitions(manifests, registry, moduleDocuments = []) {
         }
         seen.add(alias);
       }
-      if (alias && source && resolvedModuleName) {
-        defs.registerModuleIdentity(resolvedNamespace ?? null, resolvedModuleName);
+      if (alias && source && resolvedModule) {
+        defs.registerModuleIdentity(resolvedNamespace ?? null, resolvedModule);
         const reExportedKinds = m.metadata?.reExportedKinds ?? {};
-        const resolver = !ownModule || rootModules.has(ownModule) ? aliases : aliasesByModule.get(ownModule) ?? libraryAliasTable(aliasesByModule, ownModule);
-        resolver.registerImport(alias, resolvedModuleName, exportedKinds);
+        const resolver = !ownModule || rootModules.has(ownModule) ? aliases : aliasesByModule.get(ownModule) ?? libraryAliasTable(aliasesByModule, ownModule, defs);
+        resolver.registerImport(alias, resolvedModule, exportedKinds);
         for (const [suffix, canonical] of Object.entries(reExportedKinds)) {
           resolver.registerKindReExport(alias, suffix, canonical);
         }
@@ -117948,11 +120114,13 @@ function registerDefinitions(manifests, registry, moduleDocuments = []) {
     let libResolver = aliasesByModule.get(ownModule);
     if (!libResolver) {
       libResolver = new AliasResolver();
+      libResolver.bindWrittenModules(defs.writtenModules.answer);
       libResolver.registerUngatedAlias(TELO_BUILTIN_MODULE2, TELO_BUILTIN_MODULE2);
       aliasesByModule.set(ownModule, libResolver);
     }
     if (!libResolver.hasAlias("Self")) libResolver.registerUngatedAlias("Self", ownModule);
-    if (!libResolver.hasAlias(ownModule)) libResolver.registerUngatedAlias(ownModule, ownModule);
+    const written2 = registry.moduleNameOf(ownModule);
+    if (!libResolver.hasAlias(written2)) libResolver.registerUngatedAlias(written2, ownModule);
   }
   for (const m of plane) {
     if (!isCelEnvironmentDoc(m) || typeof m.metadata?.name !== "string") continue;
@@ -118047,7 +120215,7 @@ function* memberReads2(value2, path) {
   if (!value2 || typeof value2 !== "object") return;
   for (const [key3, child] of Object.entries(value2)) {
     if (path === "" && (key3 === "kind" || key3 === "metadata")) continue;
-    yield* memberReads2(child, path === "" ? key3 : `${path}.${key3}`);
+    yield* memberReads2(child, appendConcreteKey(path, key3));
   }
 }
 var IDENTIFIER4 = /^[A-Za-z_]\w*$/;
@@ -118521,9 +120689,9 @@ var STEP_EDGES = 0;
 var REFERENCE_EDGES = 1;
 var MODULE_CALLS = 2;
 var ConditionedCallGraph = class _ConditionedCallGraph {
-  constructor(union, names, scope, nodes, edges, views, overlay, lifetimeInputs = { libraries: void 0, scopedImports: void 0 }) {
+  constructor(union, names2, scope, nodes, edges, views, overlay, lifetimeInputs = { libraries: void 0, scopedImports: void 0 }) {
     this.union = union;
-    this.names = names;
+    this.names = names2;
     this.scope = scope;
     this.overlay = overlay;
     this.lifetimeInputs = lifetimeInputs;
@@ -118859,7 +121027,7 @@ var ConditionedCallGraph = class _ConditionedCallGraph {
     return {
       resource: { kind: root.kind, name: root.metadata?.name },
       filePath: root.metadata?.source,
-      path: prefix === "" ? path : path === "" ? prefix : `${prefix}.${path}`
+      path: joinConcretePath(prefix, path)
     };
   }
   /** The name a run's extraction gives an inline declaration where `decide`
@@ -119095,7 +121263,7 @@ function namingDocuments(union) {
   return out;
 }
 function conditionedCallGraph(inputs) {
-  const { union, names, defs, aliases, aliasesByModule, scopeFieldsOf: scopeFieldsOf3, withShapes, varying } = inputs;
+  const { union, names: names2, defs, aliases, aliasesByModule, scopeFieldsOf: scopeFieldsOf3, withShapes, varying } = inputs;
   const { space } = union;
   const naming = namingDocuments(union);
   const nodes = [];
@@ -119174,10 +121342,10 @@ function conditionedCallGraph(inputs) {
   const scope = { defs, aliases, aliasesByModule, ...varying ? { varying } : {} };
   const ranked = ordered(edges, sequences, overlay);
   const lifetimes = { libraries: inputs.libraries, scopedImports: inputs.scopedImports };
-  const graph = new ConditionedCallGraph(union, names, scope, nodes, ranked, views, overlay, lifetimes);
+  const graph = new ConditionedCallGraph(union, names2, scope, nodes, ranked, views, overlay, lifetimes);
   const coReferrers = coReferrerEdges2(graph, scope, overlay);
   if (coReferrers.length === 0) return graph;
-  return new ConditionedCallGraph(union, names, scope, nodes, [...ranked, ...coReferrers], views, overlay, lifetimes);
+  return new ConditionedCallGraph(union, names2, scope, nodes, [...ranked, ...coReferrers], views, overlay, lifetimes);
   function plainCandidates() {
     const out = [];
     const others = /* @__PURE__ */ new Set();
@@ -119306,10 +121474,10 @@ function conditionedCallGraph(inputs) {
       placed4.set(m, keys);
       return keys;
     };
-    const depthOf2 = (m) => {
+    const depthOf = (m) => {
       const origin2 = readOrigin(m);
       const parent = origin2 ? byName2.get(origin2.parentName) : void 0;
-      return parent && parent !== m ? 1 + depthOf2(parent) : 0;
+      return parent && parent !== m ? 1 + depthOf(parent) : 0;
     };
     const inlineId = (keys) => `${rootId}#inline#${JSON.stringify(keys)}`;
     const unionIdOf = /* @__PURE__ */ new Map();
@@ -119324,7 +121492,7 @@ function conditionedCallGraph(inputs) {
       }
       const keys = keysOf(node.manifest);
       if (!keys) continue;
-      const element = { id: inlineId(keys), node, declaration, keys, extracted: true, depth: depthOf2(node.manifest) };
+      const element = { id: inlineId(keys), node, declaration, keys, extracted: true, depth: depthOf(node.manifest) };
       unionIdOf.set(node.id, element);
       drawnOut.set(node.manifest, keys);
       extractedIds.add(element.id);
@@ -119353,7 +121521,7 @@ function conditionedCallGraph(inputs) {
       if (owner?.type !== "resource") continue;
       const drawnAt = drawnOut.get(owner.manifest);
       const holder = addressOf(owner.manifest);
-      if (drawnAt && holder) names.declareInline(holder, declaration, drawnAt);
+      if (drawnAt && holder) names2.declareInline(holder, declaration, drawnAt);
       const keys = objectKeysOf(node.manifest);
       if (!holder || !keys) continue;
       const ownerUnion = unionIdOf.get(owner.id);
@@ -119500,11 +121668,11 @@ function conditionedCallGraph(inputs) {
       withShapes(() => {
         const normalized = normalizeEachInlineResource(layer.map((entry2) => entry2.read), defs, aliases, aliasesByModule);
         const shared = /* @__PURE__ */ new Set();
-        const names2 = /* @__PURE__ */ new Map();
-        for (const doc of naming) if (isGraphDeclaration(doc)) names2.set(String(doc.metadata?.name), -1);
+        const names3 = /* @__PURE__ */ new Map();
+        for (const doc of naming) if (isGraphDeclaration(doc)) names3.set(String(doc.metadata?.name), -1);
         const claim = (name2, at2) => {
-          const other = names2.get(name2);
-          if (other === void 0) names2.set(name2, at2);
+          const other = names3.get(name2);
+          if (other === void 0) names3.set(name2, at2);
           else if (other !== at2) {
             shared.add(at2);
             if (other >= 0) shared.add(other);
@@ -119670,10 +121838,10 @@ function conditionedCallGraph(inputs) {
         keysOf.set(m, keys);
         return keys;
       };
-      const depthOf2 = (m) => {
+      const depthOf = (m) => {
         const origin2 = readOrigin(m);
         const parent = origin2 ? byName2.get(origin2.parentName) : void 0;
-        return parent && parent !== m ? 1 + depthOf2(parent) : 0;
+        return parent && parent !== m ? 1 + depthOf(parent) : 0;
       };
       let objectKeys;
       const indexObjects2 = (value2, keys) => {
@@ -119724,7 +121892,7 @@ function conditionedCallGraph(inputs) {
         if (!viewSet.has(declaration)) extractedIds.add(id);
         if (!selector && homeHere(keys)) {
           nodes.push(
-            hold({ id, node, declaration, keys, extracted: true, depth: depthOf2(manifest) }, { place: orderOf(keys), taken, ...heldHere(keys) }, declaration)
+            hold({ id, node, declaration, keys, extracted: true, depth: depthOf(manifest) }, { place: orderOf(keys), taken, ...heldHere(keys) }, declaration)
           );
         }
       }
@@ -119754,7 +121922,7 @@ function conditionedCallGraph(inputs) {
         const drawnAt = scopeHolder?.type === "resource" ? drawnOut.get(scopeHolder.manifest) : void 0;
         if (drawnAt && scopeHolder?.type === "resource") {
           const address = addressOf(scopeHolder.manifest);
-          if (address) names.declareInline(address, declaration, drawnAt);
+          if (address) names2.declareInline(address, declaration, drawnAt);
         }
         if (selector) {
           const owner2 = graph2.nodes.get(node.scopeOwner);
@@ -120077,9 +122245,9 @@ function validateSinkAttachment(manifests, graph, registry, aliases, aliasesByMo
   const exported = /* @__PURE__ */ new Map();
   for (const m of manifests) {
     if (m.kind !== "Telo.Library") continue;
-    const names = m.exports?.resources;
-    if (Array.isArray(names)) {
-      exported.set(m.metadata?.name, new Set(names.filter((n) => typeof n === "string")));
+    const names2 = m.exports?.resources;
+    if (Array.isArray(names2)) {
+      exported.set(m.metadata?.name, new Set(names2.filter((n) => typeof n === "string")));
     }
   }
   const diagnostics = [];
@@ -120124,8 +122292,8 @@ function validateUnusedDeclarations(manifests) {
   for (const ns of NAMESPACES) {
     const block = moduleManifest[ns];
     if (block && typeof block === "object" && !Array.isArray(block)) {
-      const names = Object.keys(block);
-      if (names.length > 0) declared2.set(ns, names);
+      const names2 = Object.keys(block);
+      if (names2.length > 0) declared2.set(ns, names2);
     }
   }
   if (declared2.size === 0) return [];
@@ -120151,17 +122319,17 @@ function validateUnusedDeclarations(manifests) {
   }
   const diagnostics = [];
   const filePath = moduleManifest.metadata?.source;
-  for (const [ns, names] of declared2) {
+  for (const [ns, names2] of declared2) {
     if (suppressed.has(ns)) continue;
     const seen = used.get(ns);
-    for (const name2 of names) {
+    for (const name2 of names2) {
       if (seen.has(name2)) continue;
       diagnostics.push({
         severity: DiagnosticSeverity2.Warning,
         code: "UNUSED_DECLARATION",
         source: SOURCE19,
         message: `${ns}.${name2} is declared but never referenced in any CEL expression.`,
-        data: { filePath, path: `${ns}.${name2}` }
+        data: { filePath, path: appendConcreteKey(ns, name2) }
       });
     }
   }
@@ -120265,7 +122433,7 @@ function duplicateNameFindings(union, order) {
   const moduleDocNames = /* @__PURE__ */ new Set();
   const stampedModules = /* @__PURE__ */ new Set();
   for (const { manifest: r } of declarations) {
-    if (isModuleKind(r.kind) && typeof r.metadata?.name === "string") moduleDocNames.add(r.metadata.name);
+    if (isModuleKind(r.kind) && moduleIdentityOfDocument(r) !== void 0) moduleDocNames.add(moduleIdentityOfDocument(r));
     const m = moduleOf22(r);
     if (m) stampedModules.add(m);
   }
@@ -120279,10 +122447,10 @@ function duplicateNameFindings(union, order) {
     if (module !== "" && moduleDocNames.size > 0 && !moduleDocNames.has(module)) continue;
     const meta = r.metadata;
     const fingerprint = `${r.kind} ${name2} ${meta.source} ${meta.sourceLine}`;
-    let names = byScope.get(module);
-    if (!names) byScope.set(module, names = /* @__PURE__ */ new Map());
-    const list6 = names.get(name2) ?? [];
-    names.set(name2, list6);
+    let names2 = byScope.get(module);
+    if (!names2) byScope.set(module, names2 = /* @__PURE__ */ new Map());
+    const list6 = names2.get(name2) ?? [];
+    names2.set(name2, list6);
     const echo = list6.find((c) => c.fingerprint === fingerprint);
     if (echo) {
       echo.condition = space.or(echo.condition, condition);
@@ -120291,8 +122459,8 @@ function duplicateNameFindings(union, order) {
     list6.push({ manifest: r, condition, fingerprint });
   }
   const findings = [];
-  for (const names of byScope.values()) {
-    for (const [name2, list6] of names) {
+  for (const names2 of byScope.values()) {
+    for (const [name2, list6] of names2) {
       if (list6.length <= 1) continue;
       let before = FALSE;
       order.sortBy(list6, (a, b) => order.compareDeclarations(a.manifest, b.manifest)).forEach((first, i) => {
@@ -120312,7 +122480,7 @@ function duplicateNameFindings(union, order) {
 function unusedDeclarationFindings(written2) {
   return fixedPassTable(validateUnusedDeclarations([...written2]).map((diagnostic3) => ({ diagnostic: diagnostic3, condition: TRUE })));
 }
-function sinkAttachmentFindings(union, names, defs, aliases, aliasesByModule, rootModules) {
+function sinkAttachmentFindings(union, names2, defs, aliases, aliasesByModule, rootModules) {
   const { space } = union;
   const exported = /* @__PURE__ */ new Map();
   for (const { manifest: m } of union.declarations) {
@@ -120343,7 +122511,7 @@ function sinkAttachmentFindings(union, names, defs, aliases, aliasesByModule, ro
       for (const edge of graph.edges) {
         if (edge.moduleCall || edge.scoped || edge.alias !== void 0 && edge.alias !== "Self") continue;
         const local = edge.toName.startsWith("Self.") ? edge.toName.slice("Self.".length) : edge.toName;
-        for (const { outcome, condition: held2 } of names.locate("local", local, module)) {
+        for (const { outcome, condition: held2 } of names2.locate("local", local, module)) {
           if (outcome.status !== "resolved") continue;
           const target = outcome.declaration;
           attached.set(target, space.or(attached.get(target) ?? FALSE, space.and(group.condition, held2)));
@@ -120399,7 +122567,7 @@ function needSupplyNames(supplied) {
   return out;
 }
 function cycleFindings(inputs) {
-  const { graph, union, names, defs, aliases, aliasesByModule, rootModules, universe, withShapes } = inputs;
+  const { graph, union, names: names2, defs, aliases, aliasesByModule, rootModules, universe, withShapes } = inputs;
   const { space } = union;
   const declarationIndex = new Map([...union.declarations, ...union.views].map((d, i) => [d, i]));
   const viewCount = union.declarations.length;
@@ -120607,7 +122775,7 @@ function cycleFindings(inputs) {
     },
     at: (element) => graph.conditionOf(element),
     targets: (edge) => graph.targets(edge),
-    named: (population, name2, module) => names.locate(population, name2, module).map((o) => ({ to: outcomeTarget(o), held: o.condition })),
+    named: (population, name2, module) => names2.locate(population, name2, module).map((o) => ({ to: outcomeTarget(o), held: o.condition })),
     readings: (elements2) => readingsOf(space, elements2, universe)
   };
   const { boot, scopes } = dependenciesIn(conditions);
@@ -120656,7 +122824,7 @@ function cycleFindings(inputs) {
         return target ? [target] : [];
       },
       named: (population, name2, module) => {
-        const outcome = names.locateAt(population, name2, module, void 0, witness);
+        const outcome = names2.locateAt(population, name2, module, void 0, witness);
         return [{ to: outcomeTarget(outcome), held: true }];
       },
       readings: () => [{ held: true, holds: (element) => element }]
@@ -121193,7 +123361,7 @@ function unboundCallSources(manifest, schema4) {
       value2.forEach((item, index) => visit4(item, `${path}[${index}]`));
       return;
     }
-    for (const [key3, child] of Object.entries(value2)) visit4(child, path ? `${path}.${key3}` : key3);
+    for (const [key3, child] of Object.entries(value2)) visit4(child, appendConcreteKey(path, key3));
   };
   visit4(manifest, "");
   return out;
@@ -121408,7 +123576,7 @@ function optionViews(document, sites) {
       }
       const record = {};
       for (const [key3, field] of Object.entries(value2)) {
-        if (key3 === SPLICE_KEY) {
+        if (key3 === SPLICE_KEY2) {
           const repeats = Array.isArray(field) ? field : [field];
           if (repeats.every((repeat) => active(repeat) !== void 0)) {
             repeats.forEach((repeat, j) => {
@@ -121522,7 +123690,13 @@ function metadataStampDiagnostics(graph) {
         for (const dependencyFile of filesOf2(mod)) {
           for (const stamp of writtenStamps(dependencyFile)) {
             out.push(
-              importAnchoredDiagnostic(METADATA_RESERVED_FIELD, next.targetModuleName, via, stamp.message, writtenPlaceOf(stamp))
+              importAnchoredDiagnostic(
+                METADATA_RESERVED_FIELD,
+                declaredModuleName(mod) ?? next.targetModule,
+                via,
+                stamp.message,
+                writtenPlaceOf(stamp)
+              )
             );
           }
         }
@@ -121667,15 +123841,17 @@ function schemaNodeAt(rootSchema, slot) {
   return current2;
 }
 function dottedPattern(text3) {
-  const out = [];
-  for (const part of text3.split(".")) {
-    const bare = part.replace(/(\[\]|\{\})+$/g, "");
-    if (bare) out.push(bare);
-    for (const marker of part.slice(bare.length).match(/\[\]|\{\}/g) ?? []) {
-      out.push(marker === "[]" ? ITEMS : MAP_VALUES);
-    }
-  }
-  return out;
+  const segments = parseFieldPath(text3);
+  if (!segments) throw new Error(`'${text3}' is not a field path`);
+  return segments.map(
+    (segment2) => typeof segment2 === "string" ? segment2 : typeof segment2 === "number" || segment2.wildcard === "[]" ? ITEMS : MAP_VALUES
+  );
+}
+function stepArrayRootPattern(array) {
+  const keys = parseConcretePath(array);
+  if (!keys) throw new Error(`'${array}' is not a concrete path`);
+  const end = keys.findIndex((key3) => typeof key3 === "number");
+  return end === -1 ? keys : keys.slice(0, end);
 }
 function keyReference(value2) {
   const sentinel = refSentinelTarget2(value2);
@@ -121838,7 +124014,7 @@ function requirementSlotsOf(schema4) {
 }
 function acceptedZones(defs, zone) {
   const out = /* @__PURE__ */ new Set([zone]);
-  for (const def of defs.getByExtends(zone)) {
+  for (const def of defs.assignableKinds(zone)) {
     const module = def.metadata?.module;
     if (module && def.metadata?.name) out.add(`${module}.${def.metadata.name}`);
   }
@@ -121856,7 +124032,7 @@ function projectZoneRequirements(args) {
     (node) => node.type === "resource"
   );
   const moduleOfNode = (node) => node.manifest.metadata?.module;
-  const names = new ScopedNameResolver(
+  const names2 = new ScopedNameResolver(
     resources.filter((node) => !node.scoped),
     { nameOf: (node) => node.name, moduleOf: moduleOfNode, importPathOf: (node) => importPathOf(node.manifest) }
   );
@@ -121869,15 +124045,15 @@ function projectZoneRequirements(args) {
   };
   for (const node of resources) {
     const site = siteOf3(node);
-    if (site) names.declareScope(site, [node]);
+    if (site) names2.declareScope(site, [node]);
   }
   const inputs = resourceInputBinding(
     manifests ?? [],
-    { inModule: (name2, module, importPath) => names.inModule(name2, module, importPath) },
+    { inModule: (name2, module, importPath) => names2.inModule(name2, module, importPath) },
     aliases,
     aliasesByModule
   );
-  const sameNamed = (name2) => names.declarationsOf(name2).map((node) => node.manifest);
+  const sameNamed = (name2) => names2.declarationsOf(name2).map((node) => node.manifest);
   const pathOf6 = (node) => instancePathOf(node.manifest, sameNamed);
   const identityOf7 = (node) => correlationIdOf(node, pathOf6(node));
   const correlationAtOf = (node) => ({
@@ -121893,19 +124069,19 @@ function projectZoneRequirements(args) {
     const path = pathOf6(from);
     const lookup2 = referenceLookup(ref, void 0, () => void 0);
     if (lookup2?.by === "bound") {
-      return lookup2.within ? names.resolve(ref.name, lookup2.module, lookup2.within) : names.inModule(ref.name, lookup2.module, lookup2.importPath);
+      return lookup2.within ? names2.resolve(ref.name, lookup2.module, lookup2.within) : names2.inModule(ref.name, lookup2.module, lookup2.importPath);
     }
     if (ref.alias !== void 0) {
       const reach = aliasedReach(ref.alias, from.manifest, path, aliases, aliasesByModule);
-      return reach ? names.inModule(ref.name, reach.module, reach.importPath) : void 0;
+      return reach ? names2.inModule(ref.name, reach.module, reach.importPath) : void 0;
     }
     const site = siteOf3(from);
-    const member = names.scopeMember(ref.name, site);
+    const member = names2.scopeMember(ref.name, site);
     if (member) return member;
     const module = writerModuleOf2(from.manifest);
     const bound2 = inputs.bound(ref.name, module, path.length > 0 ? path : void 0);
     if (bound2 !== NOT_AN_INPUT) return bound2;
-    return (path.length > 0 ? names.inModule(ref.name, module, path) : void 0) ?? names.resolve(ref.name, module, site);
+    return (path.length > 0 ? names2.inModule(ref.name, module, path) : void 0) ?? names2.resolve(ref.name, module, site);
   };
   const keyedOn = (key3) => new Set(
     enlistedDeclarations(
@@ -121986,7 +124162,7 @@ function projectZoneRequirements(args) {
       const caller = from.type === "step" ? graph.nodes.get(from.owner) : from;
       if (!caller || caller.type !== "resource") continue;
       const callerDef = resolveDef(caller.kind, moduleOf22(caller));
-      const bodySlot = from.type === "step" ? dottedPattern(from.array.replace(/\[\d+\].*$/, "")) : edge.slotKeys ?? dottedPattern(edge.slot);
+      const bodySlot = from.type === "step" ? stepArrayRootPattern(from.array) : edge.slotKeys ?? dottedPattern(edge.slot);
       const slotSchema = schemaNodeAt(
         defs.effectiveSchemaOf(callerDef),
         bodySlot
@@ -122099,10 +124275,10 @@ function zoneDocumentsSignature(manifests) {
   for (const m of manifests) mix(JSON.stringify(m) ?? "");
   return (hash >>> 0).toString(16);
 }
-function deriveLibraryExportRequirements(docs, defs, aliases, aliasesByModule, cache) {
+function deriveLibraryExportRequirements(docs, defs, aliases, aliasesByModule, cache2) {
   const coReferrers = libraryCoReferrerReading(docs, { defs, aliases, aliasesByModule }).coReferrers;
   const signature = `${docs.signature ?? zoneDocumentsSignature(docs.manifests)}\0${[...coReferrers].join(",")}`;
-  const cached = cache?.get(docs.sourceId);
+  const cached = cache2?.get(docs.sourceId);
   if (cached && cached.signature === signature) return cached.exports;
   const exported = /* @__PURE__ */ new Set([...docs.exportedNames, ...coReferrers]);
   const manifests = normalizeInlineResources(docs.manifests, defs, aliases, aliasesByModule);
@@ -122116,7 +124292,7 @@ function deriveLibraryExportRequirements(docs, defs, aliases, aliasesByModule, c
     reportModules: /* @__PURE__ */ new Set(),
     exportOf: (node) => !node.scoped && exported.has(node.name) ? node.name : void 0
   });
-  cache?.set(docs.sourceId, { signature, exports: openExports });
+  cache2?.set(docs.sourceId, { signature, exports: openExports });
   return openExports;
 }
 function runZoneAnalysis(args) {
@@ -122151,12 +124327,12 @@ function runZoneAnalysis(args) {
   }
   return diagnostics;
 }
-function requirementSeeds(moduleDocuments, defs, aliases, aliasesByModule, cache) {
+function requirementSeeds(moduleDocuments, defs, aliases, aliasesByModule, cache2) {
   const seeds = /* @__PURE__ */ new Map();
   const scope = { defs, aliases, aliasesByModule };
   for (const docs of moduleDocuments ?? []) {
     if (docs.exportedNames.length === 0 && libraryCoReferrerReading(docs, scope).coReferrers.size === 0) continue;
-    const contracts = deriveLibraryExportRequirements(docs, defs, aliases, aliasesByModule, cache);
+    const contracts = deriveLibraryExportRequirements(docs, defs, aliases, aliasesByModule, cache2);
     for (const [exportName, specs] of contracts) {
       if (specs.length > 0) seeds.set(`${docs.module}\0${exportName}`, specs);
     }
@@ -122206,10 +124382,10 @@ function importsClosure(manifests) {
   for (const m of manifests) {
     if (m.kind !== "Telo.Import") continue;
     const meta = m.metadata;
-    if (typeof meta?.module !== "string" || typeof meta.resolvedModuleName !== "string") continue;
+    if (typeof meta?.module !== "string" || typeof meta.resolvedModule !== "string") continue;
     const list6 = direct.get(meta.module);
-    if (list6) list6.push(meta.resolvedModuleName);
-    else direct.set(meta.module, [meta.resolvedModuleName]);
+    if (list6) list6.push(meta.resolvedModule);
+    else direct.set(meta.module, [meta.resolvedModule]);
   }
   const closures = /* @__PURE__ */ new Map();
   return (module, target) => {
@@ -122266,7 +124442,7 @@ function celSources(value2, path, out) {
   if (path && typeof record.kind === "string") return;
   for (const [key3, child] of Object.entries(record)) {
     if (key3 === "kind" || key3 === "metadata") continue;
-    celSources(child, path ? `${path}.${key3}` : key3, out);
+    celSources(child, appendConcreteKey(path, key3), out);
   }
 }
 function checkNondeterminism(region, graph, reportModules, moduleCallNames3, moduleCallFlags, diagnostics) {
@@ -122488,8 +124664,8 @@ function validateTimeVaryingReads(args) {
       const reported = /* @__PURE__ */ new Set();
       for (const [path, source] of found) {
         if (reported.has(path) || !args.timeVarying(manifest, path)) continue;
-        const names = moduleCallNamesOf(args.moduleCallNames, manifest);
-        if (impureCalls(source, names, (qualified) => args.moduleCallFlags(manifest, qualified)).length > 0) continue;
+        const names2 = moduleCallNamesOf(args.moduleCallNames, manifest);
+        if (impureCalls(source, names2, (qualified) => args.moduleCallFlags(manifest, qualified)).length > 0) continue;
         reported.add(path);
         diagnostics.push(
           nondeterminismDiagnostic({
@@ -122649,7 +124825,7 @@ function derivationIssues(manifest, kindDocument) {
     }
     if (!isObject24(node)) return;
     for (const [key3, value2] of Object.entries(node)) {
-      const at2 = path === "" ? key3 : `${path}.${key3}`;
+      const at2 = appendConcreteKey(path, key3);
       if (key3 === PROJECTION_FROM2) {
         if (!isInSchemaRegion([...segments, key3])) continue;
         const read2 = readProjectionDerivation(value2);
@@ -122694,7 +124870,7 @@ function projectionIssues(manifest, effectiveSchemaOf) {
     issues.push(
       issue(
         "SCHEMA_PROJECTION_INVALID",
-        `${base}.${key3}`,
+        appendConcreteKey(base, key3),
         `'${PROJECTION}' has no '${key3}'. It declares ${SCHEMA_PROJECTION_KEYS.map((k) => `'${k}'`).join(", ")}.`
       )
     );
@@ -123525,7 +125701,7 @@ function propertyNameOfProblems(root, shapes, rootIsResource) {
   }));
   return [...misplaced, ...schemaExpressionProblems(root, PROPERTY_NAME_OF, shapes, rootIsResource)];
 }
-var concretePath2 = (pointer2) => pointer2.map((segment2, i) => /^(0|[1-9][0-9]*)$/.test(segment2) ? `[${segment2}]` : i === 0 ? segment2 : `.${segment2}`).join("");
+var concretePath2 = (pointer2) => concretePathOf(pointer2.map((segment2) => /^(0|[1-9][0-9]*)$/.test(segment2) ? Number(segment2) : segment2));
 function propertyNameFindings(declaration, synthesis) {
   const out = [];
   for (const place2 of synthesis.annotatedPlaces(declaration, PROPERTY_NAME_OF)) {
@@ -123549,7 +125725,7 @@ function propertyNameFindings(declaration, synthesis) {
 function dottedPath(prefix, pointer2) {
   const segments = [...prefix, ...pointer2.split("/").slice(1).map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"))];
   return segments.reduce(
-    (out, segment2) => /^(0|[1-9][0-9]*)$/.test(segment2) ? `${out}[${segment2}]` : out === "" ? segment2 : `${out}.${segment2}`,
+    (out, segment2) => /^(0|[1-9][0-9]*)$/.test(segment2) ? `${out}[${segment2}]` : appendConcreteKey(out, segment2),
     ""
   );
 }
@@ -123613,7 +125789,7 @@ function topologyRoleProblems(definition, authorSchema) {
       const under = `${at2}.${child.keyword}`;
       scan(
         child.schema,
-        child.at === void 0 ? under : typeof child.at === "number" ? `${under}[${child.at}]` : `${under}.${child.at}`
+        child.at === void 0 ? under : typeof child.at === "number" ? `${under}[${child.at}]` : appendConcreteKey(under, child.at)
       );
     }
   };
@@ -123650,7 +125826,7 @@ function caughtMemberProblems(definition) {
     }
     for (const [key3, child] of Object.entries(node)) {
       if (DATA_KEYWORDS4.has(key3)) continue;
-      collectLists(child, `${at2}.${key3}`, seen);
+      collectLists(child, appendConcreteKey(at2, key3), seen);
     }
   };
   collectLists(definition.schema, "schema", /* @__PURE__ */ new Set());
@@ -123687,7 +125863,7 @@ function caughtMemberProblems(definition) {
     }
     for (const [key3, child] of Object.entries(node)) {
       if (DATA_KEYWORDS4.has(key3)) continue;
-      scan(child, `${at2}.${key3}`, seen);
+      scan(child, appendConcreteKey(at2, key3), seen);
     }
   };
   for (const field of SCHEMA_FIELDS3) scan(definition[field], field, /* @__PURE__ */ new Set());
@@ -123710,8 +125886,8 @@ function isTokenSet(written2, pattern2) {
 function memberArgumentTarget(entry2, argument) {
   const picked = entry2.parameters.find((p) => p.memberType?.member === argument.member)?.memberType;
   const own2 = entry2.members?.[argument.member]?.[X_TELO_TYPE];
-  const names = picked ? Object.values(picked.types) : [typeof own2 === "string" ? own2 : own2?.name];
-  for (const name2 of names) {
+  const names2 = picked ? Object.values(picked.types) : [typeof own2 === "string" ? own2 : own2?.name];
+  for (const name2 of names2) {
     const parameter = name2 === void 0 ? void 0 : VALUE_TYPES.get(name2)?.parameters.find((p) => p.name === argument.parameter);
     if (parameter) return parameter;
   }
@@ -123922,7 +126098,7 @@ function walk4(value2, manifest, path, segments, seen, issues, schemaRoot = fals
     walk4(
       child,
       manifest,
-      path ? `${path}.${key3}` : key3,
+      appendConcreteKey(path, key3),
       [...segments, key3],
       seen,
       issues,
@@ -124018,7 +126194,7 @@ function isExportedShape(manifest, manifests) {
   const name2 = manifest.metadata?.name;
   if (typeof name2 !== "string") return false;
   return manifests.some((m) => {
-    if (m.kind !== "Telo.Library" || m.metadata?.name !== owner) return false;
+    if (m.kind !== "Telo.Library" || moduleIdentityOfDocument(m) !== owner) return false;
     const exported = m.exports?.resources;
     return Array.isArray(exported) && exported.includes(name2);
   });
@@ -124243,9 +126419,9 @@ function rawInPart(part, found) {
   }).place(found);
 }
 function declaredNames3(unit) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   let dynamic = false;
-  if (unit.keys[0] !== "resources") return { names, dynamic };
+  if (unit.keys[0] !== "resources") return { names: names2, dynamic };
   const take = (value2) => {
     if (value2 instanceof Alternatives) {
       for (const option of value2.options) if (option.present) take(option.value);
@@ -124257,19 +126433,19 @@ function declaredNames3(unit) {
     }
     if (!value2 || typeof value2 !== "object") return;
     const name2 = value2.metadata?.name;
-    if (typeof name2 === "string") names.add(name2);
+    if (typeof name2 === "string") names2.add(name2);
     else if (name2 !== void 0) dynamic = true;
   };
   take(unit.node);
-  return { names, dynamic };
+  return { names: names2, dynamic };
 }
 function referencedNames2(unit) {
   return refNamesIn(unit.node);
 }
-function unitsDeclaring(units, names) {
+function unitsDeclaring(units, names2) {
   return units.filter((unit) => {
     const declared2 = declaredNames3(unit);
-    return declared2.dynamic || [...declared2.names].some((name2) => names.has(name2));
+    return declared2.dynamic || [...declared2.names].some((name2) => names2.has(name2));
   });
 }
 function refNamesIn(value2) {
@@ -124294,9 +126470,9 @@ function refNamesIn(value2) {
 function namedDependencies(units) {
   const declared2 = new Map(units.map((unit) => [unit, declaredNames3(unit)]));
   return (unit) => {
-    const names = /* @__PURE__ */ new Set([...referencedNames2(unit), ...declared2.get(unit).names]);
+    const names2 = /* @__PURE__ */ new Set([...referencedNames2(unit), ...declared2.get(unit).names]);
     return units.filter(
-      (other) => other !== unit && (declared2.get(other).dynamic || [...declared2.get(other).names].some((name2) => names.has(name2)))
+      (other) => other !== unit && (declared2.get(other).dynamic || [...declared2.get(other).names].some((name2) => names2.has(name2)))
     );
   };
 }
@@ -124526,14 +126702,14 @@ function validateSpanAttributes(manifests, rootModules, capabilityOf) {
   const resolveRef2 = namedShapeResolver(manifests);
   const issues = /* @__PURE__ */ new Map();
   let index;
-  const locate2 = (node) => marks.get(node) ?? (index ??= writtenNodeIndex(manifests)).get(node);
+  const locate3 = (node) => marks.get(node) ?? (index ??= writtenNodeIndex(manifests)).get(node);
   const report = spanIssueReporter(rootModules, (issue) => {
     const key3 = spanIssueKey(issue);
     if (!issues.has(key3)) issues.set(key3, issue);
   });
   const reached = /* @__PURE__ */ new Set();
   for (const site of contractSites(manifests)) {
-    for (const node of spanContractIssues(site, resolveRef2, locate2, report)) reached.add(node);
+    for (const node of spanContractIssues(site, resolveRef2, locate3, report)) reached.add(node);
   }
   for (const [node, written2] of marks) {
     if (reached.has(node)) continue;
@@ -124551,10 +126727,10 @@ function spanIssueReporter(rootModules, found) {
 function spanIssueKey(issue) {
   return [issue.code, issue.manifest.kind, issue.manifest.metadata?.name, issue.path, issue.message].join("\0");
 }
-function spanContractIssues(site, resolveRef2, locate2, report) {
+function spanContractIssues(site, resolveRef2, locate3, report) {
   const reading3 = spanAttributePaths(site.schema, resolveRef2);
   for (const problem of reading3.problems) {
-    const at2 = problem.at === "reach" && problem.path.length === 0 ? site : locate2(problem.node) ?? site;
+    const at2 = problem.at === "reach" && problem.path.length === 0 ? site : locate3(problem.node) ?? site;
     report(problem.code, at2, problem.message);
   }
   return reading3.reached;
@@ -124673,7 +126849,7 @@ function settle2(entries2) {
   return out;
 }
 function markReachFindings(inputs) {
-  const { union, parts, names, universe, rootModules, capabilityOf, isNamedShape } = inputs;
+  const { union, parts, names: names2, universe, rootModules, capabilityOf, isNamedShape } = inputs;
   const { space } = union;
   const views = new Map(union.views.map((view, i) => [view, i]));
   const units = [];
@@ -124705,7 +126881,7 @@ function markReachFindings(inputs) {
   const lookupsAt = (part, witness) => {
     let condition = TRUE;
     for (const lookup2 of part.lookups) {
-      const held2 = lookup2.locate ? names.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness) : names.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness);
+      const held2 = lookup2.locate ? names2.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness) : names2.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness);
       condition = space.and(condition, held2.condition);
     }
     return condition;
@@ -124743,7 +126919,7 @@ function markReachFindings(inputs) {
   const recording = (manifests) => {
     const base = listRequests(manifests);
     const looked = /* @__PURE__ */ new Set();
-    const names2 = new Proxy(base.names, {
+    const names3 = new Proxy(base.names, {
       get(target, property, receiver) {
         const member = Reflect.get(target, property, receiver);
         if (typeof member !== "function") return member;
@@ -124754,7 +126930,7 @@ function markReachFindings(inputs) {
       }
     });
     const requests = {
-      names: names2,
+      names: names3,
       kindDocuments: () => base.kindDocuments(),
       moduleDocuments: () => base.moduleDocuments(),
       published: () => base.published(),
@@ -124825,12 +127001,12 @@ function markReachFindings(inputs) {
     const { requests, looked } = recording(manifests);
     const resolveRef2 = namedShapeResolver(requests);
     let index;
-    const locate2 = (node) => (index ??= writtenNodeIndex(normalized)).get(node);
+    const locate3 = (node) => (index ??= writtenNodeIndex(normalized)).get(node);
     const sensitive2 = /* @__PURE__ */ new Set();
     const span3 = /* @__PURE__ */ new Set();
     const problems2 = [];
     const idOfNode = (node) => {
-      const at2 = locate2(node);
+      const at2 = locate3(node);
       const owner = at2 && partOf.get(at2.manifest);
       return at2 && owner ? writtenIdOf(owner, at2, witness) : void 0;
     };
@@ -124857,7 +127033,7 @@ function markReachFindings(inputs) {
           order: orderOf(unit, part, site.manifest, [position, problem++])
         });
       });
-      for (const node of spanContractIssues(site, resolveRef2, locate2, report)) {
+      for (const node of spanContractIssues(site, resolveRef2, locate3, report)) {
         const id = idOfNode(node);
         if (id) span3.add(id);
       }
@@ -125169,7 +127345,7 @@ function moduleInputSchemaDocuments(moduleDoc3) {
     const entries2 = moduleDoc3[block];
     if (!isObject26(entries2)) continue;
     for (const [name2, entry2] of Object.entries(entries2)) {
-      if (isObject26(entry2)) out.push({ path: `${block}.${name2}`, schema: residualEntrySchema(entry2) });
+      if (isObject26(entry2)) out.push({ path: appendConcreteKey(block, name2), schema: residualEntrySchema(entry2) });
     }
   }
   return out;
@@ -125280,7 +127456,7 @@ function validateLibraryScopedKindDocuments(libraries, registry, aliases, aliase
       )) {
         scope.declarations.forEach((member, index) => {
           if (!isScopeMember(member)) return;
-          const place2 = joinPath6(at2, `${scope.path}[${index}]`);
+          const place2 = joinPath7(at2, `${scope.path}[${index}]`);
           const kind = kindOf3(member);
           if (kind) {
             judge2(
@@ -125289,7 +127465,7 @@ function validateLibraryScopedKindDocuments(libraries, registry, aliases, aliase
               (code, message, path) => report(code, message, {
                 resource: { kind: root.kind, name: meta.name },
                 filePath: meta.source,
-                path: joinPath6(place2, path)
+                path: joinPath7(place2, path)
               })
             );
           } else visit4(member, place2);
@@ -125314,10 +127490,10 @@ function validateLibraryScopedKindDocuments(libraries, registry, aliases, aliase
   }
   return out;
 }
-function joinPath6(at2, path) {
+function joinPath7(at2, path) {
   if (!at2) return path;
   if (!path) return at2;
-  return path.startsWith("[") ? `${at2}${path}` : `${at2}.${path}`;
+  return joinConcretePath(at2, path);
 }
 
 // ../../analyzer/nodejs/src/scope-member-findings.ts
@@ -125326,7 +127502,7 @@ function scopeMemberFindings(inputs) {
   const { space } = union;
   const moduleDocNames = /* @__PURE__ */ new Set();
   for (const { manifest } of union.declarations) {
-    if (isModuleKind(manifest.kind) && typeof manifest.metadata?.name === "string") moduleDocNames.add(manifest.metadata.name);
+    if (isModuleKind(manifest.kind) && moduleIdentityOfDocument(manifest) !== void 0) moduleDocNames.add(moduleIdentityOfDocument(manifest));
   }
   const holders = [];
   for (const declaration of union.declarations) {
@@ -125378,7 +127554,7 @@ function scopeMemberFindings(inputs) {
   const findingsOf = (region) => {
     const relocator = new ScopeMembers([...region.members, ...region.kindMembers]);
     const origins = syntheticOrigins(region.manifests.filter((m) => !isScopeMemberDeclaration(m)));
-    const relocated = (d) => new Placement({ scopeMembers: relocator, origins }).place([d])[0];
+    const relocated2 = (d) => new Placement({ scopeMembers: relocator, origins }).place([d])[0];
     const duplicates2 = [];
     const sinks2 = [];
     const kindDocuments2 = [];
@@ -125386,7 +127562,7 @@ function scopeMemberFindings(inputs) {
       reportDocumentStage("scopedKindDocuments");
       region.kindMembers.forEach((member, index) => {
         for (const found of validateScopedKindMembers([member], rootModules, inputs.validateKindDocument)) {
-          kindDocuments2.push({ diagnostic: relocated(found), holder: holderOf(region, member), index });
+          kindDocuments2.push({ diagnostic: relocated2(found), holder: holderOf(region, member), index });
         }
       });
     }
@@ -125407,11 +127583,11 @@ function scopeMemberFindings(inputs) {
       const canonical = moduleAliasScope(m.metadata, aliases, aliasesByModule).resolveKind(m.kind) ?? m.kind;
       const definition = defs.resolve(canonical);
       if (definition?.kind === "Telo.Abstract" || definition?.capability !== "Telo.Sink" || typeof name2 !== "string") return;
-      sinks2.push({ diagnostic: relocated(sinkUnattachedDiagnostic(m, true)), holder: holderOf(region, member), index });
+      sinks2.push({ diagnostic: relocated2(sinkUnattachedDiagnostic(m, true)), holder: holderOf(region, member), index });
     });
     region.manifests.forEach((holder, index) => {
       for (const found of scopeArrayNameCollisions(holder, rootModules)) {
-        duplicates2.push({ diagnostic: relocated(found), holder: region.manifests[0], index });
+        duplicates2.push({ diagnostic: relocated2(found), holder: region.manifests[0], index });
       }
     });
     for (const scope of byScope.values()) {
@@ -125419,7 +127595,7 @@ function scopeMemberFindings(inputs) {
         const [first, ...rest] = list6;
         for (const dup of rest) {
           const found = duplicateNameDiagnostic(dup.member.declaration, first.member.declaration, name2);
-          if (found) duplicates2.push({ diagnostic: relocated(found), holder: holderOf(region, first.member), index: scope.first });
+          if (found) duplicates2.push({ diagnostic: relocated2(found), holder: holderOf(region, first.member), index: scope.first });
         }
       }
     }
@@ -125745,8 +127921,8 @@ function valueSchemaJudgement(manifest, defSchema, types, valueSchemaHost) {
           ...valueTypeRefusalCode(issue) ? { keyword: issue.keyword, valueType: issue.valueType } : {},
           message: `\`${path}\` does not satisfy the type declared at \`${from}\`: ${issue.message}`,
           // The places the message writes, so a placement can write them again.
-          places: [path, from].filter((place2, i) => pathText(parseKeys(place2)) === place2 && (i === 0 || place2 !== path)),
-          path: issue.path ? `${path}.${issue.path}` : path
+          places: [path, from].filter((place2, i) => parseConcretePath(place2) !== void 0 && (i === 0 || place2 !== path)),
+          path: joinConcretePath(path, issue.path)
         });
       }
     });
@@ -125755,7 +127931,11 @@ function valueSchemaJudgement(manifest, defSchema, types, valueSchemaHost) {
 }
 function locationAsPath(location) {
   if (!/^\/[^/]/.test(location) || /[\s{},]/.test(location)) return location;
-  return pathText(location.slice(1).split("/").map((segment2) => segment2.replace(/~1/g, "/").replace(/~0/g, "~")));
+  let out = "";
+  for (const segment2 of location.slice(1).split("/").map((part) => part.replace(/~1/g, "/").replace(/~0/g, "~"))) {
+    out = segment2 === "*" ? out ? `${out}.*` : "*" : /^(0|[1-9]\d*)$/.test(segment2) ? `${out}[${segment2}]` : appendConcreteKey(out, segment2);
+  }
+  return out;
 }
 
 // ../../analyzer/nodejs/src/fill-reading.ts
@@ -125994,7 +128174,7 @@ function readsNothing(reading3) {
   return !at2.here && !at2.whole;
 }
 var NOTHING2 = Symbol("nothing read");
-var isRecord9 = (value2) => {
+var isRecord10 = (value2) => {
   if (value2 === null || typeof value2 !== "object" || Array.isArray(value2)) return false;
   const proto = Object.getPrototypeOf(value2);
   return proto === Object.prototype || proto === null;
@@ -126004,7 +128184,7 @@ function projectedFill(fill, reading3) {
     const at2 = reading3.read(keys);
     if (at2.whole) return value2;
     if (!at2.here) return NOTHING2;
-    if (!isRecord9(value2)) return value2;
+    if (!isRecord10(value2)) return value2;
     const out2 = {};
     for (const [key3, member] of Object.entries(value2)) {
       const kept = project([...keys, key3], member);
@@ -126020,14 +128200,14 @@ function projectedFill(fill, reading3) {
   return out;
 }
 var mergedValue = (first, second) => {
-  if (!isRecord9(first) || !isRecord9(second)) return first;
+  if (!isRecord10(first) || !isRecord10(second)) return first;
   const out = { ...first };
   for (const [key3, member] of Object.entries(second)) out[key3] = key3 in out ? mergedValue(out[key3], member) : member;
   return out;
 };
 var placedBeneath = (value2, keys, member) => {
   if (keys.length === 0) return mergedValue(value2, member);
-  if (!isRecord9(value2)) return value2;
+  if (!isRecord10(value2)) return value2;
   const [head2, ...rest] = keys;
   return { ...value2, [head2]: head2 in value2 ? placedBeneath(value2[head2], rest, member) : rest.length === 0 ? member : nested(rest, member) };
 };
@@ -126657,7 +128837,7 @@ function sourceFormats(source, external) {
   };
   return visit4(source);
 }
-var orList = (names) => names.join(" or ");
+var orList = (names2) => names2.join(" or ");
 function accessorFormatMisfit(slot, produced2, external) {
   const admitted = slotFormats(slot, external);
   if (!admitted) return void 0;
@@ -126821,11 +129001,12 @@ function passesProblems(schema4, name2, reading3, at2 = "schema") {
   const judge2 = (annotation, annotationPath, located, ancestors) => {
     const passes = annotation.passes;
     if (passes === void 0) return;
+    const passesPath = appendConcreteKey(appendConcreteKey(annotationPath, "x-telo-ref"), "passes");
     const refuse4 = (member, value2, reason) => {
       const quoted4 = member === void 0 ? `passes: ${JSON.stringify(value2)}` : `passes.${member}: ${writtenPassesLocation(value2)}`;
       problems.push({
         code: PASSES_CODE,
-        path: `${annotationPath}.x-telo-ref.passes${member === void 0 ? "" : `.${member}`}`,
+        path: member === void 0 ? passesPath : appendConcreteKey(passesPath, member),
         message: `${name2}: x-telo-ref at '${describe7(located)} declares '${quoted4}', but ${reason}.`
       });
     };
@@ -126888,9 +129069,10 @@ function passesProblems(schema4, name2, reading3, at2 = "schema") {
       judge2(annotation, path, located, here);
       return;
     }
-    const inner = (suffix) => located.inside ? { at: located.at, inside: { shape: located.inside.shape, path: `${located.inside.path}${suffix}` } } : { at: `${path}${suffix}` };
-    const child = (next, suffix) => {
-      if (isSchema23(next)) visit4({ ...place2, node: next }, `${path}${suffix}`, inner(suffix), [...here, { ...place2, node: next }]);
+    const inner = (suffix) => located.inside ? { at: located.at, inside: { shape: located.inside.shape, path: joinConcretePath(located.inside.path, suffix) } } : { at: joinConcretePath(path, suffix) };
+    const child = (next, keys) => {
+      const suffix = concretePathOf(keys);
+      if (isSchema23(next)) visit4({ ...place2, node: next }, joinConcretePath(path, suffix), inner(suffix), [...here, { ...place2, node: next }]);
     };
     if (typeof node.$ref === "string") {
       const target = resolveSchemaReference(node.$ref, place2.root, (id) => reading3.shapes?.(id, place2.module)?.schema);
@@ -126902,15 +129084,16 @@ function passesProblems(schema4, name2, reading3, at2 = "schema") {
         visit4(next, path, entered, [...here.slice(0, -1), next]);
       }
     }
-    if (isSchema23(node.properties)) for (const [key3, value2] of Object.entries(node.properties)) child(value2, `.properties.${key3}`);
-    if (isSchema23(node.patternProperties)) for (const [key3, value2] of Object.entries(node.patternProperties)) child(value2, `.patternProperties.${key3}`);
-    child(node.additionalProperties, ".additionalProperties");
-    if (Array.isArray(node.items)) node.items.forEach((item, i) => child(item, `.items[${i}]`));
-    else child(node.items, ".items");
+    if (isSchema23(node.properties)) for (const [key3, value2] of Object.entries(node.properties)) child(value2, ["properties", key3]);
+    if (isSchema23(node.patternProperties)) for (const [key3, value2] of Object.entries(node.patternProperties)) child(value2, ["patternProperties", key3]);
+    child(node.additionalProperties, ["additionalProperties"]);
+    if (Array.isArray(node.items)) node.items.forEach((item, i) => child(item, ["items", i]));
+    else child(node.items, ["items"]);
     for (const key3 of ["anyOf", "oneOf", "allOf"]) {
       if (!Array.isArray(node[key3])) continue;
       node[key3].forEach((branch, i) => {
-        if (isSchema23(branch)) visit4({ ...place2, node: branch }, `${path}.${key3}[${i}]`, inner(`.${key3}[${i}]`), [...here.slice(0, -1), { ...place2, node: branch }]);
+        const suffix = concretePathOf([key3, i]);
+        if (isSchema23(branch)) visit4({ ...place2, node: branch }, joinConcretePath(path, suffix), inner(suffix), [...here.slice(0, -1), { ...place2, node: branch }]);
       });
     }
   };
@@ -127008,7 +129191,7 @@ function referrerKindMatches(defs, aliases) {
   return (filter, kind) => {
     const resolved2 = aliases.resolveKind(kind) ?? kind;
     if (resolved2 === filter) return true;
-    return defs.getByExtends(filter).some((d) => `${d.metadata.module}.${d.metadata.name}` === resolved2);
+    return defs.assignableKinds(filter).some((d) => `${d.metadata.module}.${d.metadata.name}` === resolved2);
   };
 }
 var ruleResolver = (scope) => {
@@ -127180,7 +129363,7 @@ function referrerRuleFindings(anchor, value2, door, ask, named2) {
     // Read off the kind's declared patterns, so a declaration read in any
     // configuration answers alike.
     slotsAt: (holder2, keys) => {
-      const pattern2 = keys.map((key3, i) => typeof key3 === "number" ? "[]" : `${i === 0 ? "" : "."}${key3}`).join("");
+      const pattern2 = fieldPathOf(keys.map((key3) => typeof key3 === "number" ? { wildcard: "[]" } : key3));
       const reach = door.defs.declaredReachOf(holder2, door.aliases, door.aliasesByModule);
       return (reach?.references ?? []).filter((reference) => reference.path === pattern2).flatMap((reference) => reference.entries);
     },
@@ -127410,7 +129593,7 @@ function browserExportSites(schema4, data2) {
     const properties = isPlainObject28(declared2.properties) ? declared2.properties : {};
     const here = { value: value2, path };
     for (const [name2, child] of Object.entries(value2)) {
-      const childPath2 = path === "" ? name2 : `${path}.${name2}`;
+      const childPath2 = appendConcreteKey(path, name2);
       if (name2 in properties) walk7(properties[name2], child, childPath2, here);
       else if (declared2.additionalProperties && typeof declared2.additionalProperties === "object") {
         walk7(declared2.additionalProperties, child, childPath2, here);
@@ -127420,7 +129603,7 @@ function browserExportSites(schema4, data2) {
   walk7(schema4, data2, "", void 0);
   return [...out.values()];
 }
-var quoted3 = (names) => names.map((name2) => `'${name2}'`).join(", ");
+var quoted3 = (names2) => names2.map((name2) => `'${name2}'`).join(", ");
 function browserExportProblems(sites, entries2) {
   const out = [];
   const reported = /* @__PURE__ */ new Set();
@@ -127483,7 +129666,7 @@ var SCHEMA_LISTS3 = ["oneOf", "anyOf", "allOf", "items"];
 function browserExportAnnotationProblems(kind, schema4, at2 = ["schema"]) {
   const problems = [];
   const render2 = (path) => path.reduce(
-    (out, segment2) => typeof segment2 === "number" ? `${out}[${segment2}]` : out === "" ? segment2 : `${out}.${segment2}`,
+    (out, segment2) => typeof segment2 === "number" ? `${out}[${segment2}]` : appendConcreteKey(out, segment2),
     ""
   );
   const refuse4 = (path, detail) => {
@@ -127639,9 +129822,9 @@ function readBrowserEntries(ownerJson) {
       refuse4(external.detail);
       return;
     }
-    const names = stringList2(entry2, "exports");
-    if ("detail" in names) {
-      refuse4(names.detail);
+    const names2 = stringList2(entry2, "exports");
+    if ("detail" in names2) {
+      refuse4(names2.detail);
       return;
     }
     if (seen.has(specifier)) {
@@ -127657,7 +129840,7 @@ function readBrowserEntries(ownerJson) {
       ...typeof entry2.source === "string" ? { localPath: normalizeRelative(entry2.source.trim()) } : {},
       ...abi !== void 0 ? { abi } : {},
       external: [...new Set(external.value)].sort(),
-      exports: [...new Set(names.value)],
+      exports: [...new Set(names2.value)],
       selector: { format: BROWSER_FORMAT, ...abi !== void 0 ? { abi } : {} },
       origin: origin2,
       index
@@ -127769,7 +129952,7 @@ var SOURCE30 = "telo-analyzer";
 var moduleOf11 = (manifest) => manifest.metadata?.module;
 var sourceOf3 = (node) => node.manifest.metadata?.source ?? "";
 function zoneRequirementFindings(inputs) {
-  const { graph, union, names, defs, aliases, aliasesByModule, rootModules } = inputs;
+  const { graph, union, names: names2, defs, aliases, aliasesByModule, rootModules } = inputs;
   const { space } = union;
   const manifests = union.declarations.map((d) => d.manifest);
   const resolveDef = definitionResolver(defs, aliases, aliasesByModule);
@@ -128056,7 +130239,7 @@ function zoneRequirementFindings(inputs) {
         const callerResource = callerNode.node;
         const callerDef = resolveDef(callerResource.kind, moduleOf11(callerResource.manifest));
         const stepNode = fromStep ? graph.node(edge.from)?.node : void 0;
-        const bodySlot = stepNode ? dottedPattern(stepNode.array.replace(/\[\d+\].*$/, "")) : edge.edge.slotKeys ?? dottedPattern(edge.edge.slot);
+        const bodySlot = stepNode ? stepArrayRootPattern(stepNode.array) : edge.edge.slotKeys ?? dottedPattern(edge.edge.slot);
         const provides = readProvidesZone(schemaNodeAt(callerDef?.schema, bodySlot));
         const missing = provides ? req.attributes.filter((a) => !(a in provides.attributes)) : [];
         if (provides && callerDef && acceptsKind(req.accepted, canonicalOf(callerDef)) && (req.zone !== void 0 || missing.length === 0)) {
@@ -128210,8 +130393,8 @@ function zoneRequirementFindings(inputs) {
   const conditions = project({
     ...graph.conditionWorld(),
     option: (option) => option.condition,
-    locate: (name2, module, within5) => names.locate("declaredNodes", name2, module, within5).map((o) => ({ ...reachedBy(o), held: o.condition })),
-    inModule: (name2, module, importPath) => names.inModule("declaredNodes", name2, module, importPath).map((o) => ({ ...reachedBy(o), held: o.condition }))
+    locate: (name2, module, within5) => names2.locate("declaredNodes", name2, module, within5).map((o) => ({ ...reachedBy(o), held: o.condition })),
+    inModule: (name2, module, importPath) => names2.inModule("declaredNodes", name2, module, importPath).map((o) => ({ ...reachedBy(o), held: o.condition }))
   });
   return {
     found: conditions.found.map((entry2) => ({ held: entry2.held, render: (read2) => [entry2.render(read2)] })),
@@ -128220,9 +130403,9 @@ function zoneRequirementFindings(inputs) {
       const world = {
         ...graph.witnessWorld(witness),
         option: (option) => takenAt(space, option.condition, option.path, witness.assignment, witness.forcing),
-        locate: (name2, module, within5) => [{ ...reachedBy(names.locateAt("declaredNodes", name2, module, within5, witness)), held: true }],
+        locate: (name2, module, within5) => [{ ...reachedBy(names2.locateAt("declaredNodes", name2, module, within5, witness)), held: true }],
         inModule: (name2, module, importPath) => [
-          { ...reachedBy(names.inModuleAt("declaredNodes", name2, module, importPath, witness)), held: true }
+          { ...reachedBy(names2.inModuleAt("declaredNodes", name2, module, importPath, witness)), held: true }
         ]
       };
       return project(world).found.map((entry2) => ({ branch, render: (read2) => [entry2.render(read2)] }));
@@ -128454,7 +130637,7 @@ function collectCelStrings(value2, path) {
   }
   if (value2 !== null && typeof value2 === "object") {
     for (const [k, v] of Object.entries(value2)) {
-      out.push(...collectCelStrings(v, path ? `${path}.${k}` : k));
+      out.push(...collectCelStrings(v, appendConcreteKey(path, k)));
     }
   }
   return out;
@@ -129068,14 +131251,14 @@ function throwsFindings(inputs) {
           into(out, onPassthrough ? onPassthrough(at0) : unbounded(at0));
           continue;
         }
-        unionOf3(to, at0, out);
+        unionOf4(to, at0, out);
       }
       return out;
     };
     const memo3 = /* @__PURE__ */ new Map();
     const computed = /* @__PURE__ */ new Map();
     const inProgress = /* @__PURE__ */ new Set();
-    function unionOf3(id, held2, out = empty()) {
+    function unionOf4(id, held2, out = empty()) {
       for (const entry2 of memo3.get(id) ?? []) restrictInto(out, entry2.u, held2);
       const fresh = L.and(held2, L.not(computed.get(id) ?? L.FALSE));
       if (L.isFalse(fresh) || inProgress.has(id)) return out;
@@ -129385,7 +131568,7 @@ function throwsFindings(inputs) {
         }
         if (value2.value === null || typeof value2.value !== "object") continue;
         for (const { edge, to, held: at2 } of targetsAt(owner, list6.handlerKeys, value2.held)) {
-          if (to !== void 0) unionOf3(to, at2, out);
+          if (to !== void 0) unionOf4(to, at2, out);
           else {
             const internal = libraryTarget(edge);
             if (internal) into(out, plainUnion(internal, at2));
@@ -129407,7 +131590,7 @@ function throwsFindings(inputs) {
     const placed4 = (id, keys, read2, suffix = "") => {
       const last = keys[keys.length - 1];
       const parent = typeof last === "string" ? graph.relativePathBy(id, keys.slice(0, -1), read2) : void 0;
-      const relative = parent === void 0 ? graph.relativePathBy(id, keys, read2) : parent === "" ? last : `${parent}.${last}`;
+      const relative = parent === void 0 ? graph.relativePathBy(id, keys, read2) : appendConcreteKey(parent, last);
       return ownPlace(id, `${relative}${suffix}`, read2);
     };
     const about = (id, found3) => found3.map((d) => aboutDeclaration(d, id));
@@ -130148,9 +132331,9 @@ function zoneRegionFindings(inputs) {
         if (!anchor || anchor.node.type !== "resource") continue;
         const manifest = anchor.node.manifest;
         if (!owned2(manifest, rootModules)) continue;
-        const names = moduleCallNamesOf(moduleCallNames3, manifest);
+        const names2 = moduleCallNamesOf(moduleCallNames3, manifest);
         for (const leaf of celLeaves(world, node, contained.held)) {
-          const parts = world.flagParts(leaf.held, (flags) => impureCalls(leaf.source, names, (qualified) => flags(manifest, qualified))[0]);
+          const parts = world.flagParts(leaf.held, (flags) => impureCalls(leaf.source, names2, (qualified) => flags(manifest, qualified))[0]);
           for (const { held: at2, value: impure } of parts) {
             if (L.isFalse(at2)) continue;
             const held2 = impure !== void 0 ? at2 : L.and(at2, world.timeVarying(node.declaration, leaf.keys, at2));
@@ -130996,12 +133179,12 @@ function claimKey(claim) {
   const selector = claim.role === "assets" ? "" : selectorKey(claim.selector);
   return `${claim.role}\0${selector}\0${claim.path}`;
 }
-function moduleDocumentClaims(manifests, moduleName2, registry = defaultRegistry()) {
+function moduleDocumentClaims(manifests, moduleName, registry = defaultRegistry()) {
   const out = [];
   for (const doc of manifests) {
     const metadata = doc.metadata ?? {};
     const docModule = typeof metadata.module === "string" ? metadata.module : doc.kind === "Telo.Application" || doc.kind === "Telo.Library" ? metadata.name : void 0;
-    if (docModule !== moduleName2) continue;
+    if (docModule !== moduleName) continue;
     let claims;
     try {
       claims = collectDocumentFileClaims([doc], registry);
@@ -131065,10 +133248,10 @@ function validateNativeEntries(manifests, entryModules) {
       );
     }
     if (entries2.length === 0) continue;
-    const moduleName2 = typeof metadata.module === "string" ? metadata.module : name2;
+    const moduleName = typeof metadata.module === "string" ? metadata.module : name2;
     for (const { entry: entry2, claim } of nativeClaimConflicts(
       entries2,
-      moduleDocumentClaims(manifests, moduleName2)
+      moduleDocumentClaims(manifests, moduleName)
     )) {
       report(
         "NATIVE_PATH_CLAIMED",
@@ -131163,7 +133346,7 @@ function validateSourceEntries(manifests, entryModules) {
       if (source.build && source.build.inputs === void 0) {
         report(
           "SOURCE_BUILD_UNPINNED",
-          `sources.${source.name}.build`,
+          `${appendConcreteKey("sources", source.name)}.build`,
           `source '${source.name}' names the crate its files are built from but records no build inputs, so a later edit to that crate cannot be caught \u2014 run \`telo release stage --pin\` after building its files. \`telo release check\` and publish refuse it.`
         );
       }
@@ -131171,21 +133354,21 @@ function validateSourceEntries(manifests, entryModules) {
         if (entry2.kind !== "file" || entry2.pin) continue;
         report(
           "SOURCE_ENTRY_UNPINNED",
-          `sources.${source.name}.entries.${entry2.key}`,
+          appendConcreteKey(`${appendConcreteKey("sources", source.name)}.entries`, entry2.key),
           `source '${source.name}' entry '${entry2.key}' carries no pin (sha256 and executable), so nothing can verify the file it stages: a kernel refuses to read it and publish refuses to ship it \u2014 run \`telo release stage --pin\`.`
         );
       }
     }
-    const moduleName2 = typeof metadata.module === "string" ? metadata.module : name2;
+    const moduleName = typeof metadata.module === "string" ? metadata.module : name2;
     const stageable = stageableFiles(
       readNativeEntries(manifest).entries,
-      moduleDocumentClaims(manifests, moduleName2),
+      moduleDocumentClaims(manifests, moduleName),
       { patterns: readAssetPatterns(manifest), sources }
     );
     for (const { source, entry: entry2, layer, targetLayer } of crossLayerSourceLinks(sources, stageable)) {
       report(
         "SOURCE_LINK_TARGET_UNRESOLVED",
-        `sources.${source.name}.entries.${entry2.key}.target`,
+        `${appendConcreteKey(`${appendConcreteKey("sources", source.name)}.entries`, entry2.key)}.target`,
         `source '${source.name}' entry '${entry2.key}': the link ships in the ${layer} layer, but its target '${entry2.resolved}' ships in the ${targetLayer} layer. A runtime extracts only the layers it needs, so the link would dangle \u2014 point it at a file of its own layer.`
       );
     }
@@ -131199,7 +133382,7 @@ function validateSourceEntries(manifests, entryModules) {
     for (const { source, entry: entry2 } of unclaimedSourceEntries(sources, stageable, unreadNative)) {
       report(
         "SOURCE_ENTRY_UNCLAIMED",
-        `sources.${source.name}.entries.${entry2.key}`,
+        appendConcreteKey(`${appendConcreteKey("sources", source.name)}.entries`, entry2.key),
         `source '${source.name}' entry '${entry2.key}': nothing in the module names '${entry2.path}' \u2014 no native: entry's path, no platform-qualified controller candidate's path=, no assets: pattern, and none of the source's notices. Name the file where it is used, or remove the entry.`
       );
     }
@@ -131281,7 +133464,7 @@ function hostPathDefaults(manifests, rootModules, scope) {
         for (const [key3, entry2] of Object.entries(entries2)) {
           walk5(
             entry2,
-            `${block}.${key3}`,
+            appendConcreteKey(block, key3),
             (path, value2, schema4) => report(
               path,
               value2,
@@ -131313,7 +133496,7 @@ function walk5(node, path, found) {
     const list6 = schema4[key3];
     if (Array.isArray(list6)) list6.forEach((child, i) => walk5(child, `${path}.${key3}[${i}]`, found));
   }
-  for (const key3 of SCHEMA_NODES2) walk5(schema4[key3], `${path}.${key3}`, found);
+  for (const key3 of SCHEMA_NODES2) walk5(schema4[key3], appendConcreteKey(path, key3), found);
 }
 
 // ../../analyzer/nodejs/src/validate-input-defaults.ts
@@ -131323,11 +133506,11 @@ function canonicalInModule(schema4, module, scope) {
     rootModules: new Set(scope.rootModules)
   });
   const declaringModule4 = (alias, name2) => aliases.declaringModule(alias, name2);
-  return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, declaringModule4);
+  return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, aliases);
 }
 var SOURCE40 = "telo-analyzer";
 var ANCHORED = "/";
-function validateInputDefaults(manifests, scope, shapeOf3) {
+function validateInputDefaults(manifests, scope, shapeOf4) {
   const out = [];
   for (const manifest of manifests) {
     if (manifest.kind !== "Telo.Application" && manifest.kind !== "Telo.Library") continue;
@@ -131345,17 +133528,17 @@ function validateInputDefaults(manifests, scope, shapeOf3) {
         const { default: fallback, ...rest } = entry2;
         const schema4 = canonicalInModule(binding ? residualEntrySchema(entry2) : rest, name2, scope);
         const value2 = mapTextLeaves(
-          decodePlainLiterals(structuredClone(fallback), schema4, shapeOf3),
+          decodePlainLiterals(structuredClone(fallback), schema4, shapeOf4),
           schema4,
           (slot, text3) => hostAnchorFor(slot, text3) !== void 0 ? ANCHORED : text3,
-          shapeOf3
+          shapeOf4
         );
         const at2 = {
           resource: { kind: manifest.kind, name: name2 },
           filePath: typeof metadata.source === "string" ? metadata.source : void 0,
           path: `${block}.${key3}.default`
         };
-        const outcome = validateAgainstSchemaWithShapes(value2, schema4, shapeOf3);
+        const outcome = validateAgainstSchemaWithShapes(value2, schema4, shapeOf4);
         if (!outcome.finished) {
           out.push({
             severity: DiagnosticSeverity2.Error,
@@ -131457,7 +133640,7 @@ function untaggedInterpolationInLibraries(manifests, rootModules, moduleDocument
       walk6(manifest, "", (path) => sites.push(`${printedKindOf(manifest)}/${name2} '${path}'`));
     }
     if (sites.length === 0) continue;
-    const message = `the imported library '${library.module}' holds a plain string with '\${{' that no hole can be read out of (${sites.join(", ")}), so it fails to load with ERR_UNTAGGED_INTERPOLATION. It is the library's to fix; import a version that writes it as !interpolate or !literal.`;
+    const message = `the imported library '${printedModuleName(library.module)}' holds a plain string with '\${{' that no hole can be read out of (${sites.join(", ")}), so it fails to load with ERR_UNTAGGED_INTERPOLATION. It is the library's to fix; import a version that writes it as !interpolate or !literal.`;
     const imports = importsOf(manifests, library.module, rootModules);
     if (imports.length === 0) {
       const first = library.manifests[0];
@@ -131465,7 +133648,7 @@ function untaggedInterpolationInLibraries(manifests, rootModules, moduleDocument
         severity: DiagnosticSeverity2.Error,
         code: "UNTAGGED_INTERPOLATION",
         source: SOURCE41,
-        message: `Telo.Library/${library.module}: ${message}`,
+        message: `Telo.Library/${printedModuleName(library.module)}: ${message}`,
         data: {
           filePath: first?.metadata?.source,
           path: ""
@@ -131501,7 +133684,7 @@ function importsOf(manifests, module, rootModules) {
     if (m.kind !== "Telo.Import") return false;
     const metadata = m.metadata ?? {};
     const owner = ownerModule(m);
-    return metadata.resolvedModuleName === module && (owner === void 0 || rootModules.has(owner));
+    return metadata.resolvedModule === module && (owner === void 0 || rootModules.has(owner));
   });
 }
 function walk6(value2, path, report) {
@@ -131518,7 +133701,7 @@ function walk6(value2, path, report) {
   const proto = Object.getPrototypeOf(value2);
   if (proto !== Object.prototype && proto !== null) return;
   for (const [k, v] of Object.entries(value2)) {
-    walk6(v, path ? `${path}.${k}` : k, report);
+    walk6(v, appendConcreteKey(path, k), report);
   }
 }
 
@@ -131527,19 +133710,19 @@ var AS_WRITTEN = { options: (value2, holding2) => [{ value: value2, holding: hol
 function endpointLabel(named2, path) {
   return "keys" in named2 ? `'${path(named2.keys)}'` : `'${named2.forwarded}' (forwarded to ${named2.endpoint})`;
 }
-function isRecord10(value2) {
+function isRecord11(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
 function followed2(schema4, root) {
   let node = schema4;
-  for (let hop = 0; hop < 16 && isRecord10(node) && typeof node.$ref === "string" && node.$ref.startsWith("#"); hop++) {
+  for (let hop = 0; hop < 16 && isRecord11(node) && typeof node.$ref === "string" && node.$ref.startsWith("#"); hop++) {
     let target = root;
     for (const part of node.$ref.slice(1).split("/").filter(Boolean)) {
-      target = isRecord10(target) ? target[part.replace(/~1/g, "/").replace(/~0/g, "~")] : void 0;
+      target = isRecord11(target) ? target[part.replace(/~1/g, "/").replace(/~0/g, "~")] : void 0;
     }
     node = target;
   }
-  return isRecord10(node) ? node : void 0;
+  return isRecord11(node) ? node : void 0;
 }
 function bindEndpointsOf(manifest, schema4) {
   return heldBindEndpointsOf(manifest, schema4, void 0, AS_WRITTEN);
@@ -131553,7 +133736,7 @@ function heldBindEndpointsOf(value2, schema4, holding2, reading3) {
       if (isTaggedSentinel(value3)) continue;
       const shape = readStructuralShapeSlot(node);
       const bind = shape?.entry?.bind;
-      if (bind && isRecord10(value3)) {
+      if (bind && isRecord11(value3)) {
         const composed = structuralShapeSchema(node);
         const member = composed.properties[bind.address];
         const addressDefault = defaultOf2(member);
@@ -131577,15 +133760,15 @@ function heldBindEndpointsOf(value2, schema4, holding2, reading3) {
         value3.forEach((item, i) => walk7(item, items, [...keys, i], holding3, depth + 1));
         continue;
       }
-      if (!isRecord10(value3)) continue;
-      const properties = isRecord10(node.properties) ? node.properties : {};
+      if (!isRecord11(value3)) continue;
+      const properties = isRecord11(node.properties) ? node.properties : {};
       for (const [key3, child] of Object.entries(value3)) {
         walk7(child, followed2(properties[key3], schema4), [...keys, key3], holding3, depth + 1);
       }
     }
   };
   for (const { value: root, holding: held2 } of reading3.options(value2, holding2)) {
-    if (!isRecord10(root)) continue;
+    if (!isRecord11(root)) continue;
     for (const [key3, member] of Object.entries(root)) {
       if (key3 === "kind" || key3 === "metadata") continue;
       walk7(member, followed2(schema4.properties?.[key3], schema4), [key3], held2, 0);
@@ -131594,7 +133777,7 @@ function heldBindEndpointsOf(value2, schema4, holding2, reading3) {
   return out;
 }
 function defaultOf2(node) {
-  if (!isRecord10(node)) return void 0;
+  if (!isRecord11(node)) return void 0;
   if (typeof node.default === "string") return node.default;
   if (Array.isArray(node.allOf)) {
     for (const conjunct of node.allOf) {
@@ -131609,7 +133792,7 @@ function defaultAt(schema4, path) {
   let node = schema4;
   for (const key3 of path) {
     const properties = node?.properties;
-    node = followed2(isRecord10(properties) ? properties[key3] : void 0, schema4);
+    node = followed2(isRecord11(properties) ? properties[key3] : void 0, schema4);
     if (!node) return void 0;
   }
   return defaultOf2(node);
@@ -131637,14 +133820,14 @@ function addressValue(value2) {
 }
 function valueAt15(holder, path) {
   let node = holder;
-  for (const key3 of path) node = isRecord10(node) && !isTaggedSentinel(node) ? node[key3] : void 0;
+  for (const key3 of path) node = isRecord11(node) && !isTaggedSentinel(node) ? node[key3] : void 0;
   return node;
 }
 function heldValuesAt(holder, path, holding2, reading3) {
   let found = reading3.options(holder, holding2);
   for (const key3 of path) {
     found = found.flatMap(({ value: value2, holding: holding3 }) => {
-      const next = typeof key3 === "number" ? Array.isArray(value2) ? value2[key3] : void 0 : isRecord10(value2) && !isTaggedSentinel(value2) ? value2[key3] : void 0;
+      const next = typeof key3 === "number" ? Array.isArray(value2) ? value2[key3] : void 0 : isRecord11(value2) && !isTaggedSentinel(value2) ? value2[key3] : void 0;
       return reading3.options(next, holding3);
     });
   }
@@ -131701,7 +133884,7 @@ var BindReader = class {
     const feeds = readApplicationSourceSlot(this.scope.schemaOf(this.scope.definitionOf(kind, writtenIn)))?.feeds.ports;
     if (!feeds) return [];
     return heldValuesAt(value2, feeds, holding2, reading3).flatMap(
-      (fed) => isRecord10(fed.value) && !isTaggedSentinel(fed.value) ? Object.values(fed.value).flatMap((entry2) => reading3.options(entry2, fed.holding)) : []
+      (fed) => isRecord11(fed.value) && !isTaggedSentinel(fed.value) ? Object.values(fed.value).flatMap((entry2) => reading3.options(entry2, fed.holding)) : []
     );
   }
   /** Every scope member `manifest` holds, at any depth, each with the metadata its
@@ -131711,14 +133894,14 @@ var BindReader = class {
     const visit4 = (holder, depth) => {
       if (depth > 32 || typeof holder.kind !== "string") return;
       const schema4 = this.scope.schemaOf(this.scope.definitionOf(holder.kind, writtenIn));
-      const properties = isRecord10(schema4?.properties) ? schema4.properties : {};
+      const properties = isRecord11(schema4?.properties) ? schema4.properties : {};
       for (const [field, node] of Object.entries(properties)) {
         const resolved2 = followed2(node, schema4);
-        if (!isRecord10(node) || !("x-telo-scope" in node || resolved2 && "x-telo-scope" in resolved2)) continue;
+        if (!isRecord11(node) || !("x-telo-scope" in node || resolved2 && "x-telo-scope" in resolved2)) continue;
         const members2 = holder[field];
         if (!Array.isArray(members2)) continue;
         for (const member of members2) {
-          if (!isRecord10(member) || isExpansionSentinel(member) || typeof member.kind !== "string") continue;
+          if (!isRecord11(member) || isExpansionSentinel(member) || typeof member.kind !== "string") continue;
           if (typeof member.metadata?.name !== "string") continue;
           out.push({ declaration: member, writtenIn });
           visit4(member, depth + 1);
@@ -131829,13 +134012,13 @@ function bodyDeclarations(definition) {
       for (const each of item) visit4(each, depth + 1);
       return;
     }
-    if (!isRecord10(item)) return;
+    if (!isRecord11(item)) return;
     const tag = expansionTagOf(item);
     if (tag === "if") {
       visit4(item.then, depth + 1);
       visit4(item.else, depth + 1);
     } else if (tag === "switch") {
-      for (const option of Object.values(isRecord10(item.cases) ? item.cases : {})) visit4(option, depth + 1);
+      for (const option of Object.values(isRecord11(item.cases) ? item.cases : {})) visit4(option, depth + 1);
       visit4(item.default, depth + 1);
     } else if (tag === "for-each") {
       visit4(item.emit, depth + 1);
@@ -131875,13 +134058,13 @@ function bindReaderOver(definitions, aliases, aliasesByModule, rootModules) {
 }
 
 // ../../analyzer/nodejs/src/listen-port-inputs.ts
-function isRecord11(value2) {
+function isRecord12(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
 function variableDefaultOf(moduleDoc3, name2) {
-  const variables = isRecord11(moduleDoc3) ? moduleDoc3.variables : void 0;
-  const entry2 = isRecord11(variables) ? variables[name2] : void 0;
-  return isRecord11(entry2) && typeof entry2.default === "string" ? entry2.default : void 0;
+  const variables = isRecord12(moduleDoc3) ? moduleDoc3.variables : void 0;
+  const entry2 = isRecord12(variables) ? variables[name2] : void 0;
+  return isRecord12(entry2) && typeof entry2.default === "string" ? entry2.default : void 0;
 }
 function suppliedAddress(supplied, libraryDefault) {
   if (supplied === void 0) return libraryDefault === void 0 ? { unjudged: true } : { literal: libraryDefault };
@@ -131920,7 +134103,7 @@ function listenPortInputsOf(module, graph, memo3 = /* @__PURE__ */ new Map()) {
 function importedInputs(importDoc, graph, memo3, moduleDoc3) {
   const target = graph.targetOf(importDoc);
   if (target === void 0) return [];
-  const supplied = isRecord11(importDoc.variables) ? importDoc.variables : {};
+  const supplied = isRecord12(importDoc.variables) ? importDoc.variables : {};
   const out = [];
   for (const reached of listenPortInputsOf(target, graph, memo3)) {
     const input = variableChainOf(supplied[reached.input]);
@@ -132080,8 +134263,8 @@ function endpointBindDiagnostic(verdict, resource, shown, label2, filePath, path
 }
 function importBindDiagnostic(verdict, metadata, reached, via) {
   const alias = String(metadata.name ?? "");
-  const library = String(metadata.resolvedModuleName ?? alias);
-  const endpoint = `${reached.endpoint.resource} in library '${reached.endpoint.module}' ('${reached.endpoint.address}', its port fed through variable '${reached.input}')`;
+  const library = String(metadata.resolvedModule ?? alias);
+  const endpoint = `${reached.endpoint.resource} in library '${printedModuleName(reached.endpoint.module)}' ('${reached.endpoint.address}', its port fed through variable '${reached.input}')`;
   return importAnchoredDiagnostic(
     verdict.code,
     library,
@@ -132091,7 +134274,7 @@ function importBindDiagnostic(verdict, metadata, reached, via) {
   );
 }
 function entryApplication(manifests, rootModules) {
-  return manifests.find((m) => m.kind === "Telo.Application" && rootModules.has(String(m.metadata?.name ?? "")));
+  return manifests.find((m) => m.kind === "Telo.Application" && rootModules.has(moduleIdentityOfDocument(m) ?? ""));
 }
 function validatePortBinds(manifests, rootModules, reader, analysisOnly) {
   const app = entryApplication(manifests, rootModules);
@@ -132250,7 +134433,7 @@ function sourcesOf(inputs) {
 }
 function entryApplication2(union, rootModules) {
   return union.declarations.find(
-    (d) => d.manifest.kind === "Telo.Application" && rootModules.has(String(d.manifest.metadata?.name ?? ""))
+    (d) => d.manifest.kind === "Telo.Application" && rootModules.has(moduleIdentityOfDocument(d.manifest) ?? "")
   );
 }
 function applicationAt(union, app, read2) {
@@ -132389,7 +134572,7 @@ function foundEntries(value2, path, out) {
   }
   if (value2 !== null && typeof value2 === "object") {
     for (const [key3, child] of Object.entries(value2)) {
-      foundEntries(child, path ? `${path}.${key3}` : key3, out);
+      foundEntries(child, appendConcreteKey(path, key3), out);
     }
   }
 }
@@ -132484,7 +134667,7 @@ function blocksSchema(library, documentSet, aliasesByModule, keep, joined = fals
   const inLibrary = (entry2) => canonicalShapeSchema(
     withCanonicalRefSentinels(entry2, documentSet.module, declaringModule4),
     documentSet.module,
-    declaringModule4
+    aliasesByModule?.get(documentSet.module) ?? NO_SHAPE_SCOPE
   );
   const properties = {};
   for (const block of BLOCKS2) {
@@ -132508,7 +134691,7 @@ function libraryDocOf2(importDoc, documents) {
   if (importDoc.kind !== "Telo.Import") return void 0;
   const meta = importDoc.metadata;
   const bySource = meta?.resolvedSource ? documents.find((documentSet) => documentSet.sourceId === meta.resolvedSource) : void 0;
-  const byName2 = documents.filter((documentSet) => documentSet.module === meta?.resolvedModuleName);
+  const byName2 = documents.filter((documentSet) => documentSet.module === meta?.resolvedModule);
   const found = bySource ?? (byName2.length === 1 ? byName2[0] : void 0);
   const library = found?.manifests.find((manifest) => manifest.kind === "Telo.Library");
   return library && found ? { library, documentSet: found } : void 0;
@@ -132540,7 +134723,7 @@ function validateImportInputs(manifests, rootModules, documents, defs, aliasesBy
             "SCHEMA_TYPE_REF_UNRESOLVED",
             library.documentSet.module,
             { alias, ...filePath ? { filePath } : {}, path: missing.supplied ? missing.entry : "", resource },
-            `${missing.entry}: schema $ref '${missing.ref}' resolves to module '${missing.module}', which declares no Telo.Type named '${missing.type}' in the configuration this import runs in.`,
+            `${missing.entry}: schema $ref '${missing.ref}' resolves to module '${printedModuleName(missing.module)}', which declares no Telo.Type named '${missing.type}' in the configuration this import runs in.`,
             missing.writtenAt
           )
         )
@@ -132602,7 +134785,7 @@ function unresolvedEntryShapes(written2, schema4, library, defs) {
           if (!shape) {
             const authoredRef = at2("$ref");
             found = {
-              entry: `${block}.${name2}`,
+              entry: appendConcreteKey(block, name2),
               supplied,
               ref: typeof authoredRef === "string" ? authoredRef : String(ref),
               module: named2.moduleName,
@@ -132634,9 +134817,7 @@ function valueAtKeys4(root, keys) {
   return at2;
 }
 function pathText2(keys) {
-  let out = "";
-  for (const key3 of keys) out = typeof key3 === "number" ? `${out}[${key3}]` : out === "" ? key3 : `${out}.${key3}`;
-  return out;
+  return concretePathOf(keys);
 }
 function declaredInputFindings(written2, schema4, defs, wording, entries2) {
   const out = [];
@@ -132807,7 +134988,7 @@ function validateApplicationInputs(manifests, rootModules, records, scope) {
     if (!record) return;
     const extracted = node.metadata?.xTeloOrigin !== void 0;
     const label2 = extracted ? `the inline ${printedKindOf(node)}` : `${printedKindOf(node)}/${String(node.metadata?.name)}`;
-    const at2 = (path) => prefix ? `${prefix}.${path}` : path;
+    const at2 = (path) => joinConcretePath(prefix, path);
     const report = (code, message, path, fix, quotedPlace) => out.push({
       severity: DiagnosticSeverity2.Error,
       code,
@@ -132834,16 +135015,16 @@ function validateApplicationInputs(manifests, rootModules, records, scope) {
           accepted[key3] = value2;
           continue;
         }
-        const names = [...declared2.keys()];
+        const names2 = [...declared2.keys()];
         report(
           "APPLICATION_INPUT_UNDECLARED",
-          `${label2}: '${mapPath}.${key3}' names no ${SINGULAR[block]} ${declarer} declares \u2014 ` + (names.length > 0 ? `it declares ${names.map((n) => `'${n}'`).join(", ")}.` : `it declares none.`),
-          `${mapPath}.${key3}`
+          `${label2}: '${mapPath}.${key3}' names no ${SINGULAR[block]} ${declarer} declares \u2014 ` + (names2.length > 0 ? `it declares ${names2.map((n) => `'${n}'`).join(", ")}.` : `it declares none.`),
+          appendConcreteKey(mapPath, key3)
         );
       }
       if (block === "needs") {
         for (const [key3, value2] of Object.entries(accepted)) {
-          judgeNeed(child.needs.find((n) => n.name === key3), key3, value2, `${mapPath}.${key3}`);
+          judgeNeed(child.needs.find((n) => n.name === key3), key3, value2, appendConcreteKey(mapPath, key3));
         }
         continue;
       }
@@ -133133,7 +135314,7 @@ function validateDeprecation(metadata, isModuleDoc, ctx, registry, aliases, out)
   const allowed = /* @__PURE__ */ new Set(["reason", "replacedBy"]);
   for (const key3 of Object.keys(block)) {
     if (!allowed.has(key3)) {
-      push5("INVALID_DEPRECATION", `'${at2}.${key3}' is not a recognized key (reason, replacedBy).`, `${at2}.${key3}`);
+      push5("INVALID_DEPRECATION", `'${at2}.${key3}' is not a recognized key (reason, replacedBy).`, appendConcreteKey(at2, key3));
     }
   }
   if (typeof block.reason !== "string" || block.reason.trim() === "") {
@@ -133213,7 +135394,7 @@ function readRequirementMap(raw, path, place2) {
   for (const key3 of Object.keys(entries2)) {
     if (!KNOWN_AXES.includes(key3)) {
       issues.push({
-        path: `${path}.${key3}`,
+        path: appendConcreteKey(path, key3),
         message: `'${path}.${key3}' is not a known axis. This runtime knows ${KNOWN_AXES.map((a) => `'${a}'`).join(" and ")}; host requirements go under 'host'.`,
         unknownAxis: true
       });
@@ -133338,7 +135519,7 @@ function readEntry3(item, index, declaring5) {
   for (const key3 of Object.keys(entry2)) {
     if (!ENTRY_KEYS4.includes(key3)) {
       issues.push({
-        path: `${path}.${key3}`,
+        path: appendConcreteKey(path, key3),
         message: `'${path}.${key3}' is not a restriction key; an entry holds ${ENTRY_KEYS4.map((k) => `'${k}'`).join(", ")}.`
       });
     }
@@ -133541,8 +135722,8 @@ function failed(direction, key3, comparator, running, source) {
 }
 
 // ../../analyzer/nodejs/src/telo-version.ts
-var TELO_SURFACE_VERSION = "0.146.1";
-var TELO_RUNNING_SURFACE = "0.146.1+unreleased";
+var TELO_SURFACE_VERSION = "0.147.0";
+var TELO_RUNNING_SURFACE = "0.147.0+unreleased";
 
 // ../../analyzer/nodejs/src/validate-requires.ts
 var SOURCE49 = "telo-analyzer";
@@ -134631,10 +136812,10 @@ function textReader(options) {
     visit4();
     visitTextParameters();
     visitSchemas();
-    const names = options.moduleCallNames.get(module) ?? options.moduleCallNames.get(ROOT_MODULE_KEY);
-    if (names) {
+    const names2 = options.moduleCallNames.get(module) ?? options.moduleCallNames.get(ROOT_MODULE_KEY);
+    if (names2) {
       for (const source of celSourcesOf(manifest)) {
-        const parsed2 = parseCelSource(source, names);
+        const parsed2 = parseCelSource(source, names2);
         if (!parsed2) continue;
         for (const call2 of writtenCalls(parsed2.root)) {
           const params = options.paramsOf(call2.qualified, module);
@@ -134867,7 +137048,7 @@ function validateTexts(options) {
     if (!Array.isArray(listed)) return [];
     const importTargets = /* @__PURE__ */ new Map();
     for (const m of manifests) {
-      const target = m.metadata?.resolvedModuleName;
+      const target = m.metadata?.resolvedModule;
       if (m.kind === "Telo.Import" && typeof target === "string" && scope.moduleOf(m) === appModule) {
         importTargets.set(String(m.metadata?.name), target);
       }
@@ -134946,7 +137127,7 @@ var CalleeResolver = class {
       if (typeof name2 !== "string") continue;
       const module = scope.moduleOf(manifest);
       if (manifest.kind === "Telo.Import") {
-        const target = manifest.metadata.resolvedModuleName;
+        const target = manifest.metadata.resolvedModule;
         if (typeof target === "string") this.imports.set(`${module}\0${name2}`, target);
         continue;
       }
@@ -134999,7 +137180,7 @@ var ClosureTexts = class {
     this.shown = shown;
     for (const manifest of manifests) {
       if (manifest.kind !== "Telo.Import") continue;
-      const target = manifest.metadata.resolvedModuleName;
+      const target = manifest.metadata.resolvedModule;
       if (typeof target !== "string") continue;
       const from = scope.moduleOf(manifest);
       let set2 = this.edges.get(from);
@@ -135041,12 +137222,12 @@ var SOURCE51 = "telo-analyzer";
 var declaringModule3 = (m) => m.metadata?.module;
 function validateResourceInputs(manifests, registry, aliases, rootModules, acceptsKind2, documents = []) {
   const isOwn = (module) => !module || rootModules.has(module);
-  let names;
+  let names2;
   const scope = {
     aliases,
     acceptsKind: acceptsKind2,
     isOwn,
-    suppliedDeclaration: (name2, module) => (names ??= manifestNames(manifests)).resolve(name2, module, void 0, (c) => isOwn(declaringModule3(c)))
+    suppliedDeclaration: (name2, module) => (names2 ??= manifestNames(manifests)).resolve(name2, module, void 0, (c) => isOwn(declaringModule3(c)))
   };
   const out = resourceInputDeclarationDiagnostics(manifests, registry, aliases, isOwn);
   for (const m of manifests) if (m.kind === "Telo.Import") out.push(...importInputDiagnostics(m, scope));
@@ -135065,8 +137246,8 @@ function resourceInputDeclarationDiagnostics(manifests, registry, aliases, isOwn
   const out = [];
   for (const m of manifests) {
     if (m.kind !== "Telo.Library") continue;
-    const moduleName2 = m.metadata?.name;
-    if (!isOwn(moduleName2)) continue;
+    const moduleName = m.metadata?.name;
+    if (!isOwn(moduleName)) continue;
     const scope = aliases;
     const exported = new Set(
       (m.exports?.resources ?? []).filter(
@@ -135081,7 +137262,7 @@ function resourceInputDeclarationDiagnostics(manifests, registry, aliases, isOwn
           source: SOURCE51,
           message: `Resource input '${input.name}' is also listed in 'exports.resources'. An input is an instance the importer supplies, not one this library declares, so there is nothing to export \u2014 remove it from 'exports.resources', or rename the input.`,
           data: {
-            resource: { kind: m.kind, name: moduleName2 },
+            resource: { kind: m.kind, name: moduleName },
             filePath: m.metadata?.source,
             path: `resources.${input.name}`
           }
@@ -135096,7 +137277,7 @@ function resourceInputDeclarationDiagnostics(manifests, registry, aliases, isOwn
         source: SOURCE51,
         message: `Resource input '${input.name}' is constrained to kind '${input.kind}', which does not resolve in this library's scope. Write it alias-qualified \u2014 '<Alias>.<Kind>' for an import declared in this file, 'Self.<Kind>' for a kind this library owns, or 'Telo.<Kind>' for a built-in. An unresolvable constraint accepts anything.`,
         data: {
-          resource: { kind: m.kind, name: moduleName2 },
+          resource: { kind: m.kind, name: moduleName },
           filePath: m.metadata?.source,
           path: `resources.${input.name}.kind`
         }
@@ -135110,7 +137291,7 @@ function importInputDiagnostics(m, scope, entry2) {
   const meta = m.metadata;
   const alias = meta?.name;
   if (!alias || !scope.isOwn(meta?.module)) return out;
-  if (!meta?.resolvedModuleName) return out;
+  if (!meta?.resolvedModule) return out;
   if (meta.sharedLibrary === true && entry2 === void 0) {
     for (const field of ["logging", "runtime"]) {
       if (m[field] === void 0) continue;
@@ -135118,7 +137299,7 @@ function importInputDiagnostics(m, scope, entry2) {
         severity: DiagnosticSeverity2.Error,
         code: "SHARED_LIBRARY_OVERRIDE",
         source: SOURCE51,
-        message: `Import '${alias}' declares '${field}:', but module '${meta.resolvedModuleName}' is 'lifecycle: shared' \u2014 one instantiation for the whole application, so a per-import override cannot apply to it. Remove it, or make the library 'lifecycle: isolated'.`,
+        message: `Import '${alias}' declares '${field}:', but module '${meta.resolvedModule}' is 'lifecycle: shared' \u2014 one instantiation for the whole application, so a per-import override cannot apply to it. Remove it, or make the library 'lifecycle: isolated'.`,
         data: {
           resource: { kind: m.kind, name: alias },
           filePath: meta.source,
@@ -135139,7 +137320,7 @@ function importInputDiagnostics(m, scope, entry2) {
       severity: DiagnosticSeverity2.Error,
       code: "RESOURCE_INPUT_MISSING",
       source: SOURCE51,
-      message: `Import '${alias}' does not supply the resource input '${entryName}', which module '${meta.resolvedModuleName}' requires (kind ${quoteKindFor(m, entryKind)}). Add \`resources: { ${entryName}: !ref <name> }\` to the import.`,
+      message: `Import '${alias}' does not supply the resource input '${entryName}', which module '${meta.resolvedModule}' requires (kind ${quoteKindFor(m, entryKind)}). Add \`resources: { ${entryName}: !ref <name> }\` to the import.`,
       data: { resource, filePath, path: "resources" }
     });
   }
@@ -135153,7 +137334,7 @@ function importInputDiagnostics(m, scope, entry2) {
         severity: DiagnosticSeverity2.Error,
         code: "RESOURCE_INPUT_UNKNOWN",
         source: SOURCE51,
-        message: `Import '${alias}' supplies a resource input '${name2}', which module '${meta.resolvedModuleName}' does not declare. Declared inputs: ${known}.`,
+        message: `Import '${alias}' supplies a resource input '${name2}', which module '${meta.resolvedModule}' does not declare. Declared inputs: ${known}.`,
         data: { resource, filePath, path }
       });
       continue;
@@ -135250,7 +137431,7 @@ function sharedKeyConflict(pair, block, key3, isOwn) {
       later,
       first,
       isOwn,
-      `${block}.${key3}`,
+      appendConcreteKey(block, key3),
       `import '${supplier.alias}' supplies the resource input ${block}.${key3} and import '${omitter.alias}' omits it, so the one instantiation would both borrow it and do without it. Supply it at both imports, omit it at both, or make the library 'lifecycle: isolated'.`
     );
   }
@@ -135268,7 +137449,7 @@ function sharedKeyConflict(pair, block, key3, isOwn) {
         later,
         first,
         isOwn,
-        `${block}.${key3}`,
+        appendConcreteKey(block, key3),
         `they supply ${block}.${key3} as the same text written in '${langs[0]}' and in '${langs[1]}', which are two texts. Write it from modules of one language, or make the library 'lifecycle: isolated'.`
       );
     }
@@ -135277,7 +137458,7 @@ function sharedKeyConflict(pair, block, key3, isOwn) {
     later,
     first,
     isOwn,
-    `${block}.${key3}`,
+    appendConcreteKey(block, key3),
     `they supply different values for ${block}.${key3}. Make the two imports agree, or make the library 'lifecycle: isolated'.`
   );
 }
@@ -135314,14 +137495,14 @@ function sameSuppliedValue(a, b) {
 var moduleOf17 = (m) => m.metadata?.module;
 var present3 = (d) => d.condition !== FALSE && !d.unreachable;
 function resourceInputFindings(inputs) {
-  const { union, names, parts, base } = inputs;
+  const { union, names: names2, parts, base } = inputs;
   const { space } = union;
   const isOwn = (module) => !module || inputs.rootModules.has(module);
   const scopeAt = (witness) => ({
     aliases: inputs.aliases,
     acceptsKind: inputs.acceptsKind,
     isOwn,
-    suppliedDeclaration: (name2, module) => declarationOf(names.locateAt("local", name2, module, void 0, witness).outcome)
+    suppliedDeclaration: (name2, module) => declarationOf(names2.locateAt("local", name2, module, void 0, witness).outcome)
   });
   const normalizedAt = (declaration, witness) => {
     reportKeyCost({ kind: "pass-reading", pass: "resourceInputs", declaration });
@@ -135359,11 +137540,11 @@ function resourceInputFindings(inputs) {
     const target = refSentinelTarget2(readSuppliedResources(cls.manifest)[key3]);
     if (!target) return [{ condition: cls.condition, witness: cls.witness }];
     const named2 = /* @__PURE__ */ new Set([target.name, ...target.alias ? [target.alias] : []]);
-    const lists = [names.locate("local", target.name, moduleOf17(declaration.manifest))];
+    const lists = [names2.locate("local", target.name, moduleOf17(declaration.manifest))];
     for (const lookup2 of parts.partAt(declaration, cls.witness).lookups) {
       if (!named2.has(lookup2.name)) continue;
       lists.push(
-        lookup2.locate ? names.locate(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within) : names.inModule(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath)
+        lookup2.locate ? names2.locate(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within) : names2.inModule(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath)
       );
     }
     return classesOf(space, cls.condition, lists);
@@ -135616,11 +137797,11 @@ function omittedInputFindings(manifests, documents, scope) {
   for (const imp of manifests) {
     if (imp.kind !== "Telo.Import") continue;
     const meta = imp.metadata;
-    if (!meta.name || !meta.resolvedModuleName || !meta.optionalResources?.length) continue;
+    if (!meta.name || !meta.resolvedModule || !meta.optionalResources?.length) continue;
     const supplied = readSuppliedResources(imp);
     const omitted = new Set(meta.optionalResources.filter((name2) => !Object.hasOwn(supplied, name2)));
     if (omitted.size === 0) continue;
-    const target = documents.find((d) => d.module === meta.resolvedModuleName);
+    const target = documents.find((d) => d.module === meta.resolvedModule);
     if (!target) continue;
     const library = scope.library(target);
     const meaningOf2 = (key3) => {
@@ -135837,7 +138018,7 @@ function canonicalKindSchema(m, scope) {
   const module = m.metadata?.module;
   if (!module) return schema4;
   const moduleScope = declaringModuleScope(module, scope.aliases, scope);
-  return canonicalShapeSchema(schema4, module, (alias, name2) => moduleScope.declaringModule(alias, name2));
+  return canonicalShapeSchema(schema4, module, moduleScope);
 }
 function kindSchemas(kinds, scope) {
   const out = [];
@@ -135945,7 +138126,7 @@ function schemaInPlaceCycleFindings(kinds, scope) {
     if (!module) return schema4;
     const moduleScope = declaringModuleScope(module, scope.aliases, compileScope);
     const declaringModule4 = (alias, name2) => moduleScope.declaringModule(alias, name2);
-    return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, declaringModule4);
+    return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, moduleScope);
   };
   const documents = [];
   const byKey = /* @__PURE__ */ new Map();
@@ -135956,7 +138137,7 @@ function schemaInPlaceCycleFindings(kinds, scope) {
   const shapeLabel = (id) => (from) => {
     const named2 = parseCanonicalTypeSchemaId(id);
     if (!named2) return id;
-    return named2.moduleName === from ? named2.typeName : `${named2.moduleName}.${named2.typeName}`;
+    return named2.moduleName === from ? named2.typeName : canonicalKindName(`${named2.moduleName}.${named2.typeName}`);
   };
   const judged2 = /* @__PURE__ */ new Set();
   const dangling = [];
@@ -136117,7 +138298,7 @@ var SCHEMA_COMPILE_ERROR = "SCHEMA_COMPILE_ERROR";
 function danglingReferenceProblems(name2, documents) {
   return danglingLocalReferences(documents).map((reference) => ({
     code: SCHEMA_COMPILE_ERROR,
-    path: `${reference.path}${reference.keys.map((key3) => typeof key3 === "number" ? `[${key3}]` : `.${key3}`).join("")}.$ref`,
+    path: appendConcreteKey(joinConcretePath(reference.path, concretePathOf(reference.keys)), "$ref"),
     message: `'${name2}': the schema at '${reference.path}' does not compile: its $ref '${reference.ref}' names no node of it. A '#' reference is read from the root of '${reference.path}', which is a schema of its own.`
   }));
 }
@@ -136563,7 +138744,7 @@ function writtenReference(node) {
 }
 function kindLabel(def) {
   const metadata = def.metadata;
-  return `${metadata?.module ?? ""}.${metadata?.name ?? "?"}`.replace(/^\./, "");
+  return canonicalKindName(`${metadata?.module ?? ""}.${metadata?.name ?? "?"}`.replace(/^\./, ""));
 }
 function registryKey(m) {
   const metadata = m.metadata;
@@ -137680,7 +139861,7 @@ function kindAnnotationFindings(kinds, scope) {
     if (!schema4 || typeof schema4 !== "object") return void 0;
     const moduleScope = declaringModuleScope(module, scope.aliases, compileScope);
     const declaringModule4 = (alias, name2) => moduleScope.declaringModule(alias, name2);
-    return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, declaringModule4);
+    return canonicalShapeSchema(withCanonicalRefSentinels(schema4, module, declaringModule4), module, moduleScope);
   };
   const judged2 = /* @__PURE__ */ new Set();
   for (const m of kinds) {
@@ -137975,8 +140156,8 @@ function libraryBlockDiagnostics(manifests) {
   for (const m of manifests) {
     if (m.kind !== "Telo.Library") continue;
     const filePath = m.metadata?.source;
-    const moduleName2 = m.metadata?.name;
-    const resource = moduleName2 ? { kind: m.kind, name: moduleName2 } : void 0;
+    const moduleName = m.metadata?.name;
+    const resource = moduleName ? { kind: m.kind, name: moduleName } : void 0;
     for (const block of ["variables", "secrets"]) {
       const entries2 = m[block];
       if (!entries2 || typeof entries2 !== "object" || Array.isArray(entries2)) continue;
@@ -138072,9 +140253,9 @@ function classOf(value2) {
 }
 function classesOfType(type) {
   if (type === void 0) return void 0;
-  const names = Array.isArray(type) ? type : [type];
+  const names2 = Array.isArray(type) ? type : [type];
   const classes = /* @__PURE__ */ new Set();
-  for (const name2 of names) {
+  for (const name2 of names2) {
     if (name2 === "number") {
       classes.add("integer");
       classes.add("fraction");
@@ -138347,31 +140528,31 @@ function schemaNodesAt(node, document, segments, lookup2) {
 // ../../analyzer/nodejs/src/validate-library-migrations.ts
 var SOURCE58 = "telo-analyzer";
 var INJECTED_KIND_KEYS = /* @__PURE__ */ new Set(["kind", "metadata"]);
-var SET_PATH = /^migrations\.[^.]+\.rules\[\d+\]\.set(?=$|[.[])/;
 function validateLibraryMigrations(manifests, registry, rootModules) {
   return manifests.flatMap((lib) => libraryMigrationDiagnostics(lib, manifests, registry, rootModules, registry.shapeLookup));
 }
 function libraryMigrationDiagnostics(lib, kinds, registry, rootModules, shapes) {
   if (lib.kind !== "Telo.Library") return [];
-  const moduleName2 = lib.metadata?.name;
-  if (!moduleName2 || !rootModules.has(moduleName2)) return [];
+  const moduleName = moduleIdentityOfDocument(lib);
+  if (!moduleName || !rootModules.has(moduleName)) return [];
+  const libraryName = String(lib.metadata?.name);
   const block = lib.migrations;
   if (block === void 0) return [];
   const out = [];
   const filePath = lib.metadata?.source;
-  const resource = { kind: lib.kind, name: moduleName2 };
+  const resource = { kind: lib.kind, name: libraryName };
   const report = (code, path, message) => out.push({
     severity: DiagnosticSeverity2.Error,
     code,
     source: SOURCE58,
-    message: `Telo.Library/${moduleName2}: ${message}`,
+    message: `Telo.Library/${libraryName}: ${message}`,
     data: { resource, filePath, path }
   });
   for (const site of opaqueSites(block, "migrations")) report("SCHEMA_VIOLATION", site.path, site.message);
   const declaredKinds = /* @__PURE__ */ new Set();
   for (const m of kinds) {
     const module = m.metadata?.module;
-    if ((module === void 0 || module === moduleName2) && isKindDocument2(m) && typeof m.metadata?.name === "string") {
+    if ((module === void 0 || module === moduleName) && isKindDocument2(m) && typeof m.metadata?.name === "string") {
       declaredKinds.add(m.metadata.name);
     }
   }
@@ -138386,9 +140567,9 @@ function libraryMigrationDiagnostics(lib, kinds, registry, rootModules, shapes) 
   const readings3 = /* @__PURE__ */ new Map();
   const typeReading = (name2) => {
     if (readings3.has(name2)) return readings3.get(name2);
-    const definition = registry.resolve(`${moduleName2}.${name2}`);
+    const definition = registry.resolve(`${moduleName}.${name2}`);
     const reading3 = definition ? { schema: registry.effectiveSchemaOf(definition) ?? {}, injected: INJECTED_KIND_KEYS } : (() => {
-      const shape = shapes(canonicalTypeSchemaId(moduleName2, name2));
+      const shape = shapes(canonicalTypeSchemaId(moduleName, name2));
       return shape ? { schema: shape, injected: /* @__PURE__ */ new Set() } : void 0;
     })();
     readings3.set(name2, reading3);
@@ -138401,7 +140582,7 @@ function libraryMigrationDiagnostics(lib, kinds, registry, rootModules, shapes) 
       report(
         "MIGRATION_TYPE_UNKNOWN",
         `${rule.path}.rewrite`,
-        `\`rewrite: Self.${rule.rewrite}\` names no type ${moduleName2} declares. Name the current type that now holds the position, or, for a removed kind, give it a replacement with a rule writing \`set: { kind: Self.<Kind> }\` at its root.`
+        `\`rewrite: Self.${rule.rewrite}\` names no type ${libraryName} declares. Name the current type that now holds the position, or, for a removed kind, give it a replacement with a rule writing \`set: { kind: Self.<Kind> }\` at its root.`
       );
     }
   }
@@ -138418,7 +140599,7 @@ function libraryMigrationDiagnostics(lib, kinds, registry, rootModules, shapes) 
     if (self !== void 0 && (declaredKinds.has(self) || removedKinds.has(self))) continue;
     if (reExported.has(written2.kind)) continue;
     report("MIGRATION_KIND_FOREIGN", written2.path, foreignKindMessage(written2.kind, {
-      moduleName: moduleName2,
+      moduleName: libraryName,
       kinds: [...declaredKinds, ...removedKinds],
       importAliases
     }));
@@ -138500,7 +140681,7 @@ function kindsWritten(block) {
     const rules = isMigrationMap(migration) ? migration.rules : void 0;
     if (!Array.isArray(rules)) continue;
     rules.forEach((rule, i) => {
-      if (isMigrationMap(rule)) found.push(...kindsInSet(rule.set, `migrations.${code}.rules[${i}].set`));
+      if (isMigrationMap(rule)) found.push(...kindsInSet(rule.set, `${appendConcreteKey("migrations", code)}.rules[${i}].set`));
     });
   }
   return found;
@@ -138513,7 +140694,7 @@ function kindsInSet(set2, path) {
     } else if (isMigrationMap(value2)) {
       for (const [key3, member] of Object.entries(value2)) {
         if (key3 === "kind" && typeof member === "string") found.push({ kind: member, path: `${at2}.kind` });
-        else walk7(member, `${at2}.${key3}`);
+        else walk7(member, appendConcreteKey(at2, key3));
       }
     }
   };
@@ -138579,19 +140760,20 @@ function opaqueSites(value2, path) {
     }
     if (Array.isArray(node)) node.forEach((item, i) => walk7(item, `${at2}[${i}]`));
     else if (node !== null && typeof node === "object") {
-      for (const [key3, member] of Object.entries(node)) walk7(member, `${at2}.${key3}`);
+      for (const [key3, member] of Object.entries(node)) walk7(member, appendConcreteKey(at2, key3));
     }
   };
   walk7(value2, path);
   return sites;
 }
 function opaqueMessage(node, path, tag) {
-  const inSet = SET_PATH.exec(path);
+  const keys = parseConcretePath(path);
+  const inSet = keys && keys[0] === "migrations" && keys[2] === "rules" && typeof keys[3] === "number" && keys[4] === "set";
   const written2 = tag.startsWith("!") ? `\`${tag}\`` : tag;
   if (!inSet) {
     return `A migration is data, and no expression runs in one: \`${path}\` holds ${written2}. Write the value as a literal.`;
   }
-  const destination = "/" + path.slice(inSet[0].length).replace(/^\./, "").replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean).join("/");
+  const destination = "/" + keys.slice(5).map((key3) => String(key3).replace(/~/g, "~0").replace(/\//g, "~1")).join("/");
   const chain = plainChainOf(node);
   const source = chain?.startsWith("self.") ? `/${chain.slice("self.".length).split(".").join("/")}` : void 0;
   const carry = source && destination !== "/" ? `Carry the value with \`copy: { ${source}: ${destination} }\`.` : "Carry a value of the matched node with `copy:`, or one of a `resolve` binding with `copy: { <binding>#<pointer>: \u2026 }`.";
@@ -138657,7 +140839,7 @@ function checkObject(value2, schema4, path, at2, ctx) {
     }
   }
   for (const [key3, fieldValue] of Object.entries(value2)) {
-    const fieldPath = `${path}.${key3}`;
+    const fieldPath = appendConcreteKey(path, key3);
     const propSchema = properties[key3];
     if (!propSchema) {
       if (additionalFalse) {
@@ -139094,7 +141276,7 @@ function forEachSchemaNode(schema4, path, visit4) {
         }
         continue;
       }
-      walk7(child, at2 ? `${at2}.${key3}` : key3);
+      walk7(child, appendConcreteKey(at2, key3));
     }
   };
   walk7(schema4, path);
@@ -139323,7 +141505,7 @@ function validateTemplateBodyReferenceForms(resources, registry, aliases, aliase
                 data: {
                   resource: { kind: definition.kind, name: meta.name },
                   filePath: meta.source,
-                  path: `${entry2.prefix}.${site.path}`
+                  path: joinConcretePath(entry2.prefix, site.path)
                 }
               },
               { text: site.path, relativeTo: entry2.prefix }
@@ -139342,7 +141524,7 @@ function validateTemplateBodyReferenceForms(resources, registry, aliases, aliase
             data: {
               resource: { kind: definition.kind, name: meta.name },
               filePath: meta.source,
-              path: `${entry2.prefix}.${site.path}`
+              path: joinConcretePath(entry2.prefix, site.path)
             }
           },
           { text: site.path, relativeTo: entry2.prefix }
@@ -139846,7 +142028,7 @@ function walkSlots(data2, schema4, schemaRoot, keys, atSlot) {
     }
   }
 }
-function validateNestedInline(inline, path, at2, lookupDefinition, types, implementationsOf) {
+function validateNestedInline(inline, path, at2, lookupDefinition, types, implementationsOf2) {
   const { resource, filePath, scope } = at2;
   const label2 = `${printWrittenKind(resource.kind, scope)}/${resource.name}`;
   function validateInline(inline2, path2) {
@@ -139870,7 +142052,7 @@ function validateNestedInline(inline, path, at2, lookupDefinition, types, implem
           severity: DiagnosticSeverity2.Error,
           code: "ABSTRACT_KIND_INSTANTIATED",
           source: SOURCE63,
-          message: `${label2}: inline ${printKind(canonical, scope, kind)} at '${path2}': ${abstractKindMessage(quoteKind(canonical, scope, kind), implementationsOf(canonical))}`,
+          message: `${label2}: inline ${printKind(canonical, scope, kind)} at '${path2}': ${abstractKindMessage(quoteKind(canonical, scope, kind), implementationsOf2(canonical))}`,
           data: { resource, filePath, path: `${path2}.kind` }
         }
       ];
@@ -139901,7 +142083,7 @@ function validateNestedInline(inline, path, at2, lookupDefinition, types, implem
       const ownUnfinished = unfinishedOf(ownVerdict);
       const unfinishedAt = [...ownUnfinished ? [{ path: "", unfinished: ownUnfinished }] : [], ...values.unfinished];
       for (const { path: at3, unfinished } of unfinishedAt) {
-        const place2 = at3 ? `${path2}.${at3}` : path2;
+        const place2 = joinConcretePath(path2, at3);
         diagnostics.push(
           withQuotedPath(
             {
@@ -139924,7 +142106,7 @@ function validateNestedInline(inline, path, at2, lookupDefinition, types, implem
               code: "SCHEMA_VIOLATION",
               source: SOURCE63,
               message: `${label2}: inline ${printWrittenKind(kind, scope)} at '${path2}': ${issue.message}`,
-              data: { resource, filePath, path: issue.path ? `${path2}.${issue.path}` : path2 }
+              data: { resource, filePath, path: joinConcretePath(path2, issue.path) }
             },
             [
               path2,
@@ -139949,7 +142131,7 @@ function validateNestedInline(inline, path, at2, lookupDefinition, types, implem
 // ../../analyzer/nodejs/src/validate-needs.ts
 var SOURCE64 = "telo-analyzer";
 var NEED_TABLE_MARK = "needTable";
-function needTableDiagnostics(manifests, rootModules, resolveKind, resolveDefinition, libraries = [], referenceSites, applicationNeedsFeed) {
+function needTableDiagnostics(manifests, rootModules, resolveKind, resolveDefinition, libraries = [], referenceSites, applicationNeedsFeed, runsApplication) {
   const built = needGraphFromManifests(
     manifests,
     rootModules,
@@ -139958,7 +142140,8 @@ function needTableDiagnostics(manifests, rootModules, resolveKind, resolveDefini
       needType: (kind) => needTypeOf(resolveDefinition(kind)),
       isKind: (kind) => resolveDefinition(kind) !== void 0,
       ...referenceSites ? { referenceSites } : {},
-      ...applicationNeedsFeed ? { applicationNeedsFeed } : {}
+      ...applicationNeedsFeed ? { applicationNeedsFeed } : {},
+      ...runsApplication ? { runsApplication } : {}
     },
     libraries
   );
@@ -140039,7 +142222,7 @@ function reachingImports(graph, rootModules) {
   const out = /* @__PURE__ */ new Map();
   const logic = graph.logic;
   for (const module of graph.modules.values()) {
-    if (!rootModules.has(module.name)) continue;
+    if (!rootModules.has(module.identity)) continue;
     for (const imp of module.imports) {
       const queue = imp.target ? [imp.target] : [];
       const seen = /* @__PURE__ */ new Set();
@@ -140049,9 +142232,9 @@ function reachingImports(graph, rootModules) {
         if (seen.has(key3)) continue;
         seen.add(key3);
         const target = graph.modules.get(key3);
-        if (!target || rootModules.has(target.name)) continue;
-        const known = out.get(target.name);
-        if (!known) out.set(target.name, { via: imp, ...logic ? { held: present5 } : {} });
+        if (!target || rootModules.has(target.identity)) continue;
+        const known = out.get(target.identity);
+        if (!known) out.set(target.identity, { via: imp, ...logic ? { held: present5 } : {} });
         else if (logic) known.held = logic.or(known.held, present5);
         for (const next of target.imports) if (next.target) queue.push(next.target);
       }
@@ -140062,7 +142245,7 @@ function reachingImports(graph, rootModules) {
 function importNeedsSlotSchema(importDoc, resolveKind, resolveDefinition) {
   if (importDoc.kind !== "Telo.Import") return void 0;
   const meta = importDoc.metadata;
-  const target = meta.resolvedModuleName;
+  const target = meta.resolvedModule;
   if (!target || !meta.requiredNeeds) return void 0;
   const needs = {};
   for (const [name2, value2] of Object.entries(readSuppliedNeeds(importDoc))) {
@@ -140081,7 +142264,7 @@ function registeredNeedTable(manifests, registry, libraries = []) {
   const aliases = ctx.aliases;
   const aliasesByModule = ctx.aliasesByModule ?? /* @__PURE__ */ new Map();
   const rootModules = /* @__PURE__ */ new Set();
-  for (const m of manifests) if (isModuleKind(m.kind) && m.metadata?.name) rootModules.add(m.metadata.name);
+  for (const m of manifests) if (isModuleKind(m.kind) && moduleIdentityOfDocument(m)) rootModules.add(moduleIdentityOfDocument(m));
   return needTableOf(
     manifests,
     rootModules,
@@ -140267,7 +142450,7 @@ function unreachedCoReferrerDiagnostics(graph, defs, rootModules, kindOf4) {
 }
 function unreachedCoReferrerDiagnostic(node, target, slot, twinModule) {
   const head2 = `${printedKindOf(node.manifest)} '${node.name}' names ${target} at '${slot}', but no dispatch through a 'callsCoReferrers' slot names that ${target}`;
-  const message = twinModule !== void 0 ? `${head2}: the dispatch names another instance of it, because module '${twinModule}' is imported more than once as isolated. Declare that library 'lifecycle: shared' so every import reaches one instance.` : `${head2} in this application, so it is never called.`;
+  const message = twinModule !== void 0 ? `${head2}: the dispatch names another instance of it, because module '${printedModuleName(twinModule)}' is imported more than once as isolated. Declare that library 'lifecycle: shared' so every import reaches one instance.` : `${head2} in this application, so it is never called.`;
   return {
     severity: DiagnosticSeverity2.Warning,
     code: CO_REFERRER_UNREACHED,
@@ -140326,6 +142509,28 @@ function validateTemplateBody(manifests, registry, aliases, aliasesByModule, roo
     const siblings = [];
     let anyDynamic = false;
     entries2.forEach((entry2, i) => {
+      if (writesNonTextKind(entry2)) {
+        report(
+          "SCHEMA_VIOLATION",
+          `resources[${i}].kind`,
+          `${KIND_AS_TEXT}; the 'resources:' entry's kind is ${describeValue2(entry2.kind)}, so no template instance can create it.`
+        );
+      } else if (entry2 && typeof entry2 === "object" && typeof entry2.kind === "string") {
+        const written3 = entry2;
+        const label3 = templateEntryLabel(written3, `resources[${i}]`);
+        visitManifest(
+          [{ ...written3, metadata: { ...written3.metadata ?? {}, module: meta?.module } }],
+          registry,
+          {
+            onScope: (e) => {
+              for (const { path, kind } of e.scopeKindEntries) {
+                report("SCHEMA_VIOLATION", `resources[${i}].${path}.kind`, `at '${path}.kind' on ${label3}, ${scopeEntryKindProblem(kind)}`);
+              }
+            }
+          },
+          { aliases, aliasesByModule }
+        );
+      }
       const entryName = entry2?.metadata?.name;
       if (typeof entryName === "string") {
         if (siblings.includes(entryName)) {
@@ -140419,7 +142624,7 @@ function templateEntryChecks(subject, entry2, prefix, definition, registry, alia
     for (const problem of accessorProblems(field, readsOnlySelf)) {
       accessors.push({
         code: "ACCESSOR_NOT_PLAIN_CHAIN",
-        path: `${prefix}.${problem.path}`,
+        path: joinConcretePath(prefix, problem.path),
         message: `${subject}: On ${label2}, ${problem.message}`,
         ...problem.fix ? { fix: problem.fix } : {}
       });
@@ -140432,7 +142637,7 @@ function templateEntryChecks(subject, entry2, prefix, definition, registry, alia
         return [{ code: SCHEMA_NESTING_EXCEEDED, path: prefix, message: schemaNestingExceededMessage(subject, label2, outcome.unfinished) }];
       }
       return outcome.issues.map((issue) => {
-        const path = issue.path ? `${prefix}.${issue.path}` : prefix;
+        const path = joinConcretePath(prefix, issue.path);
         const quoted4 = quotingIssue(`${subject}: ${label2}: `, issue, path, "", parseKeys(prefix).length);
         return { code: "SCHEMA_VIOLATION", path, message: quoted4.message, ...quoted4.quotedPlace ? { quotedPlace: quoted4.quotedPlace } : {} };
       });
@@ -140973,15 +143178,16 @@ function exportFindings(inputs) {
   const anyOf = (held2) => held2.reduce((a, b) => logic.or(a, b), logic.FALSE);
   for (const { manifest: lib, held: libHeld } of inputs.declarations) {
     if (lib.kind !== "Telo.Library") continue;
-    const moduleName2 = lib.metadata?.name;
-    if (!moduleName2 || !rootModules.has(moduleName2)) continue;
+    const moduleName = moduleIdentityOfDocument(lib);
+    if (!moduleName || !rootModules.has(moduleName)) continue;
+    const written2 = String(lib.metadata?.name);
     const exports = lib.exports;
     if (!exports || typeof exports !== "object") continue;
     const filePath = lib.metadata?.source;
-    const resource = { kind: lib.kind, name: moduleName2 };
+    const resource = { kind: lib.kind, name: written2 };
     const own2 = (m) => {
       const mod = m.metadata?.module;
-      return mod === void 0 || mod === moduleName2;
+      return mod === void 0 || mod === moduleName;
     };
     const kinds = [];
     const instances = [];
@@ -141004,10 +143210,10 @@ function exportFindings(inputs) {
       }
     }
     for (const { alias, manifest, module } of imports) {
-      if (manifest.kind !== "Telo.Import" || module !== ROOT_MODULE_KEY && module !== moduleName2) continue;
+      if (manifest.kind !== "Telo.Import" || module !== ROOT_MODULE_KEY && module !== moduleName) continue;
       importAliases.push({
         alias,
-        target: manifest.metadata?.resolvedModuleName,
+        target: manifest.metadata?.resolvedModule,
         held: heldOf.get(manifest) ?? logic.TRUE
       });
     }
@@ -141019,7 +143225,7 @@ function exportFindings(inputs) {
       severity: DiagnosticSeverity2.Error,
       code,
       source: SOURCE66,
-      message: `Telo.Library/${moduleName2}: ${message}`,
+      message: `Telo.Library/${written2}: ${message}`,
       data: { resource, filePath, path, ...fix ? { fix: { replacement: fix } } : {} }
     });
     const kindEntries = exports.kinds;
@@ -141146,11 +143352,11 @@ function validateExports(manifests, registry, aliases, rootModules) {
 
 // ../../analyzer/nodejs/src/kind-context-names.ts
 function regionNames(schema4, lookup2) {
-  const names = /* @__PURE__ */ new Set();
+  const names2 = /* @__PURE__ */ new Set();
   for (const { schema: context } of extractContextsFromSchema(schema4, lookup2)) {
-    for (const name2 of Object.keys(context.properties ?? {})) names.add(name2);
+    for (const name2 of Object.keys(context.properties ?? {})) names2.add(name2);
   }
-  return [...names];
+  return [...names2];
 }
 function kindContextNames(schema4, shapes, kindSchemaOf3) {
   const { space } = shapes;
@@ -141162,9 +143368,9 @@ function kindContextNames(schema4, shapes, kindSchemaOf3) {
     for (const shape of shapes.classes(pair.target)) {
       const at2 = nodeAtPointer2(shape.schema, pair.pointer);
       if (!at2 || typeof at2 !== "object") continue;
-      const names = shapes.verdict(`contextNames${pair.pointer}`, shape, () => regionNames(at2, lookup2));
+      const names2 = shapes.verdict(`contextNames${pair.pointer}`, shape, () => regionNames(at2, lookup2));
       const condition = space.and(pair.condition, shape.condition);
-      for (const name2 of names) hold(name2, condition);
+      for (const name2 of names2) hold(name2, condition);
     }
   }
   return [...held2].map(([name2, condition]) => ({ name: name2, condition }));
@@ -141245,7 +143451,7 @@ function moduleCallNameFindings(inputs) {
   return out;
 }
 function validateModuleCallNames(manifests, registry, aliases, aliasesByModule, rootModules, order, declarations = manifests) {
-  const names = /* @__PURE__ */ new Map();
+  const names2 = /* @__PURE__ */ new Map();
   return moduleCallNameFindings({
     logic: {
       TRUE: true,
@@ -141263,8 +143469,8 @@ function validateModuleCallNames(manifests, registry, aliases, aliasesByModule, 
     rootModules,
     order,
     namesOf: (schema4) => {
-      let known = names.get(schema4);
-      if (!known) names.set(schema4, known = contextNamesOf(schema4, registry).map((name2) => ({ name: name2, held: true })));
+      let known = names2.get(schema4);
+      if (!known) names2.set(schema4, known = contextNamesOf(schema4, registry).map((name2) => ({ name: name2, held: true })));
       return known;
     }
   }).map((found) => found.diagnostic);
@@ -141506,7 +143712,7 @@ function templateForwardComparison(definition, entry2, index, forward, registry,
   return {
     declared: declared2,
     target,
-    path: declaredIn(definition.schema, forward.self) ? `schema.${forward.self.map((key3) => `properties.${key3}`).join(".")}` : `${prefix}.${at2}`,
+    path: declaredIn(definition.schema, forward.self) ? concretePathOf(["schema", ...forward.self.flatMap((key3) => ["properties", key3])]) : joinConcretePath(prefix, at2),
     message: (issues) => `Telo.Definition/${name2}: '${selfPath}' is forwarded by '!cel "self.${selfPath}"' into the ${printWrittenKind(entry2.kind, kindScopeOf(definition))} entry '${typeof entryName === "string" ? entryName : prefix}' at '${at2}', but the schema declared for it here is not assignable to that field's: ${issues.join("; ")}. A consumer's value is checked against the entry's field, so a declaration disagreeing with it describes values the entry refuses: align it with the entry's field.`
   };
 }
@@ -141823,7 +144029,7 @@ var CallableDataReader = class {
    *  declaration holds at `path`: its entry's kind does not defer the path, or
    *  the expression reads only `self`. */
   expandedBeforeCreation(placement, path, computed) {
-    const inEntry = placement.within === "" ? path : `${placement.within}.${path}`;
+    const inEntry = joinConcretePath(placement.within, path);
     const sites = this.sitesOfEntry(placement.entry);
     const mode = sites ? celEvalModeAt(sites, inEntry) : null;
     return mode !== "runtime" && mode !== "accessor" && mode !== "delegated" || expandedAtTemplateInit(computed);
@@ -142074,7 +144280,7 @@ function* expressionRefusals2(node, path, referencePaths, isData) {
   if (path !== "" && isInlineDeclaration(node)) return;
   for (const [field, child] of Object.entries(node)) {
     if (path === "" && (field === "kind" || field === "metadata")) continue;
-    yield* expressionRefusals2(child, path === "" ? field : `${path}.${field}`, referencePaths, isData);
+    yield* expressionRefusals2(child, appendConcreteKey(path, field), referencePaths, isData);
   }
 }
 var plainText = (value2) => {
@@ -142152,7 +144358,7 @@ function validateCallableData(input) {
       callableDataDiagnostic(`${callableLabel(definition)}: ${callableReferenceNotDataMessage(holder, site.path, plainNotData(finding2))}`, {
         resource: { kind: definition.kind, name: nameOf5(definition) },
         filePath: definition.metadata?.source,
-        path: `${at2}.${site.path}`
+        path: joinConcretePath(at2, site.path)
       })
     );
   }
@@ -142191,7 +144397,7 @@ function validateCallableData(input) {
     const owner = moduleOf20(entry2);
     if (owner !== void 0 && !rootModules.has(owner)) continue;
     const meta = entry2.metadata;
-    const target = meta.resolvedModuleName;
+    const target = meta.resolvedModule;
     if (typeof target !== "string" || typeof meta.name !== "string") continue;
     if (Object.keys(readSuppliedResources(entry2)).length === 0) continue;
     const library = input.moduleDocuments.find((documents) => documents.module === target);
@@ -142224,7 +144430,7 @@ var UnionImport = class {
 };
 function callableDataPass(inputs) {
   return inputs.withShapes(() => {
-    const { union, graph, names } = inputs;
+    const { union, graph, names: names2 } = inputs;
     const { space } = union;
     const live = new CallableData(inputs, {
       logic: {
@@ -142237,7 +144443,7 @@ function callableDataPass(inputs) {
       },
       at: (element) => graph.conditionOf(element),
       present: (declaration) => declaration.condition,
-      scoped: (name2, module, within5) => names.locate("localNodes", name2, module, within5).map((o) => ({ outcome: o.outcome, held: o.condition })),
+      scoped: (name2, module, within5) => names2.locate("localNodes", name2, module, within5).map((o) => ({ outcome: o.outcome, held: o.condition })),
       split: (render2) => splitByReads(space, inputs.universe, (read2) => render2(read2.holds)).map((part) => ({ held: part.condition, value: part.value }))
     });
     const found = live.entries();
@@ -142250,7 +144456,7 @@ function callableDataPass(inputs) {
           logic: BOOLEAN_LOGIC,
           at: (element) => graph.holdsAt(element, witness),
           present: (declaration) => takenAt(space, declaration.condition, declaration.path, witness.assignment, witness.forcing),
-          scoped: (name2, module, within5) => [{ outcome: names.locateAt("localNodes", name2, module, within5, witness).outcome, held: true }],
+          scoped: (name2, module, within5) => [{ outcome: names2.locateAt("localNodes", name2, module, within5, witness).outcome, held: true }],
           split: (render2) => [{ held: true, value: render2((condition) => space.holds(condition, witness.assignment)) }]
         }).entries().filter((entry2) => entry2.held).map((entry2) => ({ branch, render: (read2) => entry2.render(read2) }));
       })
@@ -142791,7 +144997,7 @@ var CallableData = class {
     return callableDataDiagnostic(`${callableLabel(definition)}: ${callableReferenceNotDataMessage(holder, site.path, this.notData(finding2, read2))}`, {
       resource: { kind: definition.kind, name: nameOf5(definition) },
       filePath: definition.metadata?.source,
-      path: `${at2}.${site.path}`
+      path: joinConcretePath(at2, site.path)
     });
   }
   /** What a consumer forwards into a sibling a body's native function holds,
@@ -142865,7 +145071,7 @@ var CallableData = class {
     const owner = moduleOf20(entry2.holder);
     if (owner !== void 0 && !rootModules.has(owner)) return [];
     const meta = entry2.holder.metadata;
-    const target = meta.resolvedModuleName;
+    const target = meta.resolvedModule;
     if (typeof target !== "string" || typeof meta.name !== "string") return [];
     const views = this.viewsOf.get(entry2.declaration) ?? [];
     if (!views.some((view) => Object.keys(readSuppliedResources(view.manifests[0].manifest)).length > 0)) return [];
@@ -143668,7 +145874,7 @@ function judgementPopulation(load, judged2) {
     peer: (m) => peers.has(heldKey(m))
   };
 }
-function libraryPeers(load, population, module, importPath, names, coDeclared) {
+function libraryPeers(load, population, module, importPath, names2, coDeclared) {
   const documents = load.moduleDocuments.find((d) => d.module === module && d.reached !== false);
   if (!documents) return [];
   const out = [];
@@ -143678,7 +145884,7 @@ function libraryPeers(load, population, module, importPath, names, coDeclared) {
     const name2 = m.metadata.name;
     const key3 = JSON.stringify([module, importPath ?? null, name2]);
     if (population.held.has(key3)) continue;
-    if (!coDeclared && ![...readsOfValue(m, moduleCallNamesOf(callNames, m)).names].some((read2) => names.has(read2))) continue;
+    if (!coDeclared && ![...readsOfValue(m, moduleCallNamesOf(callNames, m)).names].some((read2) => names2.has(read2))) continue;
     let forwarded2 = population.internals.get(key3);
     if (forwarded2 === void 0) {
       forwarded2 = libraryInternal(load, { module, ...importPath ? { importPath } : {}, name: name2 }) ?? null;
@@ -143767,10 +145973,10 @@ function judgedCopy(load, document, placement) {
   const written2 = copy.metadata?.name;
   let generated;
   if (typeof written2 !== "string") {
-    const names = populationOf(load).byName;
+    const names2 = populationOf(load).byName;
     do
       generated = `judgedDeclaration${++generatedNames}`;
-    while (names.has(generated));
+    while (names2.has(generated));
   }
   const judged2 = {
     ...copy,
@@ -143848,7 +146054,7 @@ function withNarrowedLiterals(value2, chains) {
         out[key3] = field;
         continue;
       }
-      const next = walk7(field, path ? `${path}.${key3}` : key3, false);
+      const next = walk7(field, appendConcreteKey(path, key3), false);
       if (next !== field) changed = true;
       out[key3] = next;
     }
@@ -144020,10 +146226,10 @@ function importersByModuleOf(manifests, rootModules) {
   for (const m of manifests) {
     if (m.kind !== "Telo.Import") continue;
     const meta = m.metadata;
-    if (!meta.name || !meta.resolvedModuleName) continue;
-    const list6 = out.get(meta.resolvedModuleName) ?? [];
+    if (!meta.name || !meta.resolvedModule) continue;
+    const list6 = out.get(meta.resolvedModule) ?? [];
     list6.push({ alias: meta.name, entryScoped: !meta.module || rootModules.has(meta.module) });
-    out.set(meta.resolvedModuleName, list6);
+    out.set(meta.resolvedModule, list6);
   }
   return out;
 }
@@ -144225,7 +146431,7 @@ function literalFormatMisfits(value2, target, resolveRef2, place2) {
         const patterned = isSchema30(slot.patternProperties) && Object.keys(slot.patternProperties).length > 0;
         return [...value2.members].flatMap(([key3, member]) => {
           const memberSlot = isSchema30(properties[key3]) ? properties[key3] : !patterned && isSchema30(slot.additionalProperties) ? slot.additionalProperties : void 0;
-          return memberSlot ? literalFormatMisfits(member, memberSlot, resolveRef2, place2 ? `${place2}.${key3}` : key3) : [];
+          return memberSlot ? literalFormatMisfits(member, memberSlot, resolveRef2, appendConcreteKey(place2, key3)) : [];
         });
       }
       const literal2 = value2.schema.const;
@@ -144288,11 +146494,11 @@ function conjoined(schema4, resolveRef2, open = /* @__PURE__ */ new Set()) {
     const branches = out[key3];
     if (!Array.isArray(branches)) continue;
     const { [key3]: _union, ...base } = out;
-    const hasBase = Object.keys(base).length > 0;
+    const hasBase2 = Object.keys(base).length > 0;
     return {
       [key3]: branches.map((branch) => {
         const read2 = walk7(branch);
-        return hasBase && read2 && typeof read2 === "object" ? merged(base, read2) : read2;
+        return hasBase2 && read2 && typeof read2 === "object" ? merged(base, read2) : read2;
       })
     };
   }
@@ -145049,9 +147255,9 @@ function writtenBodyEntryNames(reading3) {
   };
   const resources = reading3.body.fields.resources;
   if (Array.isArray(resources)) for (const item of resources) take(item);
-  const names = [...out];
-  writtenNames.set(reading3, names);
-  return names;
+  const names2 = [...out];
+  writtenNames.set(reading3, names2);
+  return names2;
 }
 var writtenNames = /* @__PURE__ */ new WeakMap();
 function sitesOf2(definition, bodyFields, members2, space, places2, universe, lifted2) {
@@ -145072,9 +147278,9 @@ function sitesOf2(definition, bodyFields, members2, space, places2, universe, li
     if (node === void 0) continue;
     if (field === "resources" && Array.isArray(node)) {
       node.forEach((item, i) => {
-        const names = new Set(familyAt.get(i) ?? []);
-        namesDeclared(item, names);
-        units.set(`resources[${i}]`, { id: `resources[${i}]`, node: item, names, references: referencesIn(item) });
+        const names2 = new Set(familyAt.get(i) ?? []);
+        namesDeclared(item, names2);
+        units.set(`resources[${i}]`, { id: `resources[${i}]`, node: item, names: names2, references: referencesIn(item) });
       });
       continue;
     }
@@ -145169,11 +147375,11 @@ function sitesOf2(definition, bodyFields, members2, space, places2, universe, li
     condition: site.condition,
     ...site.dead ? { dead: site.dead } : {},
     expressions: site.expressions,
-    unitClasses: (witness, names) => {
+    unitClasses: (witness, names2) => {
       const read2 = new Set(site.units);
       const named2 = (name2) => unitsNamed(name2).forEach((unit) => read2.add(unit));
-      if (names === "all") for (const unit of units.values()) read2.add(unit);
-      else names.forEach(named2);
+      if (names2 === "all") for (const unit of units.values()) read2.add(unit);
+      else names2.forEach(named2);
       for (const unit of site.units) unit.references.forEach(named2);
       if ([...site.units].some((unit) => !unit.id.startsWith("resources["))) {
         for (const field of DISPATCH_FIELDS) {
@@ -145414,6 +147620,9 @@ var CelJudge = class {
   sites = NO_CEL_EVAL_SITES;
   /** Whether the non-eval-field rule applies to the entered declaration. */
   ruleApplies = false;
+  /** Whether the entered declaration's kind is declared in the entry's own
+   *  modules, where its author can annotate a field. */
+  ownKind = false;
   /** The author-facing schema of the entered declaration. */
   unboundSchema;
   /** The entered declaration's accessor fields, by concrete path, each with
@@ -145429,7 +147638,8 @@ var CelJudge = class {
     const effective = w.defs.effectiveKindOf(definition);
     const capability = effective ? effective.capability : definition?.capability;
     const schema4 = effective ? effective.schema : definition?.schema;
-    this.ruleApplies = !!schema4 && capability !== void 0 && capability !== "Telo.Template";
+    this.ruleApplies = !!schema4 && capability !== void 0 && (capability !== "Telo.Template" || isModuleKind(m.kind));
+    this.ownKind = definition !== void 0 && w.rootModules.has(definition.metadata?.module);
     this.sites = this.ruleApplies ? kindCelEvalSites(definition, w.defs, w.shapes) : NO_CEL_EVAL_SITES;
     this.accessorsByPath = /* @__PURE__ */ new Map();
     if (this.ruleApplies) {
@@ -145522,7 +147732,7 @@ var CelJudge = class {
         source: SOURCE72,
         ...quotedAt(
           `${printedKindOf(m)}/${resource.name}: CEL at '`,
-          `' is never evaluated \u2014 the field has no x-telo-eval / x-telo-context annotation, so its value is read as a literal. Annotate the field as a CEL slot or remove the !${engineName} tag.`,
+          this.ownKind && stepBodyAt(this.sites, path) === void 0 ? `' is never evaluated \u2014 the field has no x-telo-eval / x-telo-context annotation, so its value is read as a literal. Annotate the field as a CEL slot or remove the !${engineName} tag.` : `' is never evaluated \u2014 the field is read as written. Write a literal in place of the !${engineName} tag.`,
           { resource, filePath, path }
         )
       });
@@ -145588,6 +147798,16 @@ var CelJudge = class {
           }
         }
       }
+    }
+    const trees = expressions.flatMap((x) => parseCelSource(x, moduleCallNamesOf(w.moduleCallNames, m))?.root ?? []);
+    for (const read2 of w.celScope.unrunStepReadsAt(m, path, trees)) {
+      diagnostics.push({
+        severity: DiagnosticSeverity2.Error,
+        code: "STEP_RESULT_UNAVAILABLE",
+        source: SOURCE72,
+        message: `${printedKindOf(m)}/${resource.name}: !${engineName}: ${unrunStepReadMessage(read2)}`,
+        data: { resource, filePath, path }
+      });
     }
     const siteRef = {
       source: m,
@@ -146611,9 +148831,9 @@ function varyingModuleNames(union, cuts) {
     for (const d of union.declarations) {
       const name2 = d.manifest.metadata?.name;
       if (typeof name2 !== "string" || invariant.has(d) || !isModuleInstanceDeclaration(d.manifest)) continue;
-      const names = out.get(moduleOf21(d.manifest));
-      if (!names) out.set(moduleOf21(d.manifest), /* @__PURE__ */ new Set([name2]));
-      else names.add(name2);
+      const names2 = out.get(moduleOf21(d.manifest));
+      if (!names2) out.set(moduleOf21(d.manifest), /* @__PURE__ */ new Set([name2]));
+      else names2.add(name2);
     }
     varyingModuleNamesOf.set(union, known = out);
   }
@@ -146902,15 +149122,15 @@ function solveCelSites(input) {
       celKey = beforeCel;
     }
   };
-  const shapeClasses2 = (names, wit) => {
+  const shapeClasses2 = (names2, wit) => {
     if (!keyWithin) throw new Error("internal: a named shape is read outside every key.");
-    return directShapeClasses(names, keyWithin, wit);
+    return directShapeClasses(names2, keyWithin, wit);
   };
   const shapeVaries = (id) => input.namedShapes?.varies(id) ?? false;
-  const directShapeClasses = (names, within5, wit) => {
+  const directShapeClasses = (names2, within5, wit) => {
     const shapes = [];
     const others = /* @__PURE__ */ new Set();
-    for (const name2 of new Set(names)) {
+    for (const name2 of new Set(names2)) {
       if (allNamedShapes(name2)) shapes.push(name2);
       else others.add(name2);
     }
@@ -147020,14 +149240,14 @@ function solveCelSites(input) {
     const found = { text: textOf4(["body", ref.source, target.kind, keys ?? null]), condition };
     return { target, name: parsed2.name, ...keys ? { keys } : {}, found };
   };
-  const nameReadClasses = (names, wit, placesOf, onward, own2) => {
+  const nameReadClasses = (names2, wit, placesOf, onward, own2) => {
     const texts = [];
     const classes = [];
     const reads = [];
     const named2 = /* @__PURE__ */ new Set();
     const shapes = /* @__PURE__ */ new Set();
     let condition = TRUE;
-    const queue = [...names];
+    const queue = [...names2];
     while (queue.length > 0) {
       const name2 = queue.shift();
       if (named2.has(name2)) continue;
@@ -147402,12 +149622,12 @@ function solveCelSites(input) {
         }
         continue;
       }
-      const names = /* @__PURE__ */ new Set();
-      namesIn(next.value, names, false);
+      const names2 = /* @__PURE__ */ new Set();
+      namesIn(next.value, names2, false);
       if (next.transitive) {
         const reached = /* @__PURE__ */ new Set();
         namesIn(next.value, reached, true, input.moduleNamesOf(next.holder.manifest));
-        for (const callee of reached) if (!names.has(callee)) calls.add(callee);
+        for (const callee of reached) if (!names2.has(callee)) calls.add(callee);
       }
       if (next.at !== void 0 && TEMPLATE_BODY_FIELDS2.includes(String(next.at[0]))) {
         for (const ref of refsIn(next.value)) {
@@ -147415,7 +149635,7 @@ function solveCelSites(input) {
           if (!body3) continue;
           classes.push(body3.found);
           if (!body3.keys) continue;
-          if (body3.target.kind === "sibling") names.delete(body3.name);
+          if (body3.target.kind === "sibling") names2.delete(body3.name);
           const holder = next.holder;
           if (!once(holder, `body ${readsIdOf(next.reads)} ${textOf4(body3.keys)}`)) continue;
           const entry2 = placeAt2(holder, body3.keys, wit);
@@ -147443,7 +149663,7 @@ function solveCelSites(input) {
         }
       }
       const result = celKey && next.at?.length === 1 && next.at[0] === "returns" && callablePlaces(next.holder, wit).some((keys) => keys[0] === "returns");
-      for (const name2 of names) {
+      for (const name2 of names2) {
         for (const target of identify(name2)) {
           if (input.isNamedShape(target.manifest)) {
             if (!result) shapes.add(name2);
@@ -147517,7 +149737,7 @@ function solveCelSites(input) {
   const stepRecordAt = (declaration, projected, root, wit) => {
     const holder = valueAt19(projected, root);
     const schema4 = holder && typeof holder === "object" ? input.schemaOf(holder, declaration.manifest) : void 0;
-    const names = schema4 ? stepRecordNames(holder, schema4) : void 0;
+    const names2 = schema4 ? stepRecordNames(holder, schema4) : void 0;
     const body3 = schema4 ? stepRecordBodies(holder, schema4).find((each) => each.entries.some((e) => e.form !== "none")) : void 0;
     const steps = (body3?.entries ?? []).filter((entry2) => entry2.form !== "none").map((entry2) => ({
       name: entry2.name,
@@ -147540,9 +149760,9 @@ function solveCelSites(input) {
         for (const field of Array.isArray(value2) ? value2 : Object.values(value2)) visit4(field);
       };
       if (at2.present) visit4(at2.node);
-      return { text: textOf4(["step names", names ?? null]), condition };
+      return { text: textOf4(["step names", names2 ?? null]), condition };
     };
-    return { names, namesClass, steps };
+    return { names: names2, namesClass, steps };
   };
   const siteAt = (declaration, unionKeys, wit) => {
     const text3 = textOf4(unionKeys);
@@ -147610,20 +149830,20 @@ function solveCelSites(input) {
     if (known) return known;
     const out = /* @__PURE__ */ new Set();
     stepReaders.set(site, out);
-    const names = /* @__PURE__ */ new Set();
+    const names2 = /* @__PURE__ */ new Set();
     let whole = false;
     for (const chain of treeOf.get(site).chains) {
       if (chain[0] !== "steps") continue;
       if (chain.length < 2 || chain[1] === INDEX_SEGMENT) whole = true;
-      else names.add(chain[1]);
+      else names2.add(chain[1]);
     }
-    if (!whole && names.size === 0) return out;
+    if (!whole && names2.size === 0) return out;
     const named2 = objectNamesOf(site.declaration);
     for (const other of sites) {
       if (other === site || other.declaration !== site.declaration) continue;
       if (other.unionKeys[other.unionKeys.length - 1] !== "value") continue;
       const holders = named2.get(textOf4(other.unionKeys.slice(0, -1)));
-      if (holders && (whole || [...holders].some((n) => names.has(n)))) out.add(other);
+      if (holders && (whole || [...holders].some((n) => names2.has(n)))) out.add(other);
     }
     return out;
   };
@@ -148166,7 +150386,7 @@ function solveCelSites(input) {
     return { text: textOf4(parts), condition };
   };
   const keyOf2 = (prefix, condition, classes) => {
-    const names = /* @__PURE__ */ new Set();
+    const names2 = /* @__PURE__ */ new Set();
     const wholeReads = /* @__PURE__ */ new Map();
     const named2 = /* @__PURE__ */ new Set();
     const outcomes = /* @__PURE__ */ new Set();
@@ -148180,7 +150400,7 @@ function solveCelSites(input) {
       const covers2 = read2.covers;
       if (!covers2) continue;
       for (const n of covers2.names ?? []) {
-        names.add(n);
+        names2.add(n);
         let readers2 = wholeReads.get(n);
         if (!readers2) wholeReads.set(n, readers2 = /* @__PURE__ */ new Set());
         const reader = covers2.readers?.get(n);
@@ -148199,7 +150419,7 @@ function solveCelSites(input) {
       if (covers2.observed !== void 0) observed = covers2.observed;
     }
     const coverage = {
-      names,
+      names: names2,
       wholeReads,
       named: named2,
       outcomes,
@@ -148262,8 +150482,8 @@ function solveCelSites(input) {
         classes.push(inputClass(module, importPath, "resources", name2, wit));
         const named2 = [name2, third].filter((n) => typeof n === "string" && n !== INDEX_SEGMENT);
         const declaredName = named2.some((n) => nameIndex.declarationsNamed(n).length > 0);
-        const readNames2 = (names) => {
-          const found = nameReadClasses(names, wit, dispatchPlaces, false, site.declaration);
+        const readNames2 = (names2) => {
+          const found = nameReadClasses(names2, wit, dispatchPlaces, false, site.declaration);
           classes.push(...found.classes);
           reads.push(...found.reads);
         };
@@ -148666,7 +150886,7 @@ function solveCelSites(input) {
   const bodyKeyOf = (site, witness) => {
     const { module, importPath, reads } = bodyEntries.get(site);
     const classes = [];
-    const names = /* @__PURE__ */ new Set();
+    const names2 = /* @__PURE__ */ new Set();
     let all = false;
     for (const { chains, calls } of reads) {
       for (const chain of chains) {
@@ -148677,7 +150897,7 @@ function solveCelSites(input) {
         }
         if (head2 === "resources") {
           classes.push(...nameReadClasses(name2 ? [name2] : nameIndex.names(), witness, dispatchPlaces, false).classes);
-          if (name2) names.add(name2);
+          if (name2) names2.add(name2);
           else all = true;
         }
       }
@@ -148686,7 +150906,7 @@ function solveCelSites(input) {
       }
     }
     classes.push(observedClass(witness));
-    classes.push(...site.unitClasses(witness, all ? "all" : [...names]));
+    classes.push(...site.unitClasses(witness, all ? "all" : [...names2]));
     return keyOf2([site.id, site.dead ? "dead" : "live"], site.dead ? universe : space.and(site.condition, universe), classes);
   };
   const endBodySiteKeys = startAnalysisStage("bodySiteKeys");
@@ -150443,13 +152663,13 @@ function solveCelSites(input) {
     );
     return beneath2.filter((other) => !beneath2.some((outer) => outer.unionKeys.length < other.unionKeys.length && isAtOrAbove(outer.unionKeys, other.unionKeys))).map((other) => other.unionKeys);
   };
-  const stepReadClasses = (declaration, names, wit, carvedUnder) => {
+  const stepReadClasses = (declaration, names2, wit, carvedUnder) => {
     const projectStep = (object, unionKeys) => {
       const within5 = carvedUnder(unionKeys).map((keys) => keys.slice(unionKeys.length));
       return project(within5.length > 0 ? union.carve(object, within5, CARVED_PLACE) : object, wit);
     };
-    const reached = new Set(names);
-    const queue = [...names];
+    const reached = new Set(names2);
+    const queue = [...names2];
     const parts = [];
     const targets = [];
     const roots = [];
@@ -150751,18 +152971,18 @@ function solveCelSites(input) {
     if (id === void 0) valueIds.set(text3, id = valueIds.size);
     return textOf4([ordinal, id, preparation]);
   };
-  const withValueAt = (data2, at2, value2) => {
+  const withValueAt2 = (data2, at2, value2) => {
     if (value2 === void 0) return data2;
     if (at2.length === 0) return value2;
     if (data2 === null || typeof data2 !== "object") return data2;
     const [head2, ...rest] = at2;
     const copy = Array.isArray(data2) ? [...data2] : { ...data2 };
-    copy[head2] = withValueAt(copy[head2], rest, value2);
+    copy[head2] = withValueAt2(copy[head2], rest, value2);
     return copy;
   };
   const relationNode = (boundary, ordinal, prepared2, written2, preparation, domain) => {
     const here = valueAt19(written2, boundary.at);
-    const data2 = withValueAt(prepared2, boundary.at, boundary.reached ? withFill(here, boundary.reached.prefill) : here);
+    const data2 = withValueAt2(prepared2, boundary.at, boundary.reached ? withFill(here, boundary.reached.prefill) : here);
     return {
       kind: boundary.carve ? "carve" : "member",
       ref: boundary.ref,
@@ -151377,7 +153597,7 @@ function compareRank(a, b) {
   return 0;
 }
 function textFindings(inputs) {
-  const { union, parts, names, universe, base, rootModules, resolveDef, libraries } = inputs;
+  const { union, parts, names: names2, universe, base, rootModules, resolveDef, libraries } = inputs;
   const { space } = union;
   const present5 = (d) => d.condition !== FALSE && !d.unreachable;
   const all = [...union.declarations, ...union.views];
@@ -151469,7 +153689,7 @@ function textFindings(inputs) {
   const lookupsAt = (part, witness) => {
     let condition = TRUE;
     for (const lookup2 of part.lookups) {
-      const held2 = lookup2.locate ? names.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness) : names.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness);
+      const held2 = lookup2.locate ? names2.locateAt(lookup2.population, lookup2.name, lookup2.locate.fromModule, lookup2.locate.within, witness) : names2.inModuleAt(lookup2.population, lookup2.name, lookup2.inModule.module, lookup2.inModule.importPath, witness);
       condition = space.and(condition, held2.condition);
     }
     return condition;
@@ -151767,7 +153987,7 @@ function textFindings(inputs) {
     const appModule = scope.moduleOf(application);
     const importTargets = /* @__PURE__ */ new Map();
     for (const m of fixed) {
-      const target = m.metadata?.resolvedModuleName;
+      const target = m.metadata?.resolvedModule;
       if (m.kind === "Telo.Import" && typeof target === "string" && scope.moduleOf(m) === appModule) importTargets.set(String(m.metadata?.name), target);
     }
     const candidates = /* @__PURE__ */ new Map();
@@ -151961,7 +154181,7 @@ var UnionCallees = class {
     this.scope = scope;
     this.resolveDef = resolveDef;
     for (const m of fixedDocuments) {
-      const target = m.metadata?.resolvedModuleName;
+      const target = m.metadata?.resolvedModule;
       if (m.kind === "Telo.Import" && typeof target === "string") this.imports.set(`${scope.moduleOf(m)}\0${String(m.metadata?.name)}`, target);
     }
     for (const d of union.declarations) {
@@ -152065,7 +154285,7 @@ function shapeInstanceOf(id, within5, aliases, aliasesByModule) {
   const named2 = parseCanonicalTypeSchemaId(id);
   const shapeModule = named2?.moduleName;
   const metadata = within5.metadata ?? {};
-  if (within5.kind === "Telo.Import" && metadata.resolvedModuleName === shapeModule && typeof metadata.name === "string") {
+  if (within5.kind === "Telo.Import" && metadata.resolvedModule === shapeModule && typeof metadata.name === "string") {
     return importPathThrough(within5, metadata.name);
   }
   if (shapeModule === void 0 || shapeModule === metadata.module) return own2;
@@ -152339,7 +154559,7 @@ function readTemplatesOf(declarations, registry, choices, reached) {
 function reachedDefinitionsOf(declarations, registry, libraries) {
   const scope = registry._context();
   const entryModules = new Set(
-    declarations.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+    declarations.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
   );
   return reachedDefinitions(
     declarations,
@@ -152358,7 +154578,7 @@ function dependencyDefinitionPasses(manifests, scope, reached, templateBody) {
   const dependencies = manifests.filter((m) => m.kind === "Telo.Definition" && reached.has(m) && !reached.isOwn(m));
   if (dependencies.length === 0) return [];
   const { defs, aliases, aliasesByModule } = scope;
-  const rootModules = new Set(manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name));
+  const rootModules = new Set(manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m)));
   const out = [];
   if (templateBody) {
     for (const definition of dependencies) reportKeyCost({ kind: "pass-reading", pass: "templateBody", declaration: definition });
@@ -152581,8 +154801,8 @@ function kindDocumentFindingReportedElsewhere(issue) {
 }
 var viewReferenceNames = /* @__PURE__ */ new WeakMap();
 function referenceNamesOfView(view) {
-  let names = viewReferenceNames.get(view);
-  if (names) return names;
+  let names2 = viewReferenceNames.get(view);
+  if (names2) return names2;
   const found = /* @__PURE__ */ new Set();
   const visit4 = (value2) => {
     if (isRefSentinel(value2)) {
@@ -152598,8 +154818,8 @@ function referenceNamesOfView(view) {
     for (const field of Array.isArray(value2) ? value2 : Object.values(value2)) visit4(field);
   };
   visit4(view.manifest);
-  viewReferenceNames.set(view, names = found);
-  return names;
+  viewReferenceNames.set(view, names2 = found);
+  return names2;
 }
 function viewsByUpstreamOf(views) {
   const out = /* @__PURE__ */ new Map();
@@ -152964,7 +155184,10 @@ function registryKindScopes(registry, manifests) {
   return {
     aliases: ctx.aliases ?? new AliasResolver(),
     aliasesByModule: ctx.aliasesByModule ?? /* @__PURE__ */ new Map(),
-    rootModules: new Set(manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name))
+    rootModules: new Set(
+      manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m)).filter((m) => m !== void 0)
+    ),
+    moduleNameOf: (identity) => registry.moduleNameOf(identity)
   };
 }
 function asOwnFinding(diagnostic3) {
@@ -153413,6 +155636,7 @@ function referenceWalkOf(holder, scope) {
     definition: void 0,
     sites: [],
     scopeEntries: [],
+    scopeKindEntries: [],
     schemaFrom: []
   };
   visitManifest(
@@ -153424,6 +155648,7 @@ function referenceWalkOf(holder, scope) {
       },
       onScope: (e) => {
         for (const entry2 of e.scopeRefEntries) out.scopeEntries.push({ ...entry2, keys: parseKeys(entry2.path) });
+        for (const { path } of e.scopeKindEntries) out.scopeKindEntries.push({ keys: parseKeys(path) });
       },
       onRef: (e) => out.sites.push({ ...e, keys: parseKeys(e.concretePath) }),
       onSchemaFrom: (e) => out.schemaFrom.push({ ...e, keys: parseKeys(e.concretePath) })
@@ -153593,7 +155818,7 @@ function bodyInstances(region, anchors) {
 }
 function bodySiblingsOf(list6, module) {
   const items = Array.isArray(list6) ? list6 : [];
-  const names = [];
+  const names2 = [];
   const index = /* @__PURE__ */ new Map();
   const extracted = /* @__PURE__ */ new Set();
   let dynamic = false;
@@ -153604,11 +155829,11 @@ function bodySiblingsOf(list6, module) {
       if (name2 !== void 0) dynamic = true;
       return;
     }
-    names.push(name2);
+    names2.push(name2);
     if (!index.has(name2) && typeof item.kind === "string") index.set(name2, i);
     if (metadata.xTeloOrigin) extracted.add(name2);
   });
-  return { names, dynamic, entries: bodyEntryDeclarations({ resources: items }, module), index, extracted };
+  return { names: names2, dynamic, entries: bodyEntryDeclarations({ resources: items }, module), index, extracted };
 }
 function localReferenceNames(value2, every) {
   const out = [];
@@ -153650,9 +155875,9 @@ function bodySubjectReads(reads, subject, scope, siblings) {
     const out = [];
     const read2 = /* @__PURE__ */ new Map();
     const follow = (keys, reads2, transitive) => {
-      const names = localReferenceNames(valueAtKeys2(holder, keys), true);
-      for (const name2 of names) if (body2.index.has(name2)) readSibling(body2.index.get(name2), reads2, transitive);
-      if (names.some((name2) => !body2.index.has(name2))) out.push({ at: keys, hop: "named", reads: reads2, transitive });
+      const names2 = localReferenceNames(valueAtKeys2(holder, keys), true);
+      for (const name2 of names2) if (body2.index.has(name2)) readSibling(body2.index.get(name2), reads2, transitive);
+      if (names2.some((name2) => !body2.index.has(name2))) out.push({ at: keys, hop: "named", reads: reads2, transitive });
     };
     const readSibling = (index, reads2, transitive) => {
       let done = read2.get(reads2);
@@ -153679,10 +155904,10 @@ function bodySubjectReads(reads, subject, scope, siblings) {
     };
     for (const target of found.targets ?? []) {
       const where = at2(target.at);
-      const names = localReferenceNames(valueAtKeys2(holder, where), target.hop === "named");
-      const sibling = names.filter((name2) => body2.index.has(name2));
+      const names2 = localReferenceNames(valueAtKeys2(holder, where), target.hop === "named");
+      const sibling = names2.filter((name2) => body2.index.has(name2));
       for (const name2 of sibling) readSibling(body2.index.get(name2), target.reads, target.transitive);
-      if (target.hop === "named" ? names.length > sibling.length : sibling.length === 0) out.push({ ...target, at: where });
+      if (target.hop === "named" ? names2.length > sibling.length : sibling.length === 0) out.push({ ...target, at: where });
     }
     return {
       places: [...found.places.map(at2), ...places2],
@@ -153951,6 +156176,10 @@ function bodyStepInvokeAnchors(subject, scope) {
   for (const steps of stepBodiesOf(subject.entry, kindSchema)) {
     forEachStep(steps, kindSchema, (step, stepPath2) => {
       const value2 = step[steps.invokeField];
+      if (stepInvokeShapeProblem(value2)) {
+        out.push({ keys: [...parseKeys(stepPath2), steps.invokeField], present: [] });
+        return;
+      }
       if (!isRefSentinel(value2)) return;
       const target = refSentinelTarget2(value2);
       if (!target || target.alias && target.alias !== "Self") return;
@@ -153961,7 +156190,13 @@ function bodyStepInvokeAnchors(subject, scope) {
 }
 function bodyStepInvokeChecks(instance, { identity, value: value2, door }) {
   const subject = bodySubjectAt(identity, door.subject(), instance.anchor);
-  if (!subject || !isRefSentinel(value2)) return [];
+  if (!subject) return [];
+  const shape = stepInvokeShapeProblem(value2);
+  if (shape) {
+    const at2 = pathText(instance.anchor);
+    return [bodyFinding2(identity, door.rootModules, "INVALID_REFERENCE", `the step invoke at '${pathText(instance.anchor.slice(subject.prefix.length))}' on ${subject.label} ${shape}`, at2)];
+  }
+  if (!isRefSentinel(value2)) return [];
   const target = refSentinelTarget2(value2);
   if (!target || target.alias && target.alias !== "Self") return [];
   const siblings = bodySiblingsOf(door.place(["resources"]), subject.module);
@@ -153988,13 +156223,13 @@ function bodyComputedSlotChecks(instance, { identity, door }) {
   const inner = pathText(instance.anchor.slice(subject.prefix.length));
   const prefix = pathText(subject.prefix);
   const bindingsAt = bodyFactsOf.get(door.subject())?.bindingsAt;
-  return bodyComputedSlots(subject.entry, door).filter((slot) => slot.path === inner).filter((slot) => !(slot.tag === "cel" && isBindingForward(slot.source, bindingsAt?.(`${prefix}.${slot.path}`) ?? []))).map(
+  return bodyComputedSlots(subject.entry, door).filter((slot) => slot.path === inner).filter((slot) => !(slot.tag === "cel" && isBindingForward(slot.source, bindingsAt?.(joinConcretePath(prefix, slot.path)) ?? []))).map(
     (slot) => bodyFinding2(
       identity,
       door.rootModules,
       "REF_SLOT_COMPUTED",
       refSlotComputedReason(slot, { at: `on ${subject.label}`, forwardable: true }),
-      `${prefix}.${slot.path}`
+      joinConcretePath(prefix, slot.path)
     )
   );
 }
@@ -154179,6 +156414,7 @@ var RELATION_READERS = guardedReaders({
       const site = namedShapeReferenceSites(region.holder, scope.rootModules, scope).find(
         (each) => pathText(each.keys) === pathText(instance.anchor)
       );
+      if (site?.form === "writtenId") return { places: [] };
       return { places: [], scopes: true, ...site ? { shapes: [site.name] } : {} };
     },
     judge: (instance, { value: value2, door }) => {
@@ -154197,15 +156433,22 @@ var RELATION_READERS = guardedReaders({
       return found ? [{ diagnostic: stampedIn("namedShapeReferences", found), judgedAt: pathText(instance.anchor) }] : [];
     }
   },
-  // A scope entry written as a reference rather than declared inline.
+  // A scope entry written as a reference rather than declared inline, or
+  // declared with a kind that is not text.
   scopeEntries: {
-    instances: (region, scope) => referencesJudged(region.identity) ? uniqueAnchors(referenceWalkOf(region.holder, scope).scopeEntries.map((entry2) => entry2.keys), region) : [],
+    instances: (region, scope) => {
+      if (!referencesJudged(region.identity)) return [];
+      const walk7 = referenceWalkOf(region.holder, scope);
+      return uniqueAnchors([...walk7.scopeEntries, ...walk7.scopeKindEntries].map((entry2) => entry2.keys), region);
+    },
     reads: () => ({ places: [] }),
     judge: (instance, { identity, value: value2 }) => {
       reportConditionedPass("references");
       const path = pathText(instance.anchor);
-      const refName2 = isRefSentinel(value2) ? value2.source : String(value2?.name);
-      return scopeEntryDiagnostics(identityManifest(identity), [{ path, refName: refName2 }]).map((diagnostic3) => ({ diagnostic: stampedIn("references", diagnostic3), judgedAt: path }));
+      const found = writesNonTextKind(value2) ? scopeEntryKindDiagnostics(identityManifest(identity), [{ path, kind: value2.kind }]) : scopeEntryDiagnostics(identityManifest(identity), [
+        { path, refName: isRefSentinel(value2) ? value2.source : String(value2?.name) }
+      ]);
+      return found.map((diagnostic3) => ({ diagnostic: stampedIn("references", diagnostic3), judgedAt: path }));
     }
   },
   // What a kind's `x-telo-schema-from` expressions refuse whatever a resource
@@ -154865,28 +157108,28 @@ var RELATION_READERS = guardedReaders({
   ruleCalls: {
     instances: (region, scope) => {
       if (!RULE_DOCUMENTS.has(region.identity.kind) || !isEntryIdentity(region.identity, scope.rootModules)) return [];
-      const names = scope.moduleNames(region.identity);
+      const names2 = scope.moduleNames(region.identity);
       return uniqueAnchors(
-        ruleConditionsOf(region.holder).filter(({ sources }) => sources.some((source) => conditionModuleCalls(source, names).length > 0)).map(({ anchor }) => anchor),
+        ruleConditionsOf(region.holder).filter(({ sources }) => sources.some((source) => conditionModuleCalls(source, names2).length > 0)).map(({ anchor }) => anchor),
         region
       );
     },
     reads: (instance, region, scope) => {
-      const names = scope.moduleNames(region.identity);
+      const names2 = scope.moduleNames(region.identity);
       const sources = ruleExpressionSources(instance.anchor.at(-1), region.valueAt(instance.anchor));
-      return { places: [], calls: sources.flatMap((source) => conditionModuleCalls(source, names)) };
+      return { places: [], calls: sources.flatMap((source) => conditionModuleCalls(source, names2)) };
     },
     judge: (instance, { identity, value: value2, door }) => {
       const code = ruleConditionsOf(door.subject()).find((rule) => pathText(rule.anchor) === pathText(instance.anchor))?.code;
       if (!code) return [];
       const path = pathText(instance.anchor);
       const subject = door.subject();
-      const names = door.moduleNames(identity);
+      const names2 = door.moduleNames(identity);
       const flagsOf = (qualified) => door.callables.ofCall(subject, qualified);
       const message = instance.anchor.at(-1) === "message" ? readRuleMessage(value2) : void 0;
       const source = message ? void 0 : celSourceOf(value2);
       if (!message && !source) return [];
-      return (message ? messageCallRefusals(message, names, flagsOf) : conditionCallRefusals(source, names, flagsOf)).map(
+      return (message ? messageCallRefusals(message, names2, flagsOf) : conditionCallRefusals(source, names2, flagsOf)).map(
         (message2) => ({
           diagnostic: stampedIn("ruleAbsence", {
             severity: DiagnosticSeverity2.Error,
@@ -155350,7 +157593,7 @@ function templateTargetChecks(entry2, { identity, value: value2, door }) {
         identity,
         "TEMPLATE_TARGET_MISMATCH",
         `${path} does not satisfy ${printWrittenKind(targetKind, kindScopeOf(identity))}'s contract: ${issue.message}`,
-        issue.path ? `${path}.${issue.path}` : path,
+        joinConcretePath(path, issue.path),
         false,
         { text: path, mark: "" }
       )
@@ -155597,8 +157840,8 @@ function bindingsReadPerCall(m, definition, effectiveSchema, scopes, defs) {
   const governed = governedCelEvalSites(definition, defs, defs.shapeLookup);
   const own2 = celEvalSites(effectiveSchema, defs.shapeLookup);
   return scopes.some(
-    (scope) => concreteEvalPaths(m, scope.replace(/^\$\.?/, "")).some((segments) => {
-      const path = segments.map((segment2, i) => /^\d+$/.test(segment2) ? `[${segment2}]` : i === 0 ? segment2 : `.${segment2}`).join("");
+    (scope) => concreteEvalPaths(m, evalPathOfScope(scope) ?? scope).some((segments) => {
+      const path = concretePathOf(segments);
       return clockInScope(governed ? celEvalModeAt(governed, path) : void 0, own2, path);
     })
   );
@@ -155694,10 +157937,10 @@ function environmentRefusal(name2, scope, defs) {
   if (module === void 0) return `'${alias}' is no import of this module`;
   const canonical = scope.resolveEnvironment(name2);
   if (canonical !== void 0) {
-    return defs.environment(canonical) ? void 0 : `module '${module}' declares no 'Telo.CelEnvironment' named '${suffix}'`;
+    return defs.environment(canonical) ? void 0 : `module '${printedModuleName(module)}' declares no 'Telo.CelEnvironment' named '${suffix}'`;
   }
   const exported = scope.environmentsThrough(alias);
-  return `module '${module}' exports no environment of that name (${exported.length > 0 ? `it exports ${exported.map((each) => `'${each}'`).join(", ")}` : "it exports none"}; a library exports one through 'exports.resources')`;
+  return `module '${printedModuleName(module)}' exports no environment of that name (${exported.length > 0 ? `it exports ${exported.map((each) => `'${each}'`).join(", ")}` : "it exports none"}; a library exports one through 'exports.resources')`;
 }
 function accessorChainFieldsOf(holder, identity, scope, namedShape) {
   const { defs, aliases, aliasesByModule, rootModules } = scope;
@@ -155813,16 +158056,8 @@ function celLeavesOf(holder, at2, sites) {
   visit4(holder, []);
   return out;
 }
-var validationSchemas = /* @__PURE__ */ new WeakMap();
 function validationSchemaOfDefinition(definition, scope) {
-  const author = authorSchemaOf(definition, scope);
-  let known = validationSchemas.get(author);
-  if (!known) {
-    const admitted = author.additionalProperties === false ? { ...author, properties: { kind: { type: "string" }, metadata: { type: "object" }, ...author.properties } } : author;
-    known = admitted !== author && isFrozenSchema(author) ? frozenSchemaCopy(admitted) : admitted;
-    validationSchemas.set(author, known);
-  }
-  return known;
+  return validationSchemaOf(authorSchemaOf(definition, scope));
 }
 function slotFitReads(identity, leaf, holder, scope, namedShape = (ref) => scope.defs.schemaForId(ref)) {
   const { defs, aliases, aliasesByModule } = scope;
@@ -156155,7 +158390,7 @@ function nestedInlineChecks(instance, { identity, value: value2, door }) {
 function browserEntriesIn(types, m, rootModules) {
   const module = m.metadata?.module;
   const doc = types.moduleDocuments().find(
-    (candidate) => module === void 0 ? rootModules.has(candidate.metadata?.name) : candidate.metadata?.name === module
+    (candidate) => module === void 0 ? rootModules.has(moduleIdentityOfDocument(candidate)) : moduleIdentityOfDocument(candidate) === module
   );
   return doc ? readBrowserEntries(doc).entries : [];
 }
@@ -156540,7 +158775,7 @@ function ruleIssueDiagnostic(issue) {
 function isExecutableKind(kind, defs, aliases) {
   const capability = defs.effectiveKind(aliases.resolveKind(kind) ?? kind)?.capability;
   if (!capability) return true;
-  if (capabilityExtendsExecutable(capability, defs)) return true;
+  if (isExecutableCapability(capability)) return true;
   return !NO_ENTRY_POINT_CAPABILITIES.has(capability);
 }
 var NO_ENTRY_POINT_CAPABILITIES = /* @__PURE__ */ new Set([
@@ -156574,6 +158809,13 @@ function stepInvokePlaces(holder, defs, aliases) {
   }
   return out;
 }
+function stepInvokeShapeProblem(value2) {
+  if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return void 0;
+  if (isTaggedSentinel(value2) || isExpansionSentinel(value2) || isResolvedReference(value2)) return void 0;
+  const kind = value2.kind;
+  if (typeof kind === "string") return void 0;
+  return "must be `!ref <name>` or an inline declaration `{ kind: <Kind>, \u2026 }`; it is " + (writesNonTextKind(value2) ? `a mapping whose 'kind' is ${describeValue2(kind)}.` : "a mapping with no 'kind'.");
+}
 function stepInvokeFindings(holder, value2, path, door) {
   const { defs, aliases } = door;
   const resource = { kind: holder.kind, name: holder.metadata?.name };
@@ -156594,7 +158836,7 @@ function stepInvokeFindings(holder, value2, path, door) {
       }
       return found(
         "UNRESOLVED_REFERENCE",
-        `${printedKindOf(holder)}/${resource.name}: step invoke at '${path}' \u2192 '${refName2}' is not an exported instance of module '${module ?? aliasPrefix}' (reference a declared instance, not a kind)`
+        `${printedKindOf(holder)}/${resource.name}: step invoke at '${path}' \u2192 '${refName2}' is not an exported instance of module '${module === void 0 ? aliasPrefix : printedModuleName(module)}' (reference a declared instance, not a kind)`
       );
     }
     const localName2 = aliasPrefix === "Self" ? refName2.slice(dot + 1) : refName2;
@@ -156604,6 +158846,10 @@ function stepInvokeFindings(holder, value2, path, door) {
     return found("UNRESOLVED_REFERENCE", `${printedKindOf(holder)}/${resource.name}: step invoke at '${path}' \u2192 resource '${localName2}' not found`);
   }
   if (!value2 || typeof value2 !== "object" || Array.isArray(value2)) return [];
+  const shape = stepInvokeShapeProblem(value2);
+  if (shape) {
+    return found("INVALID_REFERENCE", `${printedKindOf(holder)}/${resource.name}: the step invoke at '${path}' ${shape}`);
+  }
   const kind = value2.kind;
   if (typeof kind !== "string" || isExecutableKind(kind, defs, aliases)) return [];
   const capability = defs.effectiveKind(aliases.resolveKind(kind) ?? kind)?.capability;
@@ -156697,7 +158943,7 @@ function declaredCelSlots(data2, raw, path, base, external) {
       const schemas3 = memberSlotSchemas(members2);
       for (const [k, v] of Object.entries(data2)) {
         if (!schemas3[k]) continue;
-        slots.push(...declaredCelSlots(v, schemas3[k], path ? `${path}.${k}` : k, schemas3[k], external));
+        slots.push(...declaredCelSlots(v, schemas3[k], appendConcreteKey(path, k), schemas3[k], external));
       }
       return slots;
     }
@@ -156709,7 +158955,7 @@ function declaredCelSlots(data2, raw, path, base, external) {
       slots.push(
         ...childSlots(
           v,
-          path ? `${path}.${k}` : k,
+          appendConcreteKey(path, k),
           (conjunct) => [
             conjunct.schema.properties?.[k],
             ...Object.entries(isSchemaNode4(conjunct.schema.patternProperties) ? conjunct.schema.patternProperties : {}).filter(([source]) => schemaPatternRefusal(source, "u") === void 0 && schemaPattern(source, "u").test(k)).map(([, schema5]) => schema5)
@@ -156722,9 +158968,9 @@ function declaredCelSlots(data2, raw, path, base, external) {
   return slots;
 }
 function writtenBodyEntryPlace(definition, path) {
-  const keys = parseKeys(path);
+  const keys = parseConcretePath(path);
   const entries2 = definition.resources;
-  if (keys[0] !== "resources" || typeof keys[1] !== "number" || !Array.isArray(entries2)) return void 0;
+  if (!keys || keys[0] !== "resources" || typeof keys[1] !== "number" || !Array.isArray(entries2)) return void 0;
   let node = entries2[keys[1]];
   let at2 = 2;
   let entry2;
@@ -156863,7 +159109,8 @@ var StaticAnalyzer = class {
     const scopes = {
       aliases: registered.aliases,
       aliasesByModule: registered.aliasesByModule,
-      rootModules: registration.rootModules
+      rootModules: registration.rootModules,
+      moduleNameOf: (identity) => registration.registry.moduleNameOf(identity)
     };
     try {
       const found = withKindScopes(scopes, () => this.analyzeFindings(manifests, options, registration, zoneExportCache));
@@ -156975,7 +159222,7 @@ var StaticAnalyzer = class {
     const scopeRegistry = read2.registry;
     const scope = scopeRegistry._context();
     const entryModules = new Set(
-      declarations.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+      declarations.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
     );
     const isOwnDefinition = (m) => isEntryOwned(m, entryModules);
     const { reached, templates, space } = inAnalysisStage("definitions", () => {
@@ -157286,7 +159533,7 @@ var StaticAnalyzer = class {
       let callGraphOfTables;
       let consumerPass;
       const passTables = solution ? (() => {
-        const { defs, aliases, aliasesByModule, rootModules, names, parts } = keySetup;
+        const { defs, aliases, aliasesByModule, rootModules, names: names2, parts } = keySetup;
         reportConditionedPass("duplicateNames");
         reportConditionedPass("unusedDeclarations");
         reportConditionedPass("sinkAttachment");
@@ -157328,7 +159575,7 @@ var StaticAnalyzer = class {
         );
         const callGraph = callGraphOfTables = inAnalysisStage("callGraph", () => conditionedCallGraph({
           union,
-          names,
+          names: names2,
           defs,
           aliases,
           aliasesByModule,
@@ -157403,14 +159650,14 @@ var StaticAnalyzer = class {
           deadBranches: choices.unreachable
         });
         const application = union.declarations.find(
-          (d) => (d.manifest.kind === "Telo.Application" || d.manifest.kind === "Telo.Library") && rootModules.has(d.manifest.metadata?.module ?? d.manifest.metadata?.name)
+          (d) => (d.manifest.kind === "Telo.Application" || d.manifest.kind === "Telo.Library") && rootModules.has(moduleIdentityOfDocument(d.manifest))
         );
         const bootGraphs = inAnalysisStage("bootGraph", () => {
           const exported = importedExportDeclarations(listRequests(unionManifests), aliases);
           return liftedBootGraphs({
             union,
             graph: withConditionedBodyDispatchEdges(callGraph, union),
-            names,
+            names: names2,
             application,
             moduleDocuments: options?.moduleDocuments,
             defs,
@@ -157457,7 +159704,7 @@ var StaticAnalyzer = class {
           callableData: inAnalysisStage("pass:callableData", () => callableDataPass({
             union,
             graph: callGraph,
-            names,
+            names: names2,
             defs,
             aliases,
             aliasesByModule,
@@ -157579,11 +159826,11 @@ var StaticAnalyzer = class {
           observedStateDeclarations: inAnalysisStage("pass:observedStateDeclarations", () => observedStateDeclarationFindings(manifests)),
           duplicateNames: inAnalysisStage("pass:duplicateNames", () => duplicateNameFindings(union, this.order)),
           unusedDeclarations: inAnalysisStage("pass:unusedDeclarations", () => unusedDeclarationFindings(manifests)),
-          sinkAttachment: inAnalysisStage("pass:sinkAttachment", () => sinkAttachmentFindings(union, names, defs, aliases, aliasesByModule, rootModules)),
+          sinkAttachment: inAnalysisStage("pass:sinkAttachment", () => sinkAttachmentFindings(union, names2, defs, aliases, aliasesByModule, rootModules)),
           markReach: inAnalysisStage("pass:markReach", () => markReachFindings({
             union,
             parts,
-            names,
+            names: names2,
             universe,
             rootModules,
             bodyUnits,
@@ -157594,7 +159841,7 @@ var StaticAnalyzer = class {
           cycles: inAnalysisStage("pass:cycles", () => cycleFindings({
             graph: callGraph,
             union,
-            names,
+            names: names2,
             defs,
             aliases,
             aliasesByModule,
@@ -157607,7 +159854,7 @@ var StaticAnalyzer = class {
             graph: withConditionedTemplateDispatchEdges(callGraph, union),
             shownAs: conditionedViewShownAs(union),
             union,
-            names,
+            names: names2,
             defs,
             aliases,
             aliasesByModule,
@@ -157631,7 +159878,7 @@ var StaticAnalyzer = class {
           })),
           resourceInputs: inAnalysisStage("pass:resourceInputs", () => resourceInputFindings({
             union,
-            names,
+            names: names2,
             parts,
             defs,
             aliases,
@@ -157700,6 +159947,10 @@ var StaticAnalyzer = class {
               applicationNeedsFeed: (kind) => {
                 const definition = defs.resolve(kind);
                 return definition ? readApplicationSourceSlot(defs.effectiveSchemaOf(definition))?.feeds.needs : void 0;
+              },
+              runsApplication: (kind) => {
+                const definition = defs.resolve(kind);
+                return definition ? readApplicationSourceSlot(defs.effectiveSchemaOf(definition)) !== void 0 : false;
               }
             },
             libraries: options?.moduleDocuments ?? [],
@@ -157709,7 +159960,7 @@ var StaticAnalyzer = class {
           texts: inAnalysisStage("pass:texts", () => textFindings({
             union,
             parts,
-            names,
+            names: names2,
             universe,
             bodyUnits,
             base: baseWorld,
@@ -158282,7 +160533,7 @@ var StaticAnalyzer = class {
     const aliases = ctx.aliases;
     const aliasesByModule = ctx.aliasesByModule ?? /* @__PURE__ */ new Map();
     const rootModules = new Set(
-      union.declarations.filter((d) => isModuleKind(d.manifest.kind)).map((d) => d.manifest.metadata?.name)
+      union.declarations.filter((d) => isModuleKind(d.manifest.kind)).map((d) => moduleIdentityOfDocument(d.manifest))
     );
     const { space } = union;
     const runs = /* @__PURE__ */ new Map();
@@ -158350,14 +160601,14 @@ var StaticAnalyzer = class {
     const { space } = union;
     const manifests = union.declarations.map((d) => d.manifest);
     const rootModules = new Set(
-      manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+      manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
     );
     const shapes = viewShapeLookup(
       { defs, aliases, aliasesByModule, rootModules },
       () => namedShapesAmong(union.declarations.map((d) => everyOptionOf(d.manifest)), defs, aliases, aliasesByModule),
       { moduleDocuments: libraries }
     );
-    const names = new ConditionedNameIndex(union);
+    const names2 = new ConditionedNameIndex(union);
     const declared2 = new Map(union.declarations.map((d) => [d.manifest, d]));
     const nestedDeclared = new Map(nested3.map((d) => [d.manifest, d]));
     const moduleOfManifest3 = (m) => {
@@ -158372,7 +160623,7 @@ var StaticAnalyzer = class {
       if (target.alias !== void 0 && target.alias !== "Self" && module === void 0) {
         return [{ declaration: void 0, holding: EVERYWHERE }];
       }
-      const outcomes = module === void 0 ? names.locate("local", target.name, moduleOfManifest3(holder), within5) : names.inModule("exported", target.name, module, importPathThrough(holder, target.alias));
+      const outcomes = module === void 0 ? names2.locate("local", target.name, moduleOfManifest3(holder), within5) : names2.inModule("exported", target.name, module, importPathThrough(holder, target.alias));
       return outcomes.map(({ outcome, condition }) => {
         const declaration = declarationOf(outcome);
         const path = (declaration && declared2.get(declaration)?.path) ?? [];
@@ -158437,7 +160688,7 @@ var StaticAnalyzer = class {
             const key3 = `${module}\0${name2}`;
             let found = supplied.get(key3);
             if (!found) {
-              found = names.locate("local", name2, module, void 0).flatMap(({ outcome, condition }) => {
+              found = names2.locate("local", name2, module, void 0).flatMap(({ outcome, condition }) => {
                 const declaration = declarationOf(outcome);
                 return declaration ? [{ declaration, holding: { condition, path: declared2.get(declaration)?.path ?? [] } }] : [];
               });
@@ -158532,7 +160783,7 @@ var StaticAnalyzer = class {
     const { space } = union;
     const manifests = union.declarations.map((d) => d.manifest);
     const rootModules = new Set(
-      manifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+      manifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
     );
     const { shapes, targetsOf, expandLifted, expandLibraries } = this.liftedConsumerReaders(union, registry, valueOutcomes, nested3, libraries);
     const sites = /* @__PURE__ */ new WeakMap();
@@ -158693,7 +160944,7 @@ var StaticAnalyzer = class {
     if (dependencyTemplated) {
       const ctx = registry._context();
       const rootModules = new Set(
-        may.declarations.filter((d) => isModuleKind(d.manifest.kind)).map((d) => d.manifest.metadata?.name)
+        may.declarations.filter((d) => isModuleKind(d.manifest.kind)).map((d) => moduleIdentityOfDocument(d.manifest))
       );
       const scoped = scopedImportIndex(
         may.declarations,
@@ -158710,9 +160961,9 @@ var StaticAnalyzer = class {
     const declarations = manifests.filter((m) => !isExpansionSentinel(m));
     const rootModules = /* @__PURE__ */ new Set();
     for (const m of declarations) {
-      if (isModuleKind(m.kind) && m.metadata?.name) rootModules.add(m.metadata.name);
+      if (isModuleKind(m.kind) && moduleIdentityOfDocument(m)) rootModules.add(moduleIdentityOfDocument(m));
     }
-    const names = new ConditionedNameIndex(union);
+    const names2 = new ConditionedNameIndex(union);
     const cuts = (declaration) => parts.holdsCutPoint(declaration);
     let kept;
     let whole;
@@ -158750,7 +161001,7 @@ var StaticAnalyzer = class {
     };
     const parts = new KeyParts({
       union,
-      names,
+      names: names2,
       careAt,
       defs,
       aliases,
@@ -158775,7 +161026,7 @@ var StaticAnalyzer = class {
       union,
       views: new Set(union.views),
       viewsByUpstream: viewsByUpstreamOf(union.views),
-      names,
+      names: names2,
       careAt,
       moduleDocumentsVary: union.declarations.some(
         (d) => isModuleKind(d.manifest.kind) && Object.entries(d.manifest).some(([key3, field]) => key3 !== "targets" && holdsChoice(field))
@@ -158848,21 +161099,21 @@ var StaticAnalyzer = class {
     return withKeyOpen(() => this.normalizeKeyIn(...args));
   }
   normalizeKeyIn(setup, scope, selection, views, regions = [], ownRegion, byName2 = /* @__PURE__ */ new Map(), wholeByName = /* @__PURE__ */ new Map()) {
-    const { defs, aliases, aliasesByModule, rootModules, options, parts: cache } = setup;
+    const { defs, aliases, aliasesByModule, rootModules, options, parts: cache2 } = setup;
     const { witness } = scope;
-    const shared = cache.sharedLayer(witness);
+    const shared = cache2.sharedLayer(witness);
     if (observingKeyCosts()) {
       const varying = [...setup.union.declarations, ...setup.union.views].filter(
-        (declaration) => cache.presentAt(declaration, witness) && !scope.care.invariant.has(declaration)
+        (declaration) => cache2.presentAt(declaration, witness) && !scope.care.invariant.has(declaration)
       );
       reportKeyCost({ kind: "varying", live: !witness.forcing, declarations: varying.length });
     }
     const selected = /* @__PURE__ */ new Set();
     for (const each of [selection, shared.dependent]) {
-      for (const declaration of each) if (cache.presentAt(declaration, witness)) selected.add(declaration);
+      for (const declaration of each) if (cache2.presentAt(declaration, witness)) selected.add(declaration);
     }
-    for (const declaration of cache.touchedDefinitions(witness)) {
-      if (shared.templated.has(declaration) && cache.presentAt(declaration, witness)) selected.add(declaration);
+    for (const declaration of cache2.touchedDefinitions(witness)) {
+      if (shared.templated.has(declaration) && cache2.presentAt(declaration, witness)) selected.add(declaration);
     }
     if (ownRegion && !regions.includes(ownRegion)) {
       throw new Error(`internal: the region of own-check site ${scope.site} is not among the regions its key normalizes.`);
@@ -158870,19 +161121,19 @@ var StaticAnalyzer = class {
     const byNameParts = [];
     let byNameExtent = 0;
     for (const [declaration, roots] of byName2) {
-      if (selected.has(declaration) || !cache.presentAt(declaration, witness)) continue;
+      if (selected.has(declaration) || !cache2.presentAt(declaration, witness)) continue;
       if (scope.care.invariant.has(declaration)) {
         selected.add(declaration);
         continue;
       }
-      byNameParts.push(cache.regionsAt(declaration, roots, witness));
-      if (observingKeyCosts()) byNameExtent += cache.extentAt(declaration, roots, witness);
+      byNameParts.push(cache2.regionsAt(declaration, roots, witness));
+      if (observingKeyCosts()) byNameExtent += cache2.extentAt(declaration, roots, witness);
     }
     const held2 = byNameParts.length === 0 ? regions : [...regions, ...byNameParts];
     if (scope.own && !selected.has(scope.own)) {
       throw new Error(`internal: the declaration of CEL site ${scope.site} is absent where its key is read.`);
     }
-    const parts = [...selected].map((declaration) => cache.partAt(declaration, witness));
+    const parts = [...selected].map((declaration) => cache2.partAt(declaration, witness));
     const hidden = /* @__PURE__ */ new Set();
     for (const part of parts) {
       const held3 = shared.templated.get(part.declaration);
@@ -159091,13 +161342,13 @@ var StaticAnalyzer = class {
    *  the union's, held as parts; none is built here. */
   reportsObservedStateAt(setup, present5, witness) {
     const presentSet = new Set(present5);
-    const names = new Set(present5.map((d) => d.manifest.metadata?.name).filter((n) => typeof n === "string"));
+    const names2 = new Set(present5.map((d) => d.manifest.metadata?.name).filter((n) => typeof n === "string"));
     const scope = {
       site: "(whether any declaration reports observed state)",
       union: setup.union,
       names: setup.names,
       witness,
-      coverage: { names, wholeReads: /* @__PURE__ */ new Map(), named: /* @__PURE__ */ new Set(), outcomes: /* @__PURE__ */ new Set(), parts: /* @__PURE__ */ new Map(), referrers: /* @__PURE__ */ new Set(), presence: false },
+      coverage: { names: names2, wholeReads: /* @__PURE__ */ new Map(), named: /* @__PURE__ */ new Set(), outcomes: /* @__PURE__ */ new Set(), parts: /* @__PURE__ */ new Map(), referrers: /* @__PURE__ */ new Set(), presence: false },
       care: setup.careAt(witness)
     };
     const normalized = this.normalizeKey(setup, scope, [...presentSet, ...setup.kindsAndImports], "none");
@@ -159260,9 +161511,9 @@ var StaticAnalyzer = class {
     }
     const diagnostics = normalized.placed(found);
     for (const { engine, source, module } of expressions) {
-      const names = moduleCallNamesOf(moduleCallNames3, module);
+      const names2 = moduleCallNamesOf(moduleCallNames3, module);
       for (const expression of readSourcesOf(engine, source)) {
-        const parsed2 = parseCelSource(expression, names);
+        const parsed2 = parseCelSource(expression, names2);
         if (!parsed2) continue;
         for (const call2 of qualifiedCallsOf(parsed2.root)) {
           const callee = call2.slice(call2.indexOf(".") + 1);
@@ -160574,7 +162825,7 @@ var StaticAnalyzer = class {
       const registered = module ? defs.resolve(`${module}.${declarer.metadata?.name}`) : void 0;
       const parent = registered ? resolveParent(registered, (k) => defs.resolve(k)) : void 0;
       if (!parent) return { resource, referrer };
-      const kindOf4 = (d) => d.metadata?.module ? `${d.metadata.module}.${d.metadata.name}` : d.metadata?.name;
+      const kindOf4 = (d) => d.metadata?.module ? canonicalKindName(`${d.metadata.module}.${d.metadata.name}`) : d.metadata?.name;
       for (const { declarer: ancestor, rules } of declaredResourceRules(parent, (k) => defs.resolve(k))) {
         for (const rule of rules) resource.set(rule.code, kindOf4(ancestor));
       }
@@ -160851,7 +163102,7 @@ var StaticAnalyzer = class {
         const shape = namedShapeOf(m);
         if (!shape) return [];
         const written3 = shapeSchemaWithCanonicalKinds(m.schema, shape.scope);
-        const schema4 = canonical ? canonicalShapeSchema(written3, shape.ownModule, (alias, name2) => shape.scope.declaringModule(alias, name2)) : written3;
+        const schema4 = canonical ? canonicalShapeSchema(written3, shape.ownModule, shape.scope) : written3;
         return [{ m, shape, schema: schema4 }];
       });
       const folded = foldedNamedShapes([
@@ -161929,6 +164180,10 @@ var StaticAnalyzer = class {
         (kind) => {
           const definition = defs.resolve(kind);
           return definition ? readApplicationSourceSlot(defs.effectiveSchemaOf(definition))?.feeds.needs : void 0;
+        },
+        (kind) => {
+          const definition = defs.resolve(kind);
+          return definition ? readApplicationSourceSlot(defs.effectiveSchemaOf(definition)) !== void 0 : false;
         }
       )
     );
@@ -162146,11 +164401,11 @@ var StaticAnalyzer = class {
     const documents = manifests.filter(isExpansionSentinel);
     const declarations = manifests.filter((m) => !isExpansionSentinel(m));
     const positions = readExpansionSites(declarations, documents, ctx.definitions, ctx.aliases, ctx.aliasesByModule);
-    const library = declarations.find((m) => isModuleKind(m.kind))?.metadata?.name;
+    const library = moduleIdentityOfDocument(declarations.find((m) => isModuleKind(m.kind)));
     const ownFiles = new Set(manifests.map((m) => m.metadata?.source));
     const moduleOf22 = (m) => m.metadata?.module;
     const dependencies = related.filter(
-      (m) => m.kind === "Telo.Import" ? moduleOf22(m) === library && typeof m.metadata.resolvedModuleName === "string" : moduleOf22(m) !== library && !isModuleKind(m.kind)
+      (m) => m.kind === "Telo.Import" ? moduleOf22(m) === library && typeof m.metadata.resolvedModule === "string" : moduleOf22(m) !== library && !isModuleKind(m.kind)
     );
     const set2 = [...declarations, ...dependencies.filter((m) => !isExpansionSentinel(m))];
     const choices = readChoices(
@@ -162321,7 +164576,7 @@ function templateScope(doc) {
   };
 }
 function resolveModuleReferences(mod, source) {
-  const moduleName2 = moduleNameOf(mod);
+  const moduleName = moduleNameOf(mod);
   const topLevel2 = [];
   for (const file of filesOf(mod)) {
     file.manifests.forEach((doc, document) => {
@@ -162331,31 +164586,31 @@ function resolveModuleReferences(mod, source) {
       topLevel2.push({ name: name2, topLevel: true, file, document });
     });
   }
-  const reading3 = { nameOf: (d) => d.name, moduleOf: () => moduleName2 };
-  const names = new ScopedNameResolver(topLevel2, reading3);
+  const reading3 = { nameOf: (d) => d.name, moduleOf: () => moduleName };
+  const names2 = new ScopedNameResolver(topLevel2, reading3);
   const out = [];
   const scopesOf = (obj) => {
     if (isKindDocument2(obj)) return [templateScope(obj)];
     const identity = typeof obj.kind === "string" ? source.kindIdentity(obj.kind) : void 0;
     if (!identity) return [];
-    const resource = { kind: `${identity.moduleName}.${identity.name}` };
+    const resource = { kind: `${identity.module}.${identity.name}` };
     return declaredScopes(source.defs.referenceSites(resource, void 0, void 0, obj, source.shapeLookup));
   };
   const holderFor = (file, document, obj, address) => {
     const scopes = scopesOf(obj);
     for (const scope of scopes) {
       const members2 = scopeMembers(scope).map((m) => ({ name: m.metadata.name, topLevel: false, file, document }));
-      names.declareScope({ holder: address, field: scope.path }, members2);
+      names2.declareScope({ holder: address, field: scope.path }, members2);
     }
     return { address, scopes };
   };
   const walk7 = (file, document, value2, path, holder, keys) => {
     const ref = refSentinelTarget2(value2);
     if (ref) {
-      const own2 = ref.alias === void 0 || ref.alias === "Self" || ref.alias === moduleName2;
+      const own2 = ref.alias === void 0 || ref.alias === "Self" || ref.alias === moduleName;
       if (own2) {
         const within5 = holder ? scopeSiteAt(holder.address, holder.scopes, keys) : void 0;
-        out.push({ file, document, path, written: value2, name: ref.name, target: names.resolve(ref.name, moduleName2, within5) });
+        out.push({ file, document, path, written: value2, name: ref.name, target: names2.resolve(ref.name, moduleName, within5) });
       }
       return;
     }
@@ -162372,7 +164627,7 @@ function resolveModuleReferences(mod, source) {
     if (typeof obj.kind === "string" && (holder || path.length === 0)) {
       const doc = path.length === 0;
       const name2 = obj.metadata?.name;
-      const address = doc ? scopeAddress(moduleName2, typeof name2 === "string" ? name2 : `${file.source}#${document}`) : nestedAddress(holder, keys, obj);
+      const address = doc ? scopeAddress(moduleName, typeof name2 === "string" ? name2 : `${file.source}#${document}`) : nestedAddress(holder, keys, obj);
       const inner = holderFor(file, document, obj, address);
       for (const [key3, child] of Object.entries(obj)) walk7(file, document, child, [...path, key3], inner, [key3]);
       return;
@@ -162659,9 +164914,11 @@ function migratingLibraries(graph) {
     const doc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
     const migrations = readLibraryMigrations(doc);
     const name2 = moduleNameOf(mod);
-    if (!name2 || migrations.length === 0) continue;
-    out.set(name2, {
+    const identity = moduleIdentityOf(graph, mod);
+    if (!name2 || !identity || migrations.length === 0) continue;
+    out.set(identity, {
       name: name2,
+      identity,
       source: mod.owner.source,
       requested: mod.owner.requestedUrl,
       migrations: [...migrations].sort((a, b) => a.code < b.code ? -1 : a.code > b.code ? 1 : 0)
@@ -162796,7 +165053,7 @@ var ModuleStage = class {
     if (this.shapes.has(id)) return this.shapes.get(id) ?? void 0;
     this.shapes.set(id, null);
     const parsed2 = parseCanonicalTypeSchemaId(id);
-    const mod = parsed2 ? [...this.graph.modules.values()].find((m) => moduleNameOf(m) === parsed2.moduleName) : void 0;
+    const mod = parsed2 ? [...this.graph.modules.values()].find((m) => moduleIdentityOf(this.graph, m) === parsed2.moduleName) : void 0;
     const doc = mod ? filesOf(mod).flatMap((f2) => f2.manifests).find((m) => m?.metadata?.name === parsed2.typeName && this.declaresShape(m, mod)) : void 0;
     const schema4 = doc?.schema;
     if (!mod || !schema4 || typeof schema4 !== "object") return void 0;
@@ -162807,12 +165064,17 @@ var ModuleStage = class {
       for (const [key3, child] of Object.entries(node)) {
         const parts = key3 === "$ref" && typeof child === "string" ? schemaReferenceParts(child) : void 0;
         const ref = parts?.shape !== void 0 ? parseTeloTypeRef(parts.shape) : null;
+        const written2 = parts?.shape !== void 0 && !ref ? parseCanonicalTypeSchemaId(parts.shape) : null;
+        const pointer2 = parts && parts.pointer !== "#" ? parts.pointer : "";
         if (ref) {
           const own2 = ref.authority === "Self" || ref.authority === moduleNameOf(mod);
           const target = own2 ? mod : exportOwner(this.graph, mod, ref.authority, ref.typeName);
-          const name2 = target ? moduleNameOf(target) : void 0;
-          const pointer2 = parts.pointer === "#" ? "" : parts.pointer;
+          const name2 = target ? moduleIdentityOf(this.graph, target) : void 0;
           out[key3] = name2 ? `${canonicalTypeSchemaId(name2, ref.typeName)}${pointer2}` : child;
+        } else if (written2) {
+          const graph = loadedWrittenModules(this.graph);
+          const name2 = writtenModuleIdentity(writtenModuleOf(written2.moduleName, graph.keyOf(mod.owner.source), graph.graph));
+          out[key3] = name2 ? `${canonicalTypeSchemaId(name2, written2.typeName)}${pointer2}` : child;
         } else out[key3] = canonical(child);
       }
       return out;
@@ -162827,8 +165089,8 @@ var ModuleStage = class {
       const name2 = typeRef ? typeRef.typeName : dot > 0 ? written2.slice(dot + 1) : written2;
       const own2 = alias === void 0 || alias === "Self" || alias === moduleNameOf(mod);
       const target = own2 ? mod : exportOwner(this.graph, mod, alias, name2);
-      const moduleName2 = target ? moduleNameOf(target) : void 0;
-      return moduleName2 ? canonicalTypeSchemaId(moduleName2, name2) : void 0;
+      const module = target ? moduleIdentityOf(this.graph, target) : void 0;
+      return module ? canonicalTypeSchemaId(module, name2) : void 0;
     };
     const read2 = foldTypeExtends(canonical(schema4), doc.extends, (parent) => {
       const parent_ = parentId(parent);
@@ -162892,7 +165154,7 @@ var ModuleStage = class {
   removed = /* @__PURE__ */ new Map();
   /** Whether `library` declares the type `name`: a kind or a named shape. */
   declares(library, name2) {
-    return this.defs.resolve(`${library.name}.${name2}`) !== void 0 || this.namedShape(canonicalTypeSchemaId(library.name, name2)) !== void 0;
+    return this.defs.resolve(`${library.identity}.${name2}`) !== void 0 || this.namedShape(canonicalTypeSchemaId(library.identity, name2)) !== void 0;
   }
   /** The types `library`'s rules rewrite as removed kinds. */
   removedKinds(library) {
@@ -162920,30 +165182,31 @@ var ModuleStage = class {
     if (typeof doc.kind !== "string") return false;
     if (doc.kind === "Telo.JsonSchema") return true;
     const identity = this.kindIdentity(doc.kind, mod);
-    const definition = identity ? this.defs.resolve(`${identity.moduleName}.${identity.name}`) : void 0;
+    const definition = identity ? this.defs.resolve(`${identity.module}.${identity.name}`) : void 0;
     return inheritedCapability(definition, (k) => this.defs.resolve(k)) === "Telo.Type";
   }
   /** The canonical identity of a kind as written in `mod` (this module by default). */
   kindIdentity(written2, mod = this.mod) {
-    if (written2.startsWith("Telo.")) return { moduleName: "Telo", name: written2.slice("Telo.".length) };
+    if (written2.startsWith("Telo.")) return { module: "Telo", name: written2.slice("Telo.".length) };
     const found = kindDocumentIn(this.graph, mod, written2);
     if (found && typeof found.doc.metadata?.name === "string") {
-      return { moduleName: found.moduleName, name: found.doc.metadata.name };
+      const module2 = moduleIdentityOf(this.graph, found.module);
+      return module2 ? { module: module2, name: found.doc.metadata.name } : void 0;
     }
     const dot = written2.indexOf(".");
     if (dot <= 0) return void 0;
     const prefix = written2.slice(0, dot);
     const own2 = prefix === "Self" || prefix === moduleNameOf(mod);
     const target = own2 ? mod : importTarget(this.graph, mod, prefix);
-    const moduleName2 = target ? moduleNameOf(target) : void 0;
-    return moduleName2 ? { moduleName: moduleName2, name: written2.slice(dot + 1) } : void 0;
+    const module = target ? moduleIdentityOf(this.graph, target) : void 0;
+    return module ? { module, name: written2.slice(dot + 1) } : void 0;
   }
   /** A type's current schema: a kind's effective schema, or a named shape's. */
   schemaOf(target) {
-    const key3 = `${target.moduleName}.${target.name}`;
+    const key3 = `${target.module}.${target.name}`;
     if (!this.schemaCache.has(key3)) {
       const definition = this.defs.resolve(key3);
-      const schema4 = definition ? this.defs.effectiveSchemaOf(definition) : this.namedShape(canonicalTypeSchemaId(target.moduleName, target.name));
+      const schema4 = definition ? this.defs.effectiveSchemaOf(definition) : this.namedShape(canonicalTypeSchemaId(target.module, target.name));
       this.schemaCache.set(key3, schema4 ?? null);
     }
     return this.schemaCache.get(key3) ?? void 0;
@@ -162960,7 +165223,7 @@ var ModuleStage = class {
     const found = /* @__PURE__ */ new Map();
     if (declaration) this.declaration(value2, [], found);
     else {
-      const schema4 = this.schemaOf({ moduleName: target.library.name, name: target.type });
+      const schema4 = this.schemaOf({ module: target.library.identity, name: target.type });
       if (schema4) this.walk(value2, schema4, [], found, [{ path: [], library: target.library }]);
       else this.legacyBody(value2, [], target.library, found);
     }
@@ -162977,7 +165240,7 @@ var ModuleStage = class {
       if (!isMigrationMap(decl) || typeof decl.kind !== "string") continue;
       const identity = this.kindIdentity(decl.kind);
       if (!identity) continue;
-      const library = this.libraries.get(identity.moduleName);
+      const library = this.libraries.get(identity.module);
       const own2 = library ? [...owned3, { path: standing.path, library }] : [];
       if (library) this.add(found, { library, type: identity.name, path: standing.path, declaration: true });
       const schema4 = this.schemaOf(identity);
@@ -163003,7 +165266,7 @@ var ModuleStage = class {
       }
       if (!isMigrationMap(at2)) continue;
       if (typeof at2.kind === "string") {
-        if (this.kindIdentity(at2.kind)?.moduleName === library.name) this.declaration(at2, standing.path, found);
+        if (this.kindIdentity(at2.kind)?.module === library.identity) this.declaration(at2, standing.path, found);
         continue;
       }
       for (const [key3, child] of Object.entries(at2)) this.legacy(child, [...standing.path, key3], library, found);
@@ -163064,10 +165327,10 @@ var ModuleStage = class {
     const libraryModule = [...this.graph.modules.values()].find((m) => m.owner.source === library.source);
     const reExports = prefix !== "Self" && libraryModule !== void 0 && importTarget(this.graph, libraryModule, prefix) !== void 0;
     if (prefix !== "Self" && !reExports) return { kind: written2 };
-    if (moduleNameOf(this.mod) === library.name) return { kind: `Self.${name2}` };
+    if (moduleIdentityOf(this.graph, this.mod) === library.identity) return { kind: `Self.${name2}` };
     for (const file of filesOf(this.mod)) {
       for (const [alias, edge] of this.graph.importEdges.get(file.source) ?? []) {
-        if (edge.targetModuleName === library.name) return { kind: `${alias}.${name2}` };
+        if (edge.targetModule === library.identity) return { kind: `${alias}.${name2}` };
       }
     }
     return {
@@ -163215,12 +165478,12 @@ var ModulePass = class {
       const key3 = positionKey(declaration.file.source, declaration.document, []);
       if (this.documents.get(key3)?.status === "running") {
         const cycle = this.stack.slice(this.stack.indexOf(key3));
-        const names = cycle.map((k) => {
+        const names2 = cycle.map((k) => {
           const [f2, d] = JSON.parse(k);
           const doc = filesOf(this.mod).find((x) => x.source === f2)?.manifests[d];
           return `\`${String(doc?.metadata?.name ?? f2)}\``;
         });
-        const message = `the \`resolve:\` bindings of ${[...names, names[0]].join(" \u2192 ")} read each other, a cycle among binding reads`;
+        const message = `the \`resolve:\` bindings of ${[...names2, names2[0]].join(" \u2192 ")} read each other, a cycle among binding reads`;
         for (const member of cycle) this.cycles.set(member, message);
         throw new NodeFailure(library, migration.code, message);
       }
@@ -163321,7 +165584,7 @@ var ModulePass = class {
       current2 = applied.value;
       if (declaration && isMigrationMap(current2) && typeof current2.kind === "string") {
         const identity = this.stage.kindIdentity(current2.kind);
-        const owner = identity ? this.libraries.get(identity.moduleName) : void 0;
+        const owner = identity ? this.libraries.get(identity.module) : void 0;
         if (!identity || !owner) {
           this.remember(current2, input, next);
           break;
@@ -163370,7 +165633,7 @@ var ModulePass = class {
     }
   }
 };
-function locate(file, document, path) {
+function locate2(file, document, path) {
   const rendered = renderValuePath(path);
   const range = file.positions[document]?.positionIndex.get(rendered);
   const at2 = range ? `${fileLabel(file.source)}:${range.start.line + 1}:${range.start.character + 1}` : fileLabel(file.source);
@@ -163383,7 +165646,7 @@ function referenceMembers(stage, mod, name2) {
     if (!target || !target.topLevel || target.name !== name2) continue;
     out.push({
       key: positionKey(ref.file.source, ref.document, ref.path),
-      label: locate(ref.file, ref.document, ref.path),
+      label: locate2(ref.file, ref.document, ref.path),
       at: { file: ref.file.source, document: ref.document, path: ref.path }
     });
   }
@@ -163396,7 +165659,7 @@ function referenceMembers(stage, mod, name2) {
       exported.forEach((entry2, i) => {
         if (entry2 === name2 || entry2 === `Self.${name2}`) {
           const path = ["exports", "resources", i];
-          out.push({ key: positionKey(file.source, document, path), label: locate(file, document, path), at: { file: file.source, document, path } });
+          out.push({ key: positionKey(file.source, document, path), label: locate2(file, document, path), at: { file: file.source, document, path } });
         }
       });
     });
@@ -163410,13 +165673,13 @@ function judgeHandOvers(stage, pass, mod) {
     const file = fileOf(attempt.at.file);
     const doc = file.manifests[attempt.at.document];
     const name2 = attempt.at.path.length === 0 ? doc?.metadata?.name : void 0;
-    const label2 = typeof name2 === "string" ? `\`${name2}\`` : `the inline declaration at ${locate(file, attempt.at.document, attempt.at.path)}`;
+    const label2 = typeof name2 === "string" ? `\`${name2}\`` : `the inline declaration at ${locate2(file, attempt.at.document, attempt.at.path)}`;
     if (!pass.committed.has(attempt.key)) {
       const cause = pass.failureCause.get(attempt.key);
       out.set(attempt.key, `the hand-over of ${label2} cannot fire, since its rewrite could not be kept${cause ? ` (${cause})` : ""}`);
       continue;
     }
-    const members2 = typeof name2 === "string" ? referenceMembers(stage, mod, name2) : [{ key: attempt.key, label: locate(file, attempt.at.document, attempt.at.path), at: attempt.at }];
+    const members2 = typeof name2 === "string" ? referenceMembers(stage, mod, name2) : [{ key: attempt.key, label: locate2(file, attempt.at.document, attempt.at.path), at: attempt.at }];
     if (members2.length === 0) {
       out.set(
         attempt.key,
@@ -163506,7 +165769,7 @@ function retypeKindOnlyDeclarations(stage, mod, libraries, findings, failed2) {
     for (const [name2, entry2] of Object.entries(entries2)) {
       if (!isMigrationMap(entry2) || typeof entry2.kind !== "string") continue;
       const identity = stage.kindIdentity(entry2.kind);
-      const library = identity ? libraries.get(identity.moduleName) : void 0;
+      const library = identity ? libraries.get(identity.module) : void 0;
       if (!identity || !library || stage.declares(library, identity.name)) continue;
       if (!stage.removedKinds(library).has(identity.name)) continue;
       const path = [block, name2];
@@ -163617,7 +165880,7 @@ function documentCandidates(stage, doc) {
   return stage.declarationCandidates(doc, []);
 }
 function validateConverged(stage, value2, target, declaration) {
-  const identity = declaration && isMigrationMap(value2) && typeof value2.kind === "string" ? stage.kindIdentity(value2.kind) : { moduleName: target.library.name, name: target.type };
+  const identity = declaration && isMigrationMap(value2) && typeof value2.kind === "string" ? stage.kindIdentity(value2.kind) : { module: target.library.identity, name: target.type };
   const schema4 = identity ? stage.schemaOf(identity) : void 0;
   if (!schema4) return void 0;
   let data2 = value2;
@@ -163681,6 +165944,8 @@ function runLibraryMigrationStage(graph, pending, defs) {
 
 // ../../analyzer/nodejs/src/graph-registration.ts
 function registerLoadedGraph(graph, registry) {
+  for (const [identity, name2] of moduleIdentitiesOf(graph).entries()) registry.registerModuleName(identity, name2);
+  registry.registerWrittenModules(graph);
   const pending = graph.migrate ? takeLibraryMigrationCopies(graph) : void 0;
   let moduleDocuments = collectModuleDocuments(graph);
   let plane = declarationPlaneOf(graph);
@@ -163711,7 +165976,7 @@ function stampListenPortInputs(graph, registry, rootModules, manifests, moduleDo
   }
   const scopedTargets = /* @__PURE__ */ new Map();
   for (const edges of graph.scopedImportEdges?.values() ?? []) {
-    for (const edge of edges) scopedTargets.set(edge.member, edge.targetModuleName);
+    for (const edge of edges) scopedTargets.set(edge.member, edge.targetModule);
   }
   const listenGraph = {
     documentsOf: (module) => documents.get(module),
@@ -163720,7 +165985,7 @@ function stampListenPortInputs(graph, registry, rootModules, manifests, moduleDo
       if (scoped !== void 0) return scoped;
       const metadata = importDoc.metadata ?? {};
       if (typeof metadata.source !== "string" || typeof metadata.name !== "string") return void 0;
-      return graph.importEdges.get(metadata.source)?.get(metadata.name)?.targetModuleName ?? void 0;
+      return graph.importEdges.get(metadata.source)?.get(metadata.name)?.targetModule ?? void 0;
     },
     reader: bindReaderOf(registry, rootModules)
   };
@@ -163749,7 +166014,7 @@ function readRequiredPorts(child) {
   const registry = new AnalysisRegistry();
   const { manifests, moduleDocuments } = registerLoadedGraph(child, registry);
   const root = manifests.find((m) => m.kind === "Telo.Application");
-  const table2 = resolveNeedTable(needGraphFromLoadedGraph(child, needGraphScopeOf(registry, root?.metadata?.name)));
+  const table2 = resolveNeedTable(needGraphFromLoadedGraph(child, needGraphScopeOf(registry, moduleIdentityOfDocument(root))));
   const declarations = manifests.filter((m) => !isExpansionSentinel(m));
   const choices = readChoices(declarations, manifests.filter(isExpansionSentinel), choiceScopeOf(declarations, registry, void 0, table2));
   const out = /* @__PURE__ */ new Set();
@@ -163778,13 +166043,13 @@ function recordOf2(load, requiredPorts) {
   }
   return { application: childApplicationOf2(load.graph, requiredPorts) };
 }
-var isRecord12 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+var isRecord13 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
 function entriesOf3(doc, block) {
   const raw = doc[block];
   const out = {};
-  if (!isRecord12(raw)) return out;
+  if (!isRecord13(raw)) return out;
   for (const [name2, entry2] of Object.entries(raw)) {
-    if (isRecord12(entry2)) out[name2] = entry2;
+    if (isRecord13(entry2)) out[name2] = entry2;
   }
   return out;
 }
@@ -163813,7 +166078,8 @@ function resolveNeedType(graph, mod, kind) {
   if (kind.startsWith("Telo.")) return { type: kind };
   const found = kindDocumentIn(graph, mod, kind);
   if (!found || !isNeedTypeDoc(found.doc)) return {};
-  return { type: `${found.moduleName}.${String(found.doc.metadata?.name)}`, shape: readNeedTypeShape(found.doc) };
+  const module = moduleIdentityOf(graph, found.module);
+  return module ? { type: `${module}.${String(found.doc.metadata?.name)}`, shape: readNeedTypeShape(found.doc) } : {};
 }
 
 // ../../analyzer/nodejs/src/migrations/patch.ts
@@ -164051,7 +166317,7 @@ function formatMigrationPath(path) {
   let out = "";
   for (const segment2 of path) {
     if (typeof segment2 === "number") out += `[${segment2}]`;
-    else out += out.length === 0 ? segment2 : `.${segment2}`;
+    else out = appendConcreteKey(out, segment2);
   }
   return out;
 }
@@ -165116,7 +167382,7 @@ function libraryMigrationDiagnostics2(graph) {
   return out;
 }
 var PATH_SEGMENT = /([^.[\]]+)|\[(\d+)\]/g;
-function parsePath2(path) {
+function parsePath3(path) {
   const out = [];
   for (const match of path.matchAll(PATH_SEGMENT)) out.push(match[2] !== void 0 ? Number(match[2]) : match[1]);
   return out;
@@ -165137,7 +167403,7 @@ function withLibraryMigrationsApplied(graph, analysis) {
     const data2 = d.data;
     const name2 = data2?.resource?.name;
     if (typeof name2 !== "string" || typeof data2?.path !== "string") return void 0;
-    return { name: name2, filePath: data2.filePath, path: parsePath2(data2.path) };
+    return { name: name2, filePath: data2.filePath, path: parsePath3(data2.path) };
   };
   const named2 = (pointer2) => {
     const doc = documentOf(graph, pointer2.file, pointer2.document);
@@ -165314,7 +167580,7 @@ async function analyzeDependencies(graph, options = {}) {
   if (libraries.length === 0) return { diagnostics: [], verdicts: [] };
   const entryManifests = options.entryManifests ?? flattenForAnalyzer(graph);
   const rootModules = new Set(
-    entryManifests.filter((m) => isModuleKind(m.kind)).map((m) => m.metadata?.name)
+    entryManifests.filter((m) => isModuleKind(m.kind)).map((m) => moduleIdentityOfDocument(m))
   );
   const reach = importReach(entryManifests, rootModules);
   const memo3 = options.memo ?? processMemoFor(options.analyzer);
@@ -165331,7 +167597,7 @@ async function analyzeDependencies(graph, options = {}) {
       return fresh;
     });
     const origin2 = origins.get(source);
-    const reachedThrough = reach.of(verdict.module);
+    const reachedThrough = reach.of(moduleIdentitiesOf(graph).identityOf(source) ?? verdict.module);
     const libraryDoc = libraryDocumentOf(graph, source);
     const imports = importsOfLibrary(graph, reached, source);
     const diagnostics = [];
@@ -165454,7 +167720,7 @@ function collectFoundStamps(value2, file, path, out) {
   if (Array.isArray(value2)) {
     value2.forEach((item, i) => collectFoundStamps(item, file, `${path}[${i}]`, out));
   } else if (value2 !== null && typeof value2 === "object") {
-    for (const [k, child] of Object.entries(value2)) collectFoundStamps(child, file, `${path}.${k}`, out);
+    for (const [k, child] of Object.entries(value2)) collectFoundStamps(child, file, appendConcreteKey(path, k), out);
   }
 }
 var VERDICT_FORMAT = 3;
@@ -165476,13 +167742,13 @@ function libraryGraph(graph, librarySource) {
     const file = d.data?.filePath;
     return file !== void 0 && files.has(file);
   };
+  const rerooted = { rootSource: librarySource, modules, importEdges, scopedImportEdges, overrides: graph.overrides };
   return {
-    rootSource: librarySource,
+    ...rerooted,
     entry: entry2,
-    modules,
-    importEdges,
-    scopedImportEdges,
-    overrides: graph.overrides,
+    // The identities of the application's load: each module of the closure is
+    // keyed as the application's analysis keys it, and printed by its name.
+    moduleIdentities: moduleIdentitiesOf(graph),
     migrate: graph.migrate,
     // A migration reports only for the entry's own files: here the library's.
     migrationDiagnostics: [entry2.owner, ...entry2.partials].flatMap((file) => file.migrations.diagnostics),
@@ -165549,6 +167815,440 @@ async function analyzeLoadedGraph(graph, options = {}) {
 // ../../analyzer/nodejs/src/linked-schemas.ts
 var LINKED_KEY = "telo-linked:";
 var LINKED_REF = `#/$defs/${LINKED_KEY}`;
+var SCHEMA_FROM = "x-telo-schema-from";
+function isLinkedReference(ref) {
+  return ref.startsWith(LINKED_REF);
+}
+var isSchema31 = (value2) => value2 !== null && typeof value2 === "object" && !Array.isArray(value2);
+var DATA_KEYS2 = /* @__PURE__ */ new Set(["default", "const", "enum", "examples"]);
+var MAP_KEYS = /* @__PURE__ */ new Set([
+  "properties",
+  "patternProperties",
+  "$defs",
+  "definitions",
+  "dependencies"
+]);
+function mapSchemaNodes(node, rewrite) {
+  if (node === null || typeof node !== "object") return node;
+  if (Array.isArray(node)) {
+    let items;
+    node.forEach((item, index) => {
+      const mapped2 = mapSchemaNodes(item, rewrite);
+      if (mapped2 !== item) (items ??= [...node])[index] = mapped2;
+    });
+    return items ?? node;
+  }
+  const own2 = rewrite(node);
+  if (isTaggedSentinel(own2)) return own2;
+  let copy = own2 === node ? void 0 : own2;
+  for (const [key3, child] of Object.entries(own2)) {
+    if (key3.startsWith("x-telo-") || DATA_KEYS2.has(key3)) continue;
+    const mapped2 = MAP_KEYS.has(key3) && isSchema31(child) ? mapValues2(child, rewrite) : mapSchemaNodes(child, rewrite);
+    if (mapped2 === child) continue;
+    copy ??= { ...own2 };
+    copy[key3] = mapped2;
+  }
+  return copy ?? own2;
+}
+function mapValues2(map3, rewrite) {
+  let copy;
+  for (const [key3, child] of Object.entries(map3)) {
+    const mapped2 = mapSchemaNodes(child, rewrite);
+    if (mapped2 !== child) (copy ??= { ...map3 })[key3] = mapped2;
+  }
+  return copy ?? map3;
+}
+function withStructuralMembers(schema4) {
+  return mapSchemaNodes(schema4, (node) => structuralShapeSchema(node) ?? node);
+}
+var hasBase = (definition) => definition.base != null;
+function linkedRef(target, pointer2) {
+  return `#/$defs/${target.key}${pointer2.replace(/^#/, "").replace(/^\/$/, "")}`;
+}
+var SchemaLinker = class {
+  modules = /* @__PURE__ */ new Map();
+  scopes = /* @__PURE__ */ new Map();
+  annotationScopes = /* @__PURE__ */ new Map();
+  targets = /* @__PURE__ */ new Map();
+  takenKeys = /* @__PURE__ */ new Set();
+  documents = /* @__PURE__ */ new Map();
+  /** Each kind document's copy whose own schema is linked, with what it names. */
+  kinds = /* @__PURE__ */ new Map();
+  kindTargets = /* @__PURE__ */ new WeakMap();
+  declaring = /* @__PURE__ */ new WeakMap();
+  /** `schema`, written in `module`, self-contained. The same object when nothing
+   *  in it names a loaded module's schema. */
+  link(schema4, module) {
+    const targets = /* @__PURE__ */ new Map();
+    const own2 = this.externalized(schema4, module, false, targets);
+    if (targets.size === 0) return own2;
+    return { ...own2, $defs: { ...own2.$defs, ...this.hoisted(targets) } };
+  }
+  /** The author-facing schema of the kind `module` declares under `name`
+   *  (`effectiveAuthorSchema`: a merge-form child's parents folded in, a `base:`
+   *  child's own), self-contained. Undefined when it declares no kind so named. */
+  kindSchema(name2, module) {
+    this.modules.set(module.id, module);
+    const effective = this.effectiveKindSchema(module, name2);
+    if (!effective) return void 0;
+    const { schema: schema4, targets } = effective;
+    const linked = targets.size === 0 ? schema4 : { ...schema4, $defs: { ...schema4.$defs, ...this.hoisted(targets) } };
+    return withStructuralMembers(linked);
+  }
+  /**
+   * The schema a sibling-anchored `x-telo-schema-from` written in `module`'s
+   * resource derives: a field the referenced resource itself declares, else a
+   * node of its kind's schema. `holder` is the object holding the slot,
+   * `resource` the resource's own fields. Undefined for an expression that names
+   * no sibling.
+   */
+  schemaFrom(expression, at2, module) {
+    const anchor = readSchemaFrom(expression);
+    if (!anchor || anchor.namesKind) return void 0;
+    const enclosing = anchor.absolute ? at2.resource : at2.holder;
+    if (!enclosing) return { state: "missing" };
+    const value2 = enclosing[anchor.anchor];
+    if (value2 === void 0 || value2 === null || value2 === "") return { state: "unset", field: anchor.anchor };
+    const referent = this.referent(value2, module);
+    if (!referent) return { state: "missing" };
+    const declared2 = this.declaredSchema(navigateJsonPointer(referent.document, anchor.pointer), referent.module);
+    if (declared2) return { state: "found", ...declared2 };
+    const kind = this.kindTarget(String(referent.document.kind), referent.module);
+    if (!kind) return { state: "missing" };
+    const document = { $defs: this.hoisted(/* @__PURE__ */ new Map([[kind.key, kind]])) };
+    const ref = linkedRef(kind, `#${anchor.pointer}`);
+    return isSchema31(resolveSchemaPointer(document, ref)) ? { state: "found", ref, document } : { state: "missing" };
+  }
+  /** What a value at a reference slot names: the declaration, and the module its
+   *  own names are written in. */
+  referent(value2, module) {
+    const target = refSentinelTarget2(value2);
+    if (target) {
+      if (target.indexes.length > 0) return void 0;
+      if (target.alias === void 0 || target.alias === "Self") return this.instance(target.name, module);
+      const owner = module.imports.get(target.alias);
+      return owner && this.instance(target.name, owner);
+    }
+    if (!isSchema31(value2) || typeof value2.kind !== "string") return void 0;
+    const named2 = typeof value2.name === "string" ? this.instance(value2.name, module) : void 0;
+    return named2 ?? { document: value2, module };
+  }
+  /** The instance `name` of `module`, or the one it re-exports under that name. */
+  instance(name2, module, seen = /* @__PURE__ */ new Set()) {
+    const document = module.declaration(name2);
+    if (document) return { document, module };
+    if (seen.has(module.id)) return void 0;
+    for (const entry2 of module.exportedResources ?? []) {
+      const dot = entry2.indexOf(".");
+      if (dot === -1 || entry2.slice(dot + 1) !== name2) continue;
+      const owner = module.imports.get(entry2.slice(0, dot));
+      if (owner) return this.instance(name2, owner, new Set(seen).add(module.id));
+    }
+    return void 0;
+  }
+  /** The schema a type field of a declaration in `module` holds or names. */
+  declaredSchema(value2, module) {
+    const reference = refSentinelTarget2(value2);
+    if (reference) {
+      const imported = reference.alias === void 0 || reference.alias === "Self" ? module : module.imports.get(reference.alias);
+      const target = imported === module ? this.target(module, reference.name) : imported && this.exportedTarget(imported, reference.name);
+      return target && { ref: linkedRef(target, "#"), document: { $defs: this.hoisted(/* @__PURE__ */ new Map([[target.key, target]])) } };
+    }
+    if (!isSchema31(value2)) return void 0;
+    const inline = typeof value2.kind === "string" && isSchema31(value2.schema) ? value2.schema : void 0;
+    const schema4 = inline ?? (value2.type || value2.properties || value2.$ref ? value2 : void 0);
+    if (!schema4) return void 0;
+    const targets = /* @__PURE__ */ new Map();
+    const own2 = this.externalized(schema4, module, true, targets);
+    const folded = inline ? this.foldedShape(own2, value2.extends, module, targets, /* @__PURE__ */ new Set()) : own2;
+    return { ref: "#", document: { ...folded, $defs: { ...folded.$defs, ...this.hoisted(targets) } } };
+  }
+  /** Every document the targets reach, by its `$defs` key. */
+  hoisted(targets) {
+    const out = {};
+    const queue = [...targets.values()];
+    for (let target = queue.pop(); target; target = queue.pop()) {
+      if (Object.hasOwn(out, target.key)) continue;
+      const document = this.documentOf(target);
+      out[target.key] = document.schema;
+      queue.push(...document.targets.values());
+    }
+    return out;
+  }
+  externalized(schema4, module, shapeRefs, targets) {
+    const use = (target, pointer2) => {
+      if (!target) return void 0;
+      targets.set(target.key, target);
+      return linkedRef(target, pointer2);
+    };
+    const canonical = isSchema31(schema4) ? withCanonicalAnnotationKinds(schema4, this.annotationScopeOf(module)) : schema4;
+    return mapSchemaNodes(canonical, (node) => {
+      if (isTaggedSentinel(node)) {
+        const named2 = shapeRefs ? refSentinelTarget2(node) : void 0;
+        if (!named2 || named2.indexes.length > 0) return node;
+        const owner = named2.alias === void 0 || named2.alias === "Self" ? module : module.imports.get(named2.alias);
+        const $ref2 = use(owner && this.target(owner, named2.name), "#");
+        return $ref2 ? { $ref: $ref2 } : node;
+      }
+      if (typeof node.$ref === "string") {
+        const { shape, pointer: pointer2 } = schemaReferenceParts(node.$ref);
+        const $ref2 = shape === void 0 ? void 0 : use(this.shapeTarget(shape, module), pointer2);
+        return $ref2 ? { ...node, $ref: $ref2 } : node;
+      }
+      const from = node[SCHEMA_FROM];
+      const anchor = typeof from === "string" ? readSchemaFrom(from) : void 0;
+      if (!anchor?.namesKind) return node;
+      const $ref = use(this.kindTarget(anchor.anchor, module), `#${anchor.pointer}`);
+      if (!$ref) return node;
+      const { [SCHEMA_FROM]: _followed, ...beside } = node;
+      return { ...beside, $ref };
+    });
+  }
+  /** The document of a target: its schema with its parents folded, every
+   *  reference in it resolving from the document it is hoisted into. */
+  documentOf(target) {
+    const known = this.documents.get(target.key);
+    if (known) return known;
+    const declaration = target.module.declaration(target.name);
+    let document;
+    const kind = kindDeclarationOf(declaration) ? this.effectiveKindSchema(target.module, target.name) : void 0;
+    if (kind) {
+      document = { schema: relocated(kind.schema, target), targets: kind.targets };
+    } else {
+      const targets = /* @__PURE__ */ new Map();
+      const written2 = declaration;
+      const own2 = this.externalized(written2.schema, target.module, true, targets);
+      const schema4 = this.foldedShape(own2, written2.extends, target.module, targets, /* @__PURE__ */ new Set([target.key]));
+      document = { schema: relocated(schema4, target), targets };
+    }
+    this.documents.set(target.key, document);
+    return document;
+  }
+  /** A kind's author schema with its parents folded, and what its own and its
+   *  parents' schemas name. */
+  effectiveKindSchema(module, name2) {
+    const kind = this.kindCopy(module, name2);
+    if (!kind) return void 0;
+    const targets = /* @__PURE__ */ new Map();
+    const chain = authorSchemaChain(kind, this.resolveKind);
+    const beyond = !hasBase(chain[0]) ? resolveParent(chain[0], this.resolveKind) : void 0;
+    const schema4 = beyond && chain.includes(beyond) ? kind.schema ?? {} : effectiveAuthorSchema(kind, this.resolveKind);
+    for (const folded of chain) {
+      for (const [key3, named2] of this.kindTargets.get(folded) ?? []) targets.set(key3, named2);
+    }
+    return { schema: schema4, targets };
+  }
+  foldedShape(own2, parents, module, targets, open) {
+    return foldTypeExtends(own2, parents, (parent) => {
+      const target = typeof parent === "string" ? this.shapeParent(parent, module) : void 0;
+      if (!target || open.has(target.key)) return void 0;
+      const declaration = target.module.declaration(target.name);
+      const schema4 = this.externalized(declaration.schema, target.module, true, targets);
+      return this.foldedShape(schema4, declaration.extends, target.module, targets, new Set(open).add(target.key));
+    });
+  }
+  /** A shape's `extends` entry: `<Module>.<Name>`, or the declaring module's own
+   *  name, else the one shape of that name any module it reaches declares. */
+  shapeParent(parent, module) {
+    const dot = parent.indexOf(".");
+    if (dot !== -1) {
+      const owner = this.moduleNamed(parent.slice(0, dot), module);
+      return owner && this.target(owner, parent.slice(dot + 1));
+    }
+    const own2 = this.target(module, parent);
+    if (own2) return own2;
+    const others = [...this.reachable(module)].flatMap((each) => this.target(each, parent) ?? []);
+    return others.length === 1 ? others[0] : void 0;
+  }
+  shapeTarget(shape, module) {
+    const authored = parseTeloTypeRef(shape);
+    if (authored) {
+      if (authored.authority === "Self") return this.target(module, authored.typeName);
+      const imported = module.imports.get(authored.authority);
+      return imported && this.exportedTarget(imported, authored.typeName);
+    }
+    const canonical = parseCanonicalTypeSchemaId(shape);
+    const owner = canonical ? this.moduleNamed(canonical.moduleName, module) : void 0;
+    return owner && this.target(owner, canonical.typeName);
+  }
+  kindTarget(kind, module) {
+    const canonical = this.scopeOf(module).resolveKind(kind);
+    const owned3 = canonical === void 0 ? void 0 : this.ownedKind(canonical);
+    return owned3 && this.target(owned3.module, owned3.name);
+  }
+  /** The schema `module` declares under `name`, or undefined when it declares
+   *  none: a kind's, or a named shape's. */
+  /** `name` as an import of `module` reaches it: declared there, or re-exported
+   *  through `exports.resources` from the module declaring it. */
+  exportedTarget(module, name2) {
+    return this.target(this.instance(name2, module)?.module ?? module, name2);
+  }
+  target(module, name2) {
+    const id = `${module.id}.${name2}`;
+    const known = this.targets.get(id);
+    if (known !== void 0) return known ?? void 0;
+    this.modules.set(module.id, module);
+    const declaration = module.declaration(name2);
+    const target = declaration && (kindDeclarationOf(declaration) || this.isShape(declaration, module)) ? { module, name: name2, key: this.keyFor(`${module.name}.${name2}`) } : null;
+    this.targets.set(id, target);
+    return target ?? void 0;
+  }
+  /** A key no other target took: two loaded versions of a module share a name. */
+  keyFor(label2) {
+    let key3 = `${LINKED_KEY}${label2}`;
+    for (let n = 2; this.takenKeys.has(key3); n++) key3 = `${LINKED_KEY}${label2}@${n}`;
+    this.takenKeys.add(key3);
+    return key3;
+  }
+  isShape(declaration, module) {
+    if (!isSchema31(declaration.schema)) return false;
+    const canonical = this.scopeOf(module).resolveKind(String(declaration.kind));
+    const kind = canonical === void 0 ? void 0 : this.kindNamed(canonical);
+    return inheritedCapability(kind, this.resolveKind) === "Telo.Type";
+  }
+  /** Resolves a kind in the module declaring the definition that names it. */
+  resolveKind = (kind, from) => {
+    const module = from && this.declaring.get(from);
+    const canonical = module ? this.scopeOf(module).resolveKind(kind) : kind;
+    return canonical === void 0 ? void 0 : this.kindNamed(canonical);
+  };
+  kindNamed(canonical) {
+    const owned3 = this.ownedKind(canonical);
+    if (owned3) return this.kindCopy(owned3.module, owned3.name);
+    return KERNEL_BUILTINS.find((builtin) => `Telo.${builtin.metadata.name}` === canonical);
+  }
+  /** The module and name of a kind spelled `<module id>.<Kind>`. */
+  ownedKind(canonical) {
+    const dot = canonical.lastIndexOf(".");
+    const module = this.modules.get(canonical.slice(0, dot));
+    return module && { module, name: canonical.slice(dot + 1) };
+  }
+  kindCopy(module, name2) {
+    const id = `${module.id}.${name2}`;
+    const known = this.kinds.get(id);
+    if (known) return known;
+    const definition = kindDeclarationOf(module.declaration(name2));
+    if (!definition) return void 0;
+    const targets = /* @__PURE__ */ new Map();
+    const copy = {
+      ...definition,
+      schema: isSchema31(definition.schema) ? this.externalized(definition.schema, module, false, targets) : void 0
+    };
+    this.kinds.set(id, copy);
+    this.kindTargets.set(copy, targets);
+    this.declaring.set(copy, module);
+    return copy;
+  }
+  /** The module's alias table answering by module name, the spelling an
+   *  annotation's canonical name takes. */
+  annotationScopeOf(module) {
+    const known = this.annotationScopes.get(module.id);
+    if (known) return known;
+    const scope = this.scopeOf(module);
+    const spelled = (canonical) => {
+      const dot = canonical.lastIndexOf(".");
+      const owner = this.modules.get(canonical.slice(0, dot));
+      return owner ? `${owner.name}${canonical.slice(dot)}` : canonical;
+    };
+    const named2 = {
+      resolveKindResult: (kind) => {
+        const result = scope.resolveKindResult(kind);
+        return result.status === "ok" ? { status: "ok", kind: spelled(result.kind) } : result;
+      },
+      resolveEnvironment: (name2) => {
+        const canonical = scope.resolveEnvironment(name2);
+        return canonical === void 0 ? void 0 : spelled(canonical);
+      }
+    };
+    this.annotationScopes.set(module.id, named2);
+    return named2;
+  }
+  /** The evaluation environments `module` exports through `exports.resources`,
+   *  by the name each is exported under, spelled by the declaring module's id. */
+  exportedEnvironments(module) {
+    const out = {};
+    for (const entry2 of module.exportedResources ?? []) {
+      const { name: name2, alias } = parseExportEntry(entry2);
+      const from = alias === void 0 ? module : module.imports.get(alias);
+      const found = from && this.instance(name2, from);
+      if (!found || !isCelEnvironmentDoc(found.document)) continue;
+      this.modules.set(found.module.id, found.module);
+      out[name2] = `${found.module.id}.${name2}`;
+    }
+    return out;
+  }
+  /** The module's alias table, its targets spelled by module id. */
+  scopeOf(module) {
+    const known = this.scopes.get(module.id);
+    if (known) return known;
+    const scope = new AliasResolver();
+    this.scopes.set(module.id, scope);
+    this.modules.set(module.id, module);
+    scope.registerUngatedAlias("Telo", "Telo");
+    scope.registerUngatedAlias(module.name, module.id);
+    for (const [alias, target] of module.imports) {
+      this.modules.set(target.id, target);
+      scope.registerImport(alias, target.id, target.exportedKinds?.filter((kind) => !kind.includes(".")));
+      scope.registerEnvironmentExports(alias, this.exportedEnvironments(target));
+      for (const entry2 of target.exportedKinds ?? []) {
+        const dot = entry2.indexOf(".");
+        const canonical = dot === -1 ? void 0 : this.scopeOf(target).resolveKind(entry2);
+        if (canonical !== void 0) scope.registerKindReExport(alias, entry2.slice(dot + 1), canonical);
+      }
+    }
+    scope.registerUngatedAlias("Self", module.id);
+    return scope;
+  }
+  moduleNamed(name2, from) {
+    for (const module of this.reachable(from)) if (module.name === name2) return module;
+    return void 0;
+  }
+  /** `from` and every module its imports reach, nearest first. */
+  *reachable(from) {
+    const seen = /* @__PURE__ */ new Set([from.id]);
+    const queue = [from];
+    for (let module = queue.shift(); module; module = queue.shift()) {
+      yield module;
+      for (const target of module.imports.values()) {
+        if (seen.has(target.id)) continue;
+        seen.add(target.id);
+        queue.push(target);
+      }
+    }
+  }
+};
+function relocated(schema4, target) {
+  return mapSchemaNodes(schema4, (node) => {
+    const ref = node.$ref;
+    if (typeof ref !== "string" || !ref.startsWith("#") || isLinkedReference(ref)) return node;
+    return { ...node, $ref: linkedRef(target, ref) };
+  });
+}
+
+// ../../analyzer/nodejs/src/document-name-refusal.ts
+function documentNameRefusals(manifests, positions) {
+  const errors = [];
+  manifests.forEach((manifest, documentIndex) => {
+    if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) return;
+    const record = manifest;
+    const metadata = record.metadata;
+    if (!metadata || typeof metadata !== "object" || Array.isArray(metadata) || isExpansionSentinel(metadata)) return;
+    const name2 = metadata.name;
+    if (name2 === void 0 || name2 === null || typeof name2 === "string") return;
+    const tag = expansionTagOf(name2);
+    if (tag && (isImportDocument(record) || typeof record.kind === "string" && isModuleKind(record.kind))) return;
+    const range = positions[documentIndex]?.positionIndex.get("metadata.name");
+    errors.push({
+      documentIndex,
+      code: "SCHEMA_VIOLATION",
+      message: `'metadata.name' must be the document's name written as text, such as 'orders'; ` + (tag ? `this document's name is written behind '!${tag}', so the document is not loaded. To choose a declaration, write the whole document behind the tag.` : `this document's name is ${describeValue2(name2)}, so the document is not loaded.`),
+      path: "metadata.name",
+      ...range ? { range } : {}
+    });
+    manifests[documentIndex] = null;
+  });
+  return errors;
+}
 
 // ../../analyzer/nodejs/src/position-metadata.ts
 function buildDocumentPositions(text3, parsedDocs) {
@@ -165597,29 +168297,34 @@ function buildPositionIndex(doc, lineOffsets) {
       end: offsetToPosition(end, lineOffsets)
     });
   }
-  function walk7(node, path) {
+  function record(node, dotted, concrete) {
+    recordNode(node, dotted);
+    if (concrete !== dotted) recordNode(node, concrete);
+  }
+  function walk7(node, dotted, concrete) {
     if (node.kind === "map") {
       for (const pair of node.entries) {
         const key3 = pair.key.kind === "scalar" ? String(pair.key.value) : null;
         if (key3 == null) continue;
-        const childPath2 = path ? `${path}.${key3}` : key3;
-        recordNode(pair.key, `@key:${childPath2}`);
+        const childDotted = dotted ? `${dotted}.${key3}` : key3;
+        const childConcrete = appendConcreteKey(concrete, key3);
+        recordNode(pair.key, `@key:${childDotted}`);
+        if (childConcrete !== childDotted) recordNode(pair.key, `@key:${childConcrete}`);
         if (pair.value) {
-          recordNode(pair.value, childPath2);
-          walk7(pair.value, childPath2);
+          record(pair.value, childDotted, childConcrete);
+          walk7(pair.value, childDotted, childConcrete);
         }
       }
     } else if (node.kind === "seq") {
       for (let i = 0; i < node.items.length; i++) {
         const item = node.items[i];
-        const childPath2 = `${path}[${i}]`;
-        recordNode(item, childPath2);
-        walk7(item, childPath2);
+        record(item, `${dotted}[${i}]`, `${concrete}[${i}]`);
+        walk7(item, `${dotted}[${i}]`, `${concrete}[${i}]`);
       }
     }
   }
   if (doc.root) {
-    walk7(doc.root, "");
+    walk7(doc.root, "", "");
   }
   return index;
 }
@@ -165672,7 +168377,7 @@ function precompileDoc(doc, env, moduleNames, path = "", programSites) {
   if (isCelRecord(doc)) {
     const result = {};
     for (const [k, v] of Object.entries(doc)) {
-      result[k] = precompileDoc(v, env, moduleNames, path ? `${path}.${k}` : k, programSites);
+      result[k] = precompileDoc(v, env, moduleNames, appendConcreteKey(path, k), programSites);
     }
     return result;
   }
@@ -165841,6 +168546,8 @@ function parseYamlText(text3) {
     }
     return raw === null || raw === void 0 ? null : raw;
   });
+  parseErrors.push(...documentKindRefusals(manifests, positions));
+  parseErrors.push(...documentNameRefusals(manifests, positions));
   parseErrors.push(...loaderExpansionRefusals(text3, documents, manifests, positions));
   return { documents, astDocuments, positions, parseErrors, manifests };
 }
@@ -166069,7 +168776,7 @@ function refIdentity(ref) {
   const at2 = base.lastIndexOf("@");
   return at2 > lastSlash && at2 > 0 ? base.slice(0, at2) : base;
 }
-function moduleIdentityOf(mod, identity) {
+function moduleIdentityOf2(mod, identity) {
   const doc = mod.owner.manifests.find((m) => m && isModuleKind(m.kind));
   if (!doc) return null;
   const meta = doc.metadata;
@@ -166136,7 +168843,7 @@ function reconcileModuleVersions(modules, importEdges) {
   for (const [source, mod] of modules) {
     const identity = identityBySource.get(source);
     if (!identity) continue;
-    const info = moduleIdentityOf(mod, identity);
+    const info = moduleIdentityOf2(mod, identity);
     if (!info) continue;
     infoBySource.set(info.source, info);
     const list6 = groups2.get(info.identity);
@@ -166343,8 +169050,8 @@ var Loader = class {
   }
   /** Restore YAML parses from `cache` instead of parsing, and record the ones
    *  it lacks. Applies to every file read after the call. */
-  setParseCache(cache) {
-    this.parseCache = cache;
+  setParseCache(cache2) {
+    this.parseCache = cache2;
   }
   register(source) {
     this.sources.unshift(source);
@@ -166591,7 +169298,7 @@ var Loader = class {
             aliases.set(alias, {
               targetSource: targetCanonical,
               targetRef: importSource,
-              targetModuleName: identity.name,
+              targetModule: identity.name,
               targetNamespace: identity.namespace
             });
             if (!visited.has(targetCanonical)) {
@@ -166643,7 +169350,7 @@ var Loader = class {
             edges.push({
               targetSource: targetCanonical,
               targetRef: importSource,
-              targetModuleName: loaded.identity.name,
+              targetModule: loaded.identity.name,
               targetNamespace: loaded.identity.namespace,
               alias: site.alias,
               holders: site.holders,
@@ -166663,6 +169370,14 @@ var Loader = class {
       if (queue.length === 0) break;
     }
     const { overrides, diagnostics } = reconcileModuleVersions(modules, importEdges);
+    const moduleIdentities = await assignModuleIdentities({ rootSource, modules, importEdges, scopedImportEdges, overrides });
+    for (const edges of [...importEdges.values(), ...scopedImportEdges.values()]) {
+      for (const edge of edges.values()) {
+        const identity = moduleIdentities.identityOf(edge.targetSource);
+        if (identity === void 0) throw new Error(`No module identity was assigned to import target '${edge.targetSource}'.`);
+        edge.targetModule = identity;
+      }
+    }
     return {
       rootSource,
       entry: entry2,
@@ -166670,6 +169385,7 @@ var Loader = class {
       importEdges,
       scopedImportEdges,
       overrides,
+      moduleIdentities,
       migrate: options?.migrate === true,
       migrationDiagnostics: collectMigrationDiagnostics(entry2),
       versionDiagnostics: diagnostics,
@@ -166955,7 +169671,7 @@ function extentOf(text3, collection, index) {
   if (!previous) return void 0;
   return { start: lineEndOf(text3, withComment(previous.end)) + 1, end, lineStart: true };
 }
-var BARE_KEY = /^[A-Za-z_][\w.-]*$/;
+var BARE_KEY2 = /^[A-Za-z_][\w.-]*$/;
 var PLAIN_AMBIGUOUS = /^(true|false|null|~|yes|no|on|off|[-+]?(\.?\d|\.inf|\.nan).*)$/i;
 function scalarText(value2) {
   if (value2 === null) return "null";
@@ -166964,7 +169680,7 @@ function scalarText(value2) {
   }
   return String(value2);
 }
-var keyText = (key3) => BARE_KEY.test(key3) && !PLAIN_AMBIGUOUS.test(key3) && key3 !== "<<" ? key3 : isPlainSafe(key3) && !PLAIN_AMBIGUOUS.test(key3) && !/^[=<>|]/.test(key3) ? key3 : JSON.stringify(key3);
+var keyText = (key3) => BARE_KEY2.test(key3) && !PLAIN_AMBIGUOUS.test(key3) && key3 !== "<<" ? key3 : isPlainSafe(key3) && !PLAIN_AMBIGUOUS.test(key3) && !/^[=<>|]/.test(key3) ? key3 : JSON.stringify(key3);
 var pad3 = (n) => " ".repeat(n);
 var Renderer = class {
   constructor(files, originals) {
@@ -168161,13 +170877,13 @@ function reportNullKeys(item, entry2, where, itemAt, report) {
     report("WORKSPACE_INVALID_VALUE", message, [...itemAt, key3]);
   }
 }
-function reportUnknownKeys(block, names, where, at2, report) {
+function reportUnknownKeys(block, names2, where, at2, report) {
   for (const key3 of Object.keys(block)) {
-    if (names.includes(key3)) continue;
-    const near = nearMiss2(key3, names);
+    if (names2.includes(key3)) continue;
+    const near = nearMiss2(key3, names2);
     report(
       "WORKSPACE_UNKNOWN_KEY",
-      `${where}: unknown key '${[...at2, key3].join(".")}'.` + (near ? ` Did you mean '${near}'?` : ` Known keys: ${names.map((n) => `'${n}'`).join(", ")}.`),
+      `${where}: unknown key '${[...at2, key3].join(".")}'.` + (near ? ` Did you mean '${near}'?` : ` Known keys: ${names2.map((n) => `'${n}'`).join(", ")}.`),
       [...at2, key3]
     );
   }
@@ -168484,11 +171200,11 @@ function reportEntryKeys(fields, listed, where, at2, report, adapters) {
       );
       continue;
     }
-    const names = Object.keys(UNIT_ENTRY_KEYS);
-    const near = nearMiss2(key3, names);
+    const names2 = Object.keys(UNIT_ENTRY_KEYS);
+    const near = nearMiss2(key3, names2);
     report(
       "WORKSPACE_UNKNOWN_KEY",
-      `${where}: unknown key '${[...at2, key3].join(".")}'.` + (near ? ` Did you mean '${near}'?` : ` Known keys: ${names.map((n) => `'${n}'`).join(", ")}.`),
+      `${where}: unknown key '${[...at2, key3].join(".")}'.` + (near ? ` Did you mean '${near}'?` : ` Known keys: ${names2.map((n) => `'${n}'`).join(", ")}.`),
       [...at2, key3]
     );
   }
@@ -168507,13 +171223,13 @@ function readEcosystemSettings(raw, ecosystem, where, at2, report, adapters) {
   const adapter = adapters.get(ecosystem);
   if (!adapter) return {};
   const keys = adapter.keys ?? {};
-  const names = Object.keys(keys);
+  const names2 = Object.keys(keys);
   for (const key3 of Object.keys(fields)) {
     if (key3 in keys) continue;
-    const near = nearMiss2(key3, names);
+    const near = nearMiss2(key3, names2);
     report(
       "WORKSPACE_UNKNOWN_KEY",
-      `${where}: '${[...at2, key3].join(".")}' is not read by the ${ecosystem} ecosystem.` + (near ? ` Did you mean '${near}'?` : names.length > 0 ? ` It reads ${names.map((n) => `'${n}'`).join(", ")}.` : ` It reads no settings.`),
+      `${where}: '${[...at2, key3].join(".")}' is not read by the ${ecosystem} ecosystem.` + (near ? ` Did you mean '${near}'?` : names2.length > 0 ? ` It reads ${names2.map((n) => `'${n}'`).join(", ")}.` : ` It reads no settings.`),
       [...at2, key3]
     );
   }
@@ -169090,7 +171806,7 @@ var TomlError = class extends Error {
 function table(origin2) {
   return { kind: "table", entries: /* @__PURE__ */ new Map(), origin: origin2 };
 }
-var BARE_KEY2 = /[A-Za-z0-9_-]/;
+var BARE_KEY3 = /[A-Za-z0-9_-]/;
 var Reader = class {
   constructor(text3, where) {
     this.text = text3;
@@ -169144,7 +171860,7 @@ var Reader = class {
         parts.push(literal2.value);
       } else {
         const start = this.pos;
-        while (BARE_KEY2.test(this.peek())) this.pos++;
+        while (BARE_KEY3.test(this.peek())) this.pos++;
         if (this.pos === start) this.fail(`expected a key, found '${this.peek() || "the end"}'`);
         parts.push(this.text.slice(start, this.pos));
       }
@@ -169267,7 +171983,7 @@ var Reader = class {
       if (this.peek() !== "=") this.fail(`expected '=' after the key '${key3.join(".")}'`);
       this.pos++;
       this.skipSpaces();
-      assign(this, inline, key3, this.value());
+      assign2(this, inline, key3, this.value());
       this.skipBlank();
       if (this.peek() === ",") {
         this.pos++;
@@ -169280,7 +171996,7 @@ var Reader = class {
     return inline;
   }
 };
-function assign(reader, into, key3, value2) {
+function assign2(reader, into, key3, value2) {
   let current2 = into;
   for (const part of key3.slice(0, -1)) {
     const existing = current2.entries.get(part);
@@ -169324,7 +172040,7 @@ function readTomlDocument(text3, where) {
     if (reader.peek() !== "=") reader.fail(`expected '=' after the key '${key3.join(".")}'`);
     reader.pos++;
     reader.skipSpaces();
-    assign(reader, current2, key3, reader.value());
+    assign2(reader, current2, key3, reader.value());
     reader.endOfLine();
   }
   return root;
@@ -170291,7 +173007,7 @@ function resourceKindOf(map3) {
   return kind && /^\w+\.\w+/.test(kind) ? kind : void 0;
 }
 var ROOT_SCOPE = { depth: 0, concrete: "" };
-function enter2(scope, map3, ancestors, concrete) {
+function enter3(scope, map3, ancestors, concrete) {
   if (ancestors[ancestors.length - 1] === "x-telo-ref") return scope;
   const kind = resourceKindOf(map3);
   return kind ? { kind, depth: ancestors.length, concrete } : scope;
@@ -170308,11 +173024,11 @@ function valueSpan(node, text3) {
   return tag ? [tag[0], node.range[1]] : node.range;
 }
 function joinKey2(concrete, key3) {
-  return concrete ? `${concrete}.${key3}` : key3;
+  return appendConcreteKey(concrete, key3);
 }
 function descend(node, ancestors, concrete, keys, offset, scope, text3) {
   if (node.kind === "map") {
-    const mapScope = enter2(scope, node, ancestors, concrete);
+    const mapScope = enter3(scope, node, ancestors, concrete);
     for (const pair of node.entries) {
       const keyName = scalarString(pair.key);
       if (within2(pair.key.range, offset)) {
@@ -170382,7 +173098,7 @@ function descend(node, ancestors, concrete, keys, offset, scope, text3) {
 }
 function collectScopes(node, ancestors, concrete, scope, lineOffsets, maps, pairs2) {
   if (node.kind === "map") {
-    const mapScope = enter2(scope, node, ancestors, concrete);
+    const mapScope = enter3(scope, node, ancestors, concrete);
     const keys = /* @__PURE__ */ new Set();
     let childColumn = -1;
     for (const pair of node.entries) {
@@ -170686,7 +173402,10 @@ function fieldSchemaAt(schema4, path, isItem, schemaFrom) {
 }
 function relativeConcretePath(concretePath3, resourceConcrete) {
   if (!resourceConcrete) return concretePath3;
-  return concretePath3.slice(resourceConcrete.length).replace(/^\./, "");
+  if (concretePath3 === resourceConcrete) return "";
+  const below2 = concretePathBelow(concretePath3, resourceConcrete);
+  if (below2 === void 0) throw new Error(`'${concretePath3}' is not inside '${resourceConcrete}'`);
+  return below2;
 }
 function unionLeaves(parent, leaves) {
   const properties = {};
@@ -170741,11 +173460,11 @@ function detectContext(text3, line, character, docs) {
         replaceRange: tag.replaceRange
       };
     }
-    const names = tag ? valueTag(tag.text.slice(1))?.names : void 0;
-    if (names && resolved2.replaceRange) {
+    const names2 = tag ? valueTag(tag.text.slice(1))?.names : void 0;
+    if (names2 && resolved2.replaceRange) {
       return {
         type: "module-file",
-        names,
+        names: names2,
         kind: resolved2.resourceKind ?? docKind,
         yamlPath: resolved2.path.slice(resolved2.resourceDepth ?? 0),
         isItem: resolved2.container === void 0,
@@ -170769,8 +173488,9 @@ function detectContext(text3, line, character, docs) {
     const parentPath = resolved2.path.slice(0, -1);
     const prefix = resolved2.prefix ?? "";
     if (key3 === "kind") {
-      if (parentPath.length === 0) return { type: "kind", replaceRange };
-      if (docKind) return { type: "kind", docKind, yamlPath: parentPath, replaceRange };
+      const container = resolved2.container ? { container: resolved2.container } : {};
+      if (parentPath.length === 0) return { type: "kind", replaceRange, ...container };
+      if (docKind) return { type: "kind", docKind, yamlPath: parentPath, replaceRange, ...container };
       return void 0;
     }
     if (key3 === "capability" && docKind === "Telo.Definition") {
@@ -170829,17 +173549,14 @@ function callInputsAt(registry, analysis, docKind, resourceName, concretePath3) 
   if (!resource) return void 0;
   const kindSchema = registry.effectiveKind(docKind)?.schema;
   if (!kindSchema) return void 0;
-  const segments = concretePath3.split(".").map((seg) => seg.replace(/\[\d+\]$/, ""));
-  const concreteSegments2 = concretePath3.split(".");
+  const keys = parseConcretePath(concretePath3);
+  if (!keys) return void 0;
+  const segments = keys.filter((key3) => typeof key3 === "string");
+  const positions = keys.flatMap((key3, i) => typeof key3 === "string" ? [i] : []);
   for (let depth = segments.length - 1; depth >= 0; depth--) {
     const enclosing = segments.slice(0, depth);
     const tail = segments.slice(depth);
-    const enclosingSchema = navigateSchema(
-      kindSchema,
-      // Schema navigation is index-free; the concrete path is not.
-      enclosing.filter(Boolean),
-      (from) => registry.resolveSchemaFrom(from, docKind)
-    );
+    const enclosingSchema = navigateSchema(kindSchema, enclosing, (from) => registry.resolveSchemaFrom(from, docKind));
     const properties = enclosingSchema?.properties;
     if (!properties) continue;
     for (const [siblingName, siblingSchema] of Object.entries(properties)) {
@@ -170848,8 +173565,8 @@ function callInputsAt(registry, analysis, docKind, resourceName, concretePath3) 
       const pointed = pointerSegments10(slot.inputs);
       if (!pointed || pointed.length !== tail.length) continue;
       if (!pointed.every((seg, i) => seg === tail[i])) continue;
-      const refPath = [...concreteSegments2.slice(0, depth), siblingName].filter(Boolean).join(".");
-      const ref = navigateConcretePath2(resource, refPath);
+      const refPath = concretePathOf([...keys.slice(0, positions[depth]), siblingName]);
+      const ref = navigateConcretePath(resource, refPath);
       if (!ref || typeof ref !== "object" || !ref.name) continue;
       return analysis.contractFor(ref, "inputType");
     }
@@ -170945,8 +173662,8 @@ function schemaTypeName(schema4) {
   if (typeof t === "string") return t;
   if (Array.isArray(schema4.anyOf) || Array.isArray(schema4.oneOf)) {
     const branches = schema4.anyOf ?? schema4.oneOf;
-    const names = branches.map((b) => schemaTypeName(b)).filter(Boolean);
-    if (names.length > 0) return [...new Set(names)].join(" | ");
+    const names2 = branches.map((b) => schemaTypeName(b)).filter(Boolean);
+    if (names2.length > 0) return [...new Set(names2)].join(" | ");
   }
   return void 0;
 }
@@ -171474,20 +174191,20 @@ function moduleFileEntry(site, registry) {
   );
   return hostEntryAt(field);
 }
-function narrowedNames(names, entry2) {
-  if (entry2 === void 0 || names === "file") return names;
+function narrowedNames(names2, entry2) {
+  if (entry2 === void 0 || names2 === "file") return names2;
   return entry2;
 }
 var ENTRY_LIMIT = 200;
-async function moduleFileCompletions(names, prefix, replaceRange, adapter) {
+async function moduleFileCompletions(names2, prefix, replaceRange, adapter) {
   if (!adapter || /^["']/.test(prefix)) return [];
   const lastSlash = prefix.lastIndexOf("/");
   const dirPart = prefix.slice(0, lastSlash + 1);
   const namePart = prefix.slice(lastSlash + 1);
   if (!staysInModule(dirPart)) return [];
   const entries2 = await adapter.listModuleEntries(dirPart === "" ? "." : dirPart);
-  return entries2.filter((e) => e.name.startsWith(namePart) && (namePart.startsWith(".") || !e.name.startsWith("."))).filter((e) => names !== "directory" || e.directory).sort((a, b) => Number(b.directory) - Number(a.directory) || a.name.localeCompare(b.name)).slice(0, ENTRY_LIMIT).map((entry2) => {
-    const navigateOnly = entry2.directory && names === "file";
+  return entries2.filter((e) => e.name.startsWith(namePart) && (namePart.startsWith(".") || !e.name.startsWith("."))).filter((e) => names2 !== "directory" || e.directory).sort((a, b) => Number(b.directory) - Number(a.directory) || a.name.localeCompare(b.name)).slice(0, ENTRY_LIMIT).map((entry2) => {
+    const navigateOnly = entry2.directory && names2 === "file";
     const path = dirPart + entry2.name + (navigateOnly ? "/" : "");
     return {
       label: entry2.directory ? `${entry2.name}/` : entry2.name,
@@ -171509,6 +174226,31 @@ function staysInModule(dir) {
     if (depth < 0) return false;
   }
   return true;
+}
+
+// ../ide-support/src/completions/new-declaration-edits.ts
+var WRITTEN_BESIDE = /* @__PURE__ */ new Set(["kind", "metadata"]);
+function startsDeclaration(text3, container) {
+  if (text3[container.range[0]] === "{") return false;
+  return container.entries.every(
+    (pair) => pair.key.kind === "scalar" && WRITTEN_BESIDE.has(String(pair.key.value))
+  );
+}
+function newDeclarationEdit(text3, container, members2, hostIndent = 0) {
+  const first = container.entries[0];
+  const last = container.entries[container.entries.length - 1];
+  if (!first || !last || Object.keys(members2).length === 0) return void 0;
+  const offsets = buildLineOffsets(text3);
+  const indent = " ".repeat(Math.max(0, offsetToPosition(first.key.range[0], offsets).character - hostIndent));
+  const lines = stringify3(members2, { lineWidth: 0 }).trimEnd().split("\n").map((line) => indent + line);
+  let end = (last.value ?? last.key).range[1];
+  while (end > 0 && /\s/.test(text3[end - 1])) end--;
+  const lineEnd = text3.indexOf("\n", end);
+  const at2 = offsetToPosition(lineEnd < 0 ? text3.length : lineEnd + 1, offsets);
+  const newText = lineEnd < 0 ? `
+${lines.join("\n")}` : `${lines.join("\n")}
+`;
+  return { range: { start: at2, end: at2 }, newText };
 }
 
 // ../ide-support/src/completions/known-value-offers.ts
@@ -171635,10 +174377,10 @@ function propKeyCompletions(kind, yamlPath, existingKeys, registry, callInputs) 
   return [...keySuggestions, ...buildItems(properties, existingKeys, required)];
 }
 function propertyNameSuggestions(schema4, existingKeys) {
-  const names = schema4?.propertyNames;
-  if (!names || typeof names !== "object") return [];
-  const closed = Array.isArray(names.enum) ? names.enum : void 0;
-  const open = Array.isArray(names.examples) ? names.examples : [];
+  const names2 = schema4?.propertyNames;
+  if (!names2 || typeof names2 !== "object") return [];
+  const closed = Array.isArray(names2.enum) ? names2.enum : void 0;
+  const open = Array.isArray(names2.examples) ? names2.examples : [];
   const values = closed ?? open;
   const out = [];
   for (const value2 of values) {
@@ -171648,7 +174390,7 @@ function propertyNameSuggestions(schema4, existingKeys) {
       kind: "enumMember",
       insertText: `${value2}: $0`,
       snippet: true,
-      detail: closed ? names.title ?? "allowed key" : names.title ?? "known key",
+      detail: closed ? names2.title ?? "allowed key" : names2.title ?? "known key",
       // Ahead of any structural key at the same level: at a name-keyed slot the
       // author is choosing one of these, not adding a sibling field.
       sortText: `0_${value2}`
@@ -171746,7 +174488,12 @@ function refConstrainedKinds(registry, parentDocKind, parentYamlPath) {
     (kind) => !outputRefused(slot, { kind }, registry, void 0)
   );
 }
-function kindCompletions(registry, docKind, yamlPath, replaceRange) {
+function isDeclarationSite(registry, docKind, yamlPath) {
+  if (!yamlPath || yamlPath.length === 0) return true;
+  const schema4 = docKind ? registry.effectiveKind(docKind)?.schema : void 0;
+  return !!schema4 && !!lookupRefSlot(schema4, yamlPath, (from) => registry.resolveSchemaFrom(from, docKind));
+}
+function kindCompletions(registry, docKind, yamlPath, replaceRange, text3, container) {
   let kinds;
   if (registry && docKind && yamlPath && yamlPath.length > 0) {
     const filtered = refConstrainedKinds(registry, docKind, yamlPath);
@@ -171756,12 +174503,31 @@ function kindCompletions(registry, docKind, yamlPath, replaceRange) {
   } else {
     kinds = ["Telo.Application", "Telo.Library", "Telo.Definition"];
   }
+  const scaffolds = !!registry && !!container && startsDeclaration(text3, container) && isDeclarationSite(registry, docKind, yamlPath);
   const seen = /* @__PURE__ */ new Set();
   const results = [];
   for (const kind of kinds) {
     if (seen.has(kind)) continue;
     seen.add(kind);
-    results.push({ label: kind, kind: "class", detail: "Telo resource kind", replaceRange });
+    const members2 = scaffolds ? registry.newDeclaration(kind) : void 0;
+    let edit = members2 ? newDeclarationEdit(text3, container, members2) : void 0;
+    let merged3 = !!edit && edit.range.start.line <= replaceRange.end.line;
+    if (merged3 && (text3.split("\n")[replaceRange.end.line] ?? "").slice(replaceRange.end.character).trim() !== "") {
+      edit = void 0;
+      merged3 = false;
+    }
+    if (merged3) {
+      const leading = /^[ \t]*/.exec(text3.split("\n")[replaceRange.start.line] ?? "")[0].length;
+      edit = newDeclarationEdit(text3, container, members2, leading);
+    }
+    results.push({
+      label: kind,
+      kind: "class",
+      detail: "Telo resource kind",
+      replaceRange,
+      ...merged3 ? { insertText: kind + edit.newText, filterText: kind } : {},
+      ...edit && !merged3 ? { additionalEdits: [edit] } : {}
+    });
   }
   return results;
 }
@@ -171807,7 +174573,7 @@ async function buildCompletions(text3, line, character, registry, adapter, docs,
   const ctx = detectContext(text3, line, character, astDocs);
   if (!ctx) return [];
   if (ctx.type === "kind") {
-    return kindCompletions(registry, ctx.docKind, ctx.yamlPath, ctx.replaceRange);
+    return kindCompletions(registry, ctx.docKind, ctx.yamlPath, ctx.replaceRange, text3, ctx.container);
   }
   if (ctx.type === "capability") return capabilityCompletions();
   if (ctx.type === "value-tag") return valueTagCompletions(ctx, registry);
@@ -171980,12 +174746,13 @@ function kindHover(kind, def, registry) {
   const effective = registry?.effectiveKindOf(def);
   const capability = effective ? effective.capability : def.capability;
   const role = capability ? `\`${capability}\`` : "resource";
-  const module = def.metadata?.module ? ` \xB7 module \`${def.metadata.module}\`` : "";
+  const nameOf6 = (identity) => registry?.moduleNameOf(identity) ?? identity;
+  const module = def.metadata?.module ? ` \xB7 module \`${nameOf6(def.metadata.module)}\`` : "";
   lines.push(`${role}${module}`);
   const schema4 = effective ? effective.schema : def.schema;
   const desc = schema4?.description ?? schema4?.title;
   if (typeof desc === "string" && desc) lines.push("", desc);
-  if (def.extends) lines.push("", `Extends \`${def.extends}\``);
+  if (def.extends) lines.push("", `Extends \`${canonicalKindName(def.extends, nameOf6)}\``);
   const input = typeName2(def.inputType);
   const output = typeName2(def.outputType);
   if (input) lines.push(`Input \`${input}\``);
@@ -172404,9 +175171,6 @@ function moduleDoc2(mod) {
   const index = moduleDocIndex(mod);
   return index < 0 ? void 0 : mod.owner.manifests[index] ?? void 0;
 }
-function moduleName(mod) {
-  return moduleDoc2(mod)?.metadata?.name;
-}
 function locateModuleDocKey(mod, path) {
   const index = moduleDocIndex(mod);
   if (index < 0) return void 0;
@@ -172424,13 +175188,14 @@ function exportList(mod, block) {
   if (!Array.isArray(list6)) return void 0;
   return list6.filter((e) => typeof e === "string");
 }
-function modulesByName(graph) {
-  const byName2 = /* @__PURE__ */ new Map();
-  for (const mod of graph.modules.values()) {
-    const name2 = moduleName(mod);
-    if (name2 && !byName2.has(name2)) byName2.set(name2, mod);
+function modulesByIdentity(graph) {
+  const identities2 = moduleIdentitiesOf(graph);
+  const byIdentity = /* @__PURE__ */ new Map();
+  for (const [source, mod] of graph.modules) {
+    const identity = identities2.identityOf(source);
+    if (identity && !byIdentity.has(identity)) byIdentity.set(identity, mod);
   }
-  return byName2;
+  return byIdentity;
 }
 function resolveExportedKind(graph, targetSource, name2) {
   const target = graph.modules.get(targetSource);
@@ -172439,9 +175204,9 @@ function resolveExportedKind(graph, targetSource, name2) {
     const own2 = locateKindDefinition(moduleFiles(target), name2);
     if (own2) return own2;
   }
-  const targetName = moduleName(target);
+  const targetName = moduleIdentitiesOf(graph).identityOf(target.owner.source);
   if (!targetName) return void 0;
-  const byName2 = modulesByName(graph);
+  const byName2 = modulesByIdentity(graph);
   const reexports = graphReexports(graph);
   const tables2 = resolveExportedKinds(
     [...byName2].map(([module, mod]) => {
@@ -172454,7 +175219,7 @@ function resolveExportedKind(graph, targetSource, name2) {
     }),
     (module, alias) => {
       const owner2 = byName2.get(module)?.owner.source;
-      return owner2 ? graph.importEdges.get(owner2)?.get(alias)?.targetModuleName ?? void 0 : void 0;
+      return owner2 ? graph.importEdges.get(owner2)?.get(alias)?.targetModule ?? void 0 : void 0;
     }
   );
   const canonical = tables2.get(targetName)?.get(name2);
@@ -172592,7 +175357,7 @@ function refTarget(text3, scalar2, offset, doc, graph, currentModule, currentFil
   const reading3 = readRefScalar(scalar2, text3);
   if (!reading3) return void 0;
   const lineOffsets = buildLineOffsets(text3);
-  const locate2 = (span2) => ({
+  const locate3 = (span2) => ({
     uri: currentFilePath,
     range: { start: offsetToPosition(span2[0], lineOffsets), end: offsetToPosition(span2[1], lineOffsets) }
   });
@@ -172603,10 +175368,10 @@ function refTarget(text3, scalar2, offset, doc, graph, currentModule, currentFil
   if (index >= 0) {
     const loop = loopBinding(loops, reading3.indexes[index].binding, scalar2.range[0]);
     if (!loop) return void 0;
-    return locate2(loop.asRange ?? [loop.map.range[0], loop.map.range[0]]);
+    return locate3(loop.asRange ?? [loop.map.range[0], loop.map.range[0]]);
   }
   const inDocument = reading3.indexes.length > 0 ? loops.find((l) => l.family?.name === reading3.name) : void 0;
-  if (inDocument?.family) return locate2(inDocument.family.range);
+  if (inDocument?.family) return locate3(inDocument.family.range);
   const alias = reading3.alias;
   return resolveRefTarget(graph, currentModule, {
     ...alias !== void 0 ? { alias } : {},
@@ -173251,15 +176016,15 @@ function scalarString2(node) {
 
 // ../ide-support/src/import-upgrades/version-compatibility.ts
 function createVersionCompatibility(read2, teloVersion = TELO_RUNNING_SURFACE, options = {}) {
-  const cache = /* @__PURE__ */ new Map();
+  const cache2 = /* @__PURE__ */ new Map();
   const requirementsOf2 = (baseRef, version2) => {
     const key3 = `${baseRef}@${version2}`;
-    const cached = cache.get(key3);
+    const cached = cache2.get(key3);
     if (cached) return cached;
     const pending = read2(baseRef, version2).then((text3) => text3 ? readModuleVersion({ version: version2, text: text3 }) : unknownVersion(version2)).catch(() => unknownVersion(version2));
-    cache.set(key3, pending);
+    cache2.set(key3, pending);
     void pending.then((reading3) => {
-      if (reading3.requirements === "unknown" && cache.get(key3) === pending) cache.delete(key3);
+      if (reading3.requirements === "unknown" && cache2.get(key3) === pending) cache2.delete(key3);
     });
     return pending;
   };
@@ -173908,14 +176673,14 @@ function templateGraphOf(analysis, registry, kindId, uriOfSource2, outputSlots) 
   if (!definition) return null;
   const module = definition.metadata?.module;
   const moduleDoc3 = analysis.manifests.find(
-    (m) => isModuleKind(m.kind) && (!module || m.metadata?.name === module)
+    (m) => isModuleKind(m.kind) && (!module || moduleIdentityOfDocument(m) === module)
   );
-  const body2 = templateModule(definition, moduleDoc3, analysis.manifests);
+  const asDefinition = definition;
+  const capability = inheritedCapability(asDefinition, registry.resolverForDefinition(asDefinition));
+  const body2 = templateModule(definition, moduleDoc3, analysis.manifests, capability);
   const manifests = [...body2.resources, body2.root];
   const bodyAnalysis = registry.analysisOf(manifests);
   const graph = bodyAnalysis.moduleGraph(registry.moduleGraphDeps(manifests, body2.options), body2.options);
-  const asDefinition = definition;
-  const capability = inheritedCapability(asDefinition, registry.resolverForDefinition(asDefinition));
   return {
     kindId,
     name: definition.metadata?.name,
@@ -173958,9 +176723,9 @@ function buildViewModel(input) {
     const template = templateGraphOf(analysis, registry, kind.id, input.uriOfSource, outputSlots);
     if (template) templates[kind.id] = template;
   }
-  const graphs = [graph, ...Object.values(templates).map((t) => t.graph)];
+  const graphs2 = [graph, ...Object.values(templates).map((t) => t.graph)];
   const constraints = new Set(declaredRefSlots(registry, analysis.manifests).flatMap((slot) => slot.kinds));
-  for (const data2 of graphs) {
+  for (const data2 of graphs2) {
     if (data2) for (const kind of graphConstraints(data2)) constraints.add(kind);
   }
   const refConstraints = {};
@@ -173976,12 +176741,12 @@ function buildViewModel(input) {
   const spellings = new Set(Object.keys(refConstraints));
   for (const constraint of Object.values(refConstraints)) for (const s of constraint.userFacing) spellings.add(s);
   for (const m of analysis.manifests) if (typeof m.kind === "string") spellings.add(m.kind);
-  for (const data2 of graphs) for (const node of data2?.nodes ?? []) spellings.add(node.kind);
+  for (const data2 of graphs2) for (const node of data2?.nodes ?? []) spellings.add(node.kind);
   for (const spelling of spellings) {
     const canonical = registry.resolveKind(spelling);
     if (canonical) resolved2.set(spelling, canonical);
   }
-  for (const data2 of graphs) {
+  for (const data2 of graphs2) {
     for (const node of data2?.nodes ?? []) {
       if (resolved2.has(node.kind) || node.unknownKind) continue;
       resolved2.set(node.kind, node.canonicalKind ?? node.kind);
@@ -173997,7 +176762,7 @@ function buildViewModel(input) {
     contracts[kind] = { ...inputType ? { inputType } : {}, ...outputType ? { outputType } : {} };
   }
   const root = input.graph.entry.owner.manifests.find((m) => m && isModuleKind(m.kind));
-  const rootDefinition = root ? registry.resolveDefinitionIn(root.kind, root.metadata.module) : void 0;
+  const rootDefinition = root ? registry.resolveDefinitionIn(root.kind, root.metadata?.module) : void 0;
   const requirements = analysis.applicationRequirements;
   const applicationContract = root && requirements ? readApplicationContract(root, requirements) : null;
   const configurations = analysis.graphConfigurations;
@@ -174028,7 +176793,7 @@ function buildViewModel(input) {
 }
 function ownerModuleGraph({ graph, registry, analysis, configuration }) {
   const rootDoc = analysis.manifests.find(
-    (m) => isModuleKind(m.kind) && m.metadata.source === graph.entry.owner.source
+    (m) => isModuleKind(m.kind) && m.metadata?.source === graph.entry.owner.source
   );
   const entryModule = rootDoc?.metadata?.name;
   const options = {
@@ -174066,6 +176831,136 @@ function graphConstraints(graph) {
     }
   }
   return out;
+}
+
+// ../ide-support/src/view-model/new-declaration-cache.ts
+var CAPACITY = 512;
+var cache = /* @__PURE__ */ new Map();
+function cachedNewDeclaration(registry, kind, schema4) {
+  const key3 = JSON.stringify([kind, schema4, registry.effectiveKind(kind)?.schema ?? null]);
+  if (cache.has(key3)) {
+    const known = cache.get(key3);
+    cache.delete(key3);
+    cache.set(key3, known);
+    return known;
+  }
+  const composed = registry.newDeclaration(kind, schema4);
+  cache.set(key3, composed);
+  if (cache.size > CAPACITY) cache.delete(cache.keys().next().value);
+  return composed;
+}
+
+// ../ide-support/src/view-model/kind-schemas.ts
+var KindSchemas = class {
+  constructor(graph, registry) {
+    this.graph = graph;
+    this.registry = registry;
+    const queue = [graph.entry];
+    for (let loaded = queue.shift(); loaded; loaded = queue.shift()) {
+      const module = this.moduleOf(loaded);
+      if (!module || this.byName.has(module.name)) continue;
+      this.byName.set(module.name, module);
+      for (const edge of graph.importEdges.get(loaded.owner.source)?.values() ?? []) {
+        const target = graph.modules.get(edge.targetSource);
+        if (target) queue.push(target);
+      }
+    }
+  }
+  linker = new SchemaLinker();
+  modules = /* @__PURE__ */ new Map();
+  /** Module name → the module it names, nearest the entry first. */
+  byName = /* @__PURE__ */ new Map();
+  schemas = /* @__PURE__ */ new Map();
+  answers = /* @__PURE__ */ new Map();
+  /** The kind's schema, `kind` canonical (`<module>.<Name>`); undefined for a
+   *  kind no module of the closure declares. */
+  schema(kind) {
+    const known = this.schemas.get(kind);
+    if (known !== void 0) return known ?? void 0;
+    const dot = kind.lastIndexOf(".");
+    const module = dot > 0 ? this.byName.get(kind.slice(0, dot)) : void 0;
+    const schema4 = (module ? this.linker.kindSchema(kind.slice(dot + 1), module) : builtinSchema(kind)) ?? null;
+    this.schemas.set(kind, schema4);
+    return schema4 ?? void 0;
+  }
+  /** `telo/kindSchema`'s answer: the schema and the new declaration's members,
+   *  with a content digest of both. */
+  answer(kind) {
+    let answer = this.answers.get(kind);
+    if (!answer) {
+      const schema4 = this.schema(kind);
+      const newDeclaration = schema4 ? cachedNewDeclaration(this.registry, kind, schema4) : void 0;
+      answer = schema4 ? sha256Base64Url(new TextEncoder().encode(JSON.stringify({ schema: schema4, newDeclaration }))).then((hash) => ({
+        kind,
+        digest: `sha256-${hash}`,
+        schema: schema4,
+        ...newDeclaration ? { newDeclaration } : {}
+      })) : Promise.resolve(null);
+      this.answers.set(kind, answer);
+    }
+    return answer;
+  }
+  /** `model` with each kind of its module graph carrying its schema's digest. */
+  async withDigests(model) {
+    const graph = model.moduleGraph;
+    if (!graph) return model;
+    const kinds = await Promise.all(
+      graph.kinds.map(async (kind) => {
+        const answer = await this.answer(kind.id);
+        return answer ? { ...kind, schemaDigest: answer.digest } : kind;
+      })
+    );
+    return { ...model, moduleGraph: { ...graph, kinds } };
+  }
+  moduleOf(loaded) {
+    const source = loaded.owner.source;
+    const known = this.modules.get(source);
+    if (known) return known;
+    const root = loaded.owner.manifests.find((m) => m && isModuleKind(m.kind));
+    const name2 = root?.metadata?.name;
+    if (typeof name2 !== "string") return void 0;
+    const documents = [loaded.owner, ...loaded.partials].flatMap((file) => file.manifests);
+    const declarations = /* @__PURE__ */ new Map();
+    const exports = root.exports;
+    let imports;
+    const importsOf2 = () => {
+      const out = /* @__PURE__ */ new Map();
+      for (const [alias, edge] of this.graph.importEdges.get(source) ?? []) {
+        const target = this.graph.modules.get(edge.targetSource);
+        const targetModule = target && this.moduleOf(target);
+        if (targetModule) out.set(alias, targetModule);
+      }
+      return out;
+    };
+    const module = {
+      id: source,
+      name: name2,
+      exportedKinds: names(exports?.kinds),
+      exportedResources: names(exports?.resources),
+      // Read on first use, so a module importing its importer terminates.
+      get imports() {
+        return imports ??= importsOf2();
+      },
+      declaration(declared2) {
+        if (declarations.has(declared2)) return declarations.get(declared2);
+        const document = documents.find(
+          (m) => !!m && !isModuleKind(m.kind) && m.metadata?.name === declared2
+        );
+        declarations.set(declared2, document);
+        return document;
+      }
+    };
+    this.modules.set(source, module);
+    return module;
+  }
+};
+function builtinSchema(kind) {
+  if (!kind.startsWith("Telo.")) return void 0;
+  const definition = declarableBuiltinKinds().find((builtin) => `Telo.${builtin.metadata.name}` === kind);
+  return definition?.schema;
+}
+function names(value2) {
+  return Array.isArray(value2) ? value2.filter((name2) => typeof name2 === "string") : void 0;
 }
 
 // src/features/code-actions.ts
@@ -174217,7 +177112,8 @@ function toCompletionItem(r) {
     ...r.preselect ? { preselect: true } : {},
     ...r.sortText ? { sortText: r.sortText } : {},
     ...r.filterText ? { filterText: r.filterText } : {},
-    ...r.retrigger ? { command: { title: "", command: RETRIGGER_COMMAND } } : {}
+    ...r.retrigger ? { command: { title: "", command: RETRIGGER_COMMAND } } : {},
+    ...r.additionalEdits ? { additionalTextEdits: r.additionalEdits } : {}
   };
 }
 function registerCompletion({ connection, documents, session, markers, host }) {
@@ -174624,9 +177520,20 @@ function registerSignatureHelp({ connection, documents, session }) {
 }
 
 // src/features/view-model.ts
+var import_browser8 = __toESM(require_main3(), 1);
 function registerViewModel({ connection, session }) {
   const built = /* @__PURE__ */ new WeakMap();
+  const kindSchemas2 = /* @__PURE__ */ new WeakMap();
+  const kindSchemasOf = (state) => {
+    let schemas3 = kindSchemas2.get(state);
+    if (!schemas3) kindSchemas2.set(state, schemas3 = new KindSchemas(state.graph, state.registry));
+    return schemas3;
+  };
   connection.onRequest(TeloMethod.viewModel, (params) => {
+    const failure = session.ownerFailure(params.owner);
+    if (failure !== void 0) {
+      throw new import_browser8.ResponseError(import_browser8.LSPErrorCodes.RequestFailed, `the telo engine could not analyse this module: ${failure}`);
+    }
     const owned3 = session.ownerAnalysis(params.owner);
     if (!owned3) return null;
     const key3 = JSON.stringify(
@@ -174636,7 +177543,7 @@ function registerViewModel({ connection, session }) {
     built.set(owned3.state, models);
     let model = models.get(key3);
     if (!model) {
-      model = buildViewModel({
+      const drawn = buildViewModel({
         owner: canonicalDocumentUri(params.owner),
         revision: owned3.revision,
         graph: owned3.state.graph,
@@ -174646,9 +177553,14 @@ function registerViewModel({ connection, session }) {
         documents: owned3.state.documents,
         ...params.configuration ? { configuration: params.configuration } : {}
       });
+      model = kindSchemasOf(owned3.state).withDigests(drawn);
       models.set(key3, model);
     }
     return model;
+  });
+  connection.onRequest(TeloMethod.kindSchema, (params) => {
+    const owned3 = session.ownerAnalysis(params.owner);
+    return owned3 ? kindSchemasOf(owned3.state).answer(params.kind) : null;
   });
   connection.onRequest(TeloMethod.celCompletion, (params) => {
     const owned3 = session.ownerAnalysis(params.owner);
@@ -174658,7 +177570,9 @@ function registerViewModel({ connection, session }) {
   connection.onRequest(TeloMethod.knownValues, (params) => {
     const owned3 = session.ownerAnalysis(params.owner);
     if (!owned3) return [];
-    return knownValuesOf(owned3.state.analysis, params.resource.kind, params.resource.name, params.path).map(
+    const path = parseConcretePath(params.path);
+    if (!path) throw new import_browser8.ResponseError(import_browser8.ErrorCodes.InvalidParams, `'${params.path}' is not a concrete path`);
+    return knownValuesOf(owned3.state.analysis, params.resource.kind, params.resource.name, path).map(
       (known) => {
         const description = describeKnownValue(known.description);
         return description === void 0 ? { value: known.value } : { value: known.value, description };
@@ -174681,9 +177595,7 @@ var HostManifestSource = class {
     const open = this.openText(url);
     if (open !== void 0) return { text: open, source: url };
     const result = await this.readThroughHost(url);
-    if (result === null) {
-      throw new Error(`'${url}' does not exist (the editor host found nothing at ${uriOfSource(url)}).`);
-    }
+    if (result === null) throw new ManifestSourceFailure("not-found", uriOfSource(url));
     const source = sourceOfUri(result.uri);
     return { text: this.openText(source) ?? result.text, source };
   }
@@ -174883,7 +177795,7 @@ var WorkspaceMarkers = class {
 };
 
 // src/workspace-session.ts
-var import_browser8 = __toESM(require_main3(), 1);
+var import_browser9 = __toESM(require_main3(), 1);
 
 // src/requirements.ts
 var UNRELEASED_EDGE = "999999.0.0";
@@ -174931,6 +177843,8 @@ var WorkspaceSession = class {
    *  are serialized, so every read between its start and its end is its own. */
   reads = /* @__PURE__ */ new Map();
   owners = /* @__PURE__ */ new Map();
+  /** Owner → why its last load or analysis threw; such an owner has no analysis. */
+  failures = /* @__PURE__ */ new Map();
   /** Per owner, never reset — a dropped and re-analysed owner keeps counting. */
   revisions = /* @__PURE__ */ new Map();
   documentOwner = /* @__PURE__ */ new Map();
@@ -174990,6 +177904,15 @@ var WorkspaceSession = class {
     }
     return void 0;
   }
+  /** Why the owner a URI names could not be analysed, when its last load or
+   *  analysis threw. */
+  ownerFailure(ownerUri) {
+    const wanted = canonicalDocumentUri(ownerUri);
+    for (const [owner, reason] of this.failures) {
+      if (uriOfSource(owner) === wanted) return reason;
+    }
+    return void 0;
+  }
   schedule(source) {
     this.pending.add(source);
     this.draining ??= this.drain().finally(() => this.draining = void 0);
@@ -175007,7 +177930,7 @@ var WorkspaceSession = class {
           this.documentDiagnostics.set(source, [
             documentDiagnostic(
               `telo: the language server failed while analysing this file \u2014 ${errorText(error)}`,
-              import_browser8.DiagnosticSeverity.Error
+              import_browser9.DiagnosticSeverity.Error
             )
           ]);
         }
@@ -175033,6 +177956,11 @@ var WorkspaceSession = class {
       if (member === void 0) this.dropOwner(owner);
       else await this.analyzeDocument(member, done);
     }
+    for (const owner of [...this.failures.keys()]) {
+      if (done.has(owner)) continue;
+      const member = [...this.documentOwner].find(([, o]) => o === owner)?.[0];
+      if (member !== void 0) await this.analyzeDocument(member, done);
+    }
   }
   async analyzeDocument(source, done) {
     const { text: text3 } = this.texts.get(source);
@@ -175043,6 +177971,7 @@ var WorkspaceSession = class {
       return;
     }
     const loader = new Loader([this.source]);
+    const knownOwner = this.documentOwner.get(source) ?? (TELO_KIND_RE.test(text3) ? source : void 0);
     let owner;
     let graph;
     try {
@@ -175059,10 +177988,11 @@ var WorkspaceSession = class {
         owner = graph.rootSource;
       }
     } catch (error) {
-      this.documentOwner.delete(source);
       const line = error.sourceLine ?? 0;
+      if (knownOwner === void 0) this.documentOwner.delete(source);
+      else this.ownerFailed(knownOwner, source, error, done);
       this.documentDiagnostics.set(source, [
-        documentDiagnostic(errorText(error), import_browser8.DiagnosticSeverity.Error, line)
+        documentDiagnostic(errorText(error), import_browser9.DiagnosticSeverity.Error, line)
       ]);
       return;
     }
@@ -175073,7 +178003,7 @@ var WorkspaceSession = class {
       this.documentDiagnostics.set(source, [
         documentDiagnostic(
           `This file is not listed in the 'include' field of ${owner}. It will not be loaded at runtime.`,
-          import_browser8.DiagnosticSeverity.Warning
+          import_browser9.DiagnosticSeverity.Warning
         )
       ]);
       return;
@@ -175085,7 +178015,29 @@ var WorkspaceSession = class {
     }
     if (done.has(owner)) return;
     done.add(owner);
-    await this.analyzeGraph(owner, graph);
+    try {
+      await this.analyzeGraph(owner, graph);
+    } catch (error) {
+      this.events.failed(source, error);
+      this.ownerFailed(owner, source, error, done);
+      this.documentDiagnostics.set(source, [
+        documentDiagnostic(
+          `telo: the language server failed while analysing this file \u2014 ${errorText(error)}`,
+          import_browser9.DiagnosticSeverity.Error
+        )
+      ]);
+    }
+  }
+  /** Record that `owner` could not be analysed: its stored analysis is dropped,
+   *  and the view model answers the failure until an analysis succeeds. */
+  ownerFailed(owner, source, error, done) {
+    done.add(owner);
+    this.documentOwner.set(source, owner);
+    const reason = errorText(error);
+    const unchanged = this.failures.get(owner) === reason && !this.owners.has(owner);
+    this.owners.delete(owner);
+    this.failures.set(owner, reason);
+    if (!unchanged) this.viewModelMoved(owner);
   }
   /** The analysis `telo check` performs — the entry's and every library's own
    *  verdict — over the same graph, with its diagnostics located the same way.
@@ -175113,6 +178065,7 @@ var WorkspaceSession = class {
     }
     const documents = {};
     for (const [source, version2] of this.reads) if (closure.has(source)) documents[uriOfSource(source)] = version2;
+    this.failures.delete(owner);
     this.owners.set(owner, {
       graph,
       registry,
@@ -175139,6 +178092,11 @@ var WorkspaceSession = class {
     const used = new Set(this.documentOwner.values());
     for (const owner of [...this.owners.keys()]) {
       if (!used.has(owner)) this.dropOwner(owner);
+    }
+    for (const owner of [...this.failures.keys()]) {
+      if (used.has(owner)) continue;
+      this.failures.delete(owner);
+      this.viewModelMoved(owner);
     }
   }
   /** Publish every file whose diagnostic set moved — including a file that has
@@ -175173,8 +178131,8 @@ var WorkspaceSession = class {
 
 // src/serve.ts
 function serve(port) {
-  const connection = (0, import_browser9.createConnection)(new PortMessageReader(port), new PortMessageWriter(port));
-  const documents = new import_browser9.TextDocuments(TextDocument2);
+  const connection = (0, import_browser10.createConnection)(new PortMessageReader(port), new PortMessageWriter(port));
+  const documents = new import_browser10.TextDocuments(TextDocument2);
   const host = new HostClient(connection);
   const client = { codeLensRefresh: false, semanticTokensRefresh: false };
   let watchedFilesRegistration = false;
@@ -175200,12 +178158,12 @@ function serve(port) {
     client.semanticTokensRefresh = workspace?.semanticTokens?.refreshSupport === true;
     watchedFilesRegistration = workspace?.didChangeWatchedFiles?.dynamicRegistration === true;
     const experimental = {
-      telo: { protocol: TELO_EDITOR_PROTOCOL, viewModel: true }
+      telo: { protocol: TELO_EDITOR_PROTOCOL, viewModel: true, kindSchema: true }
     };
     return {
       serverInfo: { name: TELO_SERVER_NAME, version: TELO_ENGINE_VERSION },
       capabilities: {
-        textDocumentSync: import_browser9.TextDocumentSyncKind.Full,
+        textDocumentSync: import_browser10.TextDocumentSyncKind.Full,
         completionProvider: { triggerCharacters: COMPLETION_TRIGGERS },
         hoverProvider: true,
         definitionProvider: true,
@@ -175213,7 +178171,7 @@ function serve(port) {
         documentFormattingProvider: true,
         signatureHelpProvider: { triggerCharacters: SIGNATURE_HELP_TRIGGERS },
         semanticTokensProvider: { legend: SEMANTIC_TOKENS_LEGEND, full: true },
-        codeActionProvider: { codeActionKinds: [import_browser9.CodeActionKind.QuickFix] },
+        codeActionProvider: { codeActionKinds: [import_browser10.CodeActionKind.QuickFix] },
         codeLensProvider: { resolveProvider: false },
         executeCommandProvider: { commands: Object.values(TeloCommand) },
         experimental
@@ -175222,11 +178180,11 @@ function serve(port) {
   });
   connection.onInitialized(() => {
     if (!watchedFilesRegistration) return;
-    connection.client.register(import_browser9.DidChangeWatchedFilesNotification.type, { watchers: [{ globPattern: "**/*.yaml" }] }).catch((error) => host.log(`telo: could not watch workspace files: ${String(error)}`));
+    connection.client.register(import_browser10.DidChangeWatchedFilesNotification.type, { watchers: [{ globPattern: "**/*.yaml" }] }).catch((error) => host.log(`telo: could not watch workspace files: ${String(error)}`));
   });
   connection.onDidChangeWatchedFiles(({ changes }) => {
     const structural = changes.some(
-      (c) => c.type !== import_browser9.FileChangeType.Changed && basenameOf(sourceOfUri(c.uri)) === "telo.yaml"
+      (c) => c.type !== import_browser10.FileChangeType.Changed && basenameOf(sourceOfUri(c.uri)) === "telo.yaml"
     );
     if (structural) markers.invalidate();
     session.filesChanged(changes.map((c) => sourceOfUri(c.uri)), structural);

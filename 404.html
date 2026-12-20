@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Telo Studio</title>
     <meta name="description" content="A visual editor for Telo manifests." />
+    <script>
+      // A shared `?open=` link is an empty shell until its manifest loads: keep it out of search indexes.
+      if (new URLSearchParams(location.search).has("open")) {
+        document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex" />');
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/telo-studio-mark-CYVx59qo.svg" />
-    <script type="module" crossorigin src="/assets/index-DH-LgRyq.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-bsEdoPyb.css">
+    <script type="module" crossorigin src="/assets/index-BxWe0G1b.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CxJyneWz.css">
   </head>
   <body class="antialiased">
     <div id="root"></div>
