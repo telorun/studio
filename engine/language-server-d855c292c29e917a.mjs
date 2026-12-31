@@ -17952,7 +17952,7 @@ function resolveAgainst(base, relative) {
 }
 
 // src/engine-version.ts
-var TELO_ENGINE_VERSION = "0.151.1+unreleased";
+var TELO_ENGINE_VERSION = "0.151.1";
 
 // src/engine-port.ts
 var import_browser = __toESM(require_main3(), 1);
@@ -32798,7 +32798,7 @@ var Program = class {
 };
 
 // ../../cel/nodejs/src/engine-version.ts
-var ENGINE_VERSION = "0.151.1+unreleased";
+var ENGINE_VERSION = "0.151.1";
 
 // ../../cel/nodejs/src/js-emitter.ts
 var RUNTIME_BINDINGS = [
@@ -126382,7 +126382,7 @@ function failed(direction, key3, comparator, running, source) {
 
 // ../../analyzer/nodejs/src/telo-version.ts
 var TELO_SURFACE_VERSION = "0.151.1";
-var TELO_RUNNING_SURFACE = "0.151.1+unreleased";
+var TELO_RUNNING_SURFACE = "0.151.1";
 
 // ../../analyzer/nodejs/src/validate-requires.ts
 var SOURCE17 = "telo-analyzer";
